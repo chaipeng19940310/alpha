@@ -127,17 +127,27 @@ export async function handleCreateJob(request, env, db) {
     }
     watermark = user.plan === "free" ? 1 : 0; // paid tiers export watermark-free
   } else {
-    // Every job is charged to an account (owner decision: processing
-    // requires sign-in; the free path is upload, preview and the exact
-    // quote). The old anonymous 1-a-day lane is gone — it was keyed on a
-    // spoofable visitor hash, so it was an uncapped cost lane.
-    return errJson("insufficient_credits", "Sign in to run jobs — every job is charged to an account and runs on the paid model API.", 402, { needed: credits, balance: 0, sign_in_required: true });
+    // Anonymous teaser lane (parity T1): one credit a day per visitor
+    // covers the 1-credit image job — charged to no account and capped on
+    // the edge-derived visitor hash (cf-connecting-ip, which clients
+    // cannot set; x-forwarded-for is only a localhost fallback). Past the
+    // allowance the sign-in wall appears at exactly this step.
+    const used = await usageFor(db, visitor, dayKey());
+    const usedCredits = used?.credits_used ?? 0;
+    const usedJobs = used?.jobs_started ?? 0;
+    if (usedCredits + credits > 1 || usedJobs >= 1) {
+      return errJson("insufficient_credits", "Your free daily credit covers one image background removal a day. Sign in to run bigger jobs — new accounts start with welcome credits.", 402, { needed: credits, balance: Math.max(0, 1 - usedCredits), sign_in_required: true });
+    }
   }
 
   const jobId = `job_${hex(8)}`;
-  await ledgerEntry(db, { userId: user.id, delta: -credits, reason: "job_charge", jobId });
-  balanceAfter = await balanceFor(db, user.id);
-  await bumpUsage(db, user.id, dayKey(), credits, 1);
+  if (user) {
+    await ledgerEntry(db, { userId: user.id, delta: -credits, reason: "job_charge", jobId });
+    balanceAfter = await balanceFor(db, user.id);
+    await bumpUsage(db, user.id, dayKey(), credits, 1);
+  } else {
+    await bumpUsage(db, visitor, dayKey(), credits, 1);
+  }
   await db.prepare(
     `INSERT INTO jobs (id, user_id, visitor_hash, job_type, units, credits, status, file_key, mask_key, mask_points, mask_brush_px, watermark, created_at, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, 'queued', ?, ?, ?, ?, ?, ?, ?)`

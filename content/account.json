@@ -1,8 +1,8 @@
 {
   "title": "Your Account & Credits | AlphaCut",
-  "description": "Sign in to see your AlphaCut credit balance, job history and invoices, and cancel a plan. Every job is listed with its credit cost.",
+  "description": "Sign in to see your AlphaCut credit balance and every job you have run with its credit cost. The billing link on this page opens the payment provider's portal, where plans, invoices and cancellation live.",
   "h1": "Your account and credits",
-  "heroText": "This page is what you see after signing in with Google. It shows your credit balance, every job you have run with its credit cost, your invoices, and the control to cancel a plan.",
+  "heroText": "This page is what you see after signing in with Google. It shows your credit balance and every job you have run with its credit cost; the billing link opens the payment provider's portal, where plans, invoices and cancellation live.",
   "ctas": [
     {
       "label": "Compare plans and credit packs",
@@ -14,22 +14,22 @@
     {
       "id": "balance",
       "title": "Credit balance",
-      "body": "The top of the page shows the credits you have left and where they came from: the daily allowance without an account, the monthly allowance for signed-in accounts, or a plan or pass you bought. Each figure carries its own expiry, so you always know which credits to spend first."
+      "body": "The panel shows the credits you can spend right now as one number, with the exchange rate under it: 1 credit is one image background removal, and video jobs bill per second with the exact quote shown before every run. New accounts start with 5 welcome credits, and the Free plan adds 30 credits a month; paid plans and one-off credit packs add to the same balance."
     },
     {
       "id": "history",
-      "title": "Job history",
-      "body": "Every job you have run is listed with the file type, the job, its credit cost and its result. An image subject cut, an object removed from a photo, a transparent video or a webm export with an alpha channel all appear here, and a finished result can be downloaded again from this list."
+      "title": "Recent jobs",
+      "body": "Every job you have run is listed with the date, the job, its status and the credits it cost. A finished result is kept for 24 hours, and a failed job is refunded automatically — it costs nothing. This list is also your record when a billing question comes up: note the date and the amount, and [contact us](/contact/) if anything looks wrong."
     },
     {
       "id": "invoices",
-      "title": "Invoices",
-      "body": "Plans and passes bought through checkout are listed with their date and amount, and each row opens the invoice the payment provider issued. Failed or duplicated charges show here too, which is the first thing to check before writing to support."
+      "title": "Invoices and billing",
+      "body": "AlphaCut does not keep an invoice list on this page. The payment provider emails a receipt for every purchase to your Google address, and the billing link on this page opens the provider's customer portal, where your plan, invoices and payment methods live."
     },
     {
       "id": "cancel",
-      "title": "Cancel or change a plan",
-      "body": "Cancelling stops the next charge and keeps the plan active until the period you paid for ends. To move to a bigger allowance or add a pass, the pricing page shows what each option carries; the terms of cancellation and refunds are on their own page."
+      "title": "Cancelling a plan",
+      "body": "A plan is cancelled from the payment provider's customer portal — the billing link on this page opens it. Cancelling stops the next charge and keeps the plan active until the end of the period you already paid for; what happens to unused credits is on [Refund & Cancellation Policy](/refunds/)."
     }
   ],
   "schema": {

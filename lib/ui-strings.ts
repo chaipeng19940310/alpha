@@ -177,7 +177,7 @@ const en: UiStrings = {
   changeFile: "Change file",
   jobsLegend: "Choose the job",
   quoteBefore: "— this job, quoted before it runs",
-  quoteFreeLine: "Failed jobs never cost credits. Sign in to run — every job is priced before it starts.",
+  quoteFreeLine: "Failed jobs never cost credits. Your first image cut each day is free — sign in to run the bigger jobs.",
   quoteSignedLine: "Failed jobs never cost credits. Failed jobs are refunded automatically.",
   notReadyFile: "Add a file to quote",
   notReadyMask: "Brush over the object to remove",

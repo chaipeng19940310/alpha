@@ -5,7 +5,7 @@
 // the payment platform's keys — the pages then honestly show plans as
 // coming soon instead of offering a buy that stops on a missing account.
 
-import { json, errJson, nowIso, monthKey, hmacHex } from "./util.mjs";
+import { json, errJson, nowIso, monthKey, hmacHex, visitorHash, usageFor, dayKey } from "./util.mjs";
 import { JOB_COSTS, PLANS } from "./tiers.mjs";
 import { userFromRequest, googleConfigured, paymentsConfigured, redirect } from "./auth.mjs";
 import { balanceFor, ledgerEntry, ensureGrants } from "./credits.mjs";
@@ -36,6 +36,7 @@ function plansCatalog() {
       intro_first_month_usd: tier.intro_first_month_usd ?? null,
       monthly_equivalent_usd: tier.monthly_equivalent_usd ?? null,
       most_popular: tier.most_popular ?? false,
+      checkout_url: id === "free" ? null : "/api/pay/checkout?plan=" + id,
       limits: {
         credits_per_month: tier.credits_per_month ?? null,
         credits: tier.credits ?? null,
@@ -58,6 +59,9 @@ export async function handlePlan(request, env, db) {
     plan = (await db.prepare("SELECT plan FROM users WHERE id = ?").bind(sessionUser.id).first())?.plan ?? "free";
   }
   const paid = Boolean(plan && plan !== "free");
+  // The anonymous daily allowance (parity T1): what is left of the one
+  // free credit for this visitor today; null once signed in.
+  const anonUsed = sessionUser ? null : await usageFor(db, await visitorHash(env, request, db), dayKey());
   return json({
     paid,
     plan: paid ? plan : null,
@@ -68,7 +72,7 @@ export async function handlePlan(request, env, db) {
       max_file_mb: 200,
       results_kept_hours: 24,
     },
-    anonymous_remaining_today: 0,
+    anonymous_remaining_today: sessionUser ? null : Math.max(0, 1 - (anonUsed?.credits_used ?? 0)),
     credits_balance: creditsBalance,
     period_reset_at: endOfMonthIso(),
     costs: JOB_COSTS,
