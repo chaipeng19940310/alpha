@@ -1,3 +1,5 @@
+import { handleApiRequest } from "./backend/router.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -111,9 +113,37 @@ export function cacheControlFor(pathname, status) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const requestUrl = new URL(request.url);
+    if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) {
+      const apiResponse = await handleApiRequest(request, env, ctx);
+      const apiHeaders = new Headers(apiResponse.headers);
+      const apiPreview = env.SHIPSITE_ENVIRONMENT === "preview";
+      apiHeaders.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-ancestors ${apiPreview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
+      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      apiHeaders.set("Referrer-Policy", referrerPolicyFor(request.url));
+      apiHeaders.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+      if (apiPreview) apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(apiResponse.body, { status: apiResponse.status, headers: apiHeaders });
+    }
+    // Transport rule slash_redirect: a page asked without its trailing slash
+    // answers 308 to the slash form (GET/HEAD, same origin and query). API
+    // routes never reach this line, and asset paths carry an extension.
+    if (
+      (request.method === "GET" || request.method === "HEAD") &&
+      requestUrl.pathname.length > 1 &&
+      !requestUrl.pathname.endsWith("/") &&
+      !/\.[A-Za-z0-9]+$/.test(requestUrl.pathname)
+    ) {
+      const target = new URL(requestUrl);
+      target.pathname = requestUrl.pathname + "/";
+      const slashHeaders = { Location: target.toString(), "Cache-Control": "public, max-age=3600" };
+      if (env.SHIPSITE_ENVIRONMENT === "preview") slashHeaders["X-Robots-Tag"] = "noindex, nofollow";
+      return new Response(null, { status: 308, headers: slashHeaders });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

@@ -1,14 +1,14 @@
 {
-  "title": "Cookie Policy | AlphaCut",
-  "description": "AlphaCut uses only the cookies the site needs to run: your session after sign-in and the security cookies our payment provider sets during checkout.",
-  "h1": "Cookies on AlphaCut",
-  "heroText": "AlphaCut sets no advertising or tracking cookies. This page lists the cookies the site needs to work and how to clear them.",
+  "title": "Cookie Policy — AlphaCut",
+  "description": "Cookie Policy for AlphaCut: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AlphaCut. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "which-cookies",
-      "title": "Cookies this site sets",
-      "body": "Two kinds only, both functional.",
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are enabled later, this page will be updated to list them first.",
       "items": [
         {
           "title": "Session cookie",
@@ -35,6 +35,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "url": "https://site.example/cookies/"
+    "dateModified": "2026-12-01"
   }
 }

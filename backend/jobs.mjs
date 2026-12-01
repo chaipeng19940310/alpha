@@ -1,0 +1,297 @@
+// The metered tool routes: quote (pure arithmetic, no FAL key needed),
+// job creation (the only metered, charged step) and lazy job advancement —
+// the poll route submits to fal.ai, follows the queue and stores the result
+// in R2, so no long-running worker is needed for multi-minute video jobs.
+
+import { json, errJson, hex, nowIso, dayKey, readJson, signedKeyParams, visitorHash, usageFor, bumpUsage } from "./util.mjs";
+import { quoteFor } from "./tiers.mjs";
+import { falConfigured, submitToFal, falStatus, falResultUrl, extractOutputUrl, MODELS, OUTPUT_EXT } from "./fal.mjs";
+import { userFromRequest } from "./auth.mjs";
+import { balanceFor, ensureGrants, ledgerEntry } from "./credits.mjs";
+import { sweepExpired } from "./storage.mjs";
+
+export const IMAGE_JOB_TYPES = ["image_background_removal", "image_object_removal"];
+export const OBJECT_JOB_TYPES = ["image_object_removal", "video_object_removal"];
+const JOB_TYPES = Object.keys(MODELS);
+// The backend contract's short aliases are accepted anywhere a job_type is read.
+const JOB_TYPE_ALIASES = {
+  image_bg: "image_background_removal",
+  image_object: "image_object_removal",
+  video_bg: "video_background_removal",
+  video_object: "video_object_removal",
+};
+function canonicalJobType(raw) {
+  return JOB_TYPE_ALIASES[raw] ?? raw;
+}
+
+const MAX_CONCURRENT_JOBS = 10;
+const IDEMPOTENCY_WINDOW_SECONDS = 300;
+const QUOTES_PER_HOUR = 60;
+const RESULT_URL_TTL_SECONDS = 3600;
+const SOURCE_URL_TTL_SECONDS = 7200;
+
+// GET-free arithmetic quoted before any upload-dependent work. duration_seconds
+// is what the visitor's browser read from the file; an unreadable or missing
+// duration (a stub, a stream) bills the 2-second video minimum.
+export async function handleQuote(request, env, db) {
+  const body = await readJson(request);
+  const jobType = canonicalJobType(body?.job_type);
+  if (!JOB_TYPES.includes(jobType)) {
+    return errJson("bad_job_type", `job_type must be one of: ${JOB_TYPES.join(", ")}.`, 400);
+  }
+  const fileKey = body?.file_key;
+  if (typeof fileKey !== "string" || fileKey.length === 0 || fileKey.length > 300) {
+    return errJson("bad_file_key", "Quote a file_key returned by POST /api/upload.", 400);
+  }
+  const isVideo = !IMAGE_JOB_TYPES.includes(jobType);
+  let duration = Number(body?.duration_seconds);
+  if (isVideo) {
+    if (!Number.isFinite(duration) || duration <= 0) duration = null;
+    if (duration !== null && duration > 3600) {
+      return errJson("bad_duration", "Videos up to 60 minutes.", 400);
+    }
+  }
+  const rateSubject = `${await visitorHash(env, request, db)}:quote`;
+  const hourBucket = () => `${dayKey()}T${String(new Date().getUTCHours()).padStart(2, "0")}`;
+  const used = await usageFor(db, rateSubject, hourBucket());
+  if (used.jobs_started >= QUOTES_PER_HOUR) {
+    return errJson("rate_limited", "Too many quotes this hour — try again shortly.", 429);
+  }
+  await bumpUsage(db, rateSubject, hourBucket(), 0, 1);
+  const q = quoteFor(jobType, isVideo ? duration : undefined);
+  return json({ job_type: body?.job_type, units: q.units, credits: q.credits, quote_id: `q_${hex(8)}` });
+}
+
+export async function handleCreateJob(request, env, db) {
+  // Metering happens only when the model API is connected; until the owner
+  // adds FAL_KEY the route answers 503 and nothing is created or charged.
+  if (!falConfigured(env)) {
+    return errJson("fal_not_connected", "The model API is not connected yet — the site owner finishes this step. Nothing was charged.", 503);
+  }
+  const body = await readJson(request);
+  const jobType = canonicalJobType(body?.job_type);
+  if (!JOB_TYPES.includes(jobType)) {
+    return errJson("bad_job_type", `job_type must be one of: ${JOB_TYPES.join(", ")}.`, 400);
+  }
+  const fileKey = typeof body?.file_key === "string" ? body.file_key : "";
+  if (!fileKey.startsWith("up/")) {
+    return errJson("bad_file_key", "Upload the file with POST /api/upload first.", 400);
+  }
+  const mask = OBJECT_JOB_TYPES.includes(jobType) ? body?.mask ?? null : null;
+  const hasPoints = Boolean(
+    mask && Array.isArray(mask.points) && mask.points.length >= 1 &&
+    mask.points.every((p) => Array.isArray(p) && Number.isFinite(Number(p?.[0])) && Number.isFinite(Number(p?.[1])))
+  );
+  const hasMaskKey = typeof mask?.mask_key === "string" && mask.mask_key.startsWith("up/");
+  if (OBJECT_JOB_TYPES.includes(jobType) && !hasPoints && !hasMaskKey) {
+    return errJson("mask_required", "Brush over the object to remove, then run the job.", 400);
+  }
+
+  const origin = new URL(request.url).origin;
+  const { session, user: sessionUser } = await userFromRequest(request, db);
+  const visitor = await visitorHash(env, request, db);
+  let user = sessionUser;
+  if (user) {
+    await ensureGrants(db, user); // signup bonus + this month's grant, once each
+    user = await db.prepare("SELECT * FROM users WHERE id = ?").bind(user.id).first();
+  }
+
+  const q = quoteFor(jobType, IMAGE_JOB_TYPES.includes(jobType) ? undefined : Number(body?.duration_seconds) || null);
+  const credits = q.credits;
+
+  // Idempotent retry: same visitor, file and job type within 5 minutes
+  // returns the same job instead of a second charge.
+  const cutoff = new Date(Date.now() - IDEMPOTENCY_WINDOW_SECONDS * 1000).toISOString();
+  const recent = await db.prepare(
+    `SELECT id, status, credits FROM jobs
+     WHERE (user_id = ? OR visitor_hash = ?) AND file_key = ? AND job_type = ? AND created_at > ? AND status != 'deleted'
+     ORDER BY created_at DESC LIMIT 1`
+  ).bind(user?.id ?? "", visitor, fileKey, jobType, cutoff).first();
+  if (recent) {
+    return json({ job_id: recent.id, status: recent.status, credits_charged: recent.credits, idempotent: true });
+  }
+
+  const busy = await db.prepare(
+    `SELECT COUNT(*) AS n FROM jobs WHERE (user_id = ? OR visitor_hash = ?) AND status IN ('queued','processing','saving')`
+  ).bind(user?.id ?? "", visitor).first();
+  if ((busy?.n ?? 0) >= MAX_CONCURRENT_JOBS) {
+    return errJson("too_many_jobs", "Let your current jobs finish first — up to 10 run at once.", 429);
+  }
+
+  let watermark = 1; // free credits export with the small AlphaCut mark
+  let balanceAfter = null;
+  if (user) {
+    const balance = await balanceFor(db, user.id);
+    if (balance < credits) {
+      return errJson("insufficient_credits", `This job needs ${credits} credits; the balance is ${balance}.`, 402, { needed: credits, balance });
+    }
+    watermark = user.plan === "free" ? 1 : 0; // paid tiers export watermark-free
+  } else {
+    // Every job is charged to an account (owner decision: processing
+    // requires sign-in; the free path is upload, preview and the exact
+    // quote). The old anonymous 1-a-day lane is gone — it was keyed on a
+    // spoofable visitor hash, so it was an uncapped cost lane.
+    return errJson("insufficient_credits", "Sign in to run jobs — every job is charged to an account and runs on the paid model API.", 402, { needed: credits, balance: 0, sign_in_required: true });
+  }
+
+  const jobId = `job_${hex(8)}`;
+  await ledgerEntry(db, { userId: user.id, delta: -credits, reason: "job_charge", jobId });
+  balanceAfter = await balanceFor(db, user.id);
+  await bumpUsage(db, user.id, dayKey(), credits, 1);
+  await db.prepare(
+    `INSERT INTO jobs (id, user_id, visitor_hash, job_type, units, credits, status, file_key, mask_key, mask_points, mask_brush_px, watermark, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, 'queued', ?, ?, ?, ?, ?, ?, ?)`
+  ).bind(
+    jobId,
+    user?.id ?? null,
+    visitor,
+    jobType,
+    q.units,
+    credits,
+    fileKey,
+    mask?.mask_key ?? null,
+    Array.isArray(mask?.points) ? JSON.stringify(mask.points) : null,
+    mask?.brush_px ?? null,
+    watermark,
+    nowIso(),
+    nowIso()
+  ).run();
+  return json({ job_id: jobId, status: "queued", credits_charged: credits, balance: balanceAfter }, 201);
+}
+
+async function signedFileUrl(db, origin, key, ttlSeconds) {
+  const { sig, exp } = await signedKeyParams(db, key, ttlSeconds, "get");
+  return `${origin}/api/file/${key.split("/").map(encodeURIComponent).join("/")}?exp=${exp}&sig=${sig}`;
+}
+
+// A polygon painted with a round brush, as the mask the model reads:
+// black background, white strokes. Used when the client sent points only.
+function maskSvgDataUri(points, brushPx, width, height) {
+  const pts = points.map((p) => `${Number(p[0])},${Number(p[1])}`).join(" ");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width ?? 1024}" height="${height ?? 1024}"><rect width="100%" height="100%" fill="black"/><polyline points="${pts}" fill="none" stroke="white" stroke-width="${brushPx ?? 24}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `data:image/svg+xml;base64,${btoa(svg)}`;
+}
+
+async function refundJob(db, job) {
+  if (job.user_id) {
+    await ledgerEntry(db, { userId: job.user_id, delta: job.credits, reason: "failed_refund", jobId: job.id });
+  }
+}
+
+async function failJob(db, job, reason) {
+  await refundJob(db, job);
+  await db.prepare("UPDATE jobs SET status = 'failed', failure_reason = ?, completed_at = ?, updated_at = ? WHERE id = ?")
+    .bind(String(reason).slice(0, 300), nowIso(), nowIso(), job.id).run();
+}
+
+// Fetch the provider's finished media into R2 and mark the job done. Shared
+// by the queue path and by sync answers (the provider returned the output in
+// the submit call itself).
+async function storeResult(env, db, job, resultUrl) {
+  const media = await fetch(resultUrl);
+  if (!media.ok || !media.body) throw new Error(`result_fetch_${media.status}`);
+  const ext = OUTPUT_EXT[job.job_type] ?? "bin";
+  const resultKey = `out/${job.id}.${ext}`;
+  await env.R2.put(resultKey, media.body, { httpMetadata: { contentType: ext === "webm" ? "video/webm" : "image/png" } });
+  await db.prepare("UPDATE jobs SET status = 'success', result_key = ?, completed_at = ?, updated_at = ? WHERE id = ?")
+    .bind(resultKey, nowIso(), nowIso(), job.id).run();
+  await sweepExpired(env, db);
+  return { ...job, status: "success", result_key: resultKey };
+}
+
+// Called from the status route: submits a queued job to the model provider,
+// follows it and stores the finished media in R2.
+async function advanceJob(request, env, db, job) {
+  const origin = new URL(request.url).origin;
+  if (!job.fal_request_id) {
+    const sourceUrl = await signedFileUrl(db, origin, job.file_key, SOURCE_URL_TTL_SECONDS);
+    let maskUrl = null;
+    if (job.mask_key) maskUrl = await signedFileUrl(db, origin, job.mask_key, SOURCE_URL_TTL_SECONDS);
+    else if (job.mask_points) {
+      try {
+        maskUrl = maskSvgDataUri(JSON.parse(job.mask_points), job.mask_brush_px ?? 24);
+      } catch {
+        await failJob(db, job, "mask_unreadable");
+        return { ...job, status: "failed" };
+      }
+    }
+    try {
+      const submitted = await submitToFal(env, job.job_type, sourceUrl, maskUrl);
+      if (submitted.mode === "sync") {
+        // The gateway answered the finished output in the submit call.
+        const out = extractOutputUrl(submitted.data);
+        if (!out) throw new Error("result_url_missing");
+        return await storeResult(env, db, job, out);
+      }
+      await db.prepare("UPDATE jobs SET fal_request_id = ?, fal_status_url = ?, fal_response_url = ?, status = 'processing', updated_at = ? WHERE id = ?")
+        .bind(submitted.request_id, submitted.status_url, submitted.response_url, nowIso(), job.id).run();
+      return { ...job, status: "processing", fal_request_id: submitted.request_id };
+    } catch (error) {
+      await failJob(db, job, `submit_failed: ${String(error?.message ?? error).slice(0, 180)}`);
+      return { ...job, status: "failed" };
+    }
+  }
+  if (job.status !== "processing" && job.status !== "saving") return job;
+  let status;
+  try {
+    status = await falStatus(job, env);
+  } catch {
+    return job; // a poll error is not a job failure; the next poll retries
+  }
+  if (status.status !== "COMPLETED") {
+    if (typeof status.error === "string" && status.error) {
+      await failJob(db, job, `fal_error: ${status.error.slice(0, 180)}`);
+      return { ...job, status: "failed" };
+    }
+    return job;
+  }
+  try {
+    const resultUrl = await falResultUrl(job, env);
+    if (!resultUrl) throw new Error("result_url_missing");
+    return await storeResult(env, db, job, resultUrl);
+  } catch (error) {
+    await failJob(db, job, `result_failed: ${String(error?.message ?? error).slice(0, 180)}`);
+    return { ...job, status: "failed" };
+  }
+}
+
+export async function handleJobStatus(request, env, db, jobId) {
+  let job = await db.prepare("SELECT * FROM jobs WHERE id = ?").bind(jobId).first();
+  if (!job || job.status === "deleted") {
+    return errJson("not_found", "No such job — results clear 24 hours after they finish.", 404);
+  }
+  const { session } = await userFromRequest(request, db);
+  const visitor = await visitorHash(env, request, db);
+  let owns = false;
+  if (session && job.user_id) {
+    const owner = await db.prepare("SELECT id FROM users WHERE google_sub = ?").bind(session.user_sub).first();
+    owns = Boolean(owner && owner.id === job.user_id);
+  } else if (!job.user_id && job.visitor_hash) {
+    owns = job.visitor_hash === visitor;
+  }
+  if (!owns) return errJson("forbidden", "This job belongs to another visitor.", 403);
+
+  if ((job.status === "queued" || job.status === "processing") && falConfigured(env)) {
+    job = await advanceJob(request, env, db, job);
+  }
+  let resultUrl = null;
+  let resultExpiresAt = null;
+  if (job.result_key) {
+    resultUrl = await signedFileUrl(db, new URL(request.url).origin, job.result_key, RESULT_URL_TTL_SECONDS);
+    resultExpiresAt = new Date(Date.now() + RESULT_URL_TTL_SECONDS * 1000).toISOString();
+  }
+  return json({
+    job_id: job.id,
+    job_type: job.job_type,
+    units: job.units,
+    status: job.status,
+    credits_charged: job.credits,
+    watermark: Boolean(job.watermark),
+    result_file_key: job.result_key ?? null,
+    result_url: resultUrl,
+    result_url_expires_at: resultExpiresAt,
+    failure_reason: job.failure_reason ?? null,
+    created_at: job.created_at,
+    completed_at: job.completed_at ?? null,
+  });
+}

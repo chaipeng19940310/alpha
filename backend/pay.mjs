@@ -1,0 +1,270 @@
+// /api/pay/*: the plan facts endpoint (every tier's limits, exactly as the
+// pricing contract sells them), checkout, the return hop, the billing portal
+// and the payment webhook. Checkout, portal and webhook carry their real
+// Stripe implementation but answer payments_not_set_up until the owner adds
+// the payment platform's keys — the pages then honestly show plans as
+// coming soon instead of offering a buy that stops on a missing account.
+
+import { json, errJson, nowIso, monthKey, hmacHex } from "./util.mjs";
+import { JOB_COSTS, PLANS } from "./tiers.mjs";
+import { userFromRequest, googleConfigured, paymentsConfigured, redirect } from "./auth.mjs";
+import { balanceFor, ledgerEntry, ensureGrants } from "./credits.mjs";
+import { writeEvent } from "./contact_events.mjs";
+
+const STRIPE_API = "https://api.stripe.com/v1";
+const JOBS = ["image_background_removal", "image_object_removal", "video_background_removal", "video_object_removal"];
+
+function stripeSecret(env) {
+  return env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || null;
+}
+
+function endOfMonthIso() {
+  const d = new Date();
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toISOString();
+}
+
+function plansCatalog() {
+  const out = {};
+  for (const [id, tier] of Object.entries(PLANS)) {
+    out[id] = {
+      label: tier.label,
+      price_usd: tier.price_usd,
+      billing_period: id.endsWith("_annual") ? "year" : tier.credits ? null : "month",
+      credits_per_month: tier.credits_per_month ?? null,
+      credits: tier.credits ?? null,
+      valid_days: tier.valid_days ?? null,
+      intro_first_month_usd: tier.intro_first_month_usd ?? null,
+      monthly_equivalent_usd: tier.monthly_equivalent_usd ?? null,
+      most_popular: tier.most_popular ?? false,
+      limits: {
+        credits_per_month: tier.credits_per_month ?? null,
+        credits: tier.credits ?? null,
+        signup_credits: tier.signup_credits ?? null,
+        jobs: JOBS,
+        max_file_mb: 200,
+        watermark_free_export: id !== "free",
+      },
+    };
+  }
+  return out;
+}
+
+export async function handlePlan(request, env, db) {
+  const { session, user: sessionUser } = await userFromRequest(request, db);
+  let creditsBalance = null;
+  let plan = sessionUser?.plan ?? null;
+  if (sessionUser) {
+    creditsBalance = await ensureGrants(db, sessionUser);
+    plan = (await db.prepare("SELECT plan FROM users WHERE id = ?").bind(sessionUser.id).first())?.plan ?? "free";
+  }
+  const paid = Boolean(plan && plan !== "free");
+  return json({
+    paid,
+    plan: paid ? plan : null,
+    tier: plan ?? null,
+    limits: {
+      free: { credits_per_month: PLANS.free.credits_per_month, signup_credits: PLANS.free.signup_credits },
+      jobs: JOBS,
+      max_file_mb: 200,
+      results_kept_hours: 24,
+    },
+    anonymous_remaining_today: 0,
+    credits_balance: creditsBalance,
+    period_reset_at: endOfMonthIso(),
+    costs: JOB_COSTS,
+    plans: plansCatalog(),
+    offers: [],
+    sign_in_ready: googleConfigured(env),
+    payments_ready: paymentsConfigured(env),
+  });
+}
+
+export async function handleCheckout(request, env, db) {
+  const url = new URL(request.url);
+  const wantsHtml = (request.headers.get("accept") || "").includes("text/html");
+  const plan = url.searchParams.get("plan") ?? "";
+  if (!PLANS[plan] || plan === "free") {
+    if (wantsHtml) return redirect("/pricing/?checkout=unknown_plan");
+    return errJson("unknown_plan", `Unknown plan. Valid plans: ${Object.keys(PLANS).filter((p) => p !== "free").join(", ")}.`, 400);
+  }
+  const { session, user } = await userFromRequest(request, db);
+  if (!session) {
+    // The browser is sent to sign in first; the checkout continues after.
+    if (wantsHtml) {
+      // First hop is always the sign-in start route: it decides between the
+      // Google hand-off and the not-configured bounce, and returns here.
+      return redirect(`/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?plan=${plan}`)}`);
+    }
+    return errJson("sign_in_required", "Sign in to buy a plan.", 401);
+  }
+  if (!paymentsConfigured(env)) {
+    if (wantsHtml) return redirect("/pricing/?checkout=coming_soon");
+    return errJson("payments_not_set_up", "Checkout is not connected yet — the site owner finishes this step. Nothing was charged.", 503);
+  }
+  const tier = PLANS[plan];
+  const mode = tier.credits_per_month ? "subscription" : "payment";
+  const params = new URLSearchParams();
+  params.set("mode", mode);
+  params.set("success_url", `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`);
+  params.set("cancel_url", `${url.origin}/pricing/?checkout=cancelled`);
+  params.set("client_reference_id", user.id);
+  if (session.user_email) params.set("customer_email", session.user_email);
+  params.set("line_items[0][quantity]", "1");
+  params.set("line_items[0][price_data][currency]", "usd");
+  params.set("line_items[0][price_data][product_data][name]", `AlphaCut ${tier.label}`);
+  params.set("line_items[0][price_data][unit_amount]", String(Math.round(tier.price_usd * 100)));
+  if (mode === "subscription") {
+    params.set("line_items[0][price_data][recurring][interval]", plan.endsWith("_annual") ? "year" : "month");
+    params.set("subscription_data[metadata][user_id]", user.id);
+    params.set("subscription_data[metadata][plan]", plan);
+    params.set("subscription_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "prj_60b9e137-4e2");
+    // The $1.49 first month is a first-time customer coupon applied here once
+    // setup saves its Stripe coupon id in STRIPE_INTRO_COUPON_ID.
+    if (tier.intro_first_month_usd && env.STRIPE_INTRO_COUPON_ID && (user.plan ?? "free") === "free") {
+      params.set("discounts[0][coupon]", env.STRIPE_INTRO_COUPON_ID);
+    }
+  } else {
+    params.set("metadata[user_id]", user.id);
+    params.set("metadata[plan]", plan);
+    params.set("metadata[shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "prj_60b9e137-4e2");
+  }
+  await writeEvent(db, "checkout_started", "/api/pay/checkout", { plan });
+  const response = await fetch(`${STRIPE_API}/checkout/sessions`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${stripeSecret(env)}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: params.toString(),
+  });
+  const data = await response.json();
+  if (!response.ok || !data.url) {
+    await writeEvent(db, "task_error", "/api/pay/checkout", { where: "checkout", plan, error: String(data?.error?.code ?? response.status) });
+    if (wantsHtml) return redirect("/pricing/?checkout=unavailable");
+    return errJson("checkout_failed", "Checkout could not start — try again.", 502);
+  }
+  return redirect(data.url, 303);
+}
+
+export async function handlePayReturn(request, env, db) {
+  const url = new URL(request.url);
+  const target = new URL("/account/", url.origin);
+  target.searchParams.set("payment", "success");
+  return redirect(target.toString());
+}
+
+async function activatePurchase(db, user, plan, checkoutSession) {
+  const tier = PLANS[plan];
+  const now = nowIso();
+  const customerId = typeof checkoutSession.customer === "string" ? checkoutSession.customer : null;
+  if (plan === "pass_500") {
+    const expiresAt = new Date(Date.now() + (tier.valid_days ?? 31) * 24 * 3600 * 1000).toISOString();
+    await ledgerEntry(db, { userId: user.id, delta: tier.credits, reason: "purchase", meta: { plan, expires_at: expiresAt } });
+    await db.prepare("UPDATE users SET pass_until = ?, customer_id = ?, updated_at = ? WHERE id = ?")
+      .bind(expiresAt, customerId, now, user.id).run();
+    return;
+  }
+  await ledgerEntry(db, { userId: user.id, delta: tier.credits_per_month, reason: "monthly_renewal" });
+  await db.prepare("UPDATE users SET plan = ?, period_start = ?, subscription_id = ?, customer_id = ?, updated_at = ? WHERE id = ?")
+    .bind(plan, monthKey(), typeof checkoutSession.subscription === "string" ? checkoutSession.subscription : null, customerId, now, user.id).run();
+}
+
+export async function handleWebhook(request, env, db) {
+  if (!paymentsConfigured(env)) {
+    return errJson("payments_not_set_up", "The payment provider is not connected yet.", 503);
+  }
+  const payload = await request.text();
+  const signatureHeader = request.headers.get("stripe-signature");
+  const secret = env.STRIPE_WEBHOOK_SECRET;
+  if (!signatureHeader || !secret) {
+    return errJson("webhook_unverifiable", "The webhook signature is missing.", 400);
+  }
+  const parts = {};
+  for (const piece of signatureHeader.split(",")) {
+    const eq = piece.indexOf("=");
+    if (eq > 0) parts[piece.slice(0, eq).trim()] = piece.slice(eq + 1).trim();
+  }
+  const expected = await hmacHex(secret, `${parts.t ?? ""}.${payload}`);
+  if (!parts.v1 || parts.v1 !== expected) {
+    return errJson("webhook_bad_signature", "The webhook signature did not verify.", 400);
+  }
+  let event;
+  try {
+    event = JSON.parse(payload);
+  } catch {
+    return errJson("bad_payload", "The webhook body is not JSON.", 400);
+  }
+  try {
+    switch (event.type) {
+      case "checkout.session.completed": {
+        const cs = event.data?.object ?? {};
+        const userId = cs.client_reference_id ?? cs.metadata?.user_id ?? null;
+        const plan = cs.metadata?.plan ?? null;
+        const amountUsd = typeof cs.amount_total === "number" ? cs.amount_total / 100 : null;
+        const user = userId ? await db.prepare("SELECT * FROM users WHERE id = ?").bind(userId).first() : null;
+        if (user && plan && PLANS[plan]) await activatePurchase(db, user, plan, cs);
+        await writeEvent(db, "purchase", "/api/pay/webhook", { tier: plan, plan, amount_usd: amountUsd });
+        break;
+      }
+      case "invoice.paid": {
+        const invoice = event.data?.object ?? {};
+        const subscriptionId = typeof invoice.subscription === "string" ? invoice.subscription : null;
+        if (subscriptionId) {
+          const user = await db.prepare("SELECT * FROM users WHERE subscription_id = ?").bind(subscriptionId).first();
+          if (user && PLANS[user.plan]?.credits_per_month) {
+            await ledgerEntry(db, { userId: user.id, delta: PLANS[user.plan].credits_per_month, reason: "monthly_renewal" });
+            await db.prepare("UPDATE users SET period_start = ?, updated_at = ? WHERE id = ?").bind(monthKey(), nowIso(), user.id).run();
+          }
+        }
+        break;
+      }
+      case "customer.subscription.deleted": {
+        const sub = event.data?.object ?? {};
+        if (typeof sub.id === "string") {
+          await db.prepare("UPDATE users SET plan = 'free', subscription_id = NULL, updated_at = ? WHERE subscription_id = ?").bind(nowIso(), sub.id).run();
+        }
+        break;
+      }
+      case "charge.refunded": {
+        const charge = event.data?.object ?? {};
+        const amountUsd = typeof charge.amount_refunded === "number" ? charge.amount_refunded / 100 : null;
+        await writeEvent(db, "refund", "/api/pay/webhook", { amount_usd: amountUsd });
+        break;
+      }
+    }
+  } catch (error) {
+    console.error("webhook_handler_error", String(error?.message ?? error));
+    return errJson("webhook_handler_failed", "The webhook could not be applied.", 500);
+  }
+  return json({ received: true });
+}
+
+export async function handlePortal(request, env, db) {
+  const url = new URL(request.url);
+  const wantsHtml = (request.headers.get("accept") || "").includes("text/html");
+  const { session, user } = await userFromRequest(request, db);
+  if (!session) {
+    if (wantsHtml) {
+      if (!googleConfigured(env)) {
+        const target = new URL("/", url.origin);
+        target.searchParams.set("sign_in", "google_auth_not_configured");
+        return redirect(target.toString());
+      }
+      return redirect("/api/auth/google/start?return=%2Faccount%2F");
+    }
+    return errJson("sign_in_required", "Sign in to manage your plan.", 401);
+  }
+  if (!paymentsConfigured(env) || !user?.customer_id || !stripeSecret(env)) {
+    if (wantsHtml) return redirect("/account/?portal=coming_soon");
+    return errJson("payments_not_set_up", "Billing management is not connected yet — the site owner finishes this step.", 503);
+  }
+  const params = new URLSearchParams({ customer: user.customer_id, return_url: `${url.origin}/account/` });
+  const response = await fetch(`${STRIPE_API}/billing_portal/sessions`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${stripeSecret(env)}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: params.toString(),
+  });
+  const data = await response.json();
+  if (!response.ok || !data.url) {
+    if (wantsHtml) return redirect("/account/?portal=coming_soon");
+    return errJson("portal_failed", "Billing management could not open — try again.", 502);
+  }
+  return redirect(data.url, 303);
+}
