@@ -13,7 +13,6 @@
       "label": "Get Starter – $1.49 first month",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
       "product": "starter",
       "provider": "stripe"
     },
@@ -21,7 +20,6 @@
       "label": "Get Starter yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
       "product": "starter-annual",
       "provider": "stripe"
     },
@@ -29,7 +27,6 @@
       "label": "Get Pro",
       "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
       "product": "pro",
       "provider": "stripe"
     },
@@ -37,7 +34,6 @@
       "label": "Get Pro yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
       "product": "pro-annual",
       "provider": "stripe"
     },
@@ -45,7 +41,6 @@
       "label": "Buy the 31-Day Pass",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
       "product": "pass-500",
       "provider": "stripe"
     }

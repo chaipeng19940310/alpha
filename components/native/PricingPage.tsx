@@ -5,7 +5,9 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { siteConfig } from "../../lib/site-config";
 import { inline } from "../site/inline";
 import { PlansArea, type PlanCard } from "../site/PlansArea";
-import { CheckoutButton } from "../site/CheckoutButton";
+import { uiStringsFor } from "../../lib/ui-strings";
+
+const pui = uiStringsFor("en");
 
 // Sentences of an approved item body become the card's short list, word for
 // word — never paraphrased.
@@ -179,10 +181,9 @@ export default function PricingPage({
                   <li key={i}>{f}</li>
                 ))}
               </ul>
-              <CheckoutButton
-                product="pass_500"
-                label="Buy the 31-Day Pass"
-              />
+              <p className="soon">
+                {pui.checkoutComing}. <a href="/contact/">{pui.checkoutAsk}</a>
+              </p>
             </div>
           </div>
         </section>

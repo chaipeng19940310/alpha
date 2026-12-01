@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { CheckoutButton } from "./CheckoutButton";
 
 const t = uiStringsFor("en");
 
@@ -52,7 +51,9 @@ function Card({ c }: { c: PlanCard }) {
           {c.ctaLabel}
         </a>
       ) : (
-        <CheckoutButton product={c.product} label={c.ctaLabel} />
+        <p className="soon">
+          {t.checkoutComing}. <a href="/contact/">{t.checkoutAsk}</a>
+        </p>
       )}
     </div>
   );

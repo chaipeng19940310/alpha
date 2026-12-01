@@ -86,10 +86,8 @@ export function AccountPanel() {
         <div className="panel">
           <p className="ballabel">{me.user?.email}</p>
           <div className="accountlink">
-            <a href="/api/pay/portal">{t.acctManage}</a>
             <a href="/pricing/">{t.acctBuy}</a>
           </div>
-          <p className="fnote">{t.acctPortalNote}</p>
         </div>
       </div>
       <div className="panel jobslist">
