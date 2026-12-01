@@ -48,7 +48,7 @@ export function AccountPanel() {
 
   if (!me.signed_in) {
     return (
-      <div className="panel">
+      <div>
         <h2>{t.acctSignInTitle}</h2>
         <p>{t.acctSignInBody}</p>
         {ready ? (

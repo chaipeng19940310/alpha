@@ -23,7 +23,7 @@ export type PlanCard = {
   product?: string;
   free?: boolean;
   ctaLabel: string;
-  ctaHref: string;
+  ctaHref?: string;
 };
 
 function Card({ c }: { c: PlanCard }) {
@@ -52,7 +52,7 @@ function Card({ c }: { c: PlanCard }) {
           {c.ctaLabel}
         </a>
       ) : (
-        <CheckoutButton href={c.ctaHref} product={c.product} label={c.ctaLabel} />
+        <CheckoutButton product={c.product} label={c.ctaLabel} />
       )}
     </div>
   );

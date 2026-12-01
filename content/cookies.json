@@ -29,6 +29,11 @@
       "id": "clearing",
       "title": "Clearing cookies",
       "body": "Your browser's site-data settings clear these cookies like any others. The only effect of clearing them is that you are signed out."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {

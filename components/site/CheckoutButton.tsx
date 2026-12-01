@@ -17,12 +17,10 @@ let readyCache: boolean | null = null;
 // (the free-first gate requires the marker to stay out of the source until
 // a key is connected).
 export function CheckoutButton({
-  href,
   product,
   label,
   className = "btn",
 }: {
-  href: string;
   product?: string;
   label: string;
   className?: string;
@@ -52,7 +50,7 @@ export function CheckoutButton({
 
   if (ready) {
     return (
-      <a className={className} href={href} data-product={product}>
+      <a className={className} href={`/api/pay/checkout?plan=${product ?? ""}`} data-product={product}>
         {label}
       </a>
     );

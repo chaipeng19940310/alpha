@@ -105,7 +105,6 @@ export default function PricingPage({
       features: sentences(starter.body),
       product: "starter",
       ctaLabel: "Get Starter – $1.49 first month",
-      ctaHref: "/api/pay/checkout?plan=starter",
     },
     {
       name: pro.name,
@@ -116,7 +115,6 @@ export default function PricingPage({
       popular: true,
       product: "pro",
       ctaLabel: "Get Pro",
-      ctaHref: "/api/pay/checkout?plan=pro",
     },
   ];
   const yearly: PlanCard[] = [
@@ -140,7 +138,6 @@ export default function PricingPage({
       features: sentences(starterY.body),
       product: "starter_annual",
       ctaLabel: "Get Starter yearly",
-      ctaHref: "/api/pay/checkout?plan=starter_annual",
     },
     {
       name: proY.name,
@@ -153,7 +150,6 @@ export default function PricingPage({
       features: sentences(proY.body),
       product: "pro_annual",
       ctaLabel: "Get Pro yearly",
-      ctaHref: "/api/pay/checkout?plan=pro_annual",
     },
   ];
 
@@ -164,6 +160,7 @@ export default function PricingPage({
         <div className="wrap pagehead">
           <h1>{content.h1}</h1>
           <p className="lede">{inline(content.heroText)}</p>
+          <p className="updated">Last updated: <time dateTime="2026-12-01">1 December 2026</time></p>
         </div>
         <section className="wrap" id="plans">
           <h2>{plans?.title}</h2>
@@ -183,7 +180,6 @@ export default function PricingPage({
                 ))}
               </ul>
               <CheckoutButton
-                href="/api/pay/checkout?plan=pass_500"
                 product="pass_500"
                 label="Buy the 31-Day Pass"
               />

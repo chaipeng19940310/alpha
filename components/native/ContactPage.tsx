@@ -19,6 +19,7 @@ export default function ContactPage({
         <div className="wrap pagehead">
           <h1>{content.h1}</h1>
           <p className="lede">{inline(content.heroText)}</p>
+          <p className="updated">Last updated: <time dateTime="2026-12-01">1 December 2026</time></p>
         </div>
         <div className="wrap contact-grid">
           <ContactForm />

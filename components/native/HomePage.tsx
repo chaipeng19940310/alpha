@@ -84,7 +84,7 @@ function HomeSection({ s, backHref }: { s: Section; backHref: string }): ReactEl
   return (
     <section className="block wrap" id={s.id}>
       <h2>{s.title}</h2>
-      {s.body ? <p className="sub">{inline(s.body)}</p> : null}
+      {s.body && !plain ? <p className="sub">{inline(s.body)}</p> : null}
       {s.steps ? (
         <div className="prose-wide">
           <ol className="steps">
@@ -176,6 +176,11 @@ export default function HomePage({ content }: { content: PageContent }): ReactEl
             </ul>
           </section>
         )}
+        <div className="wrap">
+          <p className="updated">
+            Last updated: <time dateTime="2026-12-01">1 December 2026</time>
+          </p>
+        </div>
       </main>
       <SiteFooter config={siteConfig} />
     </>

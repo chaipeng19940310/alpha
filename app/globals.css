@@ -1524,3 +1524,9 @@ button.signin {
   align-items: center;
   min-height: 24px;
 }
+
+.updated {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
