@@ -1,0 +1,1419 @@
+{
+  "title": "AlphaCut – Background Remover for Images & Video",
+  "description": "Remove image and video backgrounds online. Upload free, see the exact credit price before processing, and export watermark-free transparent PNG or WebM.",
+  "brandName": "AlphaCut",
+  "domain": "alpha.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Background Remover – Images & Video | AlphaCut",
+    "description": "The background remover for images and video: transparent PNG export, object removal, transparent WebM. Exact credit quote before every job.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Background Remover",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "576ed8adef4cf475e922c3eb3de86d5b3241054ca1860345d515bf22cb452906",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:d2a67d8be9e19f12d85e5c7bf8c06e5f701d4f05f33af2eafedc1d7484ec29ae",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Background remover pricing & credit costs | AlphaCut",
+    "description": "Plans for every workload: a free daily credit, Starter, Pro, and a one-time 500-credit 31-day pass. Credits work on image and video background removal jobs.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "d540fcc8aa961e3c5c7fbae3eb200daa37c36f6169031bfda7f19d950103a826",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:e5da80f2e8dc07dae5c86f1696df1015085752b7268124542a5c18600c865ad1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact & Support | AlphaCut",
+    "description": "Write to AlphaCut about a job that went wrong, your credits or a billing question. Tell us what you ran and what you expected, and we reply by email.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4f8d97ccbd80c2e00cf455942420fb2b6d83bc90ef58a05eb90803237a4d175d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:e33e1fba9859ad4b84cc8878f2cfbcf1bb596ac3ab076e87cf88caf1b9377685",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy | AlphaCut",
+    "description": "What AlphaCut collects when you remove a background, where your files go for processing, and what is kept and deleted. Last updated November 2026.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "57165aaf626308d873ba2eef8700df97f5e69593a879d4d1702c60781d7acbf7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:7a03e7e73982e8a1084ed349bff256b79b4e4d30e1a80df5344bba4fc368eb84",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service | AlphaCut",
+    "description": "The terms for using AlphaCut: acceptable use, your rights to uploaded material, credits, and subscriptions. Last updated November 2026.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "cc3429b0d769ed0a5dffbd31b9184af3909dd03f336a39afdc964e20d156a239",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c9df1b97379c4918f4b36cdfc0f1c1618c4727f2fcd23bd7bf215b03cf4b4514",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy | AlphaCut",
+    "description": "AlphaCut uses only the cookies the site needs to run: your session after sign-in and the security cookies our payment provider sets during checkout.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2a96d80a0f02a2361a69690512d5108dedb2e60274e074767609158ba117066e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a5f46f6f8fe8fa11597bdf603918b6ea97c140945d2a235662aca9a5d4b693a5",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/refunds/",
+    "contentKey": "refunds",
+    "title": "Refund & Cancellation Policy | AlphaCut",
+    "description": "How to cancel an AlphaCut plan, what happens to credits when you do, and when a refund is due. Last updated November 2026.",
+    "index": false,
+    "canonical": "/refunds/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refunds/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c60aefde35882079ef0a3e55a2d678629b3f13d8e5de5a2fd5b2aa780d796f3c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:077c0c11748b751c42ff784a19a1a4801947dfc18b15a392c362789a21a9e9f1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/account/",
+    "contentKey": "account",
+    "title": "Your Account & Credits | AlphaCut",
+    "description": "Sign in to see your AlphaCut credit balance, job history and invoices, and cancel a plan. Every job is listed with its credit cost.",
+    "index": false,
+    "canonical": "/account/",
+    "navLabel": "Account",
+    "role": "detail",
+    "routeArchetype": "account",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/account/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "01ada9b5b43618b837001c524a4ede0617202661e626c98a2673773778e42e9f",
+    "requiredStates": [
+      "unauthenticated_redirect",
+      "loading",
+      "ready",
+      "error",
+      "session_expired"
+    ],
+    "requiredActions": [
+      "load_session_identity",
+      "navigate_account_sections",
+      "logout"
+    ],
+    "copyContractRef": "copy:f81ab26c0d06cbd7cad8d638269e16220b8249debf28b390ca5090c86516340f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  }
+],
+  "nav": [
+  {
+    "label": "Background Remover",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#14181d",
+  "surface": "#1d242b",
+  "text": "#edf1f4",
+  "accent": "#3fe081",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "Bench layout: a single wide tool card dominates the first sc",
+  "navigationModel": "Header with logo left, three grouped links (Background Remov",
+  "heroComposition": "Display headline and one lede of at most two lines on the in",
+  "radiusFamily": "One family: 14px cards, 10px controls, inner corner = outer",
+  "buttonGeometry": "Primary: solid accent fill 44-48px tall, 10px radius; hover",
+  "surfaceTreatment": "Surfaces sit one tone step above the ink ground with no rest",
+  "backgroundTexture": "The checkerboard mat is a tiled raster (a 2x2 two-tone tile",
+  "dataDisplay": "Tables on surface tone with row padding and tabular figures;",
+  "iconLanguage": "2px stroke line icons drawn in code; the only filled mark is",
+  "sectionSequence": [
+    "tool-bench",
+    "how-it-works",
+    "formats-and-outputs",
+    "credit-pricing",
+    "use-cases",
+    "faq",
+    "back-to-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the quote slip slides in under the file the moment its price",
+    "progress bar fills with the stage named beside it",
+    "the split slider handle drags the original across the mat"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#14181d",
+    "surface": "#1d242b",
+    "text": "#edf1f4",
+    "accent": "#3fe081",
+    "secondary": "#9db6c4",
+    "gradient": {
+      "angle": 195,
+      "from": "#193029",
+      "to": "#21543b"
+    },
+    "font": "'Instrument Sans', system-ui, sans-serif",
+    "headingFont": "'Bricolage Grotesque', system-ui, sans-serif"
+  },
+  "variantDefaults": {
+    "tool": "One bounded bench card on surface tone; every control inside",
+    "hero": "Two-line display headline, no eyebrow, no badge row.",
+    "table": "Surface fill, no hairline rules between content rows; header"
+  },
+  "aestheticDirection": "darkroom cutting bench",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.3
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0.06,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Every frame, cut clean.",
+    "lede": "Upload an image or video, see the exact credit price first, and export a watermark-free transparent PNG or WebM."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "display headline on ink ground, two lines maximum, one lede",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "bench card: one bounded surface holding the job radios, drop",
+                "label": "id=tool",
+                "capability": "remove-image-background"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "stack",
+        "children": [
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-it-works",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "variant": "edit-suite photo in a rounded frame with a checkerboard mat",
+                "source": "how-it-works",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "jobs and outputs table on surface tone, generous row padding",
+            "source": "supported-formats",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "table",
+                "variant": "credit cost table styled as green slip rows",
+                "source": "credit-pricing",
+                "span": 6,
+                "mobilePresentation": "cards"
+              },
+              {
+                "type": "prose",
+                "source": "credit-pricing",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "four use-case cards, tone-step fill, no icons",
+                "source": "what-you-can-make",
+                "span": 8
+              },
+              {
+                "type": "media",
+                "source": "what-you-can-make",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "single quiet closing band, one link back to #tool using the",
+            "source": "get-started"
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "short pricing headline with billing toggle",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "plan cards side by side, recommended tier marked, big first-",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "plan comparison table",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "write-about"
+        },
+        {
+          "type": "prose",
+          "source": "reply-time"
+        },
+        {
+          "type": "prose",
+          "source": "cannot-help"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/account/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "credit balance as lead data figures with expiry per source",
+          "source": "balance"
+        },
+        {
+          "type": "table",
+          "variant": "job history rows with credit cost",
+          "source": "history",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "table",
+          "source": "invoices",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "cancel"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-collect"
+        },
+        {
+          "type": "prose",
+          "source": "processing"
+        },
+        {
+          "type": "prose",
+          "source": "retention"
+        },
+        {
+          "type": "prose",
+          "source": "your-rights"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "the-service"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "credits"
+        },
+        {
+          "type": "prose",
+          "source": "liability"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "which-cookies"
+        },
+        {
+          "type": "prose",
+          "source": "no-tracking"
+        },
+        {
+          "type": "prose",
+          "source": "clearing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refunds/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "cancelling"
+        },
+        {
+          "type": "prose",
+          "source": "refunds"
+        },
+        {
+          "type": "prose",
+          "source": "credits"
+        },
+        {
+          "type": "prose",
+          "source": "disputes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "display headline on ink ground, two lines maximum, one lede",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "bench card: one bounded surface holding the job radios, drop",
+                  "label": "id=tool",
+                  "capability": "remove-image-background"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "how-it-works",
+                  "span": 7
+                },
+                {
+                  "type": "media",
+                  "variant": "edit-suite photo in a rounded frame with a checkerboard mat",
+                  "source": "how-it-works",
+                  "span": 5
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "variant": "jobs and outputs table on surface tone, generous row padding",
+              "source": "supported-formats",
+              "mobilePresentation": "cards"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "credit cost table styled as green slip rows",
+                  "source": "credit-pricing",
+                  "span": 6,
+                  "mobilePresentation": "cards"
+                },
+                {
+                  "type": "prose",
+                  "source": "credit-pricing",
+                  "span": 6
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "four use-case cards, tone-step fill, no icons",
+                  "source": "what-you-can-make",
+                  "span": 8
+                },
+                {
+                  "type": "media",
+                  "source": "what-you-can-make",
+                  "span": 4
+                }
+              ]
+            },
+            {
+              "type": "faq"
+            },
+            {
+              "type": "actions",
+              "variant": "single quiet closing band, one link back to #tool using the",
+              "source": "get-started"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "remove-image-background",
+    "title": "Remove image background",
+    "jtbd": "Remove the background from an uploaded image and export the subject as a watermark-free transparent PNG at up to the original resolution; charged 1 credit per image, quoted before processing.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Drop a photo or choose a file",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "a 12 MP phone JPEG, 2-8 MB"
+        }
+      }
+    ],
+    "output": {
+      "label": "Transparent PNG",
+      "description": "The quote slip [data-quote] shows the exact credit price as soon as the file is read; after processing the cutout sits on the checkerboard mat with a split slider and Download PNG beside it."
+    },
+    "acceptance": [
+      {
+        "id": "quote-one-credit",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "1 credit"
+          }
+        ],
+        "files": {
+          "source": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+            "mimeType": "image/png",
+            "name": "sample.png"
+          }
+        }
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "The file is uploaded to AlphaCut's server, which calls the fal-ai/birefnet endpoint with the owner's key; the file is kept only long enough to deliver the result."
+  },
+  {
+    "id": "remove-image-object",
+    "title": "Remove object from photo",
+    "jtbd": "Remove selected objects from an uploaded photo and fill the area with a generated background, exporting a clean full image; charged 6 credits per image, quoted before processing.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Drop a photo or choose a file",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "a 12 MP phone JPEG, 2-8 MB"
+        }
+      }
+    ],
+    "output": {
+      "label": "Cleaned image",
+      "description": "Quote slip [data-quote] shows 6 credits for the image before processing; the brushed mask area is replaced and the full-frame result is exported."
+    },
+    "acceptance": [
+      {
+        "id": "quote-six-credits",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "6 credits"
+          }
+        ],
+        "files": {
+          "source": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+            "mimeType": "image/png",
+            "name": "sample.png"
+          }
+        }
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "The file is uploaded to AlphaCut's server, which calls a fal.ai inpainting endpoint (fal-ai/lama family confirmed 2026-12-01) with the owner's key; the file is kept only long enough to deliver the res"
+  },
+  {
+    "id": "remove-video-background",
+    "title": "Remove video background",
+    "jtbd": "Remove the background from an uploaded video and export a transparent WebM video with an alpha channel; charged 6 credits per second of footage, quoted from the video's length before processing.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Drop a clip or choose a file",
+        "required": true,
+        "typical": {
+          "kind": "video",
+          "profile": "a 10-60 s 1080p MP4, 20-200 MB"
+        }
+      }
+    ],
+    "output": {
+      "label": "Transparent WebM",
+      "description": "Quote slip [data-quote] reads the clip's length and prints seconds x 6 credits before processing; the result plays on the mat with its alpha shown against the checkerboard."
+    },
+    "acceptance": [
+      {
+        "id": "quote-twelve-credits",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "12 credits"
+          }
+        ],
+        "files": {
+          "source": {
+            "base64": "AAAAGGZ0eXBpc29t",
+            "mimeType": "video/mp4",
+            "name": "shipsite-test-video.mp4"
+          }
+        }
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "The clip is uploaded to AlphaCut's server, which calls the veed/video-background-removal/fast endpoint with the owner's key; the file is kept only long enough to deliver the result."
+  },
+  {
+    "id": "remove-video-object",
+    "title": "Remove object from video",
+    "jtbd": "Remove selected objects from an uploaded video and fill the background behind them, exporting a clean video; charged 12 credits per second of footage, quoted before processing.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Drop a clip or choose a file",
+        "required": true,
+        "typical": {
+          "kind": "video",
+          "profile": "a 10-60 s 1080p MP4, 20-200 MB"
+        }
+      }
+    ],
+    "output": {
+      "label": "Cleaned video",
+      "description": "Quote slip [data-quote] prints seconds x 12 credits before processing; masked objects are removed and the background rebuilt in the exported video."
+    },
+    "acceptance": [
+      {
+        "id": "quote-twentyfour-credits",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "24 credits"
+          }
+        ],
+        "files": {
+          "source": {
+            "base64": "AAAAGGZ0eXBpc29t",
+            "mimeType": "video/mp4",
+            "name": "shipsite-test-video.mp4"
+          }
+        }
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "The clip is uploaded to AlphaCut's server, which calls a fal.ai video inpainting endpoint with the owner's key; the file is kept only long enough to deliver the result."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Remove the background from an uploaded image and export the subject as a watermark-free transparent PNG at up to the original resolution; charged 1 credit per image, quoted before processing.","Remove selected objects from an uploaded photo and fill the area with a generated background, exporting a clean full image; charged 6 credits per image, quoted before processing.","Remove the background from an uploaded video and export a transparent WebM video with an alpha channel; charged 6 credits per second of footage, quoted from the video's length before processing.","Remove selected objects from an uploaded video and fill the background behind them, exporting a clean video; charged 12 credits per second of footage, quoted before processing."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "c329cf5941c4fd371ceaa5af2486928797209e499612ab141025f4784307c0af",
+  "assetPlan": [
+  {
+    "path": "/images/hero-cutout-stage.png",
+    "subject": "The cutting bench stage: a dark studio table where printed photos lie on a transparency checkerboard mat, one print sliced diagonally with its background piece lifted away",
+    "purpose": "",
+    "alt": "Printed photographs lying on a grey-and-white checkerboard mat on a dark studio table",
+    "source": "https://images.pexels.com/photos/7206578/pexels-photo-7206578.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/portrait-of-someone-on-black-surface-7206578/",
+    "license": "pexels-license",
+    "attribution": "Tima Miroshnichenko via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set as a wide dimmed backdrop behind the hero band at low contrast, darkened toward the tool card so the bench stays dominant; a thin checkerboard mat strip run",
+    "shape": "full-bleed band with a soft ink scrim toward the right",
+    "caption": "The checkerboard mat every editor reads as 'transparent'."
+  },
+  {
+    "path": "/images/edit-suite-desk.png",
+    "subject": "A dark editing suite: monitors glowing over a desk where a cut is being reviewed",
+    "purpose": "",
+    "alt": "A dark editing workspace with a glowing monitor over a desk",
+    "source": "https://images.pexels.com/photos/1714202/pexels-photo-1714202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/design-templates-on-a-flat-screen-computer-monitor-1714202/",
+    "license": "pexels-license",
+    "attribution": "Josh Sorenson via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Rounded card frame on surface tone with a checkerboard mat strip beneath, echoing the result canvas"
+  },
+  {
+    "path": "/images/studio-product-shoot.png",
+    "subject": "A small product studio: a single product on a white sweep being photographed",
+    "purpose": "",
+    "alt": "A product photographed on a white sweep in a small studio",
+    "source": "https://images.pexels.com/photos/9900796/pexels-photo-9900796.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/monochrome-photo-of-a-studio-9900796/",
+    "license": "pexels-license",
+    "attribution": "Alexey Demidov via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "what-you-can-make",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Tall rounded frame on surface tone, slightly dimmed so cards lead"
+  },
+  {
+    "path": "/images/quote-desk-prints.png",
+    "subject": "Printed photographs spread on a desk beside a notebook of prices",
+    "purpose": "",
+    "alt": "Printed photographs and a notebook spread on a desk",
+    "source": "https://images.pexels.com/photos/9219057/pexels-photo-9219057.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/pictures-on-notebook-on-table-9219057/",
+    "license": "pexels-license",
+    "attribution": "PNW Production via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Small rounded figure with a one-line caption, quieter than the studio frame"
+  },
+  {
+    "path": "/images/pricing-plans-desk.png",
+    "subject": "A freelancer's desk with a laptop and a short list of numbers on paper",
+    "purpose": "",
+    "alt": "A laptop and a handwritten list of numbers on a desk",
+    "source": "https://images.pexels.com/photos/5668491/pexels-photo-5668491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/laptop-and-notepad-near-cup-of-coffee-5668491/",
+    "license": "pexels-license",
+    "attribution": "Sora Shimazaki via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/pricing/",
+    "sectionId": "plans",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Small rounded figure beside the plan cards' column edge, dimmed"
+  },
+  {
+    "path": "/images/contact-note-desk.png",
+    "subject": "A handwritten note and pen on a desk",
+    "purpose": "",
+    "alt": "A handwritten note and a pen on a wooden desk",
+    "source": "https://images.pexels.com/photos/33344612/pexels-photo-33344612.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/desk-organizer-with-sticky-notes-and-pen-33344612/",
+    "license": "pexels-license",
+    "attribution": "Petra Ryan via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/contact/",
+    "sectionId": "write-about",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Small rounded figure under the form column, quiet"
+  },
+  {
+    "path": "/images/account-balance-mat.png",
+    "subject": "A desk mat with coins stacked in small groups",
+    "purpose": "",
+    "alt": "Coins stacked in small groups on a dark desk mat",
+    "source": "https://images.pexels.com/photos/7723711/pexels-photo-7723711.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/stacks-of-bronze-coins-on-wooden-surface-7723711/",
+    "license": "pexels-license",
+    "attribution": "Daniel Ellis via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/account/",
+    "sectionId": "balance",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Small rounded figure beside the balance figures, dimmed"
+  },
+  {
+    "path": "/images/entities/fmt-image-transparent.svg",
+    "subject": "Image background removal",
+    "purpose": "",
+    "alt": "Image background removal",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-image-transparent",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-image-object.svg",
+    "subject": "Image object removal",
+    "purpose": "",
+    "alt": "Image object removal",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-image-object",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-video-transparent.svg",
+    "subject": "Video background removal",
+    "purpose": "",
+    "alt": "Video background removal",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-video-transparent",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-video-object.svg",
+    "subject": "Video object removal",
+    "purpose": "",
+    "alt": "Video object removal",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-video-object",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cost-image-transparent.svg",
+    "subject": "Image background removal (transparent PNG)",
+    "purpose": "",
+    "alt": "Image background removal (transparent PNG)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cost-image-transparent",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cost-image-object.svg",
+    "subject": "Image object removal with background fill",
+    "purpose": "",
+    "alt": "Image object removal with background fill",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cost-image-object",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cost-video-transparent.svg",
+    "subject": "Video background removal (transparent WebM)",
+    "purpose": "",
+    "alt": "Video background removal (transparent WebM)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cost-video-transparent",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cost-video-object.svg",
+    "subject": "Video object removal with background fill",
+    "purpose": "",
+    "alt": "Video object removal with background fill",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cost-video-object",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-credits.svg",
+    "subject": "Credits",
+    "purpose": "",
+    "alt": "Credits",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-credits",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-billing.svg",
+    "subject": "Billing",
+    "purpose": "",
+    "alt": "Billing",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-billing",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-renewal.svg",
+    "subject": "Renewal",
+    "purpose": "",
+    "alt": "Renewal",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-renewal",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-watermark.svg",
+    "subject": "Export watermark",
+    "purpose": "",
+    "alt": "Export watermark",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-watermark",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-priority.svg",
+    "subject": "Priority processing",
+    "purpose": "",
+    "alt": "Priority processing",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-priority",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-validity.svg",
+    "subject": "Credit validity",
+    "purpose": "",
+    "alt": "Credit validity",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-validity",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#14181D;--surface:#1D242B;--surface-2:#242E38;--text:#EDF1F4;--text-dim:#9DB6C4;--accent:#3FE081;--accent-ink:#0B1F14;--radius-card:14px;--radius-control:10px;--space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;--font-display:'Bricolage Grotesque',system-ui,sans-serif;--font-body:'Instrument Sans',system-ui,sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em;text-wrap:balance;line-height:1.15}p,li,figcaption{text-wrap:pretty}a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.btn{min-height:44px;border-radius:var(--radius-control);border:none;padding:12px 24px;font-family:var(--font-body);font-size:16px;cursor:pointer}.btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-primary:hover{background:#5CE99A}.btn-primary:active{background:#2FBF6C}.btn-primary[aria-disabled=true]{background:none;border:1.5px solid #3a4a56;color:var(--accent);cursor:not-allowed}.btn-secondary{background:none;border:1.5px solid #465663;color:var(--text)}.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}.btn-secondary:active{background:var(--surface-2)}.quote-slip{background:var(--surface-2);border-left:3px solid var(--accent);color:var(--text);padding:10px 16px}.mat{background:conic-gradient(var(--surface-2) 25%,var(--surface) 0 50%,var(--surface-2) 0 75%,var(--surface) 0);background-size:24px 24px}header,footer{border:none}.header-sep{background:var(--surface-2);height:2px}@media (max-width:900px){table{display:block;overflow-x:auto}table td,table th{white-space:normal}.row-cards td{display:block;border:none;padding:6px 18px}.row-cards td:first-child{font-weight:600;color:var(--text-dim);padding-top:14px}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "remove-image-background",
+    "remove-image-object",
+    "remove-video-background",
+    "remove-video-object"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"],
+  "ogImage": "/images/hero-cutout-stage.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Background Remover",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Your Account & Credits",
+        "href": "/account/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Contact & Support",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund & Cancellation Policy",
+        "href": "/refunds/"
+      }
+    ]
+  }
+],
+  "footerNote": "AlphaCut is an independent tool and is not affiliated with Canva, remove.bg, Pixelcut, Removal.AI, Clipping Magic or fal.ai. Credit prices are shown before every job; failed jobs cost nothing."
+}

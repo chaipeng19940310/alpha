@@ -1,0 +1,50 @@
+{
+  "title": "Terms of Service | AlphaCut",
+  "description": "The terms for using AlphaCut: acceptable use, your rights to uploaded material, credits, and subscriptions. Last updated November 2026.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of AlphaCut, an online tool that removes backgrounds, removes objects and exports transparent results from images and video. By using the site you agree to them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service does",
+      "body": "AlphaCut performs four paid jobs on the files you upload: cutting a subject from a photo, removing an object from a photo and filling the area with a generated background, cutting a subject from a video into transparent video, and removing objects from video. Image jobs export a watermark-free transparent PNG with a full alpha channel; video jobs export WebM with alpha.",
+      "items": [
+        {
+          "title": "Watermark-free output",
+          "body": "Results carry no watermark. What you may do with a result depends on the rights you hold in the material you uploaded."
+        },
+        {
+          "title": "WebM export",
+          "body": "Video results are delivered as WebM files with an alpha channel so they can be layered over other footage in an editor that supports transparency."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Only upload material you own or have permission to process. Do not use AlphaCut to remove watermarks or rights notices from other people's work, to process content depicting people without their consent, or to attempt to disrupt the service."
+    },
+    {
+      "id": "credits",
+      "title": "Credits and accounts",
+      "body": "Each job is quoted in credits before it runs, and running it deducts that cost from your balance. Credits carry the terms shown on the pricing page, and plan allowances reset on the schedule shown there. We may adjust prices and allowances for future periods; your current period keeps the terms you bought."
+    },
+    {
+      "id": "liability",
+      "title": "Warranty and liability",
+      "body": "AlphaCut is provided as is. We aim for clean results but automated processing can misjudge an edge, so check your output before using it in production work. To the extent the law allows, our liability for any claim is limited to the amount you paid us in the month before it."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "Material changes are announced on this page with a new last-updated date. Continuing to use the service after a change means you accept it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "url": "https://site.example/terms/"
+  }
+}

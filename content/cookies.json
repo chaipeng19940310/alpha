@@ -1,0 +1,40 @@
+{
+  "title": "Cookie Policy | AlphaCut",
+  "description": "AlphaCut uses only the cookies the site needs to run: your session after sign-in and the security cookies our payment provider sets during checkout.",
+  "h1": "Cookies on AlphaCut",
+  "heroText": "AlphaCut sets no advertising or tracking cookies. This page lists the cookies the site needs to work and how to clear them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "which-cookies",
+      "title": "Cookies this site sets",
+      "body": "Two kinds only, both functional.",
+      "items": [
+        {
+          "title": "Session cookie",
+          "body": "Set after you sign in, so your credit balance and job history load as yours. Cleared when you sign out or when the session expires."
+        },
+        {
+          "title": "Checkout security cookies",
+          "body": "During payment, Stripe sets its own cookies to protect the checkout. Their use is covered by Stripe's own policies and they stop once the payment finishes."
+        }
+      ]
+    },
+    {
+      "id": "no-tracking",
+      "title": "No tracking",
+      "body": "No analytics, advertising or cross-site tracking cookies are used, so there is no consent banner to dismiss."
+    },
+    {
+      "id": "clearing",
+      "title": "Clearing cookies",
+      "body": "Your browser's site-data settings clear these cookies like any others. The only effect of clearing them is that you are signed out."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://site.example/cookies/"
+  }
+}

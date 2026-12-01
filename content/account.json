@@ -1,0 +1,41 @@
+{
+  "title": "Your Account & Credits | AlphaCut",
+  "description": "Sign in to see your AlphaCut credit balance, job history and invoices, and cancel a plan. Every job is listed with its credit cost.",
+  "h1": "Your account and credits",
+  "heroText": "This page is what you see after signing in with Google. It shows your credit balance, every job you have run with its credit cost, your invoices, and the control to cancel a plan.",
+  "ctas": [
+    {
+      "label": "Compare plans and credit packs",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "balance",
+      "title": "Credit balance",
+      "body": "The top of the page shows the credits you have left and where they came from: the daily allowance without an account, the monthly allowance for signed-in accounts, or a plan or pass you bought. Each figure carries its own expiry, so you always know which credits to spend first."
+    },
+    {
+      "id": "history",
+      "title": "Job history",
+      "body": "Every job you have run is listed with the file type, the job, its credit cost and its result. An image subject cut, an object removed from a photo, a transparent video or a webm export with an alpha channel all appear here, and a finished result can be downloaded again from this list."
+    },
+    {
+      "id": "invoices",
+      "title": "Invoices",
+      "body": "Plans and passes bought through checkout are listed with their date and amount, and each row opens the invoice the payment provider issued. Failed or duplicated charges show here too, which is the first thing to check before writing to support."
+    },
+    {
+      "id": "cancel",
+      "title": "Cancel or change a plan",
+      "body": "Cancelling stops the next charge and keeps the plan active until the period you paid for ends. To move to a bigger allowance or add a pass, the pricing page shows what each option carries; the terms of cancellation and refunds are on their own page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your account and credits",
+    "url": "https://site.example/account/"
+  }
+}

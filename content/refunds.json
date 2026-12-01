@@ -1,0 +1,35 @@
+{
+  "title": "Refund & Cancellation Policy | AlphaCut",
+  "description": "How to cancel an AlphaCut plan, what happens to credits when you do, and when a refund is due. Last updated November 2026.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "Subscriptions can be cancelled at any time and remain active until the paid period ends. This page states when a refund is due and how to request one.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "Cancel from your account page or by writing through the contact form. Cancellation stops the next charge and your plan stays active, with its full monthly allowance, until the end of the period you already paid for."
+    },
+    {
+      "id": "refunds",
+      "title": "When a refund is due",
+      "body": "A refund is due when a job failed for a technical fault on our side and your credits were deducted, or when you were charged after cancelling. Write through the contact form with the email on your account, the charge date and amount, and what went wrong; approved refunds are returned to the original payment method."
+    },
+    {
+      "id": "credits",
+      "title": "Credits",
+      "body": "Credits are a usage allowance and are not redeemable for cash. Unused monthly credits expire with the period they belong to; a pass lasts for the window shown on its card and does not extend. A plan bought at an introductory first-month price is billed at the regular rate when it renews, and cancelling before renewal avoids that charge."
+    },
+    {
+      "id": "disputes",
+      "title": "Before a card dispute",
+      "body": "A failed job or a duplicate charge is resolved faster through the contact form than through a card dispute, and the result is the same refund. Please write first so the owner can check the job record on your account."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund & Cancellation Policy",
+    "url": "https://site.example/refunds/"
+  }
+}

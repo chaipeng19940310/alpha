@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-01T19:22:47.444Z",
+  "assets": {
+    "/images/account-balance-mat.png": {
+      "path": "/images/account-balance-mat.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#18120f",
+        "#251b12",
+        "#1c1511",
+        "#37281a",
+        "#472a17"
+      ],
+      "contentDescription": "Copper coins stacked in small groups on a dark desk mat, photographed with shallow depth of field and dim warm lighting.",
+      "subjectTags": [
+        "coins",
+        "money",
+        "desk-mat",
+        "stacks",
+        "low-light",
+        "finance"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 70,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-01T19:22:47.444Z",
+      "sourceEtag": "2cd7cc25a62406d8d1896d89a9394923"
+    },
+    "/images/contact-note-desk.png": {
+      "path": "/images/contact-note-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#6b5846",
+        "#d3c6cb",
+        "#614d3d",
+        "#4b3528",
+        "#aec3c9"
+      ],
+      "contentDescription": "A pink sticky note with a short handwritten reminder and a pen resting on a wooden desk next to a dark leather case.",
+      "subjectTags": [
+        "sticky-note",
+        "pen",
+        "handwriting",
+        "desk",
+        "reminder",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-01T19:22:47.444Z",
+      "sourceEtag": "f140ec34625ceee675af9d4afe920f76"
+    },
+    "/images/edit-suite-desk.png": {
+      "path": "/images/edit-suite-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#020709",
+        "#0b3235",
+        "#07262b",
+        "#26353b",
+        "#051619"
+      ],
+      "contentDescription": "A dark desk workspace with a monitor displaying a design application showing layout thumbnails reading 'Faith that Works', a keyboard, mouse, desk lamp and monitor arm.",
+      "subjectTags": [
+        "editing",
+        "desk",
+        "monitor",
+        "software",
+        "workspace",
+        "design"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-01T19:22:47.444Z",
+      "sourceEtag": "59788b0fb8a8fcf4d3a2c1a41b366e54"
+    },
+    "/images/hero-cutout-stage.png": {
+      "path": "/images/hero-cutout-stage.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#060101",
+        "#160001",
+        "#240101",
+        "#650101",
+        "#400101"
+      ],
+      "contentDescription": "A darkroom scene in red safelight: a single photographic print showing a tilted face rests on a dark surface, surrounding areas in deep shadow.",
+      "subjectTags": [
+        "darkroom",
+        "photography",
+        "print",
+        "red-light",
+        "portrait",
+        "table"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 65,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-01T19:22:47.444Z",
+      "sourceEtag": "4f3e2c0ecec6df41c3b8a20280f8f0cb"
+    },
+    "/images/pricing-plans-desk.png": {
+      "path": "/images/pricing-plans-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#a8adb3",
+        "#56371a",
+        "#4a2d12",
+        "#46290d",
+        "#695546"
+      ],
+      "contentDescription": "A laptop keyboard, a cup of black coffee, an open blank spiral notebook with a pen, and a wooden desk surface seen from above.",
+      "subjectTags": [
+        "laptop",
+        "notebook",
+        "coffee",
+        "desk",
+        "pen",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-01T19:22:47.444Z",
+      "sourceEtag": "6986622e9e73754cc2cb27556a021bf5"
+    },
+    "/images/quote-desk-prints.png": {
+      "path": "/images/quote-desk-prints.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#dbd6d6",
+        "#e2dede",
+        "#c8bbb9",
+        "#d4cbc8",
+        "#ccc5c4"
+      ],
+      "contentDescription": "Printed photographs stacked on a cork-covered notebook on a white desk, showing landscapes and buildings; more prints blurred in the background.",
+      "subjectTags": [
+        "prints",
+        "photographs",
+        "notebook",
+        "desk",
+        "flat-lay",
+        "stationery"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-01T19:22:47.444Z",
+      "sourceEtag": "4649628ce563f53b2d2a143c2e33aef3"
+    },
+    "/images/studio-product-shoot.png": {
+      "path": "/images/studio-product-shoot.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#141414",
+        "#787878",
+        "#2a2a2a",
+        "#d7d7d7",
+        "#6e6e6e"
+      ],
+      "contentDescription": "Black-and-white photograph of a small product studio setup: a white sweep on a table holding small bottles and cosmetic products, with lighting stands and dark backdrop.",
+      "subjectTags": [
+        "studio",
+        "product-photography",
+        "setup",
+        "sweep",
+        "cosmetics",
+        "black-and-white"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-01T19:22:47.444Z",
+      "sourceEtag": "fe729df76caeb94146e5b521fb692b15"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-01T19:22:47.444Z"
+  }
+}

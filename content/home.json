@@ -1,0 +1,219 @@
+{
+  "title": "Background Remover – Images & Video | AlphaCut",
+  "description": "The background remover for images and video: transparent PNG export, object removal, transparent WebM. Exact credit quote before every job.",
+  "h1": "Background remover for images and video",
+  "heroText": "Upload an image or a video and cut the background away in one pass. AlphaCut gives you four jobs: transparent PNG export for photos, object removal with background fill, background removal from video, and object removal from video. Every job shows its exact credit quote before it runs, uploads need no account, and each visitor gets 1 credit a day free to try a real image. No signup required until the moment a job processes.",
+  "ctas": [
+    {
+      "label": "Remove a background now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps from a raw file to a finished export, and the price is never a surprise.",
+      "steps": [
+        {
+          "title": "Upload your file",
+          "body": "Drop in a photo or a video clip. You can upload and preview without an account, and nothing runs until you choose a job."
+        },
+        {
+          "title": "Pick the job and see the quote",
+          "body": "Choose transparent export or object removal. AlphaCut prices the job in credits from your file, so you see the exact cost before you commit."
+        },
+        {
+          "title": "Sign in only to run it",
+          "body": "Google sign-in appears at the processing step, not before. A new account starts with 30 credits a month plus a one-time 5-credit welcome grant, enough for the first jobs. You can also check your balance any time on [Your Account & Credits](/account/)."
+        },
+        {
+          "title": "Export the result",
+          "body": "Paid jobs export a watermark-free transparent PNG up to the original resolution, or a transparent WebM video with a real alpha channel. Failed jobs never cost credits."
+        }
+      ]
+    },
+    {
+      "id": "supported-formats",
+      "title": "Formats and outputs",
+      "body": "Each job takes one input and returns one finished file. Images export at up to the original resolution, so a listing photo stays listing-sharp; video exports keep every frame as separate footage your editor can layer.",
+      "table": {
+        "caption": "Four jobs, four outputs",
+        "columns": [
+          "Job",
+          "You upload",
+          "You get"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Image background removal",
+              "A photo",
+              "A transparent PNG of the subject"
+            ],
+            "status": "working",
+            "recordKey": "fmt-image-transparent",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          },
+          {
+            "cells": [
+              "Image object removal",
+              "A photo",
+              "The same photo, full frame, with the object gone and the background filled in"
+            ],
+            "status": "working",
+            "recordKey": "fmt-image-object",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          },
+          {
+            "cells": [
+              "Video background removal",
+              "A video clip",
+              "A transparent WebM video with an alpha channel"
+            ],
+            "status": "working",
+            "recordKey": "fmt-video-transparent",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          },
+          {
+            "cells": [
+              "Video object removal",
+              "A video clip",
+              "A clean video with the object removed and the background rebuilt behind it"
+            ],
+            "status": "working",
+            "recordKey": "fmt-video-object",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "credit-pricing",
+      "title": "What a job costs",
+      "body": "Credits are the only currency here, and the cost per job is fixed and public. A credit buys different amounts of work because the jobs differ in weight: a straight background eraser pass on a photo is the lightest, and rebuilding the background behind a removed object in a video is the heaviest. The whole market sells this way — [ExportAlpha](https://exportalpha.com/pricing), [Removal.AI](https://removal.ai/pricing/) and [Clipping Magic](https://clippingmagic.com/pricing) all price by credit, as their own pricing pages showed on 28 Nov 2026.",
+      "table": {
+        "caption": "Credit cost per job",
+        "columns": [
+          "Job",
+          "Credit cost"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Image background removal (transparent PNG)",
+              "1 credit per image"
+            ],
+            "status": "working",
+            "recordKey": "cost-image-transparent",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          },
+          {
+            "cells": [
+              "Image object removal with background fill",
+              "6 credits per image"
+            ],
+            "status": "working",
+            "recordKey": "cost-image-object",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          },
+          {
+            "cells": [
+              "Video background removal (transparent WebM)",
+              "6 credits per second of footage"
+            ],
+            "status": "working",
+            "recordKey": "cost-video-transparent",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          },
+          {
+            "cells": [
+              "Video object removal with background fill",
+              "12 credits per second of footage"
+            ],
+            "status": "working",
+            "recordKey": "cost-video-object",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "what-you-can-make",
+      "title": "What people use it for",
+      "body": "The same four jobs cover most of the cutting work sellers and creators repeat every week.",
+      "items": [
+        {
+          "title": "Product listings",
+          "body": "A transparent PNG of your product drops onto any marketplace template or white-background requirement without reshooting."
+        },
+        {
+          "title": "Social posts",
+          "body": "Cut a subject out of a photo, put it on a new backdrop, and post it the same hour."
+        },
+        {
+          "title": "Video overlays",
+          "body": "Transparent WebM output layers your subject over new footage in any editor that reads alpha channels."
+        },
+        {
+          "title": "Photo cleanup",
+          "body": "Object removal erases a passer-by, a bin or a cable, and the background fill leaves the scene looking untouched."
+        }
+      ]
+    },
+    {
+      "id": "get-started",
+      "title": "Your file is ready when you are",
+      "body": "The tool sits at the top of this page: upload, see the quote, export. If a billing question comes up first, [contact us](/contact/) and we will answer it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you export ProRes video with alpha?",
+      "answer": "No. Transparent video exports as WebM with a full alpha channel, which Premiere Pro, DaVinci Resolve, Final Cut and After Effects all import directly. If your workflow strictly requires ProRes 4444, export the WebM and convert it in your editor."
+    },
+    {
+      "question": "What happens if a job fails?",
+      "answer": "Nothing is charged. A failed job costs no credits, and your balance stays exactly where it was. You can re-run the job once the problem is fixed, and the quote you saw before processing is the quote that applies."
+    },
+    {
+      "question": "How exact is the quote?",
+      "answer": "Exact to the credit. AlphaCut reads your file, applies the job's credit rate, and shows the precise number before processing starts. For video jobs the quote is calculated from the clip's actual length, so a longer clip simply quotes more credits up front."
+    },
+    {
+      "question": "How long can my video be?",
+      "answer": "There is no fixed limit on length. Because video jobs are priced per second, the quote grows with the clip, and a quote larger than your remaining credits prompts you to top up before anything runs. You always see the number first."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "AlphaCut",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Organization",
+        "name": "AlphaCut",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "AlphaCut",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "description": "Background remover for images and video: transparent PNG export, object removal with background fill, and transparent WebM video export, priced per credit with an exact quote before each job.",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

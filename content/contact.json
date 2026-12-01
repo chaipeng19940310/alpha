@@ -1,0 +1,50 @@
+{
+  "title": "Contact & Support | AlphaCut",
+  "description": "Write to AlphaCut about a job that went wrong, your credits or a billing question. Tell us what you ran and what you expected, and we reply by email.",
+  "h1": "Contact AlphaCut",
+  "heroText": "AlphaCut is run by its owner, and messages go straight to them. Write through the form on this page about a result that looks wrong, a credit or billing question, or a feature you are missing.",
+  "ctas": [
+    {
+      "label": "See pricing and credit costs",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-about",
+      "title": "What to write about",
+      "body": "Each kind of message needs a little different detail. Pick the one that matches and include what it asks for.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the file you uploaded, the job you ran, and the result you expected. For a hair edge or a leftover patch, a screenshot of the output helps most."
+        },
+        {
+          "title": "Credits and billing",
+          "body": "Include the email on your account, the plan or pass you bought, and the date and amount of the charge. Questions about the credit cost of a job are answered here too."
+        },
+        {
+          "title": "A feature request",
+          "body": "Tell us the job you were trying to finish and where the tool stopped short. A concrete example gets taken further than a general wish."
+        }
+      ]
+    },
+    {
+      "id": "reply-time",
+      "title": "When to expect an answer",
+      "body": "Messages get read daily and most answers go out within two business days. Billing disputes that need a payment provider lookup can take a little longer."
+    },
+    {
+      "id": "cannot-help",
+      "title": "What AlphaCut cannot help with",
+      "body": "Support covers this site's own tool and orders. We cannot process files for you by email, restore a job deleted from your history, or advise on other background removal services."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact AlphaCut",
+    "url": "https://site.example/contact/"
+  }
+}

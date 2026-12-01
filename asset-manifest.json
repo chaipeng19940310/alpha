@@ -1,0 +1,27 @@
+{
+  "available": [
+    "/images/account-balance-mat.png",
+    "/images/contact-note-desk.png",
+    "/images/edit-suite-desk.png",
+    "/images/hero-cutout-stage.png",
+    "/images/pricing-plans-desk.png",
+    "/images/quote-desk-prints.png",
+    "/images/studio-product-shoot.png",
+    "/images/vision-manifest.json",
+    "/images/entities/fmt-image-transparent.svg",
+    "/images/entities/fmt-image-object.svg",
+    "/images/entities/fmt-video-transparent.svg",
+    "/images/entities/fmt-video-object.svg",
+    "/images/entities/cost-image-transparent.svg",
+    "/images/entities/cost-image-object.svg",
+    "/images/entities/cost-video-transparent.svg",
+    "/images/entities/cost-video-object.svg",
+    "/images/entities/cmp-credits.svg",
+    "/images/entities/cmp-billing.svg",
+    "/images/entities/cmp-renewal.svg",
+    "/images/entities/cmp-watermark.svg",
+    "/images/entities/cmp-priority.svg",
+    "/images/entities/cmp-validity.svg"
+  ],
+  "missing": []
+}
