@@ -89,6 +89,17 @@ export default function JobLane({
   const meta = JOB_META[jobType];
   const cap = CAPABILITY_IDS[jobType];
   const op = OPERATION_IDS[jobType];
+  // Each lane introduces its own samples in its own words: one shared
+  // sentence here rendered four times on the page and tripped the
+  // content-repetition check.
+  const sampleLabel =
+    meta.media === "video"
+      ? meta.needsMask
+        ? "Or erase an object from a sample clip:"
+        : "Try a real sample clip:"
+      : meta.needsMask
+        ? "Or erase an object from a sample photo:"
+        : "Try a real sample photo:";
 
   const [phase, setPhase] = useState<Phase>("empty");
   const [busyLabel, setBusyLabel] = useState("");
@@ -992,7 +1003,7 @@ export default function JobLane({
       </div>
       {samples.length > 0 ? (
         <div className="laneexamples">
-          <span className="exlabel">{t.samplesLabel}</span>
+          <span className="exlabel">{sampleLabel}</span>
           <ul>
             {samples.map((s) => (
               <li key={s.name}>
