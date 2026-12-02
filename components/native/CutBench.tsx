@@ -95,6 +95,8 @@ export default function CutBench({
   const [busyLabel, setBusyLabel] = useState("");
   const [error, setError] = useState<{ title: string; body: string } | null>(null);
   const [announce, setAnnounce] = useState("");
+  const [waitOpen, setWaitOpen] = useState(false);
+  const [waitSeen, setWaitSeen] = useState(false);
 
   // result-side options
   const [bgMode, setBgMode] = useState<"transparent" | "white" | "custom">("transparent");
@@ -111,6 +113,17 @@ export default function CutBench({
   const pollRef = useRef<number | null>(null);
   const tickRef = useRef<number | null>(null);
   const startRef = useRef<number>(0);
+  const statRef = useRef<{
+    outcome: "success" | "failed";
+    reason: string;
+    ms: number;
+    fmt: string;
+    units: number;
+    credits: number;
+    megapixels: number | null;
+    brush_px: number | null;
+    reported: boolean;
+  } | null>(null);
 
   useEffect(() => {
     fetch("/api/auth/me", { credentials: "same-origin" })
@@ -123,9 +136,84 @@ export default function CutBench({
     };
   }, []);
 
+  // The owner's quality benchmark: one tool_job line per job attempt,
+  // reported at the visitor's first action after the result or the failure
+  // (owner-accounts, "Events"). Job shape only — never a file name or
+  // anything the visitor gave.
+  const reportJob = useCallback(
+    (next: "play" | "download" | "adjust" | "retry" | "another" | "leave") => {
+      const s = statRef.current;
+      if (!s || s.reported) return;
+      s.reported = true;
+      void fetch("/api/_site/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        keepalive: true,
+        body: JSON.stringify({
+          name: "tool_job",
+          path: window.location.pathname,
+          props: {
+            outcome: s.outcome,
+            next,
+            lane: "cloud",
+            ms: s.ms,
+            dur_s: duration,
+            fmt: s.fmt,
+            units: s.units,
+            credits: s.credits,
+            megapixels: s.megapixels,
+            brush_px: s.brush_px,
+            ...(s.reason ? { reason: s.reason } : {}),
+          },
+        }),
+      }).catch(() => {});
+    },
+    [duration]
+  );
+
+  // The leave action comes from pagehide, where fetch may not finish:
+  // sendBeacon carries it instead.
+  useEffect(() => {
+    const onHide = () => {
+      const s = statRef.current;
+      if (!s || s.reported) return;
+      s.reported = true;
+      const payload = JSON.stringify({
+        name: "tool_job",
+        path: window.location.pathname,
+        props: {
+          outcome: s.outcome,
+          next: "leave",
+          lane: "cloud",
+          ms: s.ms,
+          fmt: s.fmt,
+          units: s.units,
+          credits: s.credits,
+        },
+      });
+      navigator.sendBeacon("/api/_site/events", new Blob([payload], { type: "application/json" }));
+    };
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, []);
+
+  // The wait moment: after 15 seconds of a running job, one dismissible
+  // "coming soon" card beside the progress, once per attempt, never taking
+  // focus and never covering the progress or the result.
+  useEffect(() => {
+    if (phase !== "running") {
+      setWaitOpen(false);
+      return;
+    }
+    const id = window.setTimeout(() => setWaitOpen(true), 15000);
+    return () => window.clearTimeout(id);
+  }, [phase]);
+
   // ---------- helpers ----------
 
   const resetFile = useCallback(() => {
+    reportJob("another");
     setFile(null);
     setPreviewUrl("");
     setNatural(null);
@@ -140,7 +228,7 @@ export default function CutBench({
     setAnnounce("");
     setPlaying(false);
     setPhase("empty");
-  }, []);
+  }, [reportJob]);
 
   const readMedia = useCallback(
     (f: File) =>
@@ -413,8 +501,25 @@ export default function CutBench({
 
   const refusal = startRefusal();
 
+  // Records the outcome of the attempt that just ended; the report goes out
+  // at the visitor's next action (reportJob) or on pagehide.
+  function setEnd(outcome: "success" | "failed", reason: string) {
+    statRef.current = {
+      outcome,
+      reason,
+      ms: Date.now() - startRef.current,
+      fmt: meta.media === "image" ? "png" : "webm",
+      units: quote?.units ?? 0,
+      credits: quote?.credits ?? 0,
+      megapixels: natural ? Math.round(((natural.w * natural.h) / 1e6) * 10) / 10 : null,
+      brush_px: meta.needsMask ? brushPx : null,
+      reported: false,
+    };
+  }
+
   function onProcessPress() {
     if (phase === "running") return;
+    if (statRef.current && !statRef.current.reported) reportJob("retry");
     if (refusal) {
       if (!file) {
         inputRef.current?.click();
@@ -439,6 +544,7 @@ export default function CutBench({
     setPhase("running");
     startRef.current = Date.now();
     setElapsed(0);
+    setWaitSeen(false);
     tickRef.current = window.setInterval(() => setElapsed(Math.round((Date.now() - startRef.current) / 1000)), 1000);
     track("job_start", { job_type: jobType });
     try {
@@ -462,6 +568,7 @@ export default function CutBench({
       });
       if (res.status === 402 || res.status === 429) {
         const d = (await res.json()) as { sign_in_required?: boolean; balance?: number };
+        setEnd("failed", d.sign_in_required ? "sign_in_required" : "insufficient_credits");
         if (d.balance !== undefined) setBalance(d.balance);
         if (d.sign_in_required) {
           setError({ title: t.errSignInTitle, body: t.errSignInBody });
@@ -472,6 +579,7 @@ export default function CutBench({
         return;
       }
       if (res.status === 503) {
+        setEnd("failed", "not_connected");
         setError({ title: t.errNotConnectedTitle, body: t.errFal });
         setPhase("error");
         return;
@@ -492,6 +600,7 @@ export default function CutBench({
       });
       pollRef.current = window.setInterval(() => void pollJob(created.job_id), 2500);
     } catch {
+      setEnd("failed", "network");
       setError({ title: t.errNetworkTitle, body: t.errNetworkBody });
       setPhase("error");
     }
@@ -519,6 +628,7 @@ export default function CutBench({
       if (d.status === "success" && d.result_url) {
         if (pollRef.current) window.clearInterval(pollRef.current);
         if (tickRef.current) window.clearInterval(tickRef.current);
+        setEnd("success", "");
         setPhase("done");
         setCompare(50);
         setAnnounce(meta.media === "image" ? t.announceImageDone : t.announceVideoDone);
@@ -527,6 +637,7 @@ export default function CutBench({
         if (pollRef.current) window.clearInterval(pollRef.current);
         if (tickRef.current) window.clearInterval(tickRef.current);
         const reason = d.failure_reason ?? "";
+        setEnd("failed", reason || "failed");
         if (reason.includes("subject")) {
           setError({ title: t.errNoSubjectTitle, body: t.errNoSubjectBody });
         } else if (reason.includes("corrupt") || reason.includes("decode")) {
@@ -547,6 +658,7 @@ export default function CutBench({
   }
 
   function retry() {
+    reportJob("retry");
     setError(null);
     setJob(null);
     setPhase("ready");
@@ -708,11 +820,13 @@ export default function CutBench({
           if (f) void chooseFile(f);
         }}
       >
+        {/* The native file input is the visible control: one real input,
+            its file-selector button styled to sit in the drop zone. */}
         <input
           ref={inputRef}
           type="file"
           accept={meta.accept}
-          className="sr"
+          className="filebin"
           onChange={(e) => {
             const f = e.target.files?.[0];
             if (f) void chooseFile(f);
@@ -720,9 +834,6 @@ export default function CutBench({
           }}
           aria-label={t.chooseFile}
         />
-        <button className="choose" type="button" onClick={() => inputRef.current?.click()}>
-          {file ? t.changeFile : t.chooseFile}
-        </button>
         <p>{file ? file.name : t.dropHint}</p>
       </div>
 
@@ -746,7 +857,7 @@ export default function CutBench({
       {showBrush && strokes.length === 0 && <p className="brushtint">{t.brushHint}</p>}
 
       <div className="slip" role="status" data-quote>
-        <b>{quoteLine}</b> — {t.quoteBefore}
+        <b>{quoteLine}</b> {t.quoteBefore}
         <small>
           {t.failedJobsFree}{" "}
           {signedIn
@@ -790,6 +901,44 @@ export default function CutBench({
               ? t.stageDone
               : `${t.stageProcess} — ${t.estimateAbout.replace("{s}", String(Math.max(estimate - elapsed, 1)))}`}
           </p>
+        </div>
+      )}
+
+      {phase === "running" && waitOpen && !waitSeen && (
+        <div className="slip" data-shipsite-wait-offer>
+          <p>
+            <b>While this runs:</b> batch mode is on our list — drop a whole folder and cut every photo in one pass, with one shared quote.
+          </p>
+          <form
+            className="waitform"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const data = new FormData(e.currentTarget);
+              void fetch("/api/_site/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                  email: String(data.get("email") ?? ""),
+                  message: "Waitlist: tell me when batch mode ships.",
+                  path: "/",
+                }),
+              }).catch(() => {});
+              setWaitSeen(true);
+            }}
+          >
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="you@example.com"
+              aria-label="Email for the batch-mode waitlist"
+            />
+            <button type="submit">Tell me when it ships</button>
+          </form>
+          <button type="button" className="waitdismiss" onClick={() => setWaitSeen(true)}>
+            Not now
+          </button>
         </div>
       )}
 
@@ -855,7 +1004,10 @@ export default function CutBench({
               min={0}
               max={100}
               value={compare}
-              onChange={(e) => setCompare(Number(e.target.value))}
+              onChange={(e) => {
+                reportJob("adjust");
+                setCompare(Number(e.target.value));
+              }}
               className="knob"
               aria-label={t.compareLabel}
             />
@@ -876,7 +1028,15 @@ export default function CutBench({
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
             />
-            <button className="playtoggle" type="button" onClick={togglePlay} aria-pressed={playing}>
+            <button
+              className="playtoggle"
+              type="button"
+              onClick={() => {
+                reportJob("play");
+                togglePlay();
+              }}
+              aria-pressed={playing}
+            >
               {playing ? t.pause : t.play}
             </button>
           </div>
@@ -886,7 +1046,15 @@ export default function CutBench({
 
       {phase === "done" && job && (
         <div className="export">
-          <button className="dl" type="button" onClick={meta.media === "image" ? exportImage : exportVideo}>
+          <button
+            className="dl"
+            type="button"
+            onClick={() => {
+              reportJob("download");
+              if (meta.media === "image") void exportImage();
+              else void exportVideo();
+            }}
+          >
             {meta.media === "image" ? t.downloadPng : t.downloadWebm}
           </button>
           <small>
@@ -919,7 +1087,10 @@ export default function CutBench({
             <button
               type="button"
               className={bgMode === "transparent" ? "chip on" : "chip"}
-              onClick={() => setBgMode("transparent")}
+              onClick={() => {
+                reportJob("adjust");
+                setBgMode("transparent");
+              }}
               aria-pressed={bgMode === "transparent"}
             >
               {t.bgTransparent}
@@ -927,7 +1098,10 @@ export default function CutBench({
             <button
               type="button"
               className={bgMode === "white" ? "chip on" : "chip"}
-              onClick={() => setBgMode("white")}
+              onClick={() => {
+                reportJob("adjust");
+                setBgMode("white");
+              }}
               aria-pressed={bgMode === "white"}
             >
               {t.bgWhite}
@@ -935,7 +1109,10 @@ export default function CutBench({
             <button
               type="button"
               className={bgMode === "custom" ? "chip on" : "chip"}
-              onClick={() => setBgMode("custom")}
+              onClick={() => {
+                reportJob("adjust");
+                setBgMode("custom");
+              }}
               aria-pressed={bgMode === "custom"}
             >
               {t.bgCustom}
@@ -944,13 +1121,16 @@ export default function CutBench({
               <input
                 type="color"
                 value={bgColor}
-                onChange={(e) => setBgColor(e.target.value)}
+                onChange={(e) => {
+                reportJob("adjust");
+                setBgColor(e.target.value);
+              }}
                 aria-label={t.bgCustomLabel}
               />
             )}
           </div>
           <label className="feather">
-            <input type="checkbox" checked={feather} onChange={(e) => setFeather(e.target.checked)} />
+            <input type="checkbox" checked={feather} onChange={(e) => { reportJob("adjust"); setFeather(e.target.checked); }} />
             {t.feather}
           </label>
         </div>

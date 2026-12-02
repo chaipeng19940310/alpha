@@ -29,7 +29,7 @@
     {
       "id": "cancel",
       "title": "Cancelling a plan",
-      "body": "A plan is cancelled from the payment provider's customer portal — the billing link on this page opens it. Cancelling stops the next charge and keeps the plan active until the end of the period you already paid for; what happens to unused credits is on [Refund & Cancellation Policy](/refunds/)."
+      "body": "A plan is cancelled from the payment provider's customer portal — the billing link on this page opens it. Cancelling stops the next charge and keeps the plan active until the end of the period you already paid for; unused monthly credits expire with that period, as set out on [Refund & Cancellation Policy](/refunds/)."
     }
   ],
   "schema": {

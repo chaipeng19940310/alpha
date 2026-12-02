@@ -116,6 +116,11 @@ export function SiteFooter({ config }: { config: SiteConfig }): ReactElement {
           ))}
         </div>
         <p className="fnote">{config.footerNote}</p>
+        <p className="fnote">
+          <a href="https://shipsite.ai" target="_blank" rel="noopener noreferrer">
+            Made with ShipSite.ai
+          </a>
+        </p>
       </div>
       <PageTelemetry />
     </footer>
