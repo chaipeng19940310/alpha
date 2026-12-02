@@ -40,6 +40,37 @@
       ]
     },
     {
+      "id": "examples",
+      "title": "Examples",
+      "body": "Real results from all four jobs, produced from public-domain NASA footage you can check yourself: [NASA Image and Video Library](https://images.nasa.gov). The image pairs show before and after; the video pairs play right on this page.",
+      "examples": [
+        {
+          "task": "Image background removal",
+          "note": "A stratospheric balloon lifted off its sky. The job returns a transparent PNG — the checkerboard behind it is this page showing transparency, not part of the file.",
+          "before": { "src": "/examples/img-bg-before.jpg", "alt": "Before: NASA stratospheric balloon photograph against a blue sky" },
+          "after": { "src": "/examples/img-bg-after.png", "alt": "After: the balloon as a transparent PNG cutout, shown over a checkerboard", "checker": true }
+        },
+        {
+          "task": "Image object removal",
+          "note": "The research aircraft is erased and the sky is rebuilt behind it — same frame, no hole, nothing to clean up by hand.",
+          "before": { "src": "/examples/img-object-before.jpg", "alt": "Before: experimental aircraft flying against a clear blue sky" },
+          "after": { "src": "/examples/img-object-after.jpg", "alt": "After: the aircraft removed and the sky filled in where it was" }
+        },
+        {
+          "task": "Video background removal",
+          "note": "A launch clip cut the same way as the photo: the payload floats free of its sky. The checkerboard is baked into this preview clip to stand in for the alpha channel the exported file carries.",
+          "before": { "src": "/examples/vid-bg-before.mp4", "poster": "/examples/vid-bg-before-poster.jpg", "video": true, "alt": "Before: original balloon launch clip" },
+          "after": { "src": "/examples/vid-bg-after.mp4", "poster": "/examples/vid-bg-after-poster.jpg", "video": true, "alt": "After: the balloon payload cut out, playing over a checkerboard" }
+        },
+        {
+          "task": "Video object removal",
+          "note": "The payload and its tether are erased frame by frame from the same launch footage, and the sky closes in behind them.",
+          "before": { "src": "/examples/vid-object-before.mp4", "poster": "/examples/vid-object-before-poster.jpg", "video": true, "alt": "Before: the balloon payload and tether on open sky" },
+          "after": { "src": "/examples/vid-object-after.mp4", "poster": "/examples/vid-object-after-poster.jpg", "video": true, "alt": "After: payload and tether erased, sky filled in" }
+        }
+      ]
+    },
+    {
       "id": "supported-formats",
       "title": "Formats and outputs",
       "body": "Each job takes one input and returns one finished file. Images export at up to the original resolution, so a listing photo stays listing-sharp; video exports keep every frame as separate footage your editor can layer.",

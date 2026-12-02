@@ -15,6 +15,8 @@ import { siteConfig } from "../../lib/site-config";
 type Section = NonNullable<PageContent["sections"]>[number];
 type Cta = NonNullable<PageContent["ctas"]>[number];
 type DataTable = NonNullable<Section["table"]>;
+type Example = NonNullable<Section["examples"]>[number];
+type ExampleMedia = Example["before"];
 
 // Real, public-domain sample files (public/samples/): NASA Image Library
 // photos and clip. A sample run goes through the same quote-and-process
@@ -79,8 +81,45 @@ function Table({ t }: { t: DataTable }): ReactElement {
   );
 }
 
+function ExampleMedia({ m, label }: { m: ExampleMedia; label: string }): ReactElement {
+  const name = m.alt ?? label;
+  if (m.video) {
+    return (
+      <figure className={m.checker ? "ex-pane ex-checker" : "ex-pane"}>
+        <video controls muted loop playsInline preload="metadata" poster={m.poster} aria-label={name}>
+          <source src={m.src} type="video/mp4" />
+        </video>
+        <figcaption>{label}</figcaption>
+      </figure>
+    );
+  }
+  return (
+    <figure className={m.checker ? "ex-pane ex-checker" : "ex-pane"}>
+      <img src={m.src} alt={name} loading="lazy" />
+      <figcaption>{label}</figcaption>
+    </figure>
+  );
+}
+
+function ExamplesGrid({ examples }: { examples: Example[] }): ReactElement {
+  return (
+    <div className="cards ex-grid">
+      {examples.map((ex) => (
+        <div className="card" key={ex.task} data-task={ex.task}>
+          <h3>{ex.task}</h3>
+          <div className="ex-media">
+            <ExampleMedia m={ex.before} label="Before" />
+            <ExampleMedia m={ex.after} label="After" />
+          </div>
+          <p>{ex.note}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function HomeSection({ s, backHref }: { s: Section; backHref: string }): ReactElement {
-  const plain = !s.steps && !s.table && !s.items;
+  const plain = !s.steps && !s.table && !s.items && !s.examples;
   return (
     <section className="block wrap" id={s.id}>
       <h2>{s.title}</h2>
@@ -108,6 +147,7 @@ function HomeSection({ s, backHref }: { s: Section; backHref: string }): ReactEl
           ))}
         </div>
       ) : null}
+      {s.examples ? <ExamplesGrid examples={s.examples} /> : null}
       {plain ? (
         <div className="close">
           <p className="sub">{inline(s.body ?? "")}</p>
