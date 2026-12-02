@@ -141,6 +141,7 @@ export type UiStrings = {
   errCreditsTitle: string;
   errCreditsBody: string;
   errServiceTitle: string;
+  errNotConnectedTitle: string;
   errServiceBody: string;
   announceImageDone: string;
   announceVideoDone: string;
@@ -299,6 +300,7 @@ const en: UiStrings = {
   errCreditsTitle: "Not enough credits for this job",
   errCreditsBody: "This job costs more than your current balance holds. Top up with a plan or a one-time pack on the pricing page — failed jobs never cost credits.",
   errServiceTitle: "The model service didn't answer",
+  errNotConnectedTitle: "The model API isn't connected yet",
   errServiceBody: "Our processing provider is unreachable right now. Nothing was charged — try again in a minute.",
   announceImageDone: "Your cut-out image is ready below.",
   announceVideoDone: "Your cut-out video is ready below.",

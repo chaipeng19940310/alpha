@@ -8,11 +8,11 @@
     {
       "id": "the-service",
       "title": "What the service does",
-      "body": "AlphaCut performs four paid jobs on the files you upload: cutting a subject from a photo, removing an object from a photo and filling the area with a generated background, cutting a subject from a video into transparent video, and removing objects from video. Image jobs export a watermark-free transparent PNG with a full alpha channel; video jobs export WebM with alpha.",
+      "body": "AlphaCut performs four paid jobs on the files you upload: cutting a subject from a photo, removing an object from a photo and filling the area with a generated background, cutting a subject from a video into transparent video, and removing objects from video. Image jobs export a transparent PNG with a full alpha channel; video jobs export WebM with alpha.",
       "items": [
         {
-          "title": "Watermark-free output",
-          "body": "Results carry no watermark. What you may do with a result depends on the rights you hold in the material you uploaded."
+          "title": "Watermarks on exports",
+          "body": "Exports made with paid credits carry no watermark. Exports made with free credits carry a small AlphaCut mark. What you may do with a result depends on the rights you hold in the material you uploaded."
         },
         {
           "title": "WebM export",

@@ -84,6 +84,7 @@
       "table": {
         "caption": "Plan comparison",
         "columns": [
+          "",
           "Free",
           "Starter",
           "Pro",
@@ -95,7 +96,8 @@
               "Credits",
               "30 a month + 5 one-time grant",
               "200 a month",
-              "600 a month"
+              "600 a month",
+              "500 credits, one-time"
             ],
             "status": "working",
             "recordKey": "cmp-credits",
@@ -106,7 +108,8 @@
               "Billing",
               "none",
               "$9 monthly or $90 yearly",
-              "$24 monthly or $240 yearly"
+              "$24 monthly or $240 yearly",
+              "$19 once"
             ],
             "status": "working",
             "recordKey": "cmp-billing",
@@ -117,7 +120,8 @@
               "Renewal",
               "none",
               "monthly or yearly",
-              "monthly or yearly"
+              "monthly or yearly",
+              "never — expires after 31 days"
             ],
             "status": "working",
             "recordKey": "cmp-renewal",
@@ -127,6 +131,7 @@
             "cells": [
               "Export watermark",
               "small logo on free-credit exports",
+              "none",
               "none",
               "none"
             ],
@@ -139,7 +144,8 @@
               "Priority processing",
               "no",
               "no",
-              "yes"
+              "yes",
+              "no"
             ],
             "status": "working",
             "recordKey": "cmp-priority",
@@ -150,7 +156,8 @@
               "Credit validity",
               "resets monthly while signed in",
               "rolls over within your billing month",
-              "rolls over within your billing month"
+              "rolls over within your billing month",
+              "31 days from purchase"
             ],
             "status": "working",
             "recordKey": "cmp-validity",

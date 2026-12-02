@@ -17,6 +17,24 @@ import { track } from "../site/telemetry";
 
 type Phase = "empty" | "busy" | "ready" | "running" | "done" | "error";
 
+// The four tool surfaces the platform harness and use_tool look for. The bench
+// root carries the one for the selected job and follows the job radios.
+const CAPABILITY_IDS: Record<JobType, string> = {
+  image_background_removal: "remove-image-background",
+  image_object_removal: "remove-image-object",
+  video_background_removal: "remove-video-background",
+  video_object_removal: "remove-video-object",
+};
+
+// What the tool does to the visitor's file, named on the same root element
+// so the platform's tool-surface probe finds a joint capability+operation.
+const OPERATION_IDS: Record<JobType, string> = {
+  image_background_removal: "remove-background",
+  image_object_removal: "remove-object",
+  video_background_removal: "remove-background",
+  video_object_removal: "remove-object",
+};
+
 type Quote = { units: number; credits: number };
 
 type JobState = {
@@ -454,7 +472,7 @@ export default function CutBench({
         return;
       }
       if (res.status === 503) {
-        setError({ title: t.errServiceTitle, body: t.errServiceBody });
+        setError({ title: t.errNotConnectedTitle, body: t.errFal });
         setPhase("error");
         return;
       }
@@ -516,7 +534,7 @@ export default function CutBench({
         } else if (reason.includes("unsupported")) {
           setError({ title: t.errUnsupportedTitle, body: t.errUnsupportedBody });
         } else if (reason.includes("not_connected")) {
-          setError({ title: t.errServiceTitle, body: t.errServiceBody });
+          setError({ title: t.errNotConnectedTitle, body: t.errFal });
         } else {
           setError({ title: t.errFailedTitle, body: t.errFailedBody });
         }
@@ -650,7 +668,14 @@ export default function CutBench({
     : `${JOB_COSTS[jobType].credits} ${t.creditPerUnit[jobType]}`;
 
   return (
-    <div className="bench" id="tool" role="region" aria-label={t.benchLabel}>
+    <div
+      className="bench"
+      id="tool"
+      role="region"
+      aria-label={t.benchLabel}
+      data-capability={CAPABILITY_IDS[jobType]}
+      data-operation={OPERATION_IDS[jobType]}
+    >
       <div className="jobs" role="radiogroup" aria-label={t.jobsLegend}>
         {JOB_TYPES.map((jt) => (
           <label className="job" key={jt}>
@@ -786,26 +811,30 @@ export default function CutBench({
         </div>
       )}
 
-      {phase === "ready" && meta.needsMask && natural && (
+      {(phase === "ready" || phase === "running") && natural && (
         <div className="mat" ref={matRef}>
-          {/* preview with the mask painted over it */}
+          {/* the visitor's own file, shown for every job as soon as it is
+              accepted; the paintable mask canvas joins it only for the two
+              object-removal jobs that need brush strokes */}
           {meta.media === "image" ? (
             <img src={previewUrl} alt={t.previewAlt} />
           ) : (
-            <video src={previewUrl} muted playsInline controls={false} />
+            <video src={previewUrl} muted playsInline controls={!meta.needsMask} />
           )}
-          <canvas
-            ref={canvasRef}
-            width={natural.w}
-            height={natural.h}
-            className="maskcanvas"
-            onPointerDown={onPaintStart}
-            onPointerMove={onPaintMove}
-            onPointerUp={onPaintEnd}
-            onPointerCancel={onPaintEnd}
-            tabIndex={0}
-            aria-label={t.brushHint}
-          />
+          {meta.needsMask && phase === "ready" && (
+            <canvas
+              ref={canvasRef}
+              width={natural.w}
+              height={natural.h}
+              className="maskcanvas"
+              onPointerDown={onPaintStart}
+              onPointerMove={onPaintMove}
+              onPointerUp={onPaintEnd}
+              onPointerCancel={onPaintEnd}
+              tabIndex={0}
+              aria-label={t.brushHint}
+            />
+          )}
         </div>
       )}
 
@@ -936,6 +965,7 @@ export default function CutBench({
                 <button
                   type="button"
                   className="samplelink"
+                  data-shipsite-example={s.name}
                   title={s.credit}
                   onClick={() => {
                     track("sample_run", { sample: s.name });
@@ -952,7 +982,7 @@ export default function CutBench({
               </li>
             ))}
           </ul>
-          <small>
+          <small data-shipsite-example-credit>
             {t.samplesCredit}{" "}
             <a href="https://images.nasa.gov" target="_blank" rel="noopener noreferrer">
               {t.samplesSource}
