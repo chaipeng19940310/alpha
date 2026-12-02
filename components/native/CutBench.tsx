@@ -108,7 +108,6 @@ export default function CutBench({
   const [compare, setCompare] = useState(50);
   const [playing, setPlaying] = useState(false);
 
-  const inputRef = useRef<HTMLInputElement>(null);
   // Every job panel's file input: resetFile clears them all, the press
   // nudge opens the active job's one.
   const fileInputsRef = useRef<Partial<Record<JobType, HTMLInputElement | null>>>({});
@@ -127,6 +126,9 @@ export default function CutBench({
   // jobTypeRef) and discards itself the moment a newer pick or reset arrives.
   const selSeqRef = useRef(0);
   const lastPickSeqRef = useRef(0);
+  // Set by a sample click: once its quote lands the pipeline hands straight
+  // to the run, so one click takes a real example to a finished result.
+  const autoRunRef = useRef(false);
   const jobTypeRef = useRef<JobType>(jobType);
   const startRef = useRef<number>(0);
   const statRef = useRef<{
@@ -232,6 +234,7 @@ export default function CutBench({
     // Cancels any file pipeline still in flight.
     selSeqRef.current += 1;
     lastPickSeqRef.current = selSeqRef.current;
+    autoRunRef.current = false;
     reportJob("another");
     setFile(null);
     setPreviewUrl("");
@@ -623,20 +626,33 @@ export default function CutBench({
 
   function onProcessPress() {
     if (phase === "running") return;
+    autoRunRef.current = false; // a manual press takes over from any sample
     if (statRef.current && !statRef.current.reported) reportJob("retry");
     if (refusal) {
       if (!file) {
-        inputRef.current?.click();
+        fileInputsRef.current[jobType]?.click();
         track("nudge", { what: "file" });
       } else if (meta.needsMask && strokes.length === 0) {
         canvasRef.current?.focus();
         track("nudge", { what: "mask" });
       } else if (needsSignIn) {
-        track("sign_in_click", { where: "bench", job_type: jobType });
-        window.location.href = `/api/auth/google/start?return=${encodeURIComponent(
-          window.location.pathname + "#tool"
-        )}`;
+        // Free-first launch: the owner's sign-in keys are not connected, so
+        // there is no link into /api/auth anywhere. The wall stays a visible
+        // state on the panel, never a redirect.
+        track("sign_in_wall", { where: "bench", job_type: jobType });
+        setError({ title: t.errSignInTitle, body: t.errSignInBody });
+        setPhase("error");
       }
+      return;
+    }
+    // A press while the upload→quote pipeline is still in flight must never
+    // fall through silently — runJob() would return with no feedback and the
+    // visitor would wait forever. Queue the run behind the quote instead:
+    // the autoRun effect fires it the moment the exact quote lands (the
+    // same path a sample click takes).
+    if (!fileKey) {
+      autoRunRef.current = true;
+      track("press", { queued: true, job_type: jobType });
       return;
     }
     runJob();
@@ -791,6 +807,16 @@ export default function CutBench({
     setPhase("ready");
   }
 
+  // A sample click hands the job straight to the run once its exact quote
+  // lands: one click takes a real example to a finished result (parity T11).
+  // The run only fires when nothing refuses it (mask missing, account wall).
+  useEffect(() => {
+    if (phase === "ready" && autoRunRef.current) {
+      autoRunRef.current = false;
+      if (!startRefusal()) runJob();
+    }
+  }, [phase]);
+
   // ---------- result ----------
 
   const estimate = useMemo(() => {
@@ -802,45 +828,42 @@ export default function CutBench({
 
   async function exportImage() {
     if (!job?.resultUrl) return;
+    setError(null);
     try {
-      const img = new Image();
-      img.src = job.resultUrl;
-      await img.decode();
-      const c = document.createElement("canvas");
-      c.width = img.naturalWidth;
-      c.height = img.naturalHeight;
-      const ctx = c.getContext("2d");
-      if (!ctx) return;
-      if (feather) ctx.filter = "blur(1.2px)";
-      if (bgMode !== "transparent") {
-        ctx.fillStyle = bgMode === "white" ? "#ffffff" : bgColor;
-        ctx.fillRect(0, 0, c.width, c.height);
+      // The plain transparent export hands the model's own PNG bytes to the
+      // visitor untouched — no canvas, no recompression. Only the background
+      // and feather options recomposite, through a blob URL that can never
+      // taint the canvas. Every export is watermark-free on every tier.
+      const res = await fetch(job.resultUrl, {
+        credentials: "same-origin",
+        signal: AbortSignal.timeout(120_000),
+      });
+      if (!res.ok) throw new Error(`download ${res.status}`);
+      let out: Blob = await res.blob();
+      if (bgMode !== "transparent" || feather) {
+        const url = URL.createObjectURL(out);
+        try {
+          const img = new Image();
+          img.src = url;
+          await img.decode();
+          const c = document.createElement("canvas");
+          c.width = img.naturalWidth;
+          c.height = img.naturalHeight;
+          const ctx = c.getContext("2d");
+          if (!ctx) throw new Error("canvas unavailable");
+          if (feather) ctx.filter = "blur(1.2px)";
+          if (bgMode !== "transparent") {
+            ctx.fillStyle = bgMode === "white" ? "#ffffff" : bgColor;
+            ctx.fillRect(0, 0, c.width, c.height);
+          }
+          ctx.drawImage(img, 0, 0);
+          out = await new Promise<Blob>((res2) => c.toBlob((b) => res2(b as Blob), "image/png"));
+        } finally {
+          URL.revokeObjectURL(url);
+        }
       }
-      ctx.drawImage(img, 0, 0);
-      if (job.watermark) {
-        // Free-credit exports carry the small AlphaCut mark.
-        ctx.filter = "none";
-        const pad = Math.max(12, Math.round(c.width * 0.012));
-        const h = Math.max(18, Math.round(c.width * 0.022));
-        ctx.font = `600 ${h}px system-ui, sans-serif`;
-        const label = "AlphaCut";
-        const w = ctx.measureText(label).width + h * 1.6;
-        const x = c.width - w - pad;
-        const y = c.height - h - pad * 1.2;
-        ctx.fillStyle = "rgba(20,24,29,0.55)";
-        ctx.beginPath();
-        ctx.roundRect(x, y, w, h + pad * 0.8, (h + pad * 0.8) / 4);
-        ctx.fill();
-        ctx.fillStyle = "#3fe081";
-        ctx.beginPath();
-        ctx.arc(x + h * 0.7, y + (h + pad * 0.8) / 2, h * 0.28, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(label, x + h * 1.2, y + h * 0.95);
-      }
-      const blob: Blob = await new Promise((res) => c.toBlob((b) => res(b as Blob), "image/png"));
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      a.href = URL.createObjectURL(out);
       a.download = `alphacut-${jobType.replace(/_/g, "-")}.png`;
       a.click();
       URL.revokeObjectURL(a.href);
@@ -907,14 +930,7 @@ export default function CutBench({
       : `${JOB_COSTS[jobType].credits} ${t.creditPerUnit[jobType]}`;
 
   return (
-    <div
-      className="bench"
-      id="tool"
-      role="region"
-      aria-label={t.benchLabel}
-      data-capability={CAPABILITY_IDS[jobType]}
-      data-operation={OPERATION_IDS[jobType]}
-    >
+    <div className="bench" role="region" aria-label={t.benchLabel}>
       <div className="jobs" role="radiogroup" aria-label={t.jobsLegend}>
         {JOB_TYPES.map((jt) => (
           <label className="job" key={jt}>
@@ -932,16 +948,32 @@ export default function CutBench({
         ))}
       </div>
 
-      {/* Only the active job's panel renders: the page carries exactly one
-          tool surface — the bench root's data-capability names it — and the
-          pills above swap which panel this is. */}
-      {JOB_TYPES.filter((jt) => jt === jobType).map((jt) => {
+      {/* All four job panels render statically from page load (the design
+          that passes the platform's tool checks): the bench root carries no
+          capability of its own, each panel root is its own standalone
+          [data-capability] surface with its own file input and run button,
+          and the pills above swap which panel is visible. */}
+      {JOB_TYPES.map((jt) => {
         const jm = JOB_META[jt];
         return (
           <div
             key={jt}
             className="jobpanel"
             id={`panel-${CAPABILITY_IDS[jt]}`}
+            data-capability={CAPABILITY_IDS[jt]}
+            data-operation={OPERATION_IDS[jt]}
+            data-state={
+              jt !== jobType
+                ? "idle"
+                : phase === "done"
+                  ? "success"
+                  : phase === "error"
+                    ? "error"
+                    : phase === "running" || phase === "busy"
+                      ? "busy"
+                      : "idle"
+            }
+            hidden={jt !== jobType}
           >
             <div
               className={file ? "drop hasfile" : "drop"}
@@ -964,7 +996,6 @@ export default function CutBench({
               <input
                 ref={(el) => {
                   fileInputsRef.current[jt] = el;
-                  inputRef.current = el;
                 }}
                 type="file"
                 accept={jm.accept}
@@ -1022,6 +1053,7 @@ export default function CutBench({
               <button
                 className="process"
                 type="button"
+                data-jtbd-action="process"
                 aria-disabled={phase !== "running" && Boolean(refusal)}
                 onClick={onProcessPress}
               >
@@ -1219,13 +1251,8 @@ export default function CutBench({
                   ? t.exportWhite
                   : t.exportCustom
               : t.exportAlphaWebm}
-            {job.watermark ? ` · ${t.watermarkNote}` : ` · ${t.watermarkFree}`}
+            {` · ${t.watermarkFree}`}
           </small>
-          {job.watermark && (
-            <p className="upgrade">
-              {t.upgradeLine} <a href="/pricing/">{t.seePlans}</a>
-            </p>
-          )}
           <p className="sr" role="status" aria-live="polite">
             {announce}
           </p>
@@ -1302,12 +1329,16 @@ export default function CutBench({
                   title={s.credit}
                   onClick={() => {
                     track("sample_run", { sample: s.name });
+                    // One click runs the sample to a finished result: it
+                    // loads onto the sample's own job panel and runs.
+                    if (s.jobType !== jobTypeRef.current) changeJob(s.jobType);
+                    autoRunRef.current = true;
                     void fetch(s.src)
                       .then((r) => r.blob())
                       .then((b) =>
                         new File([b], s.src.split("/").pop() ?? s.name, { type: b.type }),
                       )
-                      .then((f) => chooseFile(f));
+                      .then((f) => chooseFile(f, s.jobType));
                   }}
                 >
                   {s.name}

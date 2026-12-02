@@ -2,7 +2,7 @@
   "title": "Background Remover – Images & Video | AlphaCut",
   "description": "The background remover for images and video: transparent PNG export, object removal, transparent WebM. Exact credit quote before every job.",
   "h1": "Background remover for images and video",
-  "heroText": "Upload an image or a video and cut the background away in one pass. AlphaCut gives you four jobs: transparent PNG export for photos, object removal with background fill, background removal from video, and object removal from video. Every job shows its exact credit quote before it runs, uploads need no account, and each visitor gets 1 credit a day free to try a real image — that daily cut runs with no signup at all, and bigger jobs ask you to sign in when processing starts.",
+  "heroText": "Upload an image or a video and cut the background away in one pass. AlphaCut gives you four jobs: transparent PNG export for photos, object removal with background fill, background removal from video, and object removal from video. Every job shows its exact credit quote before it runs, uploads need no account, and each visitor gets 1 credit a day free to try a real image — that daily cut runs with no signup at all, and bigger jobs ask for an account right when processing starts.",
   "ctas": [
     {
       "label": "Remove a background now",
@@ -31,7 +31,7 @@
         },
         {
           "title": "Sign in only to run it",
-          "body": "Your first image cut each day is free — one credit, no signup. Beyond the daily credit, Google sign-in appears at the processing step, not before, and a new account starts with 30 credits a month plus a one-time 5-credit welcome grant. You can check your balance any time on [Your Account & Credits](/account/)."
+          "body": "Your first image cut each day is free — one credit, no signup. Beyond the daily credit, an account is asked for right at the processing step, never before; accounts open soon, and each new account will start with 30 credits a month plus a one-time 5-credit welcome grant. The plans are laid out on [Plans & Pricing](/pricing/)."
         },
         {
           "title": "Export the result",

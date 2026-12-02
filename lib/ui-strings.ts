@@ -57,8 +57,6 @@ export type UiStrings = {
   downloadPrepared: string;
   dimsTransparent: string;
   dimsComposited: string;
-  watermarkNote: string;
-  upgradeLine: string;
   resultReady: string;
   jobFailed: string;
   // errors (human words; the reason code stays in the event)
@@ -74,8 +72,6 @@ export type UiStrings = {
   errMask: string;
   errJob: string;
   retry: string;
-  signInToRun: string;
-  seePlans: string;
   // chrome
   signIn: string;
   signInComingSoon: string;
@@ -185,10 +181,10 @@ const en: UiStrings = {
   errTimeoutBody: "This job failed — you were not charged. Try again or use a smaller file.",
   quoteBefore: "— this job, quoted before it runs",
   quoteFreeLine: "Failed jobs never cost credits. Your first image cut each day is free — sign in to run the bigger jobs.",
-  quoteSignedLine: "Failed jobs never cost credits. Failed jobs are refunded automatically.",
+  quoteSignedLine: "Failed jobs are refunded automatically.",
   notReadyFile: "Add a file to quote",
   notReadyMask: "Brush over the object to remove",
-  notReadySignIn: "Sign in to run this job",
+  notReadySignIn: "Needs an account — accounts open soon",
   runImageBg: "Remove the background",
   runImageObj: "Remove the object",
   runVideoBg: "Cut the background out",
@@ -225,24 +221,20 @@ const en: UiStrings = {
   downloadPrepared: "Preparing your download…",
   dimsTransparent: "{w} × {h} · transparent · watermark-free",
   dimsComposited: "{w} × {h} · {bg} background · watermark-free",
-  watermarkNote: "Free-credit results carry a small AlphaCut mark. Paid plans export clean.",
-  upgradeLine: "Want this export watermark-free? Paid plans start at $9 a month.",
   resultReady: "Your result is ready. Download it below.",
   jobFailed: "This job failed. Nothing was charged.",
   errTitle: "The job did not run",
   errFal: "The model API isn't connected yet — the site owner finishes this step. Your file is fine; nothing was charged. Check back soon.",
   errInsufficient: "This job needs {needed} credits and your balance is {balance}. Top up on the pricing page and run it again — nothing was charged.",
-  errAnonGone: "Your 1 free image job today is used. Sign in to get 30 credits a month plus a one-time 5-credit welcome grant.",
-  errAnonImageOnly: "The free daily job covers image background removal. Sign in to run the other jobs with your credits.",
-  errSignIn: "Sign in with Google to run jobs on your credits. Upload and the quote stay free.",
+  errAnonGone: "Your six free image cuts for today are used. They reset tomorrow; bigger jobs also need an account, and accounts open soon.",
+  errAnonImageOnly: "The free daily cuts cover image background removal only. The other jobs need an account — accounts open soon.",
+  errSignIn: "This job runs on an account, and accounts aren't open yet. Upload and the exact quote stay free.",
   errRate: "Too many attempts in a row — wait a minute and try again.",
   errTooLarge: "That file is over the 200 MB limit.",
   errUnsupported: "That file type isn't supported. Use a photo (JPEG, PNG, WebP) or a clip (MP4, WebM).",
   errMask: "Brush over the object to remove first — the model needs to know what to take out.",
   errJob: "Something went wrong starting the job. Nothing was charged.",
   retry: "Try again",
-  signInToRun: "Sign in to run it",
-  seePlans: "see plans",
   signIn: "Sign in",
   signInComingSoon: "Sign-in coming soon",
   signOut: "Sign out",
@@ -301,8 +293,8 @@ const en: UiStrings = {
   errUnsupportedBody: "Use a photo (JPEG, PNG or WebP) for an image lane, or a clip (MP4 or WebM) for a video lane.",
   errNetworkTitle: "The upload didn't finish",
   errNetworkBody: "The connection dropped before the file landed. Nothing has been charged — check your network and try again.",
-  errSignInTitle: "Sign in to run this job",
-  errSignInBody: "Processing runs on paid model APIs, so it needs an account. You can still upload and see the exact quote first — quotes are free.",
+  errSignInTitle: "This job needs an account",
+  errSignInBody: "Processing runs on paid model APIs, so this job runs on an account. Accounts aren't open yet — meanwhile the 1-credit photo background cut runs free every day, and every exact quote stays free.",
   errCreditsTitle: "Not enough credits for this job",
   errCreditsBody: "This job costs more than your current balance holds. Top up with a plan or a one-time pack on the pricing page — failed jobs never cost credits.",
   errServiceTitle: "The model service didn't answer",

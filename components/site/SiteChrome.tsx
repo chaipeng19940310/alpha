@@ -70,6 +70,20 @@ export function SiteHeader({
               </a>
             ))}
           </nav>
+          <details className="mnav">
+            <summary>Menu</summary>
+            <nav aria-label="Primary menu">
+              {rows.map((row) => (
+                <a
+                  key={row.href}
+                  href={row.href}
+                  aria-current={row.href === current ? "page" : undefined}
+                >
+                  {row.label}
+                </a>
+              ))}
+            </nav>
+          </details>
           <AuthControls />
         </div>
       </header>

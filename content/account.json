@@ -1,8 +1,8 @@
 {
   "title": "Your Account & Credits | AlphaCut",
-  "description": "Sign in to see your AlphaCut credit balance and every job you have run with its credit cost. The billing link on this page opens the payment provider's portal, where plans, invoices and cancellation live.",
+  "description": "Your AlphaCut credit balance and every job you have run with its credit cost, once accounts open. Paid plans are coming soon.",
   "h1": "Your account and credits",
-  "heroText": "This page is what you see after signing in with Google. It shows your credit balance and every job you have run with its credit cost; the billing link opens the payment provider's portal, where plans, invoices and cancellation live.",
+  "heroText": "This page is where your credit balance and every job you have run with its credit cost will live once you have an account. Accounts and paid plans are coming soon; meanwhile the 1-credit daily image cut needs no account.",
   "ctas": [
     {
       "label": "Compare plans and credit packs",
@@ -24,12 +24,12 @@
     {
       "id": "invoices",
       "title": "Invoices and billing",
-      "body": "AlphaCut does not keep an invoice list on this page. The payment provider emails a receipt for every purchase to your Google address, and the billing link on this page opens the provider's customer portal, where your plan, invoices and payment methods live."
+      "body": "AlphaCut does not keep an invoice list on this page. Once payments open, the payment provider emails a receipt for every purchase, and the billing link on this page will open the provider's customer portal, where your plan, invoices and payment methods live."
     },
     {
       "id": "cancel",
       "title": "Cancelling a plan",
-      "body": "A plan is cancelled from the payment provider's customer portal — the billing link on this page opens it. Cancelling stops the next charge and keeps the plan active until the end of the period you already paid for; unused monthly credits expire with that period, as set out on [Refund & Cancellation Policy](/refunds/)."
+      "body": "Cancelling a paid plan stops the next charge and keeps the plan active until the end of the period you already paid for; unused monthly credits expire with that period, as set out on [Refund & Cancellation Policy](/refunds/)."
     }
   ],
   "schema": {
