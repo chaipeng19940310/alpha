@@ -64,7 +64,9 @@ export async function submitToFal(env, jobType, sourceUrl, maskUrl) {
   const def = MODELS[jobType];
   if (!def) throw new Error("unknown_job_type");
   const body = def.input(sourceUrl, maskUrl);
+  const jobKind = def.body && typeof def.body.job_type === "string" ? def.body.job_type : "";
   const response = await fetch(`${falBase(env)}/${def.model}`, {
+    signal: AbortSignal.timeout(jobKind.startsWith("video") ? 60000 : 110000),
     method: "POST",
     headers: { ...authHeaders(env), "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -89,7 +91,7 @@ export async function submitToFal(env, jobType, sourceUrl, maskUrl) {
 // {status: "IN_QUEUE" | "IN_PROGRESS" | "COMPLETED", queue_position?, error?}
 export async function falStatus(job, env) {
   const url = job.fal_status_url || `${falBase(env)}/${MODELS[job.job_type].model}/requests/${job.fal_request_id}/status`;
-  const response = await fetch(url, { headers: authHeaders(env) });
+  const response = await fetch(url, { headers: authHeaders(env), signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error(`fal_status_${response.status}`);
   return response.json();
 }
@@ -110,7 +112,7 @@ export function extractOutputUrl(data) {
 
 export async function falResultUrl(job, env) {
   const url = job.fal_response_url || `${falBase(env)}/${MODELS[job.job_type].model}/requests/${job.fal_request_id}`;
-  const response = await fetch(url, { headers: authHeaders(env) });
+  const response = await fetch(url, { headers: authHeaders(env), signal: AbortSignal.timeout(120000) });
   if (!response.ok) throw new Error(`fal_result_${response.status}`);
   const data = await response.json();
   return extractOutputUrl(data);

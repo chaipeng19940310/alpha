@@ -198,7 +198,7 @@ async function failJob(db, job, reason) {
 // by the queue path and by sync answers (the provider returned the output in
 // the submit call itself).
 async function storeResult(env, db, job, resultUrl) {
-  const media = await fetch(resultUrl);
+  const media = await fetch(resultUrl, { signal: AbortSignal.timeout(jobIsVideo(job) ? 600000 : 120000) });
   if (!media.ok || !media.body) throw new Error(`result_fetch_${media.status}`);
   const ext = OUTPUT_EXT[job.job_type] ?? "bin";
   const resultKey = `out/${job.id}.${ext}`;
@@ -209,11 +209,26 @@ async function storeResult(env, db, job, resultUrl) {
   return { ...job, status: "success", result_key: resultKey };
 }
 
+// Run budget: a queued/processing job older than this fails and refunds
+// instead of spinning forever (the provider hung or never answered).
+const IMAGE_RUN_LIMIT_MS = 100000;
+const VIDEO_RUN_LIMIT_MS = 840000;
+
+function jobIsVideo(job) {
+  return !IMAGE_JOB_TYPES.includes(job.job_type);
+}
+
 // Called from the status route: submits a queued job to the model provider,
 // follows it and stores the finished media in R2.
 async function advanceJob(request, env, db, job) {
   const origin = new URL(request.url).origin;
+  const runLimitMs = jobIsVideo(job) ? VIDEO_RUN_LIMIT_MS : IMAGE_RUN_LIMIT_MS;
+  const runAgeMs = Date.now() - Date.parse(job.created_at);
   if (!job.fal_request_id) {
+    if (Number.isFinite(runAgeMs) && runAgeMs > runLimitMs) {
+      await failJob(db, job, `job_timeout: not started within ${Math.round(runLimitMs / 1000)}s`);
+      return { ...job, status: "failed" };
+    }
     const sourceUrl = await signedFileUrl(db, origin, job.file_key, SOURCE_URL_TTL_SECONDS);
     let maskUrl = null;
     if (job.mask_key) maskUrl = await signedFileUrl(db, origin, job.mask_key, SOURCE_URL_TTL_SECONDS);
@@ -237,7 +252,16 @@ async function advanceJob(request, env, db, job) {
         .bind(submitted.request_id, submitted.status_url, submitted.response_url, nowIso(), job.id).run();
       return { ...job, status: "processing", fal_request_id: submitted.request_id };
     } catch (error) {
-      await failJob(db, job, `submit_failed: ${String(error?.message ?? error).slice(0, 180)}`);
+      const msg = String(error?.message ?? error);
+      const aborted =
+        error?.name === "AbortError" || error?.name === "TimeoutError" || /abort|timeout/i.test(msg);
+      if (aborted) {
+        // The provider call timed out or the visitor's poll went away mid
+        // submit: leave the job queued for the next poll. The run budget
+        // above fails it with a refund if no provider answer ever arrives.
+        return { ...job, status: job.status };
+      }
+      await failJob(db, job, `submit_failed: ${msg.slice(0, 180)}`);
       return { ...job, status: "failed" };
     }
   }
@@ -251,6 +275,10 @@ async function advanceJob(request, env, db, job) {
   if (status.status !== "COMPLETED") {
     if (typeof status.error === "string" && status.error) {
       await failJob(db, job, `fal_error: ${status.error.slice(0, 180)}`);
+      return { ...job, status: "failed" };
+    }
+    if (Number.isFinite(runAgeMs) && runAgeMs > runLimitMs) {
+      await failJob(db, job, `job_timeout: exceeded ${Math.round(runLimitMs / 1000)}s`);
       return { ...job, status: "failed" };
     }
     return job;

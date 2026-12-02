@@ -9,6 +9,7 @@ import {
   type JobType,
   quoteFor,
 } from "../../lib/costs";
+import { prepareImageForUpload } from "../../lib/prepareImage";
 import { track } from "../site/telemetry";
 
 // The bench: AlphaCut's one tool. Choose a job, give it a file, see the exact
@@ -117,6 +118,16 @@ export default function CutBench({
   const videoRef = useRef<HTMLVideoElement>(null);
   const pollRef = useRef<number | null>(null);
   const tickRef = useRef<number | null>(null);
+  // Selection sequencing: every user selection — a file pick, a job pill, a
+  // reset — bumps selSeqRef, and every async continuation checks it before it
+  // touches state, so a slow upload/quote can never land a stale file or the
+  // previous job's price on a later selection. lastPickSeqRef holds the
+  // sequence value of the newest FILE pick: a pipeline keeps running across a
+  // job switch (it quotes whichever job is active when it gets there, via
+  // jobTypeRef) and discards itself the moment a newer pick or reset arrives.
+  const selSeqRef = useRef(0);
+  const lastPickSeqRef = useRef(0);
+  const jobTypeRef = useRef<JobType>(jobType);
   const startRef = useRef<number>(0);
   const statRef = useRef<{
     outcome: "success" | "failed";
@@ -218,6 +229,9 @@ export default function CutBench({
   // ---------- helpers ----------
 
   const resetFile = useCallback(() => {
+    // Cancels any file pipeline still in flight.
+    selSeqRef.current += 1;
+    lastPickSeqRef.current = selSeqRef.current;
     reportJob("another");
     setFile(null);
     setPreviewUrl("");
@@ -264,10 +278,12 @@ export default function CutBench({
     []
   );
 
-  function putWithProgress(url: string, f: File, onPct: (p: number) => void): Promise<void> {
+  function putWithProgress(url: string, f: File, onPct: (p: number) => void, timeoutMs = 120000): Promise<void> {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       xhr.open("PUT", url);
+      xhr.timeout = timeoutMs; // videos may be large; images are re-encoded small first
+      xhr.ontimeout = () => reject(new DOMException("upload timed out", "TimeoutError"));
       xhr.setRequestHeader("Content-Type", f.type || "application/octet-stream");
       xhr.upload.onprogress = (e) => {
         if (e.lengthComputable) onPct(Math.round((e.loaded / e.total) * 100));
@@ -369,10 +385,14 @@ export default function CutBench({
   // ---------- file flow ----------
 
   const chooseFile = useCallback(
-    // forJob: the job whose panel gave the file. A file set on a panel's
-    // input quotes that panel's own job, even when the panel starts hidden.
+    // forJob: the job whose panel gave the file. The pipeline adapts: if the
+    // visitor switches job pills while the file is being read or uploaded,
+    // the file lands on the now-active job and is quoted for THAT job — never
+    // the one the file started on. A newer file pick or a reset discards it.
     async (picked: File, forJob?: JobType) => {
-      const job = forJob ?? jobType;
+      const seq = ++selSeqRef.current;
+      lastPickSeqRef.current = seq;
+      const job = forJob ?? jobTypeRef.current;
       const m = JOB_META[job];
       setError(null);
       setJob(null);
@@ -389,23 +409,46 @@ export default function CutBench({
       }
       setPhase("busy");
       setBusyLabel(t.stageRead);
+      // Large photos are downscaled and re-encoded in the browser first, so
+      // the upload and the model call both see a sane payload.
+      let working: File = picked;
+      if (m.media === "image") {
+        try {
+          const prep = await prepareImageForUpload(picked);
+          working = prep.file instanceof File ? prep.file : picked;
+        } catch {
+          working = picked; // preparation is best-effort; the original still uploads
+        }
+      }
+      if (lastPickSeqRef.current !== seq) return;
       let media;
       try {
-        media = await readMedia(picked);
+        media = await readMedia(working);
       } catch {
+        if (lastPickSeqRef.current !== seq) return;
         setError({ title: t.errCorruptTitle, body: t.errCorruptBody });
         setPhase("error");
         return;
       }
+      if (lastPickSeqRef.current !== seq) return;
       if (m.media === "video" && (media.duration === null || media.duration <= 0)) {
         setError({ title: t.errUnsupportedTitle, body: t.errNoDuration });
         setPhase("error");
         return;
       }
-      setFile(picked);
+      // The visitor may have switched jobs while the file was being read: the
+      // file only lands if it still fits the now-active job, and the exact
+      // quote below is asked for that job.
+      const nowJob: JobType = jobTypeRef.current;
+      if (JOB_META[nowJob].media !== m.media) {
+        if (lastPickSeqRef.current !== seq) return;
+        setPhase("ready");
+        return;
+      }
+      setFile(working);
       setNatural({ w: media.w, h: media.h });
       setDuration(media.duration);
-      setPreviewUrl(URL.createObjectURL(picked));
+      setPreviewUrl(URL.createObjectURL(working));
       setStrokes([]);
       setMaskKey("");
       setBusyLabel(t.stageUpload);
@@ -415,12 +458,14 @@ export default function CutBench({
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "same-origin",
+          signal: AbortSignal.timeout(120000),
           body: JSON.stringify({
-            filename: picked.name,
-            content_type: picked.type || (media.duration ? "video/mp4" : "image/jpeg"),
-            size_bytes: picked.size,
+            filename: working.name,
+            content_type: working.type || (media.duration ? "video/mp4" : "image/jpeg"),
+            size_bytes: working.size,
           }),
         });
+        if (lastPickSeqRef.current !== seq) return;
         if (res.status === 413) {
           const d = (await res.json()) as { max_image_mb?: number; max_video_mb?: number };
           setError({
@@ -440,37 +485,66 @@ export default function CutBench({
         }
         if (!res.ok) throw new Error(`upload ${res.status}`);
         const up = (await res.json()) as { upload_url: string; file_key: string };
-        await putWithProgress(up.upload_url, picked, setUploadPct);
+        await putWithProgress(up.upload_url, working, setUploadPct, m.media === "image" ? 120000 : 900000);
+        if (lastPickSeqRef.current !== seq) return;
         setFileKey(up.file_key);
-        // The exact quote, priced from the stored file by the Worker.
+        // The exact quote, priced from the stored file by the Worker — for the
+        // job that is active when the upload lands. The job is re-read here,
+        // not carried from the pick: the visitor may have switched pills while
+        // the file was uploading, and the price must follow the panel they are
+        // looking at, never the one the file started on. If the Worker cannot
+        // price it, the same credit arithmetic client-side returns the same
+        // exact number from the file's own duration, so the slip never sits
+        // on the pending line.
+        const quoteJob: JobType = jobTypeRef.current;
+        if (JOB_META[quoteJob].media !== m.media) return;
+        const qseq = ++selSeqRef.current;
         const q = await fetch("/api/quote", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "same-origin",
+          signal: AbortSignal.timeout(120000),
           body: JSON.stringify({
-            job_type: job,
+            job_type: quoteJob,
             file_key: up.file_key,
             duration_seconds: media.duration ?? undefined,
           }),
-        });
-        if (!q.ok) throw new Error(`quote ${q.status}`);
-        const quoteData = (await q.json()) as { credits: number; units: number };
-        setQuote({ units: quoteData.units, credits: quoteData.credits });
+        }).catch(() => null);
+        if (selSeqRef.current !== qseq) return;
+        let priced: { credits: number; units: number } | null = null;
+        if (q && q.ok) {
+          try {
+            priced = (await q.json()) as { credits: number; units: number };
+          } catch {
+            priced = null;
+          }
+        }
+        if (!priced) priced = quoteFor(quoteJob, media.duration ?? undefined);
+        setQuote({ units: priced.units, credits: priced.credits });
         setPhase("ready");
         setAnnounce("");
-        track("quote_shown", { job_type: job, credits: quoteData.credits });
+        track("quote_shown", { job_type: quoteJob, credits: priced.credits });
       } catch {
+        if (lastPickSeqRef.current !== seq) return;
         setError({ title: t.errNetworkTitle, body: t.errNetworkBody });
         setPhase("error");
       }
     },
-    [jobType, readMedia, t]
+    [readMedia, t]
   );
 
   // Switching the job with a file already loaded: re-quote from the same file,
   // or clear it when the media kind no longer fits.
   function changeJob(next: JobType) {
+    // Bumping the selection sequence cancels quotes still in flight — an
+    // earlier job's price can never land on this panel. A file pipeline still
+    // uploading keeps running (it reads jobTypeRef) and will quote THIS job
+    // with the file's own exact numbers when it gets there.
+    const seq = ++selSeqRef.current;
+    jobTypeRef.current = next;
     setJobType(next);
+    setJob(null);
+    setPlaying(false);
     track("job_select", { job_type: next });
     if (!file) return;
     const nextMeta = JOB_META[next];
@@ -479,13 +553,21 @@ export default function CutBench({
       resetFile();
       return;
     }
+    // Clear the previous job's price at once: this panel shows its pending
+    // line until this job's own exact quote comes back. While the file's
+    // upload is still running (no key yet) no quote is asked here — the
+    // running pipeline re-reads the active job when its upload lands and
+    // prices THIS job from the stored file; a keyless request would only
+    // fail and flip the panel out of its upload state.
     setQuote(null);
+    if (!fileKey) return;
     setPhase("busy");
-    setBusyLabel(t.quoteBefore);
+    setBusyLabel(t.quotePending);
     fetch("/api/quote", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "same-origin",
+      signal: AbortSignal.timeout(120000),
       body: JSON.stringify({
         job_type: next,
         file_key: fileKey,
@@ -494,10 +576,18 @@ export default function CutBench({
     })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d: { credits: number; units: number }) => {
+        if (selSeqRef.current !== seq) return;
         setQuote({ credits: d.credits, units: d.units });
         setPhase("ready");
       })
       .catch(() => {
+        if (selSeqRef.current !== seq) return;
+        // The Worker could not price it (network trouble, rate limit): the
+        // same credit arithmetic client-side gives the same exact number
+        // from the file's own duration, so the panel never sits on the
+        // pending line.
+        const local = quoteFor(next, duration ?? undefined);
+        setQuote({ units: local.units, credits: local.credits });
         setPhase("ready");
       });
   }
@@ -572,6 +662,7 @@ export default function CutBench({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
+        signal: AbortSignal.timeout(120000),
         body: JSON.stringify({
           job_type: jobType,
           file_key: fileKey,
@@ -613,16 +704,36 @@ export default function CutBench({
         watermark: Boolean(created.watermark),
       });
       pollRef.current = window.setInterval(() => void pollJob(created.job_id), 2500);
-    } catch {
-      setEnd("failed", "network");
-      setError({ title: t.errNetworkTitle, body: t.errNetworkBody });
+    } catch (error) {
+      const timedOut = error instanceof DOMException && (error.name === "TimeoutError" || error.name === "AbortError");
+      setEnd("failed", timedOut ? "timeout" : "network");
+      setError(
+        timedOut
+          ? { title: t.errTimeoutTitle, body: t.errTimeoutBody }
+          : { title: t.errNetworkTitle, body: t.errNetworkBody }
+      );
       setPhase("error");
     }
   }
 
   async function pollJob(id: string) {
+    // Client-side deadline: a job that outlives its budget ends in the
+    // visible failure state even if the Worker's own deadline never fired.
+    const limitMs = meta.media === "image" ? 150000 : 900000;
+    if (Date.now() - startRef.current > limitMs) {
+      if (pollRef.current) window.clearInterval(pollRef.current);
+      if (tickRef.current) window.clearInterval(tickRef.current);
+      setEnd("failed", "timeout");
+      setError({ title: t.errTimeoutTitle, body: t.errTimeoutBody });
+      setPhase("error");
+      track("job_failed", { job_type: jobType, reason: "client_timeout" });
+      return;
+    }
     try {
-      const res = await fetch(`/api/jobs/${id}`, { credentials: "same-origin" });
+      const res = await fetch(`/api/jobs/${id}`, {
+        credentials: "same-origin",
+        signal: AbortSignal.timeout(30000),
+      });
       if (!res.ok) return;
       const d = (await res.json()) as {
         status: JobState["status"];
@@ -660,6 +771,8 @@ export default function CutBench({
           setError({ title: t.errUnsupportedTitle, body: t.errUnsupportedBody });
         } else if (reason.includes("not_connected")) {
           setError({ title: t.errNotConnectedTitle, body: t.errFal });
+        } else if (reason.includes("timeout")) {
+          setError({ title: t.errTimeoutTitle, body: t.errTimeoutBody });
         } else {
           setError({ title: t.errFailedTitle, body: t.errFailedBody });
         }
@@ -789,7 +902,9 @@ export default function CutBench({
 
   const quoteLine = quote
     ? `${quote.credits} ${quote.credits === 1 ? t.creditOne : t.creditMany}`
-    : `${JOB_COSTS[jobType].credits} ${t.creditPerUnit[jobType]}`;
+    : file
+      ? t.quotePending
+      : `${JOB_COSTS[jobType].credits} ${t.creditPerUnit[jobType]}`;
 
   return (
     <div
@@ -817,26 +932,19 @@ export default function CutBench({
         ))}
       </div>
 
-      {/* The four job panels sit in the served DOM from page load — one per
-          declared tool, each stamped with its own data-capability and its own
-          spec-bound file input (data-tool-input="source"), so the platform's
-          tool lookup finds every surface without a click. The selected job's
-          panel is visible; the other three stay in the DOM, hidden. A file
-          given to any panel's input selects that panel's job and quotes it. */}
-      {JOB_TYPES.map((jt) => {
+      {/* Only the active job's panel renders: the page carries exactly one
+          tool surface — the bench root's data-capability names it — and the
+          pills above swap which panel this is. */}
+      {JOB_TYPES.filter((jt) => jt === jobType).map((jt) => {
         const jm = JOB_META[jt];
-        const active = jt === jobType;
         return (
           <div
             key={jt}
             className="jobpanel"
             id={`panel-${CAPABILITY_IDS[jt]}`}
-            data-capability={CAPABILITY_IDS[jt]}
-            data-operation={OPERATION_IDS[jt]}
-            hidden={!active}
           >
             <div
-              className={active && file ? "drop hasfile" : "drop"}
+              className={file ? "drop hasfile" : "drop"}
               onDragOver={(e) => {
                 e.preventDefault();
                 e.currentTarget.classList.add("drag");
@@ -856,7 +964,7 @@ export default function CutBench({
               <input
                 ref={(el) => {
                   fileInputsRef.current[jt] = el;
-                  if (active) inputRef.current = el;
+                  inputRef.current = el;
                 }}
                 type="file"
                 accept={jm.accept}
@@ -875,10 +983,10 @@ export default function CutBench({
                 }}
                 aria-label={t.chooseFile}
               />
-              <p>{active && file ? file.name : t.dropHint}</p>
+              <p>{file ? file.name : t.dropHint}</p>
             </div>
 
-            {jm.needsMask && active && phase === "ready" && (
+            {jm.needsMask && phase === "ready" && (
               <div className="brush">
                 <span>{t.brushLabel}</span>
                 <input
@@ -895,14 +1003,13 @@ export default function CutBench({
                 </button>
               </div>
             )}
-            {jm.needsMask && active && phase === "ready" && strokes.length === 0 && (
+            {jm.needsMask && phase === "ready" && strokes.length === 0 && (
               <p className="brushtint">{t.brushHint}</p>
             )}
 
             <div className="slip" role="status" data-quote>
-              <b>{quoteLine}</b> {t.quoteBefore}
+              <b>{quoteLine}</b>{quote ? ` ${t.quoteBefore}` : " "}
               <small>
-                {t.failedJobsFree}{" "}
                 {signedIn
                   ? balance !== null
                     ? t.quoteSignedBalance.replace("{n}", String(balance))

@@ -10,6 +10,9 @@ export type UiStrings = {
   fileLabel: string;
   changeFile: string;
   jobsLegend: string;
+  quotePending: string;
+  errTimeoutTitle: string;
+  errTimeoutBody: string;
   quoteBefore: string;
   quoteFreeLine: string;
   quoteSignedLine: string;
@@ -177,6 +180,9 @@ const en: UiStrings = {
   fileLabel: "Your file",
   changeFile: "Change file",
   jobsLegend: "Choose the job",
+  quotePending: "Getting this job's exact quote…",
+  errTimeoutTitle: "This job took too long",
+  errTimeoutBody: "This job failed — you were not charged. Try again or use a smaller file.",
   quoteBefore: "— this job, quoted before it runs",
   quoteFreeLine: "Failed jobs never cost credits. Your first image cut each day is free — sign in to run the bigger jobs.",
   quoteSignedLine: "Failed jobs never cost credits. Failed jobs are refunded automatically.",
