@@ -1,0 +1,1009 @@
+"use client";
+
+// One self-contained tool lane: a complete tool surface for one declared job.
+// The bench renders four of these — one per job, all visible from page load —
+// and every lane owns its whole pipeline: its own file control, its own
+// quote, its own run, its own result and export. A lane never reads or
+// writes another lane's state, so a file picked in one job can never quote
+// or run with another job's price, and a pick on a video lane is never
+// dropped because another lane was busy.
+//
+// Platform contracts the lane keeps:
+// - the surface is visible at page load: [data-capability] on the root, one
+//   visible native file control bound to the spec input "source"
+//   (data-tool-input="source"), never cleared after a pick;
+// - [data-tool-output] wraps everything the job produces: the per-job price,
+//   the exact quote before processing, the progress, the error and the
+//   finished result with its export;
+// - the job's example chips (data-shipsite-example) sit inside the surface.
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { ChangeEvent, PointerEvent as ReactPointerEvent } from "react";
+import { JOB_COSTS, JOB_META, quoteFor, type JobType } from "../../lib/costs";
+import { MAX_IMAGE_BYTES, prepareImageForUpload } from "../../lib/prepareImage";
+import { fill, type UiStrings } from "../../lib/ui-strings";
+import { track } from "../site/telemetry";
+import {
+  ANON_JOB,
+  CAPABILITY_IDS,
+  OPERATION_IDS,
+  downloadBlob,
+  isImageFile,
+  isVideoFile,
+  putWithProgress,
+  readMedia,
+  type JobRecord,
+  type Phase,
+  type Quote,
+  type RunStat,
+  type Sample,
+} from "./bench-shared";
+
+type JobView = {
+  status: "queued" | "processing" | "success" | "failed";
+  credits_charged?: number;
+  watermark?: boolean;
+  result_url?: string;
+  failure_reason?: string;
+  balance?: number;
+};
+
+// A default stroke for an example run on an object lane, so the sample can
+// run end to end without the visitor painting first. Centered ellipse.
+function defaultStroke(w: number, h: number): number[][] {
+  const pts: number[][] = [];
+  const cx = w / 2;
+  const cy = h / 2;
+  const rx = Math.max(48, Math.round(w * 0.14));
+  const ry = Math.max(36, Math.round(h * 0.12));
+  const steps = 24;
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * Math.PI * 2;
+    pts.push([Math.round(cx + Math.cos(a) * rx), Math.round(cy + Math.sin(a) * ry)]);
+  }
+  return pts;
+}
+
+function baseName(name: string | undefined): string {
+  const stem = (name ?? "cut").replace(/\.[a-z0-9]+$/i, "");
+  return stem.length > 0 ? stem : "cut";
+}
+
+export default function JobLane({
+  jobType,
+  active,
+  onActivate,
+  signedIn,
+  onBalance,
+  samples,
+  t,
+}: {
+  jobType: JobType;
+  active: boolean;
+  onActivate: () => void;
+  signedIn: boolean | null;
+  onBalance: (balance: number) => void;
+  samples: Sample[];
+  t: UiStrings;
+}) {
+  const meta = JOB_META[jobType];
+  const cap = CAPABILITY_IDS[jobType];
+  const op = OPERATION_IDS[jobType];
+
+  const [phase, setPhase] = useState<Phase>("empty");
+  const [busyLabel, setBusyLabel] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState("");
+  const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
+  const [duration, setDuration] = useState<number | null>(null);
+  const [fileKey, setFileKey] = useState("");
+  const [quote, setQuote] = useState<Quote | null>(null);
+  const [uploadPct, setUploadPct] = useState(0);
+  const [strokes, setStrokes] = useState<number[][]>([]);
+  const [brushPx, setBrushPx] = useState(24);
+  const [maskKey, setMaskKey] = useState("");
+  const [job, setJob] = useState<JobRecord | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+  const [error, setError] = useState<{ title: string; body: string } | null>(null);
+  const [announce, setAnnounce] = useState("");
+  const [playing, setPlaying] = useState(false);
+  const [waitOpen, setWaitOpen] = useState(false);
+  const [bgMode, setBgMode] = useState<"transparent" | "white" | "custom">("transparent");
+  const [bgColor, setBgColor] = useState("#ffffff");
+  const [feather, setFeather] = useState(false);
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const paintingRef = useRef(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const pollRef = useRef<number | null>(null);
+  const tickRef = useRef<number | null>(null);
+  const selSeqRef = useRef(0);
+  const autoRunRef = useRef(false);
+  const autoStrokeRef = useRef(false);
+  const startRef = useRef(0);
+  const statRef = useRef<RunStat | null>(null);
+
+  // ---------- telemetry ----------
+
+  const setEnd = useCallback(
+    (outcome: string, err?: string) => {
+      const s = statRef.current;
+      if (s && s.started) {
+        s.started = false;
+        if (err) s.err = err;
+        track("tool_run", {
+          job_type: jobType,
+          outcome,
+          timed_out: s.timed_out,
+          err: s.err ?? undefined,
+        });
+        s.timed_out = false;
+        s.err = null;
+      }
+      if (tickRef.current !== null) {
+        window.clearInterval(tickRef.current);
+        tickRef.current = null;
+      }
+    },
+    [jobType]
+  );
+
+  // A visitor leaving mid-run is reported as abandoned.
+  useEffect(() => {
+    const onHide = () => {
+      const s = statRef.current;
+      if (!s || !s.started) return;
+      const payload = JSON.stringify({
+        name: "tool_run",
+        job_type: jobType,
+        outcome: "abandoned",
+        timed_out: s.timed_out,
+        err: s.err ?? undefined,
+      });
+      navigator.sendBeacon?.("/api/_site/events", new Blob([payload], { type: "application/json" }));
+      s.started = false;
+    };
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, [jobType]);
+
+  useEffect(
+    () => () => {
+      if (pollRef.current !== null) window.clearInterval(pollRef.current);
+      if (tickRef.current !== null) window.clearInterval(tickRef.current);
+    },
+    []
+  );
+
+  // ---------- pipeline ----------
+
+  const startOver = useCallback(() => {
+    selSeqRef.current += 1;
+    autoRunRef.current = false;
+    autoStrokeRef.current = false;
+    setFile(null);
+    setPreviewUrl("");
+    setNatural(null);
+    setDuration(null);
+    setFileKey("");
+    setQuote(null);
+    setStrokes([]);
+    setMaskKey("");
+    setUploadPct(0);
+    setJob(null);
+    setError(null);
+    setAnnounce("");
+    setPlaying(false);
+    setElapsed(0);
+    setPhase("empty");
+    // The input keeps its FileList while a file is in use (the platform's
+    // upload step reads it back); a fresh start is the one place it clears.
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }, []);
+
+  async function requestQuote(key: string, dur: number | null): Promise<Quote> {
+    try {
+      const res = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ job_type: jobType, file_key: key, duration_seconds: dur ?? undefined }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) throw new Error("quote");
+      return (await res.json()) as Quote;
+    } catch {
+      // The Worker's own arithmetic, same numbers: the price never waits on
+      // a flaky round trip.
+      return quoteFor(jobType, dur ?? undefined);
+    }
+  }
+
+  async function chooseFile(picked: File) {
+    const seq = ++selSeqRef.current;
+    setError(null);
+    setJob(null);
+    setPlaying(false);
+    setAnnounce("");
+    setQuote(null);
+    setFileKey("");
+    setUploadPct(0);
+    setStrokes([]);
+    setMaskKey("");
+    setWaitOpen(false);
+    if (meta.media === "image" && !isImageFile(picked)) {
+      setError({ title: t.errUnsupportedTitle, body: t.errImageOnly });
+      setPhase("error");
+      return;
+    }
+    if (meta.media === "video" && !isVideoFile(picked)) {
+      setError({ title: t.errUnsupportedTitle, body: t.errVideoOnly });
+      setPhase("error");
+      return;
+    }
+    setFile(picked);
+    setPreviewUrl(URL.createObjectURL(picked));
+    setPhase("busy");
+    setBusyLabel(t.stageRead);
+    track("tool_file", { job_type: jobType, kind: meta.media });
+    let working = picked;
+    if (meta.media === "image") {
+      try {
+        const prep = await prepareImageForUpload(picked);
+        working =
+          prep.file instanceof File
+            ? prep.file
+            : new File([prep.file], picked.name, { type: prep.file.type || picked.type || "image/jpeg" });
+      } catch {
+        working = picked;
+      }
+    }
+    // The upload limit applies to what actually goes over the wire: a large
+    // photo is downscaled and re-encoded first, and refused only when the
+    // prepared file still does not fit.
+    if (meta.media === "image" && working.size > MAX_IMAGE_BYTES) {
+      setError({
+        title: t.errTooLargeTitle,
+        body: fill(t.errTooLargeImage, { mb: MAX_IMAGE_BYTES / (1024 * 1024) }),
+      });
+      setPhase("error");
+      return;
+    }
+    let media: { w: number; h: number; duration: number | null };
+    try {
+      media = await readMedia(working);
+    } catch {
+      setError({ title: t.errCorruptTitle, body: t.errCorruptBody });
+      setPhase("error");
+      return;
+    }
+    // A clip whose metadata never loads (a short stub, a stream with no
+    // finite duration) still gets its exact quote: the Worker prices an
+    // unreadable duration at the 2-second video minimum.
+    setNatural(media.w > 0 ? { w: media.w, h: media.h } : null);
+    setDuration(media.duration);
+    if (autoStrokeRef.current && meta.needsMask && media.w > 0) {
+      autoStrokeRef.current = false;
+      setStrokes(defaultStroke(media.w, media.h));
+    }
+    setBusyLabel(t.stageUpload);
+    try {
+      const signed = await fetch("/api/upload", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          filename: working.name,
+          content_type: working.type || (meta.media === "image" ? "image/jpeg" : "video/mp4"),
+          size_bytes: working.size,
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+      if (signed.status === 413) throw new Error("too_large");
+      if (signed.status === 415) throw new Error("unsupported");
+      if (!signed.ok) throw new Error("sign");
+      const up = (await signed.json()) as { upload_url: string; file_key: string };
+      await putWithProgress(up.upload_url, working, (pct) => setUploadPct(pct));
+      if (seq !== selSeqRef.current) return;
+      setFileKey(up.file_key);
+      setBusyLabel(t.stageQueue);
+      const q = await requestQuote(up.file_key, media.duration);
+      if (seq !== selSeqRef.current) return;
+      setQuote(q);
+      setPhase("ready");
+      track("tool_quote", { job_type: jobType, credits: q.credits });
+    } catch (e) {
+      if (seq !== selSeqRef.current) return;
+      const msg = e instanceof Error ? e.message : "";
+      if (msg === "too_large" || /^upload 413/.test(msg)) {
+        setError({
+          title: t.errTooLargeTitle,
+          body:
+            meta.media === "image"
+              ? fill(t.errTooLargeImage, { mb: MAX_IMAGE_BYTES / (1024 * 1024) })
+              : fill(t.errTooLargeVideo, { mb: 200 }),
+        });
+      } else if (msg === "unsupported") {
+        setError({ title: t.errUnsupportedTitle, body: t.errUnsupportedBody });
+      } else {
+        setError({ title: t.errNetworkTitle, body: t.errNetworkBody });
+      }
+      setPhase("error");
+    }
+  }
+
+  function onPick(e: ChangeEvent<HTMLInputElement>) {
+    const f = e.target.files?.[0];
+    if (f) void chooseFile(f);
+    // The FileList stays on the input after a pick: the platform's file
+    // step reads it back, so the lane never clears it here.
+  }
+
+  async function runSample(s: Sample) {
+    if (phase === "running") return;
+    track("sample_press", { sample: s.name, job_type: jobType });
+    autoRunRef.current = true;
+    autoStrokeRef.current = meta.needsMask;
+    try {
+      const res = await fetch(s.src, { signal: AbortSignal.timeout(60000) });
+      if (!res.ok) throw new Error("sample");
+      const blob = await res.blob();
+      const name = s.src.split("/").pop() ?? s.name;
+      const type = blob.type || (meta.media === "image" ? "image/jpeg" : "video/mp4");
+      await chooseFile(new File([blob], name, { type }));
+    } catch {
+      autoRunRef.current = false;
+      autoStrokeRef.current = false;
+      setError({ title: t.errNetworkTitle, body: t.errNetworkBody });
+      setPhase("error");
+    }
+  }
+
+  async function uploadMask(): Promise<string> {
+    const canvas = canvasRef.current;
+    if (!canvas || !natural) return "";
+    try {
+      const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/png"));
+      if (!blob) throw new Error("mask");
+      const signed = await fetch("/api/upload", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ filename: "mask.png", content_type: "image/png", size_bytes: blob.size }),
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!signed.ok) throw new Error("sign");
+      const up = (await signed.json()) as { upload_url: string; file_key: string };
+      await putWithProgress(up.upload_url, new File([blob], "mask.png", { type: "image/png" }), () => {});
+      return up.file_key;
+    } catch {
+      setEnd("failed", "mask_upload");
+      setError({ title: t.errFailedTitle, body: t.errFailedBody });
+      setPhase("error");
+      return "";
+    }
+  }
+
+  function jobFailCard(reason: string): { title: string; body: string } {
+    if (reason === "no_subject") return { title: t.errNoSubjectTitle, body: t.errNoSubjectBody };
+    if (reason === "timeout") return { title: t.errTimeoutTitle, body: t.errTimeoutBody };
+    if (reason === "not_connected") return { title: t.errNotConnectedTitle, body: t.errFal };
+    if (reason === "fal") return { title: t.errNotConnectedTitle, body: t.errFal };
+    if (reason === "corrupt") return { title: t.errCorruptTitle, body: t.errCorruptBody };
+    return { title: t.errFailedTitle, body: t.errFailedBody };
+  }
+
+  async function pollJob(id: string) {
+    // Client-side deadline: a job that outlives its budget ends in the
+    // visible failure state even if the Worker's own deadline never fired.
+    const limitMs = meta.media === "image" ? 150000 : 900000;
+    if (Date.now() - startRef.current > limitMs) {
+      if (pollRef.current !== null) window.clearInterval(pollRef.current);
+      if (statRef.current) statRef.current.timed_out = true;
+      setEnd("failed", "timeout");
+      setError({ title: t.errTimeoutTitle, body: t.errTimeoutBody });
+      setPhase("error");
+      return;
+    }
+    let d: JobView;
+    try {
+      const res = await fetch(`/api/jobs/${id}`, { signal: AbortSignal.timeout(15000) });
+      if (!res.ok) return; // transient — keep polling
+      d = (await res.json()) as JobView;
+    } catch {
+      return;
+    }
+    if (d.status === "success") {
+      if (pollRef.current !== null) window.clearInterval(pollRef.current);
+      if (typeof d.balance === "number") onBalance(d.balance);
+      setJob({
+        id,
+        status: "success",
+        creditsCharged: d.credits_charged,
+        watermark: Boolean(d.watermark),
+        resultUrl: d.result_url,
+      });
+      setEnd("done");
+      setAnnounce(meta.media === "image" ? t.announceImageDone : t.announceVideoDone);
+      setPhase("done");
+    } else if (d.status === "failed") {
+      if (pollRef.current !== null) window.clearInterval(pollRef.current);
+      const reason = d.failure_reason ?? "failed";
+      track("job_failed", { job_type: jobType, reason });
+      setEnd("failed", reason);
+      setError(jobFailCard(reason));
+      setPhase("error");
+    } else {
+      setJob({ id, status: d.status, creditsCharged: d.credits_charged, watermark: Boolean(d.watermark) });
+    }
+  }
+
+  async function runJob() {
+    let mk = maskKey;
+    if (meta.needsMask && strokes.length > 0 && !mk) {
+      setBusyLabel(t.stageSave);
+      setPhase("busy");
+      mk = await uploadMask();
+      if (!mk) return; // uploadMask already showed its error
+      setMaskKey(mk);
+    }
+    setBusyLabel(t.stageQueue);
+    setPhase("running");
+    setError(null);
+    startRef.current = Date.now();
+    statRef.current = { started: true, timed_out: false, err: null };
+    setElapsed(0);
+    if (tickRef.current !== null) window.clearInterval(tickRef.current);
+    tickRef.current = window.setInterval(() => setElapsed(Math.round((Date.now() - startRef.current) / 1000)), 1000);
+    try {
+      const res = await fetch("/api/jobs", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          job_type: jobType,
+          file_key: fileKey,
+          duration_seconds: duration ?? undefined,
+          mask: meta.needsMask && mk ? { mask_key: mk } : undefined,
+          brush_px: meta.needsMask ? brushPx : undefined,
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+      if (res.status === 402) {
+        setEnd("refused", "insufficient");
+        setError({ title: t.errCreditsTitle, body: t.errCreditsBody });
+        setPhase("error");
+        return;
+      }
+      if (res.status === 429) {
+        setEnd("refused", "rate");
+        setError({ title: t.errServiceTitle, body: t.errRate });
+        setPhase("error");
+        return;
+      }
+      if (!res.ok) {
+        setEnd("failed", "http");
+        setError({ title: t.errFailedTitle, body: t.errFailedBody });
+        setPhase("error");
+        return;
+      }
+      const created = (await res.json()) as { job_id: string; credits_charged?: number; watermark?: boolean; balance?: number };
+      if (typeof created.balance === "number") onBalance(created.balance);
+      setJob({
+        id: created.job_id,
+        status: "queued",
+        creditsCharged: created.credits_charged,
+        watermark: Boolean(created.watermark),
+      });
+      if (pollRef.current !== null) window.clearInterval(pollRef.current);
+      pollRef.current = window.setInterval(() => void pollJob(created.job_id), 2500);
+    } catch (e) {
+      const timedOut = e instanceof DOMException && (e.name === "TimeoutError" || e.name === "AbortError");
+      setEnd("failed", timedOut ? "timeout" : "network");
+      setError(
+        timedOut
+          ? { title: t.errTimeoutTitle, body: t.errTimeoutBody }
+          : { title: t.errNetworkTitle, body: t.errNetworkBody }
+      );
+      setPhase("error");
+    }
+  }
+
+  // Every refusal the start button (and the auto-run) can hit, in order.
+  // Returns the refusal kind, or null when the job may start.
+  function startRefusal(): string | null {
+    if (!file) {
+      fileInputRef.current?.click();
+      return "file";
+    }
+    if (meta.needsMask && phase === "ready" && strokes.length === 0 && natural) {
+      canvasRef.current?.focus();
+      setAnnounce(t.notReadyMask);
+      return "mask";
+    }
+    if (!fileKey) {
+      autoRunRef.current = true;
+      return "pending";
+    }
+    if (signedIn === false && jobType !== ANON_JOB) {
+      setError({ title: t.errSignInTitle, body: t.errSignInBody });
+      setPhase("error");
+      setAnnounce(t.errSignIn);
+      return "wall";
+    }
+    return null;
+  }
+
+  function onProcessPress() {
+    if (phase === "running") return;
+    track("process_press", { job_type: jobType });
+    if (startRefusal()) return;
+    void runJob();
+  }
+
+  // A sample (or a press during the upload) queues a run that starts as
+  // soon as the exact quote is on screen.
+  useEffect(() => {
+    if (phase !== "ready" || !autoRunRef.current) return;
+    autoRunRef.current = false;
+    if (!startRefusal()) void runJob();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
+
+  // The "still working" note appears once per attempt after 15 s.
+  useEffect(() => {
+    if (phase !== "running") {
+      setWaitOpen(false);
+      return;
+    }
+    const id = window.setTimeout(() => setWaitOpen(true), 15000);
+    return () => window.clearTimeout(id);
+  }, [phase]);
+
+  // ---------- painting ----------
+
+  // Declared before the auto-run effect: the mask canvas must be painted
+  // before an auto-run reads it.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !natural || strokes.length === 0) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const scale = canvas.width / natural.w;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "rgba(255, 86, 84, 0.9)";
+    ctx.lineWidth = Math.max(3, brushPx * scale);
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    for (const s of strokes) {
+      ctx.beginPath();
+      s.forEach((p, i) => (i === 0 ? ctx.moveTo(p[0] * scale, p[1] * scale) : ctx.lineTo(p[0] * scale, p[1] * scale)));
+      ctx.stroke();
+    }
+  }, [strokes, brushPx, natural]);
+
+  function canvasPoint(e: ReactPointerEvent<HTMLCanvasElement>): [number, number] {
+    const canvas = canvasRef.current;
+    if (!canvas || !natural) return [0, 0];
+    const rect = canvas.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * natural.w;
+    const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * natural.h;
+    return [Math.round(x), Math.round(y)];
+  }
+
+  function onPaintDown(e: ReactPointerEvent<HTMLCanvasElement>) {
+    if (phase !== "ready" || !natural) return;
+    e.preventDefault();
+    paintingRef.current = true;
+    const pt = canvasPoint(e);
+    setStrokes((s) => {
+      const next: number[][] = s.map((stroke) => stroke.slice());
+      next.push([pt[0], pt[1]]);
+      return next;
+    });
+  }
+
+  function onPaintMove(e: ReactPointerEvent<HTMLCanvasElement>) {
+    if (!paintingRef.current) return;
+    const pt = canvasPoint(e);
+    setStrokes((s) => {
+      if (s.length === 0) return s;
+      const next: number[][] = s.map((stroke) => stroke.slice());
+      const last = next[next.length - 1];
+      last.push(pt[0], pt[1]);
+      return next;
+    });
+  }
+
+  function onPaintUp() {
+    paintingRef.current = false;
+  }
+
+  // ---------- export ----------
+
+  function togglePlay() {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      void v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  }
+
+  async function exportImage() {
+    if (!job?.resultUrl) return;
+    try {
+      track("download", { format: "png", job_type: jobType });
+      const res = await fetch(job.resultUrl, { signal: AbortSignal.timeout(120000) });
+      if (!res.ok) throw new Error("fetch");
+      const blob = await res.blob();
+      const bitmap = await createImageBitmap(blob);
+      // Feather softens the cut's alpha edge: the blurred copy's alpha is
+      // used wherever it is lower than the original's, so the edge relaxes
+      // without the silhouette growing.
+      let soft: ImageBitmap | HTMLCanvasElement = bitmap;
+      if (feather) {
+        const tmp = document.createElement("canvas");
+        tmp.width = bitmap.width;
+        tmp.height = bitmap.height;
+        const tctx = tmp.getContext("2d");
+        if (tctx) {
+          tctx.filter = "blur(2px)";
+          tctx.drawImage(bitmap, 0, 0);
+          tctx.filter = "none";
+          const tdata = tctx.getImageData(0, 0, tmp.width, tmp.height);
+          const bctx = tmp.getContext("2d");
+          if (bctx) {
+            const odata = bctx.getImageData(0, 0, tmp.width, tmp.height);
+            for (let i = 3; i < odata.data.length; i += 4) {
+              if (tdata.data[i] < odata.data[i]) odata.data[i] = tdata.data[i];
+            }
+            bctx.putImageData(odata, 0, 0);
+          }
+        }
+        soft = tmp;
+      }
+      const out = document.createElement("canvas");
+      out.width = bitmap.width;
+      out.height = bitmap.height;
+      const ctx = out.getContext("2d");
+      if (!ctx) throw new Error("ctx");
+      if (bgMode === "white") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, out.width, out.height);
+      } else if (bgMode === "custom") {
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, out.width, out.height);
+      }
+      ctx.drawImage(soft, 0, 0);
+      const outBlob = await new Promise<Blob | null>((done) => out.toBlob(done, "image/png"));
+      if (!outBlob) throw new Error("encode");
+      downloadBlob(outBlob, `${baseName(file?.name)}-cut.png`);
+      setAnnounce(t.announceImageDone);
+    } catch {
+      setError({ title: t.errFailedTitle, body: t.errFailedBody });
+    }
+  }
+
+  async function exportVideo() {
+    if (!job?.resultUrl) return;
+    try {
+      track("download", { format: "webm", job_type: jobType });
+      const res = await fetch(job.resultUrl, { signal: AbortSignal.timeout(600000) });
+      if (!res.ok) throw new Error("fetch");
+      const blob = await res.blob();
+      downloadBlob(blob, `${baseName(file?.name)}-cut.webm`);
+      setAnnounce(t.announceVideoDone);
+    } catch {
+      setError({ title: t.errFailedTitle, body: t.errFailedBody });
+    }
+  }
+
+  async function exportPrepared() {
+    if (!previewUrl || !file) return;
+    try {
+      track("download", { format: "prepared", job_type: jobType });
+      const res = await fetch(previewUrl);
+      const blob = await res.blob();
+      downloadBlob(blob, file.name);
+    } catch {
+      setError({ title: t.errFailedTitle, body: t.errFailedBody });
+    }
+  }
+
+  // ---------- render ----------
+
+  const showMat = (phase === "ready" || phase === "running") && natural !== null;
+  const showBrush = meta.needsMask && phase === "ready" && natural !== null;
+  const showResult = phase === "done" && job?.status === "success" && Boolean(job.resultUrl);
+  const stateName = phase === "empty" ? "idle" : phase === "busy" ? "busy" : phase;
+  const estimate =
+    meta.media === "image"
+      ? Math.max(6, Math.round(((natural?.w ?? 1000) * (natural?.h ?? 1000)) / 1600000))
+      : duration
+        ? Math.min(600, 8 + Math.round(duration * 4))
+        : 90;
+  const runVerb =
+    jobType === "image_background_removal"
+      ? t.runImageBg
+      : jobType === "image_object_removal"
+        ? t.runImageObj
+        : jobType === "video_background_removal"
+          ? t.runVideoBg
+          : t.runVideoObj;
+  const runBusy =
+    jobType === "image_background_removal"
+      ? t.workingImageBg
+      : jobType === "image_object_removal"
+        ? t.workingImageObj
+        : jobType === "video_background_removal"
+          ? t.workingVideoBg
+          : t.workingVideoObj;
+  const slipNote =
+    phase === "busy"
+      ? busyLabel
+      : phase === "running"
+        ? `${t.progressLabel} · ${elapsed}s`
+        : signedIn === false
+          ? jobType === ANON_JOB
+            ? t.quoteFreeLine
+            : t.quoteSignedLine
+          : t.quoteSignedLine;
+
+  return (
+    <section
+      id={`panel-${cap}`}
+      className={active ? "lane is-active" : "lane"}
+      data-capability={cap}
+      data-operation={op}
+      data-media={meta.media}
+      data-state={stateName}
+      aria-label={t.jobLabel[jobType]}
+    >
+      <div className="lanehead">
+        <label className="job">
+          <input
+            type="radio"
+            name="job"
+            value={jobType}
+            checked={active}
+            onChange={onActivate}
+            aria-label={t.jobLabel[jobType]}
+          />
+          <span>{t.jobLabel[jobType]}</span>
+        </label>
+      </div>
+      <div className="lanecontrols">
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept={meta.accept}
+          className="filebin"
+          data-tool-input="source"
+          data-tool={cap}
+          id={`tool-file-${cap}`}
+          aria-label={t.chooseFile}
+          onChange={onPick}
+        />
+        <button
+          type="button"
+          className={active ? "process is-primary" : "process"}
+          data-jtbd-action="process"
+          data-tool-primary={active ? "true" : undefined}
+          data-busy={phase === "running" ? "true" : undefined}
+          aria-disabled={phase === "running" ? "true" : undefined}
+          onClick={onProcessPress}
+        >
+          {phase === "running" ? runBusy : runVerb}
+        </button>
+      </div>
+      <div className="laneout" data-tool-output>
+        <p className="slip" role="status" data-quote>
+          <span>
+            {quote
+              ? `${quote.credits} ${quote.credits === 1 ? t.creditOne : t.creditMany} ${t.quoteBefore}`
+              : `${JOB_COSTS[jobType].credits} ${t.creditPerUnit[jobType]}`}
+          </span>
+          <small>{slipNote}</small>
+        </p>
+        {phase === "busy" && uploadPct > 0 && uploadPct < 100 ? (
+          <div className="progress" role="status" aria-label={t.stageUpload}>
+            <span className="bar">
+              <span className="fill" style={{ width: `${uploadPct}%` }} />
+            </span>
+            <small>{`${t.stageUpload} ${uploadPct}%`}</small>
+          </div>
+        ) : null}
+        {phase === "running" ? (
+          <div className="progress" role="status" aria-live="polite" aria-label={runBusy}>
+            <span className="bar">
+              <span
+                className="fill"
+                style={{ width: `${Math.min(92, 10 + elapsed * (meta.media === "image" ? 5 : 1.2))}%` }}
+              />
+            </span>
+            <small>{`${runBusy} · ${elapsed}s · ~${estimate}s`}</small>
+          </div>
+        ) : null}
+        {phase === "running" && waitOpen ? <p className="waitnote">{t.estimateSoon}</p> : null}
+        {showMat ? (
+          <div className="mat">
+            {meta.media === "image" ? (
+              <img src={previewUrl} alt={t.previewAlt} />
+            ) : (
+              <video src={previewUrl} muted playsInline preload="metadata" />
+            )}
+            {meta.needsMask && natural ? (
+              <canvas
+                ref={canvasRef}
+                width={natural.w}
+                height={natural.h}
+                onPointerDown={onPaintDown}
+                onPointerMove={onPaintMove}
+                onPointerUp={onPaintUp}
+                onPointerLeave={onPaintUp}
+                aria-label={t.brushLabel}
+              />
+            ) : null}
+          </div>
+        ) : null}
+        {showBrush ? (
+          <div className="brush">
+            <div className="brushrow">
+              <label className="brushsize">
+                {t.brushSize}
+                <input
+                  type="range"
+                  min={8}
+                  max={96}
+                  value={brushPx}
+                  onChange={(e) => setBrushPx(Number(e.target.value))}
+                  aria-label={t.brushSize}
+                />
+              </label>
+              <button type="button" className="dl ghost" onClick={() => setStrokes([])}>
+                {t.brushClear}
+              </button>
+            </div>
+            <p className="brushhint">{t.brushHint}</p>
+          </div>
+        ) : null}
+        {phase === "error" && error ? (
+          <div className="errline" role="alert">
+            <strong>{error.title}</strong>
+            <span>{error.body}</span>
+            {signedIn === false && jobType !== ANON_JOB ? null : (
+              <button type="button" className="dl ghost" onClick={() => (file ? void chooseFile(file) : startOver())}>
+                {t.retry}
+              </button>
+            )}
+            <small>{t.failedRefund}</small>
+          </div>
+        ) : null}
+        {showResult && job?.resultUrl ? (
+          <div className="export">
+            {meta.media === "image" ? (
+              <div className="result">
+                <div className="mat resultmat">
+                  <img className="cut" src={job.resultUrl} alt={t.resultAlt} loading="lazy" />
+                </div>
+                <figcaption className="fignet">
+                  <span>{t.imageResultLabel}</span>
+                  <span>{`${natural?.w ?? 0} × ${natural?.h ?? 0} px`}</span>
+                </figcaption>
+              </div>
+            ) : (
+              <div className="result">
+                <div className="mat">
+                  <video
+                    ref={videoRef}
+                    src={job.resultUrl}
+                    loop
+                    playsInline
+                    preload="metadata"
+                    onPlay={() => setPlaying(true)}
+                    onPause={() => setPlaying(false)}
+                  />
+                  <button
+                    type="button"
+                    className="playtoggle"
+                    aria-pressed={playing}
+                    aria-label={playing ? t.pause : t.play}
+                    onClick={togglePlay}
+                  >
+                    {playing ? "❚❚" : "▶"}
+                  </button>
+                </div>
+                <figcaption className="fignet">
+                  <span>{t.videoResultLabel}</span>
+                </figcaption>
+              </div>
+            )}
+            <div className="restools">
+              {meta.media === "image" ? (
+                <>
+                  <p className="exptitle">{t.resultOptions}</p>
+                  <fieldset className="bgopts">
+                    <legend>{t.bgLabel}</legend>
+                    <label>
+                      <input
+                        type="radio"
+                        name={`bg-${cap}`}
+                        checked={bgMode === "transparent"}
+                        onChange={() => setBgMode("transparent")}
+                      />
+                      {t.bgTransparent}
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name={`bg-${cap}`}
+                        checked={bgMode === "white"}
+                        onChange={() => setBgMode("white")}
+                      />
+                      {t.bgWhite}
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name={`bg-${cap}`}
+                        checked={bgMode === "custom"}
+                        onChange={() => setBgMode("custom")}
+                      />
+                      {t.bgCustom}
+                    </label>
+                    {bgMode === "custom" ? (
+                      <input
+                        type="color"
+                        value={bgColor}
+                        onChange={(e) => setBgColor(e.target.value)}
+                        aria-label={t.bgCustomLabel}
+                      />
+                    ) : null}
+                  </fieldset>
+                  <label className="fchk">
+                    <input type="checkbox" checked={feather} onChange={(e) => setFeather(e.target.checked)} />
+                    {t.feather}
+                  </label>
+                </>
+              ) : (
+                <p className="expnote">{t.exportAlphaWebm}</p>
+              )}
+            </div>
+            <div className="dlrow">
+              {meta.media === "image" ? (
+                <button type="button" className="dl" data-tool-primary="true" onClick={() => void exportImage()}>
+                  {t.downloadPng}
+                </button>
+              ) : (
+                <>
+                  <button type="button" className="dl" data-tool-primary="true" onClick={() => void exportVideo()}>
+                    {t.downloadWebm}
+                  </button>
+                  <button type="button" className="dl ghost" onClick={() => void exportPrepared()}>
+                    {t.downloadPrepared}
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        ) : null}
+        <p className="sronly" role="status">
+          {announce}
+        </p>
+      </div>
+      {samples.length > 0 ? (
+        <div className="laneexamples">
+          <span className="exlabel">{t.samplesLabel}</span>
+          <ul>
+            {samples.map((s) => (
+              <li key={s.name}>
+                <button type="button" className="samplelink" data-shipsite-example={s.name} title={s.credit} onClick={() => void runSample(s)}>
+                  {s.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </section>
+  );
+}

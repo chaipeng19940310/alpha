@@ -40,6 +40,18 @@ const samples: Sample[] = [
     src: "/samples/sample-clip.mp4",
     credit: "NASA — public domain · 6 credits per second",
   },
+  {
+    name: "NASA aircraft photo",
+    jobType: "image_object_removal",
+    src: "/examples/img-object-before.jpg",
+    credit: "NASA — experimental aircraft, public domain · 6 credits",
+  },
+  {
+    name: "NASA balloon clip",
+    jobType: "video_object_removal",
+    src: "/examples/vid-object-before.mp4",
+    credit: "NASA — public domain · 12 credits per second",
+  },
 ];
 
 function Table({ t }: { t: DataTable }): ReactElement {
@@ -193,7 +205,7 @@ export default function HomePage({ content }: { content: PageContent }): ReactEl
                 </div>
               )}
             </div>
-            <div>
+            <div id="tool">
               <CutBench language="en" samples={samples} />
             </div>
           </div>
