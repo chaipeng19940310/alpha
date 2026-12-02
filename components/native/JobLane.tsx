@@ -118,6 +118,7 @@ export default function JobLane({
   const [error, setError] = useState<{ title: string; body: string } | null>(null);
   const [announce, setAnnounce] = useState("");
   const [playing, setPlaying] = useState(false);
+  const [pressNote, setPressNote] = useState("");
   const [waitOpen, setWaitOpen] = useState(false);
   const [bgMode, setBgMode] = useState<"transparent" | "white" | "custom">("transparent");
   const [bgColor, setBgColor] = useState("#ffffff");
