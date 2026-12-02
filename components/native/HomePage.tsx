@@ -153,7 +153,7 @@ export default function HomePage({ content }: { content: PageContent }): ReactEl
                 </div>
               )}
             </div>
-            <div id="tool">
+            <div>
               <CutBench language="en" samples={samples} />
             </div>
           </div>

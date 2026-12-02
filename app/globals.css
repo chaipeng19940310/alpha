@@ -301,6 +301,12 @@ a {
   padding: 24px;
   min-width: 0;
 }
+/* A panel hidden with the hidden attribute must never paint, whatever its
+   classes set: the three unselected job panels stay in the DOM for the tool
+   lookup but out of the rendered page. */
+[hidden] {
+  display: none !important;
+}
 .jobs {
   display: flex;
   gap: 8px;

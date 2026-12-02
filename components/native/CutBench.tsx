@@ -18,7 +18,9 @@ import { track } from "../site/telemetry";
 type Phase = "empty" | "busy" | "ready" | "running" | "done" | "error";
 
 // The four tool surfaces the platform harness and use_tool look for. The bench
-// root carries the one for the selected job and follows the job radios.
+// root carries the one for the selected job and follows the job radios, and
+// every job keeps its own panel in the load-time DOM (hidden until selected)
+// so all four surfaces are addressable before any click.
 const CAPABILITY_IDS: Record<JobType, string> = {
   image_background_removal: "remove-image-background",
   image_object_removal: "remove-image-object",
@@ -106,6 +108,9 @@ export default function CutBench({
   const [playing, setPlaying] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
+  // Every job panel's file input: resetFile clears them all, the press
+  // nudge opens the active job's one.
+  const fileInputsRef = useRef<Partial<Record<JobType, HTMLInputElement | null>>>({});
   const matRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const paintRef = useRef(false);
@@ -228,6 +233,11 @@ export default function CutBench({
     setAnnounce("");
     setPlaying(false);
     setPhase("empty");
+    // The file inputs keep their FileList after a pick (the platform's upload
+    // step reads it back), so a fresh start clears them here instead.
+    for (const el of Object.values(fileInputsRef.current)) {
+      if (el) el.value = "";
+    }
   }, [reportJob]);
 
   const readMedia = useCallback(
@@ -359,16 +369,20 @@ export default function CutBench({
   // ---------- file flow ----------
 
   const chooseFile = useCallback(
-    async (picked: File) => {
+    // forJob: the job whose panel gave the file. A file set on a panel's
+    // input quotes that panel's own job, even when the panel starts hidden.
+    async (picked: File, forJob?: JobType) => {
+      const job = forJob ?? jobType;
+      const m = JOB_META[job];
       setError(null);
       setJob(null);
       setPlaying(false);
-      if (meta.media === "image" && !isImageFile(picked)) {
+      if (m.media === "image" && !isImageFile(picked)) {
         setError({ title: t.errUnsupportedTitle, body: t.errImageOnly });
         setPhase("error");
         return;
       }
-      if (meta.media === "video" && !isVideoFile(picked)) {
+      if (m.media === "video" && !isVideoFile(picked)) {
         setError({ title: t.errUnsupportedTitle, body: t.errVideoOnly });
         setPhase("error");
         return;
@@ -383,7 +397,7 @@ export default function CutBench({
         setPhase("error");
         return;
       }
-      if (meta.media === "video" && (media.duration === null || media.duration <= 0)) {
+      if (m.media === "video" && (media.duration === null || media.duration <= 0)) {
         setError({ title: t.errUnsupportedTitle, body: t.errNoDuration });
         setPhase("error");
         return;
@@ -411,9 +425,9 @@ export default function CutBench({
           const d = (await res.json()) as { max_image_mb?: number; max_video_mb?: number };
           setError({
             title: t.errTooLargeTitle,
-            body: (meta.media === "video" ? t.errTooLargeVideo : t.errTooLargeImage).replace(
+            body: (m.media === "video" ? t.errTooLargeVideo : t.errTooLargeImage).replace(
               "{mb}",
-              String(meta.media === "video" ? d.max_video_mb ?? 500 : d.max_image_mb ?? 30)
+              String(m.media === "video" ? d.max_video_mb ?? 500 : d.max_image_mb ?? 30)
             ),
           });
           setPhase("error");
@@ -434,7 +448,7 @@ export default function CutBench({
           headers: { "Content-Type": "application/json" },
           credentials: "same-origin",
           body: JSON.stringify({
-            job_type: jobType,
+            job_type: job,
             file_key: up.file_key,
             duration_seconds: media.duration ?? undefined,
           }),
@@ -444,13 +458,13 @@ export default function CutBench({
         setQuote({ units: quoteData.units, credits: quoteData.credits });
         setPhase("ready");
         setAnnounce("");
-        track("quote_shown", { job_type: jobType, credits: quoteData.credits });
+        track("quote_shown", { job_type: job, credits: quoteData.credits });
       } catch {
         setError({ title: t.errNetworkTitle, body: t.errNetworkBody });
         setPhase("error");
       }
     },
-    [jobType, meta.media, readMedia, t]
+    [jobType, readMedia, t]
   );
 
   // Switching the job with a file already loaded: re-quote from the same file,
@@ -773,8 +787,6 @@ export default function CutBench({
             ? t.runVideoBg
             : t.runVideoObj;
 
-  const showBrush = meta.needsMask && phase === "ready";
-
   const quoteLine = quote
     ? `${quote.credits} ${quote.credits === 1 ? t.creditOne : t.creditMany}`
     : `${JOB_COSTS[jobType].credits} ${t.creditPerUnit[jobType]}`;
@@ -805,84 +817,118 @@ export default function CutBench({
         ))}
       </div>
 
-      <div
-        className={file ? "drop hasfile" : "drop"}
-        id="drop"
-        onDragOver={(e) => {
-          e.preventDefault();
-          e.currentTarget.classList.add("drag");
-        }}
-        onDragLeave={(e) => e.currentTarget.classList.remove("drag")}
-        onDrop={(e) => {
-          e.preventDefault();
-          e.currentTarget.classList.remove("drag");
-          const f = e.dataTransfer.files?.[0];
-          if (f) void chooseFile(f);
-        }}
-      >
-        {/* The native file input is the visible control: one real input,
-            its file-selector button styled to sit in the drop zone. */}
-        <input
-          ref={inputRef}
-          type="file"
-          accept={meta.accept}
-          className="filebin"
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) void chooseFile(f);
-            e.currentTarget.value = "";
-          }}
-          aria-label={t.chooseFile}
-        />
-        <p>{file ? file.name : t.dropHint}</p>
-      </div>
+      {/* The four job panels sit in the served DOM from page load — one per
+          declared tool, each stamped with its own data-capability and its own
+          spec-bound file input (data-tool-input="source"), so the platform's
+          tool lookup finds every surface without a click. The selected job's
+          panel is visible; the other three stay in the DOM, hidden. A file
+          given to any panel's input selects that panel's job and quotes it. */}
+      {JOB_TYPES.map((jt) => {
+        const jm = JOB_META[jt];
+        const active = jt === jobType;
+        return (
+          <div
+            key={jt}
+            className="jobpanel"
+            id={`panel-${CAPABILITY_IDS[jt]}`}
+            data-capability={CAPABILITY_IDS[jt]}
+            data-operation={OPERATION_IDS[jt]}
+            hidden={!active}
+          >
+            <div
+              className={active && file ? "drop hasfile" : "drop"}
+              onDragOver={(e) => {
+                e.preventDefault();
+                e.currentTarget.classList.add("drag");
+              }}
+              onDragLeave={(e) => e.currentTarget.classList.remove("drag")}
+              onDrop={(e) => {
+                e.preventDefault();
+                e.currentTarget.classList.remove("drag");
+                const f = e.dataTransfer.files?.[0];
+                if (f) void chooseFile(f, jt);
+              }}
+            >
+              {/* The native file input is the visible control: its
+                  file-selector button styled to sit in the drop zone. It
+                  keeps the chosen File (the value is never cleared on
+                  change) so the upload step reads it back. */}
+              <input
+                ref={(el) => {
+                  fileInputsRef.current[jt] = el;
+                  if (active) inputRef.current = el;
+                }}
+                type="file"
+                accept={jm.accept}
+                className="filebin"
+                data-tool-input="source"
+                data-tool={CAPABILITY_IDS[jt]}
+                id={`tool-file-${CAPABILITY_IDS[jt]}`}
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (!f) return;
+                  if (jt !== jobType) {
+                    setJobType(jt);
+                    track("job_select", { job_type: jt });
+                  }
+                  void chooseFile(f, jt);
+                }}
+                aria-label={t.chooseFile}
+              />
+              <p>{active && file ? file.name : t.dropHint}</p>
+            </div>
 
-      {showBrush && (
-        <div className="brush">
-          <span>{t.brushLabel}</span>
-          <input
-            type="range"
-            min={5}
-            max={60}
-            value={brushPx}
-            onChange={(e) => setBrushPx(Number(e.target.value))}
-            aria-label={t.brushSize}
-          />
-          <output>{brushPx} px</output>
-          <button className="clear" type="button" onClick={() => setStrokes([])} disabled={strokes.length === 0}>
-            {t.brushClear}
-          </button>
-        </div>
-      )}
-      {showBrush && strokes.length === 0 && <p className="brushtint">{t.brushHint}</p>}
+            {jm.needsMask && active && phase === "ready" && (
+              <div className="brush">
+                <span>{t.brushLabel}</span>
+                <input
+                  type="range"
+                  min={5}
+                  max={60}
+                  value={brushPx}
+                  onChange={(e) => setBrushPx(Number(e.target.value))}
+                  aria-label={t.brushSize}
+                />
+                <output>{brushPx} px</output>
+                <button className="clear" type="button" onClick={() => setStrokes([])} disabled={strokes.length === 0}>
+                  {t.brushClear}
+                </button>
+              </div>
+            )}
+            {jm.needsMask && active && phase === "ready" && strokes.length === 0 && (
+              <p className="brushtint">{t.brushHint}</p>
+            )}
 
-      <div className="slip" role="status" data-quote>
-        <b>{quoteLine}</b> {t.quoteBefore}
-        <small>
-          {t.failedJobsFree}{" "}
-          {signedIn
-            ? balance !== null
-              ? t.quoteSignedBalance.replace("{n}", String(balance))
-              : t.quoteSignedLine
-            : t.quoteFreeLine}
-        </small>
-      </div>
+            <div className="slip" role="status" data-quote>
+              <b>{quoteLine}</b> {t.quoteBefore}
+              <small>
+                {t.failedJobsFree}{" "}
+                {signedIn
+                  ? balance !== null
+                    ? t.quoteSignedBalance.replace("{n}", String(balance))
+                    : t.quoteSignedLine
+                  : t.quoteFreeLine}
+              </small>
+            </div>
 
-      <div className="row">
-        <button
-          className="process"
-          type="button"
-          aria-disabled={phase !== "running" && Boolean(refusal)}
-          onClick={onProcessPress}
-        >
-          {processLabel}
-        </button>
-        {file && phase !== "running" && (
-          <button className="clearfile" type="button" onClick={resetFile}>
-            {t.startOver}
-          </button>
-        )}
-      </div>
+            <div className="row">
+              <button
+                className="process"
+                type="button"
+                aria-disabled={phase !== "running" && Boolean(refusal)}
+                onClick={onProcessPress}
+              >
+                {processLabel}
+              </button>
+              {file && phase !== "running" && (
+                <button className="clearfile" type="button" onClick={resetFile}>
+                  {t.startOver}
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      })}
 
       {(phase === "running" || phase === "done") && (
         <div
