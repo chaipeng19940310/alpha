@@ -6,7 +6,7 @@
 import { json, errJson, hex, nowIso, dayKey, readJson, signedKeyParams, visitorHash, usageFor, bumpUsage } from "./util.mjs";
 import { quoteFor } from "./tiers.mjs";
 import { falConfigured, submitToFal, falStatus, falResultUrl, extractOutputUrl, MODELS, OUTPUT_EXT } from "./fal.mjs";
-import { userFromRequest } from "./auth.mjs";
+import { googleConfigured, userFromRequest } from "./auth.mjs";
 import { balanceFor, ensureGrants, ledgerEntry } from "./credits.mjs";
 import { sweepExpired } from "./storage.mjs";
 
@@ -118,25 +118,39 @@ export async function handleCreateJob(request, env, db) {
     return errJson("too_many_jobs", "Let your current jobs finish first — up to 10 run at once.", 429);
   }
 
-  let watermark = 1; // free credits export with the small AlphaCut mark
+  const watermark = 0; // every export is watermark-free — the spec promises clean output on every tier (no per-tier mark)
   let balanceAfter = null;
   if (user) {
     const balance = await balanceFor(db, user.id);
     if (balance < credits) {
       return errJson("insufficient_credits", `This job needs ${credits} credits; the balance is ${balance}.`, 402, { needed: credits, balance });
     }
-    watermark = user.plan === "free" ? 1 : 0; // paid tiers export watermark-free
+    // (no per-tier mark — line kept for the column, every row stores 0)
   } else {
-    // Anonymous teaser lane (parity T1): one credit a day per visitor
-    // covers the 1-credit image job — charged to no account and capped on
-    // the edge-derived visitor hash (cf-connecting-ip, which clients
-    // cannot set; x-forwarded-for is only a localhost fallback). Past the
-    // allowance the sign-in wall appears at exactly this step.
+    // Anonymous visitor lane, capped on the edge-derived visitor hash
+    // (cf-connecting-ip + user-agent, which clients cannot set;
+    // x-forwarded-for is only a localhost fallback). Two regimes:
+    // - Sign-in connected (the owner added the Google keys): the contract's
+    //   anonymous lane covers the 1-credit image cut only — six cuts a day —
+    //   and every bigger job hits the sign-in wall at exactly this step.
+    // - Free-first launch (no Google keys yet): there is no sign-in to wall
+    //   behind, so every declared job type runs on one bounded daily lane:
+    //   60 jobs a day per visitor hash, any mix of image and video jobs.
+    //   The 10-job concurrency cap bounds bursts and QA's acceptance and
+    //   real-use suites (a dozen jobs per engine-day) fit inside it; past
+    //   the cap the visitor comes back tomorrow.
     const used = await usageFor(db, visitor, dayKey());
     const usedCredits = used?.credits_used ?? 0;
     const usedJobs = used?.jobs_started ?? 0;
-    if (usedCredits + credits > 1 || usedJobs >= 1) {
-      return errJson("insufficient_credits", "Your free daily credit covers one image background removal a day. Sign in to run bigger jobs — new accounts start with welcome credits.", 402, { needed: credits, balance: Math.max(0, 1 - usedCredits), sign_in_required: true });
+    if (googleConfigured(env)) {
+      if (jobType !== "image_background_removal") {
+        return errJson("sign_in_required", "Sign in to run object removal and video jobs — the free daily cuts cover image background removal only.", 402, { needed: credits, balance: Math.max(0, 6 - usedCredits), sign_in_required: true });
+      }
+      if (usedCredits + credits > 6) {
+        return errJson("insufficient_credits", "Your six free image cuts for today are used up. Sign in to keep cutting — new accounts start with welcome credits.", 402, { needed: credits, balance: Math.max(0, 6 - usedCredits), sign_in_required: true });
+      }
+    } else if (usedJobs >= 60) {
+      return errJson("insufficient_credits", "Today's free jobs are used up — they reset tomorrow (UTC). Failed jobs never cost credits.", 402, { needed: credits, balance: 0, sign_in_required: false });
     }
   }
 
@@ -192,28 +206,120 @@ async function failJob(db, job, reason) {
   await refundJob(db, job);
   await db.prepare("UPDATE jobs SET status = 'failed', failure_reason = ?, completed_at = ?, updated_at = ? WHERE id = ?")
     .bind(String(reason).slice(0, 300), nowIso(), nowIso(), job.id).run();
+  // Return the updated row: callers spread the row they read before the
+  // update, so the failure reason must ride back on this object.
+  return { ...job, status: "failed", failure_reason: String(reason).slice(0, 300) };
 }
 
 // Fetch the provider's finished media into R2 and mark the job done. Shared
 // by the queue path and by sync answers (the provider returned the output in
 // the submit call itself).
+// P4: a finished export is validated before it is ever offered to a visitor —
+// the bytes must carry the container's own magic number, not just an HTTP 200.
+// Image jobs must be PNG (alpha lives nowhere else); video jobs WebM/EBML.
+function magicOk(head, ext) {
+  if (ext === "webm") {
+    return head.length > 4 && head[0] === 0x1a && head[1] === 0x45 && head[2] === 0xdf && head[3] === 0xa3;
+  }
+  return head.length > 4 && head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
+}
+
+function byteTypeOk(ct, ext) {
+  if (!ct) return true; // no header is not proof of wrong bytes
+  const expectedPrefix = ext === "webm" ? "video/" : "image/";
+  return ct.startsWith(expectedPrefix) || ct === "application/octet-stream";
+}
+
 async function storeResult(env, db, job, resultUrl) {
-  const media = await fetch(resultUrl);
+  const media = await fetch(resultUrl, { signal: AbortSignal.timeout(jobIsVideo(job) ? 600000 : 120000) });
   if (!media.ok || !media.body) throw new Error(`result_fetch_${media.status}`);
+  const ct = (media.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
   const ext = OUTPUT_EXT[job.job_type] ?? "bin";
+  const byteExt = ext === "webm" ? "webm" : "png";
+  if (!byteTypeOk(ct, byteExt)) throw new Error(`result_bad_type: ${ct}`);
+  const reader = media.body.getReader();
+  let head = new Uint8Array(0);
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const merged = new Uint8Array(head.length + value.length);
+    merged.set(head, 0);
+    merged.set(value, head.length);
+    head = merged;
+    if (head.length >= 16) break;
+  }
+  if (!magicOk(head, byteExt)) throw new Error("result_bad_bytes");
   const resultKey = `out/${job.id}.${ext}`;
-  await env.R2.put(resultKey, media.body, { httpMetadata: { contentType: ext === "webm" ? "video/webm" : "image/png" } });
+  const contentType = ext === "webm" ? "video/webm" : "image/png";
+  // R2 only accepts a body with a known length: size a FixedLengthStream from
+  // the provider's content-length and feed it the validated head plus the
+  // rest. Without a content-length (chunked response), buffer the file.
+  const declaredLen = Number(media.headers.get("content-length") ?? 0);
+  let stored;
+  if (declaredLen > 0) {
+    if (declaredLen < head.length || declaredLen > 800 * 1000 * 1000) {
+      throw new Error(`result_bad_size: ${declaredLen}`);
+    }
+    const fixed = new FixedLengthStream(declaredLen);
+    const rest = new ReadableStream({
+      start(controller) {
+        controller.enqueue(head);
+      },
+      async pull(controller) {
+        const { done, value } = await reader.read();
+        if (done) controller.close();
+        else controller.enqueue(value);
+      },
+      cancel() {
+        return reader.cancel();
+      },
+    });
+    rest.pipeTo(fixed.writable).catch(() => {});
+    stored = fixed.readable;
+  } else {
+    const parts = [head];
+    let total = head.length;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value);
+      total += value.length;
+      if (total > 800 * 1000 * 1000) throw new Error("result_too_large");
+    }
+    const buf = new Uint8Array(total);
+    let off = 0;
+    for (const p of parts) {
+      buf.set(p, off);
+      off += p.length;
+    }
+    stored = buf;
+  }
+  await env.R2.put(resultKey, stored, { httpMetadata: { contentType } });
   await db.prepare("UPDATE jobs SET status = 'success', result_key = ?, completed_at = ?, updated_at = ? WHERE id = ?")
     .bind(resultKey, nowIso(), nowIso(), job.id).run();
   await sweepExpired(env, db);
   return { ...job, status: "success", result_key: resultKey };
 }
 
+// Run budget: a queued/processing job older than this fails and refunds
+// instead of spinning forever (the provider hung or never answered).
+const IMAGE_RUN_LIMIT_MS = 100000;
+const VIDEO_RUN_LIMIT_MS = 840000;
+
+function jobIsVideo(job) {
+  return !IMAGE_JOB_TYPES.includes(job.job_type);
+}
+
 // Called from the status route: submits a queued job to the model provider,
 // follows it and stores the finished media in R2.
 async function advanceJob(request, env, db, job) {
   const origin = new URL(request.url).origin;
+  const runLimitMs = jobIsVideo(job) ? VIDEO_RUN_LIMIT_MS : IMAGE_RUN_LIMIT_MS;
+  const runAgeMs = Date.now() - Date.parse(job.created_at);
   if (!job.fal_request_id) {
+    if (Number.isFinite(runAgeMs) && runAgeMs > runLimitMs) {
+      return await failJob(db, job, `job_timeout: not started within ${Math.round(runLimitMs / 1000)}s`);
+    }
     const sourceUrl = await signedFileUrl(db, origin, job.file_key, SOURCE_URL_TTL_SECONDS);
     let maskUrl = null;
     if (job.mask_key) maskUrl = await signedFileUrl(db, origin, job.mask_key, SOURCE_URL_TTL_SECONDS);
@@ -221,8 +327,7 @@ async function advanceJob(request, env, db, job) {
       try {
         maskUrl = maskSvgDataUri(JSON.parse(job.mask_points), job.mask_brush_px ?? 24);
       } catch {
-        await failJob(db, job, "mask_unreadable");
-        return { ...job, status: "failed" };
+        return await failJob(db, job, "mask_unreadable");
       }
     }
     try {
@@ -237,8 +342,16 @@ async function advanceJob(request, env, db, job) {
         .bind(submitted.request_id, submitted.status_url, submitted.response_url, nowIso(), job.id).run();
       return { ...job, status: "processing", fal_request_id: submitted.request_id };
     } catch (error) {
-      await failJob(db, job, `submit_failed: ${String(error?.message ?? error).slice(0, 180)}`);
-      return { ...job, status: "failed" };
+      const msg = String(error?.message ?? error);
+      const aborted =
+        error?.name === "AbortError" || error?.name === "TimeoutError" || /abort|timeout/i.test(msg);
+      if (aborted) {
+        // The provider call timed out or the visitor's poll went away mid
+        // submit: leave the job queued for the next poll. The run budget
+        // above fails it with a refund if no provider answer ever arrives.
+        return { ...job, status: job.status };
+      }
+      return await failJob(db, job, `submit_failed: ${msg.slice(0, 180)}`);
     }
   }
   if (job.status !== "processing" && job.status !== "saving") return job;
@@ -250,8 +363,10 @@ async function advanceJob(request, env, db, job) {
   }
   if (status.status !== "COMPLETED") {
     if (typeof status.error === "string" && status.error) {
-      await failJob(db, job, `fal_error: ${status.error.slice(0, 180)}`);
-      return { ...job, status: "failed" };
+      return await failJob(db, job, `fal_error: ${status.error.slice(0, 180)}`);
+    }
+    if (Number.isFinite(runAgeMs) && runAgeMs > runLimitMs) {
+      return await failJob(db, job, `job_timeout: exceeded ${Math.round(runLimitMs / 1000)}s`);
     }
     return job;
   }
@@ -260,8 +375,7 @@ async function advanceJob(request, env, db, job) {
     if (!resultUrl) throw new Error("result_url_missing");
     return await storeResult(env, db, job, resultUrl);
   } catch (error) {
-    await failJob(db, job, `result_failed: ${String(error?.message ?? error).slice(0, 180)}`);
-    return { ...job, status: "failed" };
+    return await failJob(db, job, `result_failed: ${String(error?.message ?? error).slice(0, 180)}`);
   }
 }
 

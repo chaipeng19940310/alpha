@@ -1,41 +1,61 @@
 {
-  "title": "Your Account & Credits | AlphaCut",
-  "description": "Sign in to see your AlphaCut credit balance and every job you have run with its credit cost. The billing link on this page opens the payment provider's portal, where plans, invoices and cancellation live.",
-  "h1": "Your account and credits",
-  "heroText": "This page is what you see after signing in with Google. It shows your credit balance and every job you have run with its credit cost; the billing link opens the payment provider's portal, where plans, invoices and cancellation live.",
+  "title": "Your Account | AlphaCut",
+  "description": "Your AlphaCut account in one place: credit balance, this month's usage, your current plan, and the history of every background and object removal task.",
+  "h1": "Your account",
+  "heroText": "Sign in with Google to see your credit balance, this month's usage, your current plan and every task you have run.",
   "ctas": [
     {
-      "label": "Compare plans and credit packs",
+      "label": "Manage plan and billing",
       "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Contact support",
+      "href": "/contact/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "balance",
-      "title": "Credit balance",
-      "body": "The panel shows the credits you can spend right now as one number, with the exchange rate under it: 1 credit is one image background removal, and video jobs bill per second with the exact quote shown before every run. New accounts start with 5 welcome credits, and the Free plan adds 30 credits a month; paid plans and one-off credit packs add to the same balance."
+      "id": "balance-and-plan",
+      "title": "Balance and plan",
+      "body": "This page shows the two numbers that decide what you can run today: the credits left in your balance and the plan they come from. Each job quotes its credit cost before it runs, so you always know what a task will take before you commit it.",
+      "items": [
+        {
+          "title": "Credit balance",
+          "body": "Credits left to spend, refreshed on your billing date. The number beside it is the monthly refill your plan carries."
+        },
+        {
+          "title": "Current plan",
+          "body": "The tier you are on: free, Starter at $9 a month, Pro at $24 a month, or a 500-Credit 31-Day Pass. Upgrade or cancel from the pricing page."
+        },
+        {
+          "title": "Monthly usage",
+          "body": "Credits spent this month, task by task, so you can see whether background removal or object removal is using your allowance."
+        }
+      ]
     },
     {
-      "id": "history",
-      "title": "Recent jobs",
-      "body": "Every job you have run is listed with the date, the job, its status and the credits it cost. A finished result is kept for 24 hours, and a failed job is refunded automatically — it costs nothing. This list is also your record when a billing question comes up: note the date and the amount, and [contact us](/contact/) if anything looks wrong."
+      "id": "task-history",
+      "title": "Task history",
+      "body": "Every job you have run is listed here with its type, its date, the credits it cost and its result. Download a finished file again at any time within the retention period shown beside each entry — for example, a remove object from photo job you ran last week can be re-downloaded without spending credits again."
     },
     {
-      "id": "invoices",
-      "title": "Invoices and billing",
-      "body": "AlphaCut does not keep an invoice list on this page. The payment provider emails a receipt for every purchase to your Google address, and the billing link on this page opens the provider's customer portal, where your plan, invoices and payment methods live."
-    },
+      "id": "running-out",
+      "title": "When credits run out",
+      "body": "When your balance reaches zero, the tools tell you plainly and offer the next step: wait for the next monthly refill, or add credits on the pricing page. A task never runs halfway and never charges without showing its cost first."
+    }
+  ],
+  "faq": [
     {
-      "id": "cancel",
-      "title": "Cancelling a plan",
-      "body": "A plan is cancelled from the payment provider's customer portal — the billing link on this page opens it. Cancelling stops the next charge and keeps the plan active until the end of the period you already paid for; what happens to unused credits is on [Refund & Cancellation Policy](/refunds/)."
+      "question": "What do new accounts get?",
+      "answer": "The new-account grant is the 30 free monthly credits shown on the pricing page, enough for several background or object removal tasks. It replaces the 1-credit-a-day allowance visitors get without signing in; the two are not added together."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Your account and credits",
-    "url": "https://site.example/account/"
+    "name": "Your account",
+    "url": "https://alphacutonline.com/account/"
   }
 }

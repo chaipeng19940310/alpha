@@ -1,0 +1,168 @@
+{
+  "title": "Video Background Remover — Transparent WebM Export | AlphaCut",
+  "description": "Remove the background from a video and export a transparent WebM with a real alpha channel. Frame-accurate cutouts, watermark-free, priced in credits before processing.",
+  "h1": "Video cutout — remove your video's background",
+  "heroText": "Upload a clip and AlphaCut's video background remover separates the subject from everything behind it, then hands you back a transparent WebM with a real alpha channel, watermark-free and ready for your timeline.",
+  "ctas": [
+    {
+      "label": "Remove my video's background",
+      "href": "/video-background-remover/",
+      "primary": true
+    },
+    {
+      "label": "Remove an object from a video",
+      "href": "/remove-object-from-video/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How video cutout works",
+      "body": "The same three steps as an image job, with the credit price quoted before anything runs.",
+      "steps": [
+        {
+          "title": "Upload your clip",
+          "body": "Any common video file. Uploading needs no account."
+        },
+        {
+          "title": "Review the quote",
+          "body": "You see the exact credit cost for your clip and confirm before processing starts."
+        },
+        {
+          "title": "Download the WebM",
+          "body": "A transparent WebM with a real alpha channel, saved from the results page."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Formats and editing",
+      "body": "The export is built for editing timelines, not just viewing.",
+      "items": [
+        {
+          "title": "Transparent WebM",
+          "body": "A real alpha channel, frame by frame, and no watermark anywhere in the file."
+        },
+        {
+          "title": "Your clip's settings kept",
+          "body": "Resolution, frame rate and duration match the source, so the result drops straight onto your timeline."
+        },
+        {
+          "title": "Works in your editor",
+          "body": "Imports into Premiere Pro, After Effects and DaVinci Resolve, and sits alongside Final Cut Pro's ProRes export workflows."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "A 12-second product clip, filmed on a table in a plain room.",
+      "steps": [
+        {
+          "title": "In",
+          "body": "A video of a sneaker on a table, shot handheld, with a lamp and a window in the background."
+        },
+        {
+          "title": "The job",
+          "body": "The sneaker is cut away from the table and room behind it, frame by frame, from the first frame to the last."
+        },
+        {
+          "title": "Out",
+          "body": "A transparent WebM of the sneaker alone, with a real alpha channel and no watermark, ready to drop onto any background in your edit."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What to expect",
+      "body": "The honest limits, so nothing surprises you mid-job.",
+      "items": [
+        {
+          "title": "Sign-in at processing",
+          "body": "You can upload without an account; processing asks you to sign in, and new accounts start with free credits."
+        },
+        {
+          "title": "Video jobs cost more than images",
+          "body": "Every frame is heavier work than a single photo, so the credit cost is higher and is quoted before you confirm."
+        },
+        {
+          "title": "Longer clips take longer",
+          "body": "Processing time scales with the length of the clip."
+        }
+      ]
+    },
+    {
+      "id": "closing-cta",
+      "title": "Try it on your own clip",
+      "body": "Scroll up, drop in your clip, and see the quote for yourself."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How much does a video job cost in credits?",
+      "answer": "Video jobs cost more credits than image jobs because every frame is processed separately. The full per-task table is on the [pricing page](/pricing/), and your clip's own figure shows up before you confirm."
+    },
+    {
+      "question": "Do I need to shoot on a special background?",
+      "answer": "No. The cutout is made from the content of the frames themselves, so footage shot anywhere, a desk, a street or a plain room, works as-is."
+    },
+    {
+      "question": "What can I use the transparent clip for?",
+      "answer": "Anything a green-screen shot would do: place your subject over new footage, graphics or colour backgrounds in your edit, with no keying work. Common uses are product loops, demos and social videos."
+    },
+    {
+      "question": "What if I need an object removed instead of the whole background?",
+      "answer": "That is a separate task: mark the object once and it is filled with matching background in every frame. It runs on the [video object removal page](/remove-object-from-video/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AlphaCut",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "url": "https://alphacutonline.com/video-background-remover/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does a video job cost in credits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The exact cost for your clip appears before processing starts. Video jobs cost more credits than image jobs because every frame is processed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to shoot on a special background?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No green screen needed. The cutout is made from the content of the frames themselves, so ordinary footage works."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can I use the transparent clip for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anything a green-screen shot would do: place your subject over new footage, graphics or colour backgrounds in your edit, with no keying work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I need an object removed instead of the whole background?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That is a separate task: mark the object once and it is filled with matching background in every frame, on the video object removal page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

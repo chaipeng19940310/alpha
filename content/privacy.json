@@ -1,49 +1,50 @@
 {
   "title": "Privacy Policy | AlphaCut",
-  "description": "What AlphaCut collects when you remove a background, where your files go for processing, and what is kept and deleted. Last updated November 2026.",
-  "h1": "Privacy Policy",
-  "heroText": "This policy explains what AlphaCut collects, what happens to the files you upload, and how payments and sign-ins are handled. It was last updated in November 2026.",
-  "ctas": [],
+  "description": "How AlphaCut handles your uploads, account data and results: what is stored, how processing works, and how to have your data deleted.",
+  "h1": "Privacy policy",
+  "heroText": "This policy explains what AlphaCut collects, what happens to the files you upload, and how to have them deleted. It covers the whole site.",
+  "ctas": [
+    {
+      "label": "Back to the tools",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-we-collect",
+      "id": "data-collected",
       "title": "What we collect",
-      "body": "AlphaCut collects the minimum needed to run your job and bill for it.",
+      "body": "Only what the tool needs to run and bill.",
       "items": [
         {
-          "title": "Files you upload",
-          "body": "Images and videos are sent to our processing server to run the job you chose. They are used to produce your result and are not published or sold."
+          "title": "Your uploads",
+          "body": "The images and videos you submit, kept only as long as needed to deliver your result and shown in your account history if you are signed in."
         },
         {
           "title": "Account details",
-          "body": "If you sign in with Google, we store the email address on that account and your credit balance and job history."
+          "body": "If you sign in with Google, we store your Google account identifier and email so your credits and history stay with you."
         },
         {
-          "title": "Payment details",
-          "body": "Card details never reach AlphaCut. Payments are handled by Stripe, and we store only the payment reference and the invoices it issues."
+          "title": "Usage records",
+          "body": "A record of each job: what kind it was, when it ran and how many credits it used. This is how your balance stays correct."
         }
       ]
     },
     {
-      "id": "processing",
-      "title": "Where processing happens",
-      "body": "Every job runs on our server: your file is uploaded, processed there, and the result is returned to you. Because of this, we cannot run a job without receiving the file, so please do not upload material you have no right to send."
+      "id": "how-processing-works",
+      "title": "How your files are processed",
+      "body": "Your upload is sent from your browser to the AlphaCut server, which runs the job through paid third-party AI model services. Files are used only to produce your result; they are not sold, not used to train models, and not shared for advertising."
     },
     {
-      "id": "retention",
-      "title": "Files and logs",
-      "body": "Uploaded files and generated results are kept only long enough to deliver your result and keep your job history accurate, then deleted. Server logs are kept briefly for security and troubleshooting."
-    },
-    {
-      "id": "your-rights",
+      "id": "your-choices",
       "title": "Your choices",
-      "body": "You can delete your job history from your account page. To close your account or ask for everything we hold about you, write through the form on our contact page and we will action the request directly."
+      "body": "You can request deletion of your uploads, history and account at any time through the [contact form](/contact/). Cookies and what they do are described separately in the [cookie policy](/cookies/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "url": "https://site.example/privacy/"
+    "url": "https://alphacutonline.com/privacy/"
   }
 }

@@ -28,7 +28,9 @@ export const MODELS = {
   },
   image_object_removal: {
     model: "fal-ai/lama",
-    input: (sourceUrl, maskUrl) => ({ image_url: sourceUrl, mask_url: maskUrl }),
+    // lama's mask parameter is mask_image_url (verified against the provider's
+    // own 422 validation detail, which names this field as required).
+    input: (sourceUrl, maskUrl) => ({ image_url: sourceUrl, mask_image_url: maskUrl }),
   },
   video_background_removal: {
     model: "veed/video-background-removal/fast",
@@ -36,7 +38,16 @@ export const MODELS = {
   },
   video_object_removal: {
     model: "bria/video/erase/mask",
-    input: (sourceUrl, maskUrl) => ({ video_url: sourceUrl, mask_url: maskUrl }),
+    // bria reads the erase region from a per-frame mask VIDEO (mask_video_url),
+    // not a still image — the client records its painted mask with
+    // MediaRecorder. auto_trim keeps both inputs inside bria's 5 s limit, and
+    // the webm_vp9 output keeps the Worker's magic-byte webm validation true.
+    input: (sourceUrl, maskUrl) => ({
+      video_url: sourceUrl,
+      mask_video_url: maskUrl,
+      auto_trim: true,
+      output_container_and_codec: "webm_vp9",
+    }),
   },
 };
 
@@ -64,7 +75,9 @@ export async function submitToFal(env, jobType, sourceUrl, maskUrl) {
   const def = MODELS[jobType];
   if (!def) throw new Error("unknown_job_type");
   const body = def.input(sourceUrl, maskUrl);
+  const jobKind = def.body && typeof def.body.job_type === "string" ? def.body.job_type : "";
   const response = await fetch(`${falBase(env)}/${def.model}`, {
+    signal: AbortSignal.timeout(jobKind.startsWith("video") ? 60000 : 110000),
     method: "POST",
     headers: { ...authHeaders(env), "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -89,7 +102,7 @@ export async function submitToFal(env, jobType, sourceUrl, maskUrl) {
 // {status: "IN_QUEUE" | "IN_PROGRESS" | "COMPLETED", queue_position?, error?}
 export async function falStatus(job, env) {
   const url = job.fal_status_url || `${falBase(env)}/${MODELS[job.job_type].model}/requests/${job.fal_request_id}/status`;
-  const response = await fetch(url, { headers: authHeaders(env) });
+  const response = await fetch(url, { headers: authHeaders(env), signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error(`fal_status_${response.status}`);
   return response.json();
 }
@@ -102,6 +115,7 @@ export function extractOutputUrl(data) {
     data?.image_url ??
     data?.images?.[0]?.url ??
     data?.video?.url ??
+    data?.video?.[0]?.url ?? // veed's background removal answers with a list
     data?.video_url ??
     data?.videos?.[0]?.url ??
     null
@@ -110,7 +124,7 @@ export function extractOutputUrl(data) {
 
 export async function falResultUrl(job, env) {
   const url = job.fal_response_url || `${falBase(env)}/${MODELS[job.job_type].model}/requests/${job.fal_request_id}`;
-  const response = await fetch(url, { headers: authHeaders(env) });
+  const response = await fetch(url, { headers: authHeaders(env), signal: AbortSignal.timeout(120000) });
   if (!response.ok) throw new Error(`fal_result_${response.status}`);
   const data = await response.json();
   return extractOutputUrl(data);
