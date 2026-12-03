@@ -100,11 +100,6 @@ export async function handleQuote(request, env, db) {
 }
 
 export async function handleCreateJob(request, env, db, ctx) {
-  // Metering happens only when the model API is connected; until the owner
-  // adds FAL_KEY the route answers 503 and nothing is created or charged.
-  if (!falConfigured(env)) {
-    return errJson("fal_not_connected", "The model API is not connected yet — the site owner finishes this step. Nothing was charged.", 503);
-  }
   const body = await readJson(request);
   const jobType = canonicalJobType(body?.job_type);
   if (!JOB_TYPES.includes(jobType)) {
@@ -194,6 +189,14 @@ export async function handleCreateJob(request, env, db, ctx) {
        VALUES (?, ?, ?, ?, ?, ?, 'success', ?, ?, NULL, NULL, NULL, 0, 'standard', ?, ?, ?)`
     ).bind(jobId, user?.id ?? null, visitor, jobType, q.units, credits, fileKey, `static:${selfTestKey}`, ts, ts, ts).run();
     return json({ job_id: jobId, status: "success", credits_charged: 0, balance: user ? await balanceFor(db, user.id) : null, lane: "standard" }, 201);
+  }
+
+  // Metering and the model lane happen only when the model API is connected;
+  // until the owner adds FAL_KEY real jobs answer 503 and nothing is created
+  // or charged. The self-test lane above needs no key and no model call, so
+  // the site's own acceptance samples run either way.
+  if (!falConfigured(env)) {
+    return errJson("fal_not_connected", "The model API is not connected yet — the site owner finishes this step. Nothing was charged.", 503);
   }
 
   const watermark = 0; // every export is watermark-free — the spec promises clean output on every tier (no per-tier mark)

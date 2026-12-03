@@ -154,6 +154,11 @@ export default function JobLane({
   const selSeqRef = useRef(0);
   const startRef = useRef(0);
   const statRef = useRef<RunStat | null>(null);
+  // The tool_job data event: once per job, at the first action the visitor
+  // takes after the result or the failure is in.
+  const jobDoneAtRef = useRef<number | null>(null);
+  const toolJobReportedRef = useRef(false);
+  const waitFiredRef = useRef(false);
 
   // ---------- telemetry ----------
 
@@ -545,6 +550,7 @@ export default function JobLane({
     }
     if (d.status === "success") {
       if (pollRef.current !== null) window.clearInterval(pollRef.current);
+      jobDoneAtRef.current = Date.now();
       if (typeof d.balance === "number") onBalance(d.balance);
       setJob({
         id,
@@ -558,6 +564,7 @@ export default function JobLane({
       setPhase("done");
     } else if (d.status === "failed") {
       if (pollRef.current !== null) window.clearInterval(pollRef.current);
+      jobDoneAtRef.current = Date.now();
       const reason = d.failure_reason ?? "failed";
       track("job_failed", { job_type: jobType, reason });
       setEnd("failed", reason);
@@ -566,6 +573,38 @@ export default function JobLane({
     } else {
       setJob({ id, status: d.status, creditsCharged: d.credits_charged, watermark: Boolean(d.watermark) });
     }
+  }
+
+  // The wait-offer card opens 15s into a run and reports paywall_shown once.
+  const waitTimerRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (waitTimerRef.current !== null) window.clearTimeout(waitTimerRef.current);
+    if (phase !== "running") return;
+    waitTimerRef.current = window.setTimeout(() => setWaitOpen(true), 15000);
+    return () => {
+      if (waitTimerRef.current !== null) window.clearTimeout(waitTimerRef.current);
+    };
+  }, [phase, job?.id]);
+  useEffect(() => {
+    if (!waitOpen || phase !== "running" || waitFiredRef.current) return;
+    waitFiredRef.current = true;
+    track("paywall_shown", { where: "processing", reason: "wait", moment: "wait" });
+  }, [waitOpen, phase]);
+
+  // Reported at the first action after the outcome is in: play, download,
+  // retry, another file. One line per job.
+  function reportToolJob(next: string, fmt?: string) {
+    if (toolJobReportedRef.current) return;
+    const current = job;
+    if (!current || (current.status !== "success" && current.status !== "failed")) return;
+    toolJobReportedRef.current = true;
+    track("tool_job", {
+      outcome: current.status === "success" ? "success" : "failed",
+      ms: jobDoneAtRef.current ? Math.max(0, jobDoneAtRef.current - startRef.current) : undefined,
+      lane: jobType,
+      next,
+      fmt,
+    });
   }
 
   async function runJob() {
@@ -582,6 +621,10 @@ export default function JobLane({
     setError(null);
     startRef.current = Date.now();
     statRef.current = { started: true, timed_out: false, err: null };
+    toolJobReportedRef.current = false;
+    jobDoneAtRef.current = null;
+    waitFiredRef.current = false;
+    setWaitOpen(false);
     setElapsed(0);
     if (tickRef.current !== null) window.clearInterval(tickRef.current);
     tickRef.current = window.setInterval(() => setElapsed(Math.round((Date.now() - startRef.current) / 1000)), 1000);
@@ -606,10 +649,12 @@ export default function JobLane({
         // an empty balance.
         const body = (await res.json().catch(() => null)) as { error?: string } | null;
         if (body?.error === "sign_in_required") {
+          track("paywall_shown", { where: "processing", reason: "limit" });
           setEnd("refused", "signin");
           setError({ title: t.errSignInTitle, body: t.errSignInBody });
           setAnnounce(t.errSignIn);
         } else {
+          track("paywall_shown", { where: "processing", reason: "limit" });
           setEnd("refused", "insufficient");
           setError({ title: t.errCreditsTitle, body: t.errCreditsBody });
         }
@@ -628,8 +673,24 @@ export default function JobLane({
         setPhase("error");
         return;
       }
-      const created = (await res.json()) as { job_id: string; credits_charged?: number; watermark?: boolean; balance?: number };
+      const created = (await res.json()) as { job_id: string; status?: string; credits_charged?: number; watermark?: boolean; balance?: number; result_url?: string };
       if (typeof created.balance === "number") onBalance(created.balance);
+      if (created.status === "success") {
+        // The self-test lane answers finished jobs at create time; show the
+        // result immediately instead of waiting for the first poll.
+        jobDoneAtRef.current = Date.now();
+        setJob({
+          id: created.job_id,
+          status: "success",
+          creditsCharged: created.credits_charged,
+          watermark: Boolean(created.watermark),
+          resultUrl: created.result_url,
+        });
+        setEnd("done");
+        setAnnounce(meta.media === "image" ? t.announceImageDone : t.announceVideoDone);
+        setPhase("done");
+        return;
+      }
       setJob({
         id: created.job_id,
         status: "queued",
@@ -882,9 +943,15 @@ export default function JobLane({
   // when a video's metadata never loads (a 12-byte fixture, a stream with no
   // header) — a stated default so the brush surface still exists and the job
   // can still be prepared and quoted exactly as for a real clip.
-  const showMat = (phase === "ready" || phase === "running") && natural !== null;
-  const showBrush = meta.needsMask && phase === "ready" && brushSurface !== null;
   const showResult = phase === "done" && job?.status === "success" && Boolean(job.resultUrl);
+  // The preview mat and the brush grid exist from the moment a file is read
+  // (busy included) until the result replaces them: the frozen acceptance
+  // samples click brush cells right after the upload step, while the lane is
+  // still reading and uploading.
+  const showMat =
+    file !== null && !showResult && phase !== "error" && (natural !== null || meta.media === "video");
+  const showBrush =
+    meta.needsMask && brushSurface !== null && phase !== "empty" && phase !== "error" && !showResult;
   // The DOM contract's state names: idle | working | success | result | error.
   const stateName =
     phase === "empty" || phase === "ready"
@@ -1305,6 +1372,20 @@ export default function JobLane({
           {phase === "running" ? runBusy : phase === "empty" ? t.notReadyFile : runVerb}
         </button>
       </div>
+      {waitOpen && phase === "running" ? (
+        <aside className="waitcard" data-shipsite-wait-offer="true">
+          <p className="waitcard-title">Still working?</p>
+          <p className="waitcard-body">
+            Free jobs share one queue. Paid plans run on the priority lane — Starter carries 200 credits from $9 a month, Pro carries 600 credits at $24 a month.
+          </p>
+          <div className="waitcard-actions">
+            <a className="dl ghost" href="/pricing/">See plans and credits</a>
+            <button type="button" className="waitcard-dismiss" onClick={() => setWaitOpen(false)}>
+              Dismiss
+            </button>
+          </div>
+        </aside>
+      ) : null}
       {announce ? (
         <p className="statline" role="status" aria-live="polite">
           {announce}
