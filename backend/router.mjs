@@ -27,7 +27,7 @@ export async function handleApiRequest(request, env, ctx) {
     if (path === "/api/quote" && method === "POST") return handleQuote(request, env, db);
     if (path === "/api/upload" && method === "POST") return handleUpload(request, env, db);
     if (path === "/api/upload/put" && (method === "PUT" || method === "POST")) return handleUploadPut(request, env, db);
-    if (path === "/api/jobs" && method === "POST") return handleCreateJob(request, env, db);
+    if (path === "/api/jobs" && method === "POST") return handleCreateJob(request, env, db, ctx);
     if (path.startsWith("/api/jobs/") && method === "GET") {
       return handleJobStatus(request, env, db, decodeURIComponent(path.slice("/api/jobs/".length)));
     }

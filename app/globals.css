@@ -659,6 +659,23 @@ a {
   opacity: 0.75;
 }
 
+/* the download control names the pixel size / clip length inside its own
+   label — the accessible name stays exactly the action's words */
+.dl .dl-dims {
+  display: inline-block;
+  margin-left: 10px;
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.portal-line {
+  margin-top: 14px;
+  color: var(--text-dim);
+}
+.portal-line a {
+  font-weight: 600;
+}
+
 /* progress */
 .progress {
   margin-top: 16px;

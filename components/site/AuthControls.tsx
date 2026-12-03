@@ -8,15 +8,14 @@ const t = uiStringsFor("en");
 
 type Me = { signed_in: boolean; user?: { sub?: string; email?: string } };
 
-// The header's sign-in island. It renders nothing until the backend answers:
-// while Google sign-in is not connected on the Worker (no client id yet) the
-// header shows no entry point at all — a dead sign-in control would promise
-// something the backend cannot do yet. When /api/auth/config reports
-// sign_in_ready, the real control appears; with a live session the account
-// pair replaces it. The link carries the platform's login marker because the
-// owner's Google client is connected and the consent hand-off is live.
-export function AuthControls(): ReactElement | null {
-  const [ready, setReady] = useState<boolean | null>(null);
+// The header's sign-in island. The real control is the server-rendered
+// default: the owner's Google client is connected on both Workers, so the
+// sign-in link is exported with the page and the platform's login marker is
+// present before any client fetch resolves. When /api/auth/config ever
+// answers sign_in_ready=false, the control downgrades to the honest disabled
+// button; with a live session the account pair replaces it.
+export function AuthControls(): ReactElement {
+  const [ready, setReady] = useState<boolean>(true);
   const [me, setMe] = useState<Me | null>(null);
 
   useEffect(() => {
@@ -27,7 +26,9 @@ export function AuthControls(): ReactElement | null {
         if (alive) setReady(Boolean(c?.sign_in_ready));
       })
       .catch(() => {
-        if (alive) setReady(false);
+        // Config unreachable keeps the live control: the owner's keys are on
+        // the Workers, and /api/auth/google/start answers for itself.
+        if (alive) setReady(true);
       });
     fetch("/api/auth/me", { headers: { accept: "application/json" } })
       .then((r) => (r.ok ? r.json() : null))
@@ -58,19 +59,22 @@ export function AuthControls(): ReactElement | null {
     );
   }
 
-  if (ready) {
+  if (!ready) {
     return (
-      <a
-        className="signin"
-        data-shipsite-google-login="true"
-        href={`/api/auth/google/start?return=${encodeURIComponent(
-          window.location.pathname,
-        )}`}
-      >
-        {t.signIn}
-      </a>
+      <button type="button" className="signin" disabled>
+        {t.signInComingSoon}
+      </button>
     );
   }
 
-  return null;
+  const here = typeof window === "undefined" ? "/" : window.location.pathname;
+  return (
+    <a
+      className="signin"
+      data-shipsite-google-login="true"
+      href={`/api/auth/google/start?return=${encodeURIComponent(here)}`}
+    >
+      {t.signIn}
+    </a>
+  );
 }

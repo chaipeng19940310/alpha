@@ -79,7 +79,9 @@ export type UiStrings = {
   videoResultLabel: string;
   imageResultLabel: string;
   downloadPng: string;
+  downloadImage: string;
   downloadWebm: string;
+  downloadVideo: string;
   downloadPrepared: string;
   dimsTransparent: string;
   dimsComposited: string;
@@ -282,8 +284,10 @@ const en: UiStrings = {
   pause: "Pause",
   videoResultLabel: "Result video with its transparency shown against the checkerboard",
   imageResultLabel: "Cutout result shown against the checkerboard",
-  downloadPng: "Download transparent PNG",
+  downloadPng: "Download PNG",
+  downloadImage: "Download image",
   downloadWebm: "Download WebM",
+  downloadVideo: "Download video",
   downloadPrepared: "Preparing your download…",
   dimsTransparent: "{w} × {h} · transparent · watermark-free",
   dimsComposited: "{w} × {h} · {bg} background · watermark-free",

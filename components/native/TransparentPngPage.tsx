@@ -31,6 +31,18 @@ const samples: Sample[] = [
     src: "/samples/sample-photo-2.jpg",
     credit: "NASA: official portrait, public domain · 1 credit",
   },
+  {
+    name: "NASA aircraft photo",
+    jobType: JOB,
+    src: "/examples/img-object-before.jpg",
+    credit: "NASA: experimental aircraft, public domain · 1 credit",
+  },
+  {
+    name: "NASA spacewalk still",
+    jobType: JOB,
+    src: "/examples/vid-bg-before-poster.jpg",
+    credit: "NASA: spacewalk still, public domain · 1 credit",
+  },
 ];
 
 // The proof: a real cutout this tool produced, over the checkerboard. The

@@ -6,7 +6,7 @@
 // coming soon instead of offering a buy that stops on a missing account.
 
 import { json, errJson, nowIso, monthKey, hmacHex, visitorHash, usageFor, dayKey } from "./util.mjs";
-import { JOB_COSTS, PLANS } from "./tiers.mjs";
+import { JOB_COSTS, PLANS, PAID_JOB_ENTITLEMENTS, PASS_ENTITLEMENTS, checkoutIdOf } from "./tiers.mjs";
 import { userFromRequest, googleConfigured, paymentsConfigured, redirect } from "./auth.mjs";
 import { balanceFor, ledgerEntry, ensureGrants } from "./credits.mjs";
 import { writeEvent } from "./contact_events.mjs";
@@ -33,10 +33,17 @@ function endOfMonthIso() {
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toISOString();
 }
 
+// Plans are keyed by the pricing contract's checkout ids (starter-annual,
+// pass-500); each tier's limits carry the entitlements it sells, built from
+// the same JOB_COSTS table the tool pages quote from (tiers.mjs), so the
+// plan answer, the pricing page and the checkout cannot drift.
 function plansCatalog() {
   const out = {};
   for (const [id, tier] of Object.entries(PLANS)) {
-    out[id] = {
+    const cid = checkoutIdOf(id);
+    const entitled =
+      id === "pass_500" ? PASS_ENTITLEMENTS : id === "free" ? {} : PAID_JOB_ENTITLEMENTS;
+    out[cid] = {
       label: tier.label,
       price_usd: tier.price_usd,
       billing_period: id.endsWith("_annual") ? "year" : tier.credits ? null : "month",
@@ -46,14 +53,15 @@ function plansCatalog() {
       intro_first_month_usd: tier.intro_first_month_usd ?? null,
       monthly_equivalent_usd: tier.monthly_equivalent_usd ?? null,
       most_popular: tier.most_popular ?? false,
-      checkout_url: id === "free" ? null : "/api/pay/checkout?plan=" + id,
+      checkout_url: id === "free" ? null : "/api/pay/checkout?plan=" + cid,
       limits: {
         credits_per_month: tier.credits_per_month ?? null,
         credits: tier.credits ?? null,
         signup_credits: tier.signup_credits ?? null,
         jobs: JOBS,
         max_file_mb: 200,
-        watermark_free_export: id !== "free",
+        watermark_free_export: true,
+        ...entitled,
       },
     };
   }

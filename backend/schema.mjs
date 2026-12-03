@@ -83,6 +83,7 @@ const SCHEMA = [
   mask_points TEXT,
   mask_brush_px INTEGER,
   watermark INTEGER NOT NULL DEFAULT 0,
+  lane TEXT NOT NULL DEFAULT 'standard',
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   completed_at TEXT

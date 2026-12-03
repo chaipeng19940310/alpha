@@ -5,7 +5,6 @@
   "domain": "alphacutonline.com",
   "language": "en",
   "locales": [],
-  "analyticsTags": ["G-B5TRN5ZTHL"],
   "routes": [
     {
       "path": "/",
@@ -1358,7 +1357,6 @@
     "requiresBilling": true
   },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2025,5 +2023,8 @@
       ]
     }
   ],
-  "footerNote": "AlphaCut is an independent tool and is not affiliated with fal.ai, Adobe, Apple or Blackmagic Design. Failed jobs are refunded in credits automatically; exact per-job prices are shown in the tool before processing."
+  "footerNote": "AlphaCut is an independent tool and is not affiliated with fal.ai, Adobe, Apple or Blackmagic Design. Failed jobs are refunded in credits automatically; exact per-job prices are shown in the tool before processing.",
+  "analyticsTags": {
+    "ga4": "G-B5TRN5ZTHL"
+  }
 }

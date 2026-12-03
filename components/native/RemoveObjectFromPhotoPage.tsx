@@ -22,6 +22,24 @@ const samples: Sample[] = [
     src: "/examples/img-object-before.jpg",
     credit: "NASA: experimental aircraft, public domain · 6 credits",
   },
+  {
+    name: "NASA portrait photo",
+    jobType: JOB,
+    src: "/samples/sample-photo-1.jpg",
+    credit: "NASA: official portrait, public domain · 6 credits",
+  },
+  {
+    name: "NASA spacesuit portrait",
+    jobType: JOB,
+    src: "/samples/sample-photo-2.jpg",
+    credit: "NASA: official portrait, public domain · 6 credits",
+  },
+  {
+    name: "NASA balloon still",
+    jobType: JOB,
+    src: "/examples/vid-object-before-poster.jpg",
+    credit: "NASA: balloon still, public domain · 6 credits",
+  },
 ];
 
 // The proof, beside the tool: the real before/after this variant produces —

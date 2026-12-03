@@ -138,7 +138,7 @@ export default function PricingPage({
       save: "save 17% — two months free",
       billed: "billed $90 a year",
       features: sentences(starterY.body),
-      product: "starter_annual",
+      product: "starter-annual",
       ctaLabel: "Get Starter yearly",
     },
     {
@@ -150,7 +150,7 @@ export default function PricingPage({
       save: "save $48 a year vs monthly",
       billed: "billed $240 a year",
       features: sentences(proY.body),
-      product: "pro_annual",
+      product: "pro-annual",
       ctaLabel: "Get Pro yearly",
     },
   ];
@@ -183,14 +183,20 @@ export default function PricingPage({
               </ul>
               <a
                 className="btn primary buy"
-                href="/api/pay/checkout?plan=pass_500"
+                href="/api/pay/checkout?plan=pass-500"
                 data-shipsite-checkout="true"
-                data-product="pass_500"
+                data-product="pass-500"
               >
                 {pui.passCta}
               </a>
             </div>
           </div>
+          <p className="portal-line">
+            <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+              Billing portal
+            </a>{" "}
+            — manage or cancel your plan and payment method any time.
+          </p>
         </section>
         {comparison?.table ? (
           <section className="wrap" id="comparison">

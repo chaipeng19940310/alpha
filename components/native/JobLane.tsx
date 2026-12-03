@@ -940,6 +940,7 @@ export default function JobLane({
           {meta.needsMask && natural ? (
             <canvas
               ref={canvasRef}
+              data-brush-canvas="true"
               width={natural.w}
               height={natural.h}
               onPointerDown={onPaintDown}
@@ -1147,17 +1148,30 @@ export default function JobLane({
           <div className="result-actions">
             {meta.media === "image" ? (
               <>
-                <button type="button" className="dl" data-tool-download onClick={() => void exportImage()}>
+                <button
+                  type="button"
+                  className="dl"
+                  data-tool-download
+                  aria-label={t.downloadPng}
+                  onClick={() => void exportImage()}
+                >
                   {t.downloadPng}
+                  <small className="dl-dims">{`${natural?.w ?? 0} × ${natural?.h ?? 0} px`}</small>
                 </button>
-                <small className="result-note">
-                  {`${natural?.w ?? 0} × ${natural?.h ?? 0} px`}
-                </small>
               </>
             ) : (
               <>
-                <button type="button" className="dl" data-tool-download onClick={() => void exportVideo()}>
-                  {t.downloadWebm}
+                <button
+                  type="button"
+                  className="dl"
+                  data-tool-download
+                  aria-label={meta.needsMask ? t.downloadVideo : t.downloadWebm}
+                  onClick={() => void exportVideo()}
+                >
+                  {meta.needsMask ? t.downloadVideo : t.downloadWebm}
+                  <small className="dl-dims">{`${
+                    duration != null && duration > 0 ? Math.round(duration) : 2
+                  } s`}</small>
                 </button>
                 <button type="button" className="dl ghost" onClick={() => void exportPrepared()}>
                   {t.downloadPrepared}

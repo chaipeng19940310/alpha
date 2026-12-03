@@ -30,7 +30,7 @@
         },
         {
           "title": "Pro",
-          "body": "$24 a month, 600 credits."
+          "body": "$24 a month, 600 credits. Your jobs take the priority processing lane — submitted to the model API ahead of the standard queue."
         },
         {
           "title": "Pro yearly",
@@ -105,6 +105,7 @@
       "table": {
         "caption": "What separates the plans",
         "columns": [
+          "",
           "Free",
           "Starter",
           "Pro",
@@ -116,7 +117,8 @@
               "Price",
               "$0",
               "$9/mo, $90/yr",
-              "$24/mo, $240/yr"
+              "$24/mo, $240/yr",
+              "$19 once"
             ],
             "status": "working",
             "recordKey": "cmp-price",
@@ -127,7 +129,8 @@
               "Credits",
               "1 daily / 30 monthly",
               "200 monthly",
-              "600 monthly"
+              "600 monthly",
+              "500 credits, 31 days"
             ],
             "status": "working",
             "recordKey": "cmp-credits",
@@ -137,6 +140,7 @@
             "cells": [
               "Sign-in",
               "none for the daily credit",
+              "Google sign-in",
               "Google sign-in",
               "Google sign-in"
             ],
@@ -149,11 +153,21 @@
               "Best for",
               "a quick try",
               "steady light use",
-              "heavier image and video work"
+              "heavier image and video work",
+              "a burst of heavy work"
             ],
             "status": "working",
             "recordKey": "cmp-fit",
             "observedAt": "2026-11-28T14:19:41.949Z"
+          },
+          {
+            "cells": [
+              "Priority processing lane",
+              "—",
+              "—",
+              "Included",
+              "—"
+            ]
           }
         ],
         "lastCheckedAt": "2026-12-01"
@@ -184,7 +198,7 @@
     },
     {
       "question": "Can I cancel?",
-      "answer": "Yes, any time from your account. Cancelling stops the next charge; see the [refund policy](/refunds/) for what happens to a payment already made."
+      "answer": "Yes — open the billing portal on this page (the Billing portal button, at /api/pay/portal) any time. Cancelling stops the next charge; see the [refund policy](/refunds/) for what happens to a payment already made."
     }
   ],
   "schema": {

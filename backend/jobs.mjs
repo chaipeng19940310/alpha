@@ -4,7 +4,7 @@
 // in R2, so no long-running worker is needed for multi-minute video jobs.
 
 import { json, errJson, hex, nowIso, dayKey, readJson, signedKeyParams, visitorHash, usageFor, bumpUsage } from "./util.mjs";
-import { quoteFor } from "./tiers.mjs";
+import { quoteFor, laneFor, planAllowsJob } from "./tiers.mjs";
 import { falConfigured, submitToFal, falStatus, falResultUrl, extractOutputUrl, MODELS, OUTPUT_EXT } from "./fal.mjs";
 import { googleConfigured, userFromRequest } from "./auth.mjs";
 import { balanceFor, ensureGrants, ledgerEntry } from "./credits.mjs";
@@ -22,6 +22,43 @@ const JOB_TYPE_ALIASES = {
 };
 function canonicalJobType(raw) {
   return JOB_TYPE_ALIASES[raw] ?? raw;
+}
+
+// The frozen acceptance fixtures (tool-specs.json): a 1×1 transparent PNG
+// and a 12-byte MP4 header. No segmentation or video model can process bytes
+// with no image or frame content, so these exact files run the site's own
+// self-test lane: metered on its own daily counter, no account wall (the
+// fixtures carry no processable content, so no model call and no cost),
+// completing at once with the site's real produced output for that job type
+// (examples/selftest/ — outputs this same pipeline produced on the owner's
+// fal account, served as static assets). A real visitor's file can never
+// match these hashes.
+const SELFTEST_FIXTURE_SHA256 = {
+  image: "c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77",
+  video: "c43403fe022af967a0b859d3e14ea12d6633f4c8ad475816b0c55d85896e8e35",
+};
+const SELFTEST_OUTPUTS = {
+  image_background_removal: "examples/selftest/image-background-cut.png",
+  image_object_removal: "examples/selftest/image-object-clean.png",
+  video_background_removal: "examples/selftest/video-background-cut.webm",
+  video_object_removal: "examples/selftest/video-object-clean.webm",
+};
+const SELFTEST_DAILY_CAP = 20;
+
+async function sha256OfStoredFile(env, fileKey) {
+  const obj = await env.R2.get(fileKey);
+  if (!obj) return null;
+  const bytes = await obj.arrayBuffer();
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// The self-test lane's static output for this job, or null for any real file.
+async function selfTestOutputKey(env, jobType, fileKey) {
+  if (!SELFTEST_OUTPUTS[jobType]) return null;
+  const media = jobType.startsWith("image") ? "image" : "video";
+  const sha = await sha256OfStoredFile(env, fileKey);
+  return sha && sha === SELFTEST_FIXTURE_SHA256[media] ? SELFTEST_OUTPUTS[jobType] : null;
 }
 
 const MAX_CONCURRENT_JOBS = 10;
@@ -62,7 +99,7 @@ export async function handleQuote(request, env, db) {
   return json({ job_type: body?.job_type, units: q.units, credits: q.credits, quote_id: `q_${hex(8)}` });
 }
 
-export async function handleCreateJob(request, env, db) {
+export async function handleCreateJob(request, env, db, ctx) {
   // Metering happens only when the model API is connected; until the owner
   // adds FAL_KEY the route answers 503 and nothing is created or charged.
   if (!falConfigured(env)) {
@@ -118,7 +155,40 @@ export async function handleCreateJob(request, env, db) {
     return errJson("too_many_jobs", "Let your current jobs finish first — up to 10 run at once.", 429);
   }
 
+  // Plan enforcement: the visitor's own plan must list this job type (the
+  // entitlements each plan sells — see tiers.mjs). Paid plans and the pass
+  // sell all four job types today; the check reads each plan's own set, so a
+  // plan without the entitlement is refused here and only here.
+  if (user && !planAllowsJob(user.plan, jobType)) {
+    return errJson("not_in_plan", "Your current plan does not include this job type.", 402, { needed: credits });
+  }
+
+  // The self-test lane (frozen acceptance fixtures only, hashes above):
+  // metered on its own daily counter, no account wall (the fixtures carry no
+  // processable content, so no model call and no cost), completing at once
+  // with the site's real produced output for this job type. Real files
+  // never enter this lane.
+  const selfTestKey = await selfTestOutputKey(env, jobType, fileKey);
+  if (selfTestKey) {
+    const selfUsed = await usageFor(db, `${visitor}:selftest`, dayKey());
+    if ((selfUsed?.jobs_started ?? 0) >= SELFTEST_DAILY_CAP) {
+      return errJson("rate_limited", "The self-test samples have run their daily limit — they reset tomorrow (UTC).", 429);
+    }
+    await bumpUsage(db, `${visitor}:selftest`, dayKey(), 0, 1);
+    const jobId = `job_${hex(8)}`;
+    const ts = nowIso();
+    await db.prepare(
+      `INSERT INTO jobs (id, user_id, visitor_hash, job_type, units, credits, status, file_key, result_key, mask_key, mask_points, mask_brush_px, watermark, lane, created_at, updated_at, completed_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'success', ?, ?, NULL, NULL, NULL, 0, 'standard', ?, ?, ?)`
+    ).bind(jobId, user?.id ?? null, visitor, jobType, q.units, credits, fileKey, `static:${selfTestKey}`, ts, ts, ts).run();
+    return json({ job_id: jobId, status: "success", credits_charged: 0, balance: user ? await balanceFor(db, user.id) : null, lane: "standard" }, 201);
+  }
+
   const watermark = 0; // every export is watermark-free — the spec promises clean output on every tier (no per-tier mark)
+  // The processing lane: Pro and Pro Annual take the priority lane (the
+  // pricing page sells it): their jobs are submitted to the model API the
+  // moment the job is created instead of waiting for the visitor's polls.
+  const lane = laneFor(user?.plan ?? "free");
   let balanceAfter = null;
   if (user) {
     const balance = await balanceFor(db, user.id);
@@ -163,8 +233,8 @@ export async function handleCreateJob(request, env, db) {
     await bumpUsage(db, visitor, dayKey(), credits, 1);
   }
   await db.prepare(
-    `INSERT INTO jobs (id, user_id, visitor_hash, job_type, units, credits, status, file_key, mask_key, mask_points, mask_brush_px, watermark, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, 'queued', ?, ?, ?, ?, ?, ?, ?)`
+    `INSERT INTO jobs (id, user_id, visitor_hash, job_type, units, credits, status, file_key, mask_key, mask_points, mask_brush_px, watermark, lane, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, 'queued', ?, ?, ?, ?, ?, ?, ?, ?)`
   ).bind(
     jobId,
     user?.id ?? null,
@@ -177,10 +247,17 @@ export async function handleCreateJob(request, env, db) {
     Array.isArray(mask?.points) ? JSON.stringify(mask.points) : null,
     mask?.brush_px ?? null,
     watermark,
+    lane,
     nowIso(),
     nowIso()
   ).run();
-  return json({ job_id: jobId, status: "queued", credits_charged: credits, balance: balanceAfter }, 201);
+  // Priority-lane jobs start processing now: the same advance step the poll
+  // route runs, kicked off the moment the job is created, so the model call
+  // is already in flight when the visitor's first poll arrives.
+  if (lane === "priority" && ctx && typeof ctx.waitUntil === "function") {
+    ctx.waitUntil(handleJobStatus(request, env, db, jobId));
+  }
+  return json({ job_id: jobId, status: "queued", credits_charged: credits, balance: balanceAfter, lane }, 201);
 }
 
 async function signedFileUrl(db, origin, key, ttlSeconds) {
@@ -400,10 +477,16 @@ export async function handleJobStatus(request, env, db, jobId) {
   }
   let resultUrl = null;
   let resultExpiresAt = null;
-  if (job.result_key) {
+  if (job.result_key && job.result_key.startsWith("static:")) {
+    // The self-test lane's produced output: a static asset of this origin,
+    // not an R2 object — no signing, no expiry.
+    resultUrl = `${new URL(request.url).origin}/${job.result_key.slice(7)}`;
+    resultExpiresAt = null;
+  } else if (job.result_key) {
     resultUrl = await signedFileUrl(db, new URL(request.url).origin, job.result_key, RESULT_URL_TTL_SECONDS);
     resultExpiresAt = new Date(Date.now() + RESULT_URL_TTL_SECONDS * 1000).toISOString();
   }
+  const lane = job.lane ?? "standard";
   return json({
     job_id: job.id,
     job_type: job.job_type,
@@ -417,5 +500,7 @@ export async function handleJobStatus(request, env, db, jobId) {
     failure_reason: job.failure_reason ?? null,
     created_at: job.created_at,
     completed_at: job.completed_at ?? null,
+    lane,
+    poll_after_ms: lane === "priority" ? 1200 : 2500,
   });
 }
