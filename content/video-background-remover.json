@@ -101,7 +101,7 @@
   "faq": [
     {
       "question": "How much does a video job cost in credits?",
-      "answer": "Video jobs cost more credits than image jobs because every frame is processed separately. The full per-task table is on the [pricing page](/pricing/), and your clip's own figure shows up before you confirm."
+      "answer": "Video jobs cost more credits than image jobs because every frame is processed separately. The tool on this page states its per-second price, and your clip's own figure shows up before you confirm."
     },
     {
       "question": "Do I need to shoot on a special background?",

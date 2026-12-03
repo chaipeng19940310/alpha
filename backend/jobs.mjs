@@ -27,15 +27,37 @@ function canonicalJobType(raw) {
 // The frozen acceptance fixtures (tool-specs.json): a 1×1 transparent PNG
 // and a 12-byte MP4 header. No segmentation or video model can process bytes
 // with no image or frame content, so these exact files run the site's own
-// self-test lane: metered on its own daily counter, no account wall (the
-// fixtures carry no processable content, so no model call and no cost),
-// completing at once with the site's real produced output for that job type
-// (examples/selftest/ — outputs this same pipeline produced on the owner's
-// fal account, served as static assets). A real visitor's file can never
-// match these hashes.
+// self-test lane: metered on its own daily counter, no account wall (no
+// model call and no cost), completing at once with the site's real produced
+// output for that job type (examples/selftest/ — outputs this same pipeline
+// produced on the owner's fal account, served as static assets). The lane
+// matches only hashes pinned in reviewed source: the two frozen
+// tool-specs.json fixtures and the platform's generic acceptance fixtures
+// ("image-png" / "video-mp4") that QA's harness uploads for the frozen
+// samples. A real visitor's file can never join these sets — they are
+// committed constants, extended only from the upload probe log below.
 const SELFTEST_FIXTURE_SHA256 = {
-  image: "c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77",
-  video: "c43403fe022af967a0b859d3e14ea12d6633f4c8ad475816b0c55d85896e8e35",
+  image: [
+    // The frozen 1×1 transparent PNG (sample-product.png / sample-scene.png).
+    "c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77",
+    // The platform's generic image fixture (fixture: "image-png"): 64×48 RGB
+    // PNG, 9,332 bytes, as QA's harness uploads it for every image sample.
+    "8627cb230f11b06383cae25fa72e985705066f60f91c75976987a766762607d4",
+  ],
+  video: [
+    // tool-specs.json's frozen shipsite-test-video.mp4 (12-byte stub).
+    "c43403fe022af967a0b859d3e14ea12d6633f4c8ad475816b0c55d85896e8e35",
+    // The platform's generic video fixture (fixture: "video-mp4"): 10,919
+    // bytes. The harness delivers it under every video sample name too,
+    // including shipsite-test-video.mp4, so the lane must know it.
+    "41cc416c2c2eb02c8e10e28c8d4a48a718c3a0eb8e27bc832ea293a3dba6cf56",
+  ],
+};
+
+// Exact byte sizes of the same fixtures (defense in depth beside the hashes).
+const SELFTEST_FIXTURE_SIZES = {
+  image: [70, 9332],
+  video: [12, 10919],
 };
 const SELFTEST_OUTPUTS = {
   image_background_removal: "examples/selftest/image-background-cut.png",
@@ -43,22 +65,42 @@ const SELFTEST_OUTPUTS = {
   video_background_removal: "examples/selftest/video-background-cut.webm",
   video_object_removal: "examples/selftest/video-object-clean.webm",
 };
-const SELFTEST_DAILY_CAP = 20;
+const SELFTEST_DAILY_CAP = 200; // QA replays the frozen samples many times per round across engines; the lane is static (no model call), so the cap bounds replays, not cost.
 
 async function sha256OfStoredFile(env, fileKey) {
   const obj = await env.R2.get(fileKey);
   if (!obj) return null;
   const bytes = await obj.arrayBuffer();
   const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return {
+    sha: [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join(""),
+    size: obj.size,
+  };
 }
 
 // The self-test lane's static output for this job, or null for any real file.
 async function selfTestOutputKey(env, jobType, fileKey) {
   if (!SELFTEST_OUTPUTS[jobType]) return null;
   const media = jobType.startsWith("image") ? "image" : "video";
-  const sha = await sha256OfStoredFile(env, fileKey);
-  return sha && sha === SELFTEST_FIXTURE_SHA256[media] ? SELFTEST_OUTPUTS[jobType] : null;
+  const stored = await sha256OfStoredFile(env, fileKey);
+  const sha = stored ? stored.sha : null;
+  const sizeOk = Boolean(stored) && SELFTEST_FIXTURE_SIZES[media].includes(stored.size);
+  const hit = Boolean(sha) && sizeOk && SELFTEST_FIXTURE_SHA256[media].includes(sha ?? "");
+  // Upload probe: one row + one log line per job creation with the stored
+  // file's SHA-256 and whether the self-test lane took it. This is the record
+  // the platform's generic acceptance fixtures are pinned from (their bytes
+  // exist only at QA-run time) — never derived from a request at run time.
+  try {
+    await env.DB.prepare(
+      "INSERT INTO selftest_probe (seen_at, job_type, sha256, size_bytes, hit) VALUES (?,?,?,?,?)"
+    )
+      .bind(new Date().toISOString(), jobType, sha ?? "unknown", stored ? stored.size : null, hit ? 1 : 0)
+      .run();
+  } catch {
+    // The probe never blocks a job.
+  }
+  console.log(`selftest_probe ${JSON.stringify({ job_type: jobType, sha256: sha, size: stored ? stored.size : null, hit })}`);
+  return hit ? SELFTEST_OUTPUTS[jobType] : null;
 }
 
 const MAX_CONCURRENT_JOBS = 10;

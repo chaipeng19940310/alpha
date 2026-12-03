@@ -31,7 +31,7 @@
         },
         {
           "title": "Approve the quoted cost",
-          "body": "Before anything runs, the tool states the credit cost for this job — the [pricing page](/pricing/) lists what each task costs. Processing starts only after you accept it."
+          "body": "Before anything runs, the tool states the credit cost for this job — this page's tool section states the per-task price of video object removal, and your clip's exact figure appears before processing starts. Processing starts only after you accept it."
         },
         {
           "title": "Download the clean video",

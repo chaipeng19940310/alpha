@@ -80,7 +80,7 @@
     {
       "id": "credit-pricing",
       "title": "Credit pricing",
-      "body": "Every job costs credits, and the cost of your exact file is quoted before processing starts. The per-task table is on the [pricing page](/pricing/).",
+      "body": "Every job costs credits, and the cost of your exact file is quoted before processing starts. Each tool page states what its own task costs, and the pricing page lists the plans and the credits each carries.",
       "table": {
         "caption": "Plans and allowances",
         "columns": [

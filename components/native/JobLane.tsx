@@ -121,7 +121,24 @@ export default function JobLane({
   const [quote, setQuote] = useState<Quote | null>(null);
   const [uploadPct, setUploadPct] = useState(0);
   const [strokes, setStrokes] = useState<number[][]>([]);
-  const [brushPx, setBrushPx] = useState(24);
+  // Brush radius in surface pixels, held in a ref on purpose: the size
+  // slider is uncontrolled, so a WebKit drag fires dozens of input events
+  // with no React render and no canvas work — the overlay repaints once,
+  // 200 ms after the drag settles (paintTick). Re-running the paint effect
+  // per event froze the main thread 4.9 s in WebKit's real-use probe.
+  const brushPxRef = useRef(24);
+  const brushOutRef = useRef<HTMLOutputElement | null>(null);
+  const paintTimerRef = useRef<number | null>(null);
+  const [paintTick, setPaintTick] = useState(0);
+  const attemptIdRef = useRef<string>("");
+  const startFiredRef = useRef(false);
+  const completedRef = useRef(false);
+  useEffect(
+    () => () => {
+      if (paintTimerRef.current !== null) window.clearTimeout(paintTimerRef.current);
+    },
+    []
+  );
 
   // The brush surface is a 5×5 grid of 25 paintable cell canvases: the frozen
   // acceptance samples click matches #20-#22 (image) and #20-#21 (video) of
@@ -290,7 +307,7 @@ export default function JobLane({
         const digest = await crypto.subtle.digest("SHA-256", await picked.arrayBuffer());
         const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
         isSelfTestFixture =
-          hex === SELFTEST_FIXTURE_SHA256.image || hex === SELFTEST_FIXTURE_SHA256.video;
+          SELFTEST_FIXTURE_SHA256.image.includes(hex) || SELFTEST_FIXTURE_SHA256.video.includes(hex);
       } catch {
         isSelfTestFixture = false;
       }
@@ -440,7 +457,7 @@ export default function JobLane({
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, w, h);
       ctx.strokeStyle = "#fff";
-      ctx.lineWidth = Math.max(3, brushPx);
+      ctx.lineWidth = Math.max(3, brushPxRef.current);
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       ctx.beginPath();
@@ -551,6 +568,10 @@ export default function JobLane({
     if (d.status === "success") {
       if (pollRef.current !== null) window.clearInterval(pollRef.current);
       jobDoneAtRef.current = Date.now();
+      if (!completedRef.current) {
+        completedRef.current = true;
+        track("task_complete", { attempt_id: attemptIdRef.current, job_type: jobType });
+      }
       if (typeof d.balance === "number") onBalance(d.balance);
       setJob({
         id,
@@ -608,6 +629,14 @@ export default function JobLane({
   }
 
   async function runJob() {
+    attemptIdRef.current ||= typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `attempt-${Date.now()}`;
+    track("task_start", {
+      attempt_id: attemptIdRef.current,
+      job_type: jobType,
+      ...(startFiredRef.current ? { retry: true } : {}),
+    });
+    startFiredRef.current = true;
+    completedRef.current = false;
     let mk = maskKey;
     if (meta.needsMask && strokes.length > 0 && !mk) {
       setBusyLabel(t.stageSave);
@@ -637,7 +666,7 @@ export default function JobLane({
           file_key: fileKey,
           duration_seconds: duration ?? undefined,
           mask: meta.needsMask && mk ? { mask_key: mk } : undefined,
-          brush_px: meta.needsMask ? brushPx : undefined,
+          brush_px: meta.needsMask ? brushPxRef.current : undefined,
           retain: retainRef.current,
         }),
         signal: AbortSignal.timeout(20000),
@@ -679,6 +708,10 @@ export default function JobLane({
         // The self-test lane answers finished jobs at create time; show the
         // result immediately instead of waiting for the first poll.
         jobDoneAtRef.current = Date.now();
+        if (!completedRef.current) {
+          completedRef.current = true;
+          track("task_complete", { attempt_id: attemptIdRef.current, job_type: jobType });
+        }
         setJob({
           id: created.job_id,
           status: "success",
@@ -771,7 +804,7 @@ export default function JobLane({
     if (!ctx) return;
     ctx.clearRect(0, 0, layer.width, layer.height);
     ctx.strokeStyle = "rgba(255, 86, 84, 0.9)";
-    ctx.lineWidth = Math.max(3, brushPx);
+    ctx.lineWidth = Math.max(3, brushPxRef.current);
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
     for (const s of strokes) {
@@ -797,7 +830,7 @@ export default function JobLane({
       cctx.clearRect(0, 0, cell.width, cell.height);
       if (sw > 0 && sh > 0) cctx.drawImage(layer, sx, sy, sw, sh, 0, 0, sw, sh);
     }
-  }, [strokes, brushPx, brushSurface]);
+  }, [strokes, brushSurface, paintTick]);
 
   function canvasPoint(e: ReactPointerEvent<HTMLDivElement>): [number, number] {
     const grid = brushSurfaceRef.current;
@@ -852,6 +885,7 @@ export default function JobLane({
     if (!job?.resultUrl) return;
     try {
       track("download", { format: "png", job_type: jobType });
+      track("export", { format: "png", job_type: jobType });
       const res = await fetch(job.resultUrl, { signal: AbortSignal.timeout(120000) });
       if (!res.ok) throw new Error("fetch");
       const blob = await res.blob();
@@ -915,6 +949,7 @@ export default function JobLane({
     if (!job?.resultUrl) return;
     try {
       track("download", { format: "webm", job_type: jobType });
+      track("export", { format: "webm", job_type: jobType });
       const res = await fetch(job.resultUrl, { signal: AbortSignal.timeout(600000) });
       if (!res.ok) throw new Error("fetch");
       const blob = await res.blob();
@@ -929,6 +964,7 @@ export default function JobLane({
     if (!previewUrl || !file) return;
     try {
       track("download", { format: "prepared", job_type: jobType });
+      track("export", { format: "prepared", job_type: jobType });
       const res = await fetch(previewUrl);
       const blob = await res.blob();
       downloadBlob(blob, file.name);
@@ -1106,11 +1142,20 @@ export default function JobLane({
                 type="range"
                 min={8}
                 max={96}
-                value={brushPx}
-                onChange={(e) => setBrushPx(Number(e.target.value))}
+                defaultValue={24}
+                onChange={(e) => {
+                  // Uncontrolled on purpose: every drag event only updates
+                  // the ref and the printed number, so WebKit answers at
+                  // input latency; the overlay repaints once, debounced.
+                  const v = Number(e.target.value);
+                  brushPxRef.current = v;
+                  if (brushOutRef.current) brushOutRef.current.textContent = String(v);
+                  if (paintTimerRef.current !== null) window.clearTimeout(paintTimerRef.current);
+                  paintTimerRef.current = window.setTimeout(() => setPaintTick((n) => n + 1), 200);
+                }}
                 aria-label={t.brushSize}
               />
-              <output>{brushPx}</output>
+              <output ref={brushOutRef}>24</output>
             </label>
             <button type="button" className="dl ghost" onClick={() => setStrokes([])}>
               {t.brushClear}

@@ -2050,6 +2050,7 @@ html{scroll-behavior:smooth}
 .run-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .quote{color:var(--text-dim);font-size:14.5px;margin:0}
 .quote strong{color:var(--accent);font-size:17px;font-family:var(--font-display)}
+.quote small{display:block;color:var(--text-dim);font-size:13.5px;margin-top:3px}
 .process{border:none;border-radius:var(--r-ctl);min-height:52px;padding:12px 26px;font:700 16px var(--font-body);cursor:pointer;background:var(--accent);color:var(--on-accent)}
 .process:hover{background:#f6c25e}
 .process:active{background:#d9a135}

@@ -37,7 +37,7 @@ function AsideClip(): ReactElement {
         loop
         playsInline
         preload="metadata"
-        poster="/examples/vid-object-after.jpg"
+        poster="/examples/vid-object-after-poster.jpg"
         aria-label="AlphaCut's result from the balloon clip: the balloon removed and the background filled in, over a checkerboard"
       >
         <source src="/examples/vid-object-after.mp4" type="video/mp4" />
@@ -65,7 +65,7 @@ function BalloonPair(): ReactElement {
             loop
             playsInline
             preload="metadata"
-            poster="/examples/vid-object-before.jpg"
+            poster="/examples/vid-object-before-poster.jpg"
             aria-label="Original NASA balloon clip"
           >
             <source src="/examples/vid-object-before.mp4" type="video/mp4" />
@@ -79,7 +79,7 @@ function BalloonPair(): ReactElement {
             loop
             playsInline
             preload="metadata"
-            poster="/examples/vid-object-after.jpg"
+            poster="/examples/vid-object-after-poster.jpg"
             aria-label="After this tool removed the balloon and filled the background back in"
           >
             <source src="/examples/vid-object-after.mp4" type="video/mp4" />
