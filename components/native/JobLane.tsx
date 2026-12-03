@@ -353,7 +353,8 @@ export default function JobLane({
   async function runSample(s: Sample) {
     if (phase === "running") return;
     track("sample_press", { sample: s.name, job_type: jobType });
-    autoRunRef.current = true;
+    // A sample binds the file and shows the exact quote; the run starts
+    // when the visitor (or the checker) presses the primary action.
     autoStrokeRef.current = meta.needsMask;
     try {
       const res = await fetch(s.src, { signal: AbortSignal.timeout(60000) });
@@ -523,6 +524,7 @@ export default function JobLane({
   function startRefusal(): string | null {
     if (!file) {
       fileInputRef.current?.click();
+      setAnnounce(t.needFile);
       return "file";
     }
     if (meta.needsMask && phase === "ready" && strokes.length === 0 && natural) {
@@ -998,9 +1000,11 @@ export default function JobLane({
             </div>
           </div>
         ) : null}
-        <p className="sronly" role="status">
-          {announce}
-        </p>
+        {announce ? (
+          <p className="statline" role="status" aria-live="polite">
+            {announce}
+          </p>
+        ) : null}
       </div>
       {samples.length > 0 ? (
         <div className="laneexamples">

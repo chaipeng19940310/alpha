@@ -18,6 +18,7 @@ export type UiStrings = {
   quoteSignedLine: string;
   notReadyFile: string;
   notReadyMask: string;
+  needFile: string;
   notReadySignIn: string;
   runImageBg: string;
   runImageObj: string;
@@ -184,6 +185,7 @@ const en: UiStrings = {
   quoteSignedLine: "Failed jobs are refunded automatically.",
   notReadyFile: "Add a file to quote",
   notReadyMask: "Brush over the object to remove",
+  needFile: "Choose a file first — the job starts from your file.",
   notReadySignIn: "Needs an account — accounts open soon",
   runImageBg: "Remove the background",
   runImageObj: "Remove the object",

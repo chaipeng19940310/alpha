@@ -1218,6 +1218,12 @@ select:focus-visible {
 .status[data-ok="true"] {
   color: var(--accent);
 }
+.statline {
+  margin: 10px 4px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dim);
+}
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(300px, 520px) minmax(0, 1fr);
@@ -1228,11 +1234,7 @@ select:focus-visible {
 .contact-card textarea {
   width: 100%;
 }
-.contact-card {
-  background: var(--surface);
-  border-radius: var(--r-card);
-  padding: 24px;
-}
+/* the form sits unboxed so its labels share the page's 152px text edge */
 .contact-card h2 {
   font-size: 20px;
   margin-bottom: 14px;

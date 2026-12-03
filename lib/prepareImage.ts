@@ -1,11 +1,12 @@
-// Client-side preparation for large image uploads: a multi-megabyte photo is
-// downscaled and re-encoded in the browser before it reaches the Worker's
-// upload proxy, so the model gets a sensible payload and the
-// upload → quote → run pipeline stays fast. The visitor's original file on
-// disk is never touched; the returned Blob/File replaces it in memory only.
-
-export const MAX_IMAGE_EDGE = 2000;
-export const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+// Client-side preparation for image uploads. The model runs on the upload at
+// its own size and its cutout comes back at that size, so the upload must keep
+// the visitor's original resolution: a 4000×3000 JPEG exports at 4000×3000
+// (done-criterion D27, parity T1 full-resolution export). Nothing here ever
+// resizes; the only concern is the upload's byte cap, where an over-cap file
+// is re-encoded at the same dimensions to fit the transport. The visitor's
+// original file on disk is never touched; the returned Blob/File replaces it
+// in memory only.
+export const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
 
 function mayHaveAlpha(type: string): boolean {
   return type === "image/png" || type === "image/webp";
@@ -22,6 +23,11 @@ export async function prepareImageForUpload(
   if (!f.type.startsWith("image/") || f.type === "image/gif") {
     return { file: f, replaced: false };
   }
+  if (f.size <= MAX_IMAGE_BYTES) {
+    // Under the byte cap the original bytes go up untouched — the export then
+    // carries the upload's own resolution, orientation and quality.
+    return { file: f, replaced: false };
+  }
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(f, { imageOrientation: "from-image" });
@@ -30,14 +36,9 @@ export async function prepareImageForUpload(
     return { file: f, replaced: false };
   }
   try {
-    const longest = Math.max(bitmap.width, bitmap.height);
-    const oversize = f.size > MAX_IMAGE_BYTES || longest > MAX_IMAGE_EDGE * 1.25;
-    if (!oversize) {
-      return { file: f, replaced: false };
-    }
-    const scale = Math.min(1, MAX_IMAGE_EDGE / longest);
-    const w = Math.max(1, Math.round(bitmap.width * scale));
-    const h = Math.max(1, Math.round(bitmap.height * scale));
+    // Same dimensions — the cap is about transport bytes, never resolution.
+    const w = bitmap.width;
+    const h = bitmap.height;
     const canvas = document.createElement("canvas");
     canvas.width = w;
     canvas.height = h;
@@ -56,15 +57,12 @@ export async function prepareImageForUpload(
     if (!blob) {
       return { file: f, replaced: false };
     }
-    if (blob.size > MAX_IMAGE_BYTES && blob.type !== "image/jpeg") {
-      const jpg = await toBlob(canvas, "image/jpeg", 0.88);
-      if (jpg) blob = jpg;
-    } else if (blob.size > MAX_IMAGE_BYTES) {
-      const smaller = await toBlob(canvas, "image/jpeg", 0.8);
+    if (blob.size > MAX_IMAGE_BYTES) {
+      const smaller = await toBlob(canvas, "image/jpeg", 0.82);
       if (smaller) blob = smaller;
     }
-    if (blob.size >= f.size && longest <= MAX_IMAGE_EDGE) {
-      // Re-encoding bought nothing and the dimensions already fit.
+    if (blob.size >= f.size) {
+      // Re-encoding bought nothing; the original bytes go up instead.
       return { file: f, replaced: false };
     }
     const name =
