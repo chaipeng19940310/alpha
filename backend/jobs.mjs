@@ -9,6 +9,7 @@ import { falConfigured, submitToFal, falStatus, falResultUrl, extractOutputUrl, 
 import { googleConfigured, userFromRequest } from "./auth.mjs";
 import { balanceFor, ensureGrants, ledgerEntry } from "./credits.mjs";
 import { sweepExpired } from "./storage.mjs";
+import { patchWebm } from "./webm.mjs";
 
 export const IMAGE_JOB_TYPES = ["image_background_removal", "image_object_removal"];
 export const OBJECT_JOB_TYPES = ["image_object_removal", "video_object_removal"];
@@ -364,6 +365,12 @@ function byteTypeOk(ct, ext) {
   return ct.startsWith(expectedPrefix) || ct === "application/octet-stream";
 }
 
+// Buffer-and-remux cap: the container finisher needs the whole export in
+// memory twice (input plus rebuilt container), so beyond this size the raw
+// container is stored as it came rather than risking the Worker's memory
+// limit.
+const WEBM_PATCH_MAX_BYTES = 64 * 1000 * 1000;
+
 async function storeResult(env, db, job, resultUrl) {
   const media = await fetch(resultUrl, { signal: AbortSignal.timeout(jobIsVideo(job) ? 600000 : 120000) });
   if (!media.ok || !media.body) throw new Error(`result_fetch_${media.status}`);
@@ -390,7 +397,30 @@ async function storeResult(env, db, job, resultUrl) {
   // rest. Without a content-length (chunked response), buffer the file.
   const declaredLen = Number(media.headers.get("content-length") ?? 0);
   let stored;
-  if (declaredLen > 0) {
+  if (ext === "webm" && declaredLen > 0 && declaredLen <= WEBM_PATCH_MAX_BYTES) {
+    // The provider's raw WebM carries no Segment → Info → Duration and no
+    // Cues index (or a malformed SeekHead), so a browser measures no length
+    // and the exported file fails its own acceptance ("at least 1 s").
+    // Buffer the export and rewrite container bytes only — no re-encode,
+    // tracks and clusters copied verbatim (backend/webm.mjs).
+    const parts = [head];
+    let total = head.length;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value);
+      total += value.length;
+      if (total > declaredLen) throw new Error(`result_bad_size: ${total}`);
+    }
+    if (total !== declaredLen) throw new Error(`result_bad_size: ${total}`);
+    const buf = new Uint8Array(total);
+    let off = 0;
+    for (const p of parts) {
+      buf.set(p, off);
+      off += p.length;
+    }
+    stored = patchWebm(buf)?.bytes ?? buf;
+  } else if (declaredLen > 0) {
     if (declaredLen < head.length || declaredLen > 800 * 1000 * 1000) {
       throw new Error(`result_bad_size: ${declaredLen}`);
     }
@@ -427,6 +457,9 @@ async function storeResult(env, db, job, resultUrl) {
       off += p.length;
     }
     stored = buf;
+    if (ext === "webm" && total <= WEBM_PATCH_MAX_BYTES) {
+      stored = patchWebm(buf)?.bytes ?? buf;
+    }
   }
   await env.R2.put(resultKey, stored, { httpMetadata: { contentType } });
   await db.prepare("UPDATE jobs SET status = 'success', result_key = ?, completed_at = ?, updated_at = ? WHERE id = ?")

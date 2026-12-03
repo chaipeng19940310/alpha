@@ -1470,6 +1470,9 @@ export default function JobLane({
         <p className="quote" role="status" data-quote>
           <span>
             {`${shownQuote.credits} ${shownQuote.credits === 1 ? t.creditOne : t.creditMany} ${t.quoteBefore}`}
+            {meta.isVideo && shownQuote.units > 0
+              ? ` · ${Math.round(shownQuote.credits / shownQuote.units)} credits per second`
+              : ""}
           </span>
           <small>{slipNote}</small>
         </p>
@@ -1492,7 +1495,13 @@ export default function JobLane({
             Free jobs share one queue. Paid plans run on the priority lane — Starter carries 200 credits from $9 a month, Pro carries 600 credits at $24 a month.
           </p>
           <div className="waitcard-actions">
-            <a className="dl ghost" href="/pricing/">See plans and credits</a>
+            <a
+              className="dl ghost"
+              href="/pricing/"
+              onClick={() => track("upgrade_clicked", { moment: "wait" })}
+            >
+              See plans and credits
+            </a>
             <button type="button" className="waitcard-dismiss" onClick={() => setWaitOpen(false)}>
               Dismiss
             </button>

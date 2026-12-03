@@ -22,7 +22,7 @@ const samples: Sample[] = [
     jobType: JOB,
     src: "/examples/vid-object-before.mp4",
     thumb: "/examples/vid-object-before-poster.jpg",
-    credit: "NASA: public domain · 12 credits per second",
+    credit: "NASA: public domain · 24 credits per second",
   },
 ];
 
