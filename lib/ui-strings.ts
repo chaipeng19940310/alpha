@@ -71,6 +71,7 @@ export type UiStrings = {
   bgLabel: string;
   bgTransparent: string;
   bgWhite: string;
+  bgBlur: string;
   bgCustom: string;
   featherLabel: string;
   play: string;
@@ -274,6 +275,7 @@ const en: UiStrings = {
   bgLabel: "Result background",
   bgTransparent: "Transparent",
   bgWhite: "White",
+  bgBlur: "Blur",
   bgCustom: "Custom colour",
   featherLabel: "Edge feather",
   play: "Play",

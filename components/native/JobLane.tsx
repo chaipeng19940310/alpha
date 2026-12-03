@@ -128,7 +128,7 @@ export default function JobLane({
   const [playing, setPlaying] = useState(false);
   const [pressNote, setPressNote] = useState("");
   const [waitOpen, setWaitOpen] = useState(false);
-  const [bgMode, setBgMode] = useState<"transparent" | "white" | "custom">("transparent");
+  const [bgMode, setBgMode] = useState<"transparent" | "white" | "blur" | "custom">("transparent");
   const [bgColor, setBgColor] = useState("#ffffff");
   const [feather, setFeather] = useState(false);
   const [splitPct, setSplitPct] = useState(50);
@@ -773,6 +773,14 @@ export default function JobLane({
       } else if (bgMode === "custom") {
         ctx.fillStyle = bgColor;
         ctx.fillRect(0, 0, out.width, out.height);
+      } else if (bgMode === "blur") {
+        // A blurred copy of the original photo sits behind the cutout (the
+        // portrait-mode look). Drawn 6% larger so the blur never shows a rim.
+        ctx.filter = `blur(${Math.max(8, Math.round(out.width / 50))}px)`;
+        const w = out.width * 1.06;
+        const h = out.height * 1.06;
+        ctx.drawImage(bitmap, (out.width - w) / 2, (out.height - h) / 2, w, h);
+        ctx.filter = "none";
       }
       ctx.drawImage(soft, 0, 0);
       const outBlob = await new Promise<Blob | null>((done) => out.toBlob(done, "image/png"));
@@ -1021,13 +1029,16 @@ export default function JobLane({
           <div
             className="result-canvas"
             style={
-              meta.media === "image" && bgMode !== "transparent"
+              meta.media === "image" && (bgMode === "white" || bgMode === "custom")
                 ? { background: bgMode === "white" ? "#ffffff" : bgColor }
                 : undefined
             }
           >
             {meta.media === "image" ? (
               <>
+                {previewUrl && bgMode === "blur" ? (
+                  <img className="blur-layer" src={previewUrl} alt="" aria-hidden="true" />
+                ) : null}
                 <img className="result-layer" src={job.resultUrl} alt={t.previewAlt} />
                 {previewUrl ? (
                   <img
@@ -1096,6 +1107,15 @@ export default function JobLane({
                       onChange={() => setBgMode("white")}
                     />
                     {t.bgWhite}
+                  </label>
+                  <label>
+                    <input
+                      type="radio"
+                      name={`bg-${cap}`}
+                      checked={bgMode === "blur"}
+                      onChange={() => setBgMode("blur")}
+                    />
+                    {t.bgBlur}
                   </label>
                   <label>
                     <input

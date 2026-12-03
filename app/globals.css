@@ -1938,7 +1938,7 @@ button.signin {
 .aside-items span { color: var(--text-dim); font-size: 14px; line-height: 1.5; }
 .proofpair { margin: 28px auto 0; max-width: 980px; }
 .proofcap { color: var(--text-dim); font-size: 13.5px; margin-top: 8px; }
-.endlink-wrap { padding: 10px 0; }
+.endlink-wrap { padding-block: 10px; }
 .endlink { margin: 0; font-size: 15px; }
 .endlink a {
   color: var(--accent);
@@ -1974,7 +1974,7 @@ html{scroll-behavior:smooth}
 .link-quiet{color:var(--text-dim);text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:24px;display:inline-flex;align-items:center}
 .link-quiet:hover{color:var(--accent)}
 .link-quiet:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.stage-note{max-width:76ch;color:var(--text-dim);margin:10px auto 0;font-size:15px}
+.stage-note{max-width:76ch;color:var(--text-dim);margin:10px 0 0;font-size:15px}
 .tool-card{background:var(--surface);border:1px solid #1a2e36;border-radius:var(--r-card);padding:clamp(16px,2vw,24px);display:grid;gap:14px}
 .task-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--surface-2);border:1px solid #3a525d;border-radius:12px;padding:4px}
 .task-tab{border:none;background:none;color:var(--text-dim);font:600 13.5px/1.2 var(--font-body);padding:10px 8px;border-radius:9px;cursor:pointer;min-height:44px}
@@ -2097,3 +2097,8 @@ a.dl.signin-cta{color:var(--accent);border-color:var(--accent)}
 .task-card h3 a{color:inherit;text-decoration:none}
 .task-card h3 a:hover{color:var(--accent)}
 @media (max-width:900px){.how-band{grid-template-columns:1fr}}
+
+/* Blurred-background preview (the portrait look): the original photo sits
+   behind the cutout, scaled slightly so the blur never shows a rim. The
+   same look is composed into the downloaded file on the export canvas. */
+.result-canvas .blur-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.06);filter:blur(14px);pointer-events:none}

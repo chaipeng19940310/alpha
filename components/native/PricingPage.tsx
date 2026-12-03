@@ -147,7 +147,7 @@ export default function PricingPage({
       price: "$20",
       per: "per month",
       was: "$24",
-      save: "save 17% — two months free",
+      save: "save $48 a year vs monthly",
       billed: "billed $240 a year",
       features: sentences(proY.body),
       product: "pro_annual",
