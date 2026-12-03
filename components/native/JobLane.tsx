@@ -150,7 +150,7 @@ export default function JobLane({
   const [maskKey, setMaskKey] = useState("");
   const [job, setJob] = useState<JobRecord | null>(null);
   const [elapsed, setElapsed] = useState(0);
-  const [error, setError] = useState<{ title: string; body: string } | null>(null);
+  const [error, setError] = useState<{ title: string; body: string; kind?: "sign_in_required" | "insufficient_credits" } | null>(null);
   const [announce, setAnnounce] = useState("");
   const [playing, setPlaying] = useState(false);
   const [pressNote, setPressNote] = useState("");
@@ -716,16 +716,16 @@ export default function JobLane({
         // an empty balance.
         const body = (await res.json().catch(() => null)) as { error?: string } | null;
         if (body?.error === "sign_in_required") {
-          track("paywall_shown", { where: "processing", reason: "limit" });
+          track("paywall_shown", { where: "processing", reason: "limit", moment: "limit" });
           setEnd("refused", "signin");
-          setError({ title: t.errSignInTitle, body: t.errSignInBody });
+          setError({ title: t.errSignInTitle, body: t.errSignInBody, kind: "sign_in_required" });
           setAnnounce(t.errSignIn);
         } else {
-          track("paywall_shown", { where: "processing", reason: "limit" });
+          track("paywall_shown", { where: "processing", reason: "limit", moment: "limit" });
           setEnd("refused", "insufficient");
-          setError({ title: t.errCreditsTitle, body: t.errCreditsBody });
+          setError({ title: t.errCreditsTitle, body: t.errCreditsBody, kind: "insufficient_credits" });
         }
-        setPhase("error");
+        setPhase("wall");
         return;
       }
       if (res.status === 429) {
@@ -1060,7 +1060,9 @@ export default function JobLane({
         ? "working"
         : phase === "done"
           ? "result"
-          : "error";
+          : phase === "wall"
+            ? "wall"
+            : "error";
   const estimate =
     meta.media === "image"
       ? Math.max(6, Math.round(((natural?.w ?? 1000) * (natural?.h ?? 1000)) / 1600000))
@@ -1438,11 +1440,15 @@ export default function JobLane({
           </p>
         </div>
       ) : null}
-      {phase === "error" && error ? (
-        <div className="errline" role="alert" data-state="error">
+      {(phase === "error" || phase === "wall") && error ? (
+        <div className="errline" role="alert" data-state={phase === "wall" ? "wall" : "error"}>
           <strong>{error.title}</strong>
           <span>{error.body}</span>
-          {signInReady === true && signedIn === false && jobType !== ANON_JOB ? (
+          {error.kind === "insufficient_credits" ? (
+            <a className="dl ghost signin-cta" href="/pricing/" data-shipsite-cta="true" data-shipsite-moment="limit">
+              See plans and credits
+            </a>
+          ) : signInReady === true && signedIn === false && jobType !== ANON_JOB ? (
             <a
               className="dl ghost signin-cta"
               data-shipsite-google-login="true"

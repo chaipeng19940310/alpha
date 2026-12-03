@@ -62,6 +62,9 @@ function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null
           className="btn primary buy"
           href={`/api/pay/checkout?plan=${c.product}`}
           data-shipsite-checkout="true"
+          data-shipsite-cta="true"
+          data-shipsite-moment="page"
+          data-shipsite-offer={c.product}
           data-product={c.product}
         >
           {c.ctaLabel}

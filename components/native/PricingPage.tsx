@@ -185,6 +185,9 @@ export default function PricingPage({
                 className="btn primary buy"
                 href="/api/pay/checkout?plan=pass-500"
                 data-shipsite-checkout="true"
+                data-shipsite-cta="true"
+                data-shipsite-moment="page"
+                data-shipsite-offer="pass-500"
                 data-product="pass-500"
               >
                 {pui.passCta}

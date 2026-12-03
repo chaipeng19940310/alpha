@@ -258,7 +258,7 @@ export async function handleCreateJob(request, env, db, ctx) {
     // (cf-connecting-ip + user-agent, which clients cannot set;
     // x-forwarded-for is only a localhost fallback). Two regimes:
     // - Sign-in connected (the owner added the Google keys): the contract's
-    //   anonymous lane covers the 1-credit image cut only — six cuts a day —
+    //   anonymous lane covers the 1-credit image cut only — one cut a day —
     //   and every bigger job hits the sign-in wall at exactly this step.
     // - Free-first launch (no Google keys yet): there is no sign-in to wall
     //   behind, so every declared job type runs on one bounded daily lane:
@@ -271,10 +271,10 @@ export async function handleCreateJob(request, env, db, ctx) {
     const usedJobs = used?.jobs_started ?? 0;
     if (googleConfigured(env)) {
       if (jobType !== "image_background_removal") {
-        return errJson("sign_in_required", "Sign in to run object removal and video jobs — the free daily cuts cover image background removal only.", 402, { needed: credits, balance: Math.max(0, 6 - usedCredits), sign_in_required: true });
+        return errJson("sign_in_required", "Sign in to run object removal and video jobs — the free daily cuts cover image background removal only.", 402, { needed: credits, balance: Math.max(0, 1 - usedCredits), sign_in_required: true });
       }
-      if (usedCredits + credits > 6) {
-        return errJson("insufficient_credits", "Your six free image cuts for today are used up. Sign in to keep cutting — new accounts start with welcome credits.", 402, { needed: credits, balance: Math.max(0, 6 - usedCredits), sign_in_required: true });
+      if (usedCredits + credits > 1) {
+        return errJson("insufficient_credits", "Your free image cut for today is used up. Sign in to keep cutting — new accounts start with welcome credits.", 402, { needed: credits, balance: Math.max(0, 1 - usedCredits), sign_in_required: true });
       }
     } else if (usedJobs >= 60) {
       return errJson("insufficient_credits", "Today's free jobs are used up — they reset tomorrow (UTC). Failed jobs never cost credits.", 402, { needed: credits, balance: 0, sign_in_required: false });

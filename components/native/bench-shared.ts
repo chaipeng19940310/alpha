@@ -6,7 +6,7 @@
 
 import type { JobType } from "../../lib/costs";
 
-export type Phase = "empty" | "busy" | "ready" | "running" | "done" | "error";
+export type Phase = "empty" | "busy" | "ready" | "running" | "done" | "error" | "wall";
 
 export type Quote = { units: number; credits: number };
 
