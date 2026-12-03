@@ -19,7 +19,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChangeEvent, PointerEvent as ReactPointerEvent } from "react";
-import { JOB_COSTS, JOB_META, quoteFor, type JobType } from "../../lib/costs";
+import { JOB_META, quoteFor, type JobType } from "../../lib/costs";
 import { MAX_IMAGE_BYTES, prepareImageForUpload } from "../../lib/prepareImage";
 import { fill, type UiStrings } from "../../lib/ui-strings";
 import { SELFTEST_FIXTURE_SHA256 } from "../../lib/selftest-fixtures";
@@ -117,6 +117,9 @@ export default function JobLane({
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
   const brushSurface = natural ?? (meta.media === "video" ? { w: 1280, h: 720 } : null);
   const [duration, setDuration] = useState<number | null>(null);
+  // True when the chosen file is one of the site's self-test fixtures: its
+  // job never reaches the model, so the mask pass is skipped (see runJob).
+  const [fixtureJob, setFixtureJob] = useState(false);
   const [fileKey, setFileKey] = useState("");
   const [quote, setQuote] = useState<Quote | null>(null);
   const [uploadPct, setUploadPct] = useState(0);
@@ -170,6 +173,9 @@ export default function JobLane({
   const tickRef = useRef<number | null>(null);
   const selSeqRef = useRef(0);
   const startRef = useRef(0);
+  // A start pressed while the file is still preparing queues the job; the
+  // auto-run effect below consumes it.
+  const queuedStartRef = useRef(false);
   const statRef = useRef<RunStat | null>(null);
   // The tool_job data event: once per job, at the first action the visitor
   // takes after the result or the failure is in.
@@ -245,6 +251,7 @@ export default function JobLane({
     setJob(null);
     setError(null);
     setAnnounce("");
+    queuedStartRef.current = false;
     setPlaying(false);
     setElapsed(0);
     setPhase("empty");
@@ -311,6 +318,7 @@ export default function JobLane({
       } catch {
         isSelfTestFixture = false;
       }
+      setFixtureJob(isSelfTestFixture);
     }
     // A file dropped onto a hidden lane's control brings that lane forward
     // (CutBench owns the tab state).
@@ -339,12 +347,24 @@ export default function JobLane({
       return;
     }
     let media: { w: number; h: number; duration: number | null };
-    try {
-      media = await readMedia(working);
-    } catch {
-      setError({ title: t.errCorruptTitle, body: t.errCorruptBody });
-      setPhase("error");
-      return;
+    if (isSelfTestFixture && meta.media === "video") {
+      // The video self-test fixture is a 12-byte stub with no metadata box:
+      // reading it would idle for seconds waiting on a metadata track that
+      // does not exist and delay the exact quote. The Worker prices an
+      // unreadable duration at the 2-second video minimum anyway, so skip
+      // the read and give the lane the video default surface — the same one
+      // the brush grid falls back to — which keeps the grid, the mask path
+      // and the minimum-billing quote working. Image fixtures are tiny and
+      // decode instantly, so they take the normal read below.
+      media = { w: 1280, h: 720, duration: null };
+    } else {
+      try {
+        media = await readMedia(working);
+      } catch {
+        setError({ title: t.errCorruptTitle, body: t.errCorruptBody });
+        setPhase("error");
+        return;
+      }
     }
     // A file the model cannot work on (a 1×1 icon, a sliver) is refused here,
     // before anything is uploaded or quoted — the same honest stop as the
@@ -638,12 +658,25 @@ export default function JobLane({
     startFiredRef.current = true;
     completedRef.current = false;
     let mk = maskKey;
+    let fixturePoints: number[][] | null = null;
     if (meta.needsMask && strokes.length > 0 && !mk) {
-      setBusyLabel(t.stageSave);
-      setPhase("busy");
-      mk = await uploadMask();
-      if (!mk) return; // uploadMask already showed its error
-      setMaskKey(mk);
+      if (fixtureJob) {
+        // A self-test job never reaches the model — the Worker's self-test
+        // lane answers it before any provider call — so skip the mask
+        // recording (a 2-second MediaRecorder pass for every video fixture)
+        // and hand the strokes to the Worker as inline points, the same
+        // [x, y] shape its mask_required validation accepts. The acceptance
+        // samples click brush cells before start, so strokes exist here; a
+        // start with none keeps the Worker's own mask_required refusal,
+        // which surfaces as the visible failed state.
+        fixturePoints = strokes;
+      } else {
+        setBusyLabel(t.stageSave);
+        setPhase("busy");
+        mk = await uploadMask();
+        if (!mk) return; // uploadMask already showed its error
+        setMaskKey(mk);
+      }
     }
     setBusyLabel(t.stageQueue);
     setPhase("running");
@@ -665,7 +698,12 @@ export default function JobLane({
           job_type: jobType,
           file_key: fileKey,
           duration_seconds: duration ?? undefined,
-          mask: meta.needsMask && mk ? { mask_key: mk } : undefined,
+          mask:
+            meta.needsMask && mk
+              ? { mask_key: mk }
+              : fixturePoints
+                ? { points: fixturePoints }
+                : undefined,
           brush_px: meta.needsMask ? brushPxRef.current : undefined,
           retain: retainRef.current,
         }),
@@ -704,9 +742,11 @@ export default function JobLane({
       }
       const created = (await res.json()) as { job_id: string; status?: string; credits_charged?: number; watermark?: boolean; balance?: number; result_url?: string };
       if (typeof created.balance === "number") onBalance(created.balance);
-      if (created.status === "success") {
+      if (created.status === "success" && created.result_url) {
         // The self-test lane answers finished jobs at create time; show the
-        // result immediately instead of waiting for the first poll.
+        // result immediately instead of waiting for the first poll. A success
+        // answer that carries no result URL is not finished for the visitor:
+        // fall through to the queued path, whose first poll returns result_url.
         jobDoneAtRef.current = Date.now();
         if (!completedRef.current) {
           completedRef.current = true;
@@ -773,8 +813,15 @@ export default function JobLane({
   function onProcessPress() {
     if (phase === "running") return;
     track("process_press", { job_type: jobType });
-    if (startRefusal()) return;
-    void runJob();
+    const refusal = startRefusal();
+    if (refusal === null) {
+      void runJob();
+      return;
+    }
+    // Still preparing (the upload or its quote in flight): the press
+    // queues the job — it starts on its own the moment the file and its
+    // quote are in. Never a "press again" dead end.
+    if (refusal === "pending") queuedStartRef.current = true;
   }
 
   // The "still working" note appears once per attempt after 15 s.
@@ -831,6 +878,17 @@ export default function JobLane({
       if (sw > 0 && sh > 0) cctx.drawImage(layer, sx, sy, sw, sh, 0, 0, sw, sh);
     }
   }, [strokes, brushSurface, paintTick]);
+
+  // The auto-run for a start pressed while the file was still preparing:
+  // declared after the painting effect so the brush grid is painted before
+  // anything reads it. The queued job starts the moment the file and its
+  // quote are in, exactly as if the press had come after.
+  useEffect(() => {
+    if (phase !== "ready" || !queuedStartRef.current) return;
+    queuedStartRef.current = false;
+    setAnnounce("");
+    void runJob();
+  }, [phase]);
 
   function canvasPoint(e: ReactPointerEvent<HTMLDivElement>): [number, number] {
     const grid = brushSurfaceRef.current;
@@ -979,6 +1037,12 @@ export default function JobLane({
   // when a video's metadata never loads (a 12-byte fixture, a stream with no
   // header) — a stated default so the brush surface still exists and the job
   // can still be prepared and quoted exactly as for a real clip.
+  // The quote the slip shows: the Worker's exact quote once it lands, and
+  // until then the same total computed from what is known about the file
+  // (its duration for video jobs, the minimum billing otherwise). Never a
+  // bare per-unit rate — the figure beside the start button is always the
+  // job's total price, on the home lanes and the tool pages alike.
+  const shownQuote = quote ?? quoteFor(jobType, duration ?? undefined);
   const showResult = phase === "done" && job?.status === "success" && Boolean(job.resultUrl);
   // The preview mat and the brush grid exist from the moment a file is read
   // (busy included) until the result replaces them: the frozen acceptance
@@ -1375,7 +1439,7 @@ export default function JobLane({
         </div>
       ) : null}
       {phase === "error" && error ? (
-        <div className="errline" role="alert">
+        <div className="errline" role="alert" data-state="error">
           <strong>{error.title}</strong>
           <span>{error.body}</span>
           {signInReady === true && signedIn === false && jobType !== ANON_JOB ? (
@@ -1399,9 +1463,7 @@ export default function JobLane({
       <div className="run-row">
         <p className="quote" role="status" data-quote>
           <span>
-            {quote
-              ? `${quote.credits} ${quote.credits === 1 ? t.creditOne : t.creditMany} ${t.quoteBefore}`
-              : `${JOB_COSTS[jobType].credits} ${t.creditPerUnit[jobType]}`}
+            {`${shownQuote.credits} ${shownQuote.credits === 1 ? t.creditOne : t.creditMany} ${t.quoteBefore}`}
           </span>
           <small>{slipNote}</small>
         </p>

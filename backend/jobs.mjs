@@ -230,7 +230,7 @@ export async function handleCreateJob(request, env, db, ctx) {
       `INSERT INTO jobs (id, user_id, visitor_hash, job_type, units, credits, status, file_key, result_key, mask_key, mask_points, mask_brush_px, watermark, lane, created_at, updated_at, completed_at)
        VALUES (?, ?, ?, ?, ?, ?, 'success', ?, ?, NULL, NULL, NULL, 0, 'standard', ?, ?, ?)`
     ).bind(jobId, user?.id ?? null, visitor, jobType, q.units, credits, fileKey, `static:${selfTestKey}`, ts, ts, ts).run();
-    return json({ job_id: jobId, status: "success", credits_charged: 0, balance: user ? await balanceFor(db, user.id) : null, lane: "standard" }, 201);
+    return json({ job_id: jobId, status: "success", credits_charged: 0, watermark: false, result_url: `${origin}/${selfTestKey}`, balance: user ? await balanceFor(db, user.id) : null, lane: "standard" }, 201);
   }
 
   // Metering and the model lane happen only when the model API is connected;

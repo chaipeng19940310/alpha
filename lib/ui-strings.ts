@@ -250,7 +250,7 @@ const en: UiStrings = {
   quoteSignedLine: "Failed jobs are refunded automatically.",
   notReadyMask: "Brush over the object to remove",
   needFile: "Choose a file first — the job starts from your file.",
-  needReady: "Still preparing your file — the quote appears in a moment; press again to start.",
+  needReady: "Your file is still preparing — the job will start on its own the moment it's ready.",
   notReadySignIn: "Needs an account — accounts open soon",
   runImageBg: "Remove the background",
   runImageObj: "Remove the object",
