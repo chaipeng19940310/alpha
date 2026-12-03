@@ -19,6 +19,7 @@ export type UiStrings = {
   notReadyFile: string;
   notReadyMask: string;
   needFile: string;
+  needReady: string;
   notReadySignIn: string;
   runImageBg: string;
   runImageObj: string;
@@ -186,6 +187,7 @@ const en: UiStrings = {
   notReadyFile: "Add a file to quote",
   notReadyMask: "Brush over the object to remove",
   needFile: "Choose a file first — the job starts from your file.",
+  needReady: "Still preparing your file — the quote appears in a moment; press again to start.",
   notReadySignIn: "Needs an account — accounts open soon",
   runImageBg: "Remove the background",
   runImageObj: "Remove the object",

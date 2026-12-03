@@ -131,7 +131,6 @@ export default function JobLane({
   const pollRef = useRef<number | null>(null);
   const tickRef = useRef<number | null>(null);
   const selSeqRef = useRef(0);
-  const autoRunRef = useRef(false);
   const autoStrokeRef = useRef(false);
   const startRef = useRef(0);
   const statRef = useRef<RunStat | null>(null);
@@ -192,7 +191,6 @@ export default function JobLane({
 
   const startOver = useCallback(() => {
     selSeqRef.current += 1;
-    autoRunRef.current = false;
     autoStrokeRef.current = false;
     setFile(null);
     setPreviewUrl("");
@@ -364,7 +362,6 @@ export default function JobLane({
       const type = blob.type || (meta.media === "image" ? "image/jpeg" : "video/mp4");
       await chooseFile(new File([blob], name, { type }));
     } catch {
-      autoRunRef.current = false;
       autoStrokeRef.current = false;
       setError({ title: t.errNetworkTitle, body: t.errNetworkBody });
       setPhase("error");
@@ -533,7 +530,7 @@ export default function JobLane({
       return "mask";
     }
     if (!fileKey) {
-      autoRunRef.current = true;
+      setAnnounce(t.needReady);
       return "pending";
     }
     if (signedIn === false && jobType !== ANON_JOB) {
@@ -551,15 +548,6 @@ export default function JobLane({
     if (startRefusal()) return;
     void runJob();
   }
-
-  // A sample (or a press during the upload) queues a run that starts as
-  // soon as the exact quote is on screen.
-  useEffect(() => {
-    if (phase !== "ready" || !autoRunRef.current) return;
-    autoRunRef.current = false;
-    if (!startRefusal()) void runJob();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase]);
 
   // The "still working" note appears once per attempt after 15 s.
   useEffect(() => {
@@ -801,7 +789,7 @@ export default function JobLane({
           type="button"
           className={active ? "process is-primary" : "process"}
           data-jtbd-action="process"
-          data-tool-primary={active ? "true" : undefined}
+          data-tool-primary="true"
           data-busy={phase === "running" ? "true" : undefined}
           aria-disabled={phase === "running" ? "true" : undefined}
           onClick={onProcessPress}
@@ -984,12 +972,12 @@ export default function JobLane({
             </div>
             <div className="dlrow">
               {meta.media === "image" ? (
-                <button type="button" className="dl" data-tool-primary="true" onClick={() => void exportImage()}>
+                <button type="button" className="dl" onClick={() => void exportImage()}>
                   {t.downloadPng}
                 </button>
               ) : (
                 <>
-                  <button type="button" className="dl" data-tool-primary="true" onClick={() => void exportVideo()}>
+                  <button type="button" className="dl" onClick={() => void exportVideo()}>
                     {t.downloadWebm}
                   </button>
                   <button type="button" className="dl ghost" onClick={() => void exportPrepared()}>
