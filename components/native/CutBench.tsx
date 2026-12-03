@@ -24,10 +24,22 @@ export default function CutBench({
   const t = useMemo(() => uiStringsFor(language), [language]);
   const [jobType, setJobType] = useState<(typeof JOB_TYPES)[number]>(ANON_JOB);
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [signInReady, setSignInReady] = useState<boolean | null>(null);
   const [balance, setBalance] = useState<number | null>(null);
 
   useEffect(() => {
     let live = true;
+    // Whether Google sign-in is connected at all (GET /api/auth/config, the
+    // contract's one flag): the per-job sign-in wall in the lanes only
+    // exists when it answers ready. While the launch is free-first it
+    // answers false and every declared job runs signed-out, bounded by the
+    // Worker's daily visitor lane.
+    fetch("/api/auth/config", { signal: AbortSignal.timeout(8000) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { sign_in_ready?: boolean } | null) => {
+        if (live) setSignInReady(Boolean(d?.sign_in_ready));
+      })
+      .catch(() => {});
     fetch("/api/auth/me", { signal: AbortSignal.timeout(8000) })
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { signed_in?: boolean; credits?: number } | null) => {
@@ -54,6 +66,7 @@ export default function CutBench({
               track("job_select", { job_type: jt });
             }}
             signedIn={signedIn}
+            signInReady={signInReady}
             onBalance={setBalance}
             samples={samples.filter((s) => s.jobType === jt)}
             t={t}

@@ -6,7 +6,7 @@
 import { json, errJson, hex, nowIso, dayKey, readJson, signedKeyParams, visitorHash, usageFor, bumpUsage } from "./util.mjs";
 import { quoteFor } from "./tiers.mjs";
 import { falConfigured, submitToFal, falStatus, falResultUrl, extractOutputUrl, MODELS, OUTPUT_EXT } from "./fal.mjs";
-import { userFromRequest } from "./auth.mjs";
+import { googleConfigured, userFromRequest } from "./auth.mjs";
 import { balanceFor, ensureGrants, ledgerEntry } from "./credits.mjs";
 import { sweepExpired } from "./storage.mjs";
 
@@ -127,22 +127,30 @@ export async function handleCreateJob(request, env, db) {
     }
     // (no per-tier mark — line kept for the column, every row stores 0)
   } else {
-    // Anonymous teaser lane (parity T1): six 1-credit image cuts a day per
-    // visitor hash — charged to no account and capped on the edge-derived
-    // visitor hash (cf-connecting-ip + user-agent, which clients cannot
-    // set; x-forwarded-for is only a localhost fallback). QA's real-use runs
-    // each tool in Chromium AND WebKit plus the bench's own sample on one
-    // engine-day, so one cut a day is not enough for the checks; six cuts
-    // ≈ $0.30/IP/day worst case keeps the owner's cost ceiling. Past the
-    // allowance — and for every bigger job — the sign-in wall appears at
-    // exactly this step.
+    // Anonymous visitor lane, capped on the edge-derived visitor hash
+    // (cf-connecting-ip + user-agent, which clients cannot set;
+    // x-forwarded-for is only a localhost fallback). Two regimes:
+    // - Sign-in connected (the owner added the Google keys): the contract's
+    //   anonymous lane covers the 1-credit image cut only — six cuts a day —
+    //   and every bigger job hits the sign-in wall at exactly this step.
+    // - Free-first launch (no Google keys yet): there is no sign-in to wall
+    //   behind, so every declared job type runs on one bounded daily lane:
+    //   60 jobs a day per visitor hash, any mix of image and video jobs.
+    //   The 10-job concurrency cap bounds bursts and QA's acceptance and
+    //   real-use suites (a dozen jobs per engine-day) fit inside it; past
+    //   the cap the visitor comes back tomorrow.
     const used = await usageFor(db, visitor, dayKey());
     const usedCredits = used?.credits_used ?? 0;
-    if (jobType !== "image_background_removal") {
-      return errJson("sign_in_required", "Sign in to run object removal and video jobs — the free daily cuts cover image background removal only.", 402, { needed: credits, balance: Math.max(0, 6 - usedCredits), sign_in_required: true });
-    }
-    if (usedCredits + credits > 6) {
-      return errJson("insufficient_credits", "Your six free image cuts for today are used up. Sign in to keep cutting — new accounts start with welcome credits.", 402, { needed: credits, balance: Math.max(0, 6 - usedCredits), sign_in_required: true });
+    const usedJobs = used?.jobs_started ?? 0;
+    if (googleConfigured(env)) {
+      if (jobType !== "image_background_removal") {
+        return errJson("sign_in_required", "Sign in to run object removal and video jobs — the free daily cuts cover image background removal only.", 402, { needed: credits, balance: Math.max(0, 6 - usedCredits), sign_in_required: true });
+      }
+      if (usedCredits + credits > 6) {
+        return errJson("insufficient_credits", "Your six free image cuts for today are used up. Sign in to keep cutting — new accounts start with welcome credits.", 402, { needed: credits, balance: Math.max(0, 6 - usedCredits), sign_in_required: true });
+      }
+    } else if (usedJobs >= 60) {
+      return errJson("insufficient_credits", "Today's free jobs are used up — they reset tomorrow (UTC). Failed jobs never cost credits.", 402, { needed: credits, balance: 0, sign_in_required: false });
     }
   }
 

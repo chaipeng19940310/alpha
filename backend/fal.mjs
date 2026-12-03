@@ -28,7 +28,9 @@ export const MODELS = {
   },
   image_object_removal: {
     model: "fal-ai/lama",
-    input: (sourceUrl, maskUrl) => ({ image_url: sourceUrl, mask_url: maskUrl }),
+    // lama's mask parameter is mask_image_url (verified against the provider's
+    // own 422 validation detail, which names this field as required).
+    input: (sourceUrl, maskUrl) => ({ image_url: sourceUrl, mask_image_url: maskUrl }),
   },
   video_background_removal: {
     model: "veed/video-background-removal/fast",
@@ -36,7 +38,16 @@ export const MODELS = {
   },
   video_object_removal: {
     model: "bria/video/erase/mask",
-    input: (sourceUrl, maskUrl) => ({ video_url: sourceUrl, mask_url: maskUrl }),
+    // bria reads the erase region from a per-frame mask VIDEO (mask_video_url),
+    // not a still image — the client records its painted mask with
+    // MediaRecorder. auto_trim keeps both inputs inside bria's 5 s limit, and
+    // the webm_vp9 output keeps the Worker's magic-byte webm validation true.
+    input: (sourceUrl, maskUrl) => ({
+      video_url: sourceUrl,
+      mask_video_url: maskUrl,
+      auto_trim: true,
+      output_container_and_codec: "webm_vp9",
+    }),
   },
 };
 
@@ -104,6 +115,7 @@ export function extractOutputUrl(data) {
     data?.image_url ??
     data?.images?.[0]?.url ??
     data?.video?.url ??
+    data?.video?.[0]?.url ?? // veed's background removal answers with a list
     data?.video_url ??
     data?.videos?.[0]?.url ??
     null

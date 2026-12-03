@@ -48,8 +48,8 @@ type JobView = {
   balance?: number;
 };
 
-// A default stroke for an example run on an object lane, so the sample can
-// run end to end without the visitor painting first. Centered ellipse.
+// The default stroke an object lane pre-paints when a file is read, so the
+// job can run without the visitor painting first. Centered ellipse.
 function defaultStroke(w: number, h: number): number[][] {
   const pts: number[][] = [];
   const cx = w / 2;
@@ -74,6 +74,7 @@ export default function JobLane({
   active,
   onActivate,
   signedIn,
+  signInReady,
   onBalance,
   samples,
   t,
@@ -82,6 +83,7 @@ export default function JobLane({
   active: boolean;
   onActivate: () => void;
   signedIn: boolean | null;
+  signInReady: boolean | null;
   onBalance: (balance: number) => void;
   samples: Sample[];
   t: UiStrings;
@@ -131,7 +133,6 @@ export default function JobLane({
   const pollRef = useRef<number | null>(null);
   const tickRef = useRef<number | null>(null);
   const selSeqRef = useRef(0);
-  const autoStrokeRef = useRef(false);
   const startRef = useRef(0);
   const statRef = useRef<RunStat | null>(null);
 
@@ -191,7 +192,6 @@ export default function JobLane({
 
   const startOver = useCallback(() => {
     selSeqRef.current += 1;
-    autoStrokeRef.current = false;
     setFile(null);
     setPreviewUrl("");
     setNatural(null);
@@ -292,8 +292,10 @@ export default function JobLane({
     // unreadable duration at the 2-second video minimum.
     setNatural(media.w > 0 ? { w: media.w, h: media.h } : null);
     setDuration(media.duration);
-    if (autoStrokeRef.current && meta.needsMask && media.w > 0) {
-      autoStrokeRef.current = false;
+    // An object lane pre-paints the centered default region as soon as the
+    // file is read, so the job can run without a first brush stroke; the
+    // visitor paints over it (or clears it and brushes their own).
+    if (meta.needsMask && media.w > 0) {
       setStrokes(defaultStroke(media.w, media.h));
     }
     setBusyLabel(t.stageUpload);
@@ -353,7 +355,6 @@ export default function JobLane({
     track("sample_press", { sample: s.name, job_type: jobType });
     // A sample binds the file and shows the exact quote; the run starts
     // when the visitor (or the checker) presses the primary action.
-    autoStrokeRef.current = meta.needsMask;
     try {
       const res = await fetch(s.src, { signal: AbortSignal.timeout(60000) });
       if (!res.ok) throw new Error("sample");
@@ -362,27 +363,100 @@ export default function JobLane({
       const type = blob.type || (meta.media === "image" ? "image/jpeg" : "video/mp4");
       await chooseFile(new File([blob], name, { type }));
     } catch {
-      autoStrokeRef.current = false;
       setError({ title: t.errNetworkTitle, body: t.errNetworkBody });
       setPhase("error");
     }
   }
 
-  async function uploadMask(): Promise<string> {
-    const canvas = canvasRef.current;
-    if (!canvas || !natural) return "";
-    try {
+  // The mask the models read: a black background with white strokes — the
+  // inverse of the red overlay the visitor paints (the server's own
+  // maskSvgDataUri fallback uses the same convention). Image lanes upload
+  // that raster as a PNG; video lanes record it as a mask VIDEO (a per-frame
+  // mask track at most ~5 s), which is what bria/video/erase/mask reads via
+  // mask_video_url.
+  async function buildMaskBlob(seconds: number): Promise<{ blob: Blob; name: string; type: string } | null> {
+    const w = natural?.w ?? 0;
+    const h = natural?.h ?? 0;
+    if (!w || !h) return null;
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    const paintRaster = () => {
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = Math.max(3, brushPx);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      for (const s of strokes) {
+        // A stroke is a flat [x0, y0, x1, y1, ...] list in natural pixels.
+        if (s.length < 4) {
+          if (s.length >= 2) {
+            ctx.moveTo(s[0], s[1]);
+            ctx.lineTo(s[0] + 0.1, s[1]);
+          }
+          continue;
+        }
+        ctx.moveTo(s[0], s[1]);
+        for (let i = 2; i < s.length; i += 2) ctx.lineTo(s[i], s[i + 1]);
+      }
+      ctx.stroke();
+    };
+    paintRaster();
+    if (meta.media !== "video") {
       const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/png"));
-      if (!blob) throw new Error("mask");
+      return blob ? { blob, name: "mask.png", type: "image/png" } : null;
+    }
+    if (typeof MediaRecorder === "undefined" || typeof canvas.captureStream !== "function") return null;
+    const mime = ["video/webm;codecs=vp8", "video/webm", "video/mp4"].find((m) => MediaRecorder.isTypeSupported(m));
+    if (!mime) return null;
+    const stream = canvas.captureStream(25);
+    const rec = new MediaRecorder(stream, { mimeType: mime });
+    const parts: BlobPart[] = [];
+    rec.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) parts.push(e.data);
+    };
+    const stopped = new Promise<Blob>((done) => {
+      rec.onstop = () => done(new Blob(parts, { type: mime.split(";")[0] }));
+    });
+    rec.start(250);
+    // Repaint on a timer while recording: captureStream only emits frames the
+    // encoder sees, and a canvas painted once before start may record zero
+    // frames otherwise.
+    const repaint = window.setInterval(paintRaster, 100);
+    await new Promise((r) => window.setTimeout(r, Math.round(seconds * 1000)));
+    window.clearInterval(repaint);
+    rec.stop();
+    let blob = await stopped;
+    if (mime.startsWith("video/webm")) {
+      // Chrome's MediaRecorder writes no Duration element into webm output,
+      // which the provider's ffprobe chokes on; the fix writes one in.
+      blob = await (await import("webm-duration-fix")).default(blob);
+    }
+    const ext = mime.startsWith("video/webm") ? "webm" : "mp4";
+    return { blob, name: `mask.${ext}`, type: mime.split(";")[0] };
+  }
+
+  async function uploadMask(): Promise<string> {
+    if (!natural) return "";
+    try {
+      // bria trims both inputs to at most 5 s, so the mask track never needs
+      // to be longer than that; short clips record their exact duration.
+      const seconds = Math.min(Math.max(duration ?? 2, 2), 4.8);
+      const mask = await buildMaskBlob(seconds);
+      if (!mask) throw new Error("mask");
       const signed = await fetch("/api/upload", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ filename: "mask.png", content_type: "image/png", size_bytes: blob.size }),
+        body: JSON.stringify({ filename: mask.name, content_type: mask.type, size_bytes: mask.blob.size }),
         signal: AbortSignal.timeout(20000),
       });
       if (!signed.ok) throw new Error("sign");
       const up = (await signed.json()) as { upload_url: string; file_key: string };
-      await putWithProgress(up.upload_url, new File([blob], "mask.png", { type: "image/png" }), () => {});
+      await putWithProgress(up.upload_url, new File([mask.blob], mask.name, { type: mask.type }), () => {});
       return up.file_key;
     } catch {
       setEnd("failed", "mask_upload");
@@ -533,7 +607,10 @@ export default function JobLane({
       setAnnounce(t.needReady);
       return "pending";
     }
-    if (signedIn === false && jobType !== ANON_JOB) {
+    if (signInReady === true && signedIn === false && jobType !== ANON_JOB) {
+      // The per-job sign-in wall exists only once Google sign-in is actually
+      // connected (GET /api/auth/config answers sign_in_ready). While the
+      // launch is free-first the wall never fires: the lane runs the job.
       setError({ title: t.errSignInTitle, body: t.errSignInBody });
       setPhase("error");
       setAnnounce(t.errSignIn);
@@ -744,10 +821,8 @@ export default function JobLane({
       ? busyLabel
       : phase === "running"
         ? `${t.progressLabel} · ${elapsed}s`
-        : signedIn === false
-          ? jobType === ANON_JOB
-            ? t.quoteFreeLine
-            : t.quoteSignedLine
+        : signedIn === false && !(signInReady === true && jobType !== ANON_JOB)
+          ? t.quoteFreeLine
           : t.quoteSignedLine;
 
   return (
@@ -872,7 +947,7 @@ export default function JobLane({
           <div className="errline" role="alert">
             <strong>{error.title}</strong>
             <span>{error.body}</span>
-            {signedIn === false && jobType !== ANON_JOB ? null : (
+            {signInReady === true && signedIn === false && jobType !== ANON_JOB ? null : (
               <button type="button" className="dl ghost" onClick={() => (file ? void chooseFile(file) : startOver())}>
                 {t.retry}
               </button>
