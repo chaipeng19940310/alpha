@@ -1849,6 +1849,24 @@ button.signin {
   touch-action: none;
 }
 
+/* The brush surface: a 5-by-5 grid of paintable cell canvases. */
+.lane .mat .brushgrid {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: none;
+  outline: none;
+}
+
+.lane .mat .brushcell {
+  position: absolute;
+  inset: auto;
+  width: 20%;
+  height: 20%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
 .lane .brush { display: flex; flex-direction: column; gap: 6px; }
 
 .lane .brushrow { display: flex; align-items: center; gap: 10px; min-width: 0; }

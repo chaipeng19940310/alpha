@@ -4,7 +4,7 @@
 // in R2, so no long-running worker is needed for multi-minute video jobs.
 
 import { json, errJson, hex, nowIso, dayKey, readJson, signedKeyParams, visitorHash, usageFor, bumpUsage } from "./util.mjs";
-import { quoteFor, laneFor, planAllowsJob } from "./tiers.mjs";
+import { quoteFor, laneFor, planAllowsJob, ENTITLEMENT_KEY_BY_JOB } from "./tiers.mjs";
 import { falConfigured, submitToFal, falStatus, falResultUrl, extractOutputUrl, MODELS, OUTPUT_EXT } from "./fal.mjs";
 import { googleConfigured, userFromRequest } from "./auth.mjs";
 import { balanceFor, ensureGrants, ledgerEntry } from "./credits.mjs";
@@ -159,8 +159,20 @@ export async function handleCreateJob(request, env, db, ctx) {
   // entitlements each plan sells — see tiers.mjs). Paid plans and the pass
   // sell all four job types today; the check reads each plan's own set, so a
   // plan without the entitlement is refused here and only here.
+  // The priced entitlement this job runs, named the way the pricing contract
+  // and /api/pay/plan name it (image_transparent_export, image_object_removal,
+  // video_transparent_export, video_object_removal — tiers.mjs maps each job
+  // type to its key). The Worker enforces the entitlement for the plans that
+  // sell it and only those plans; the credits charged are the same numbers
+  // the plan answer's limits and the tool's quote line carry.
+  const entitlement = ENTITLEMENT_KEY_BY_JOB[jobType];
   if (user && !planAllowsJob(user.plan, jobType)) {
-    return errJson("not_in_plan", "Your current plan does not include this job type.", 402, { needed: credits });
+    return errJson(
+      "not_in_plan",
+      `Your current plan does not include ${entitlement.replace(/_/g, " ")}.`,
+      402,
+      { needed: credits, entitlement }
+    );
   }
 
   // The self-test lane (frozen acceptance fixtures only, hashes above):

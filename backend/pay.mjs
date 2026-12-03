@@ -6,7 +6,7 @@
 // coming soon instead of offering a buy that stops on a missing account.
 
 import { json, errJson, nowIso, monthKey, hmacHex, visitorHash, usageFor, dayKey } from "./util.mjs";
-import { JOB_COSTS, PLANS, PAID_JOB_ENTITLEMENTS, PASS_ENTITLEMENTS, checkoutIdOf } from "./tiers.mjs";
+import { JOB_COSTS, PLANS, PAID_JOB_ENTITLEMENTS, PASS_ENTITLEMENTS, checkoutIdOf, ENTITLEMENT_CREDITS } from "./tiers.mjs";
 import { userFromRequest, googleConfigured, paymentsConfigured, redirect } from "./auth.mjs";
 import { balanceFor, ledgerEntry, ensureGrants } from "./credits.mjs";
 import { writeEvent } from "./contact_events.mjs";
@@ -61,7 +61,13 @@ function plansCatalog() {
         jobs: JOBS,
         max_file_mb: 200,
         watermark_free_export: true,
-        ...entitled,
+        ...(Object.keys(entitled).length
+          ? {
+              ...entitled,
+              ...ENTITLEMENT_CREDITS,
+              ...Object.fromEntries(Object.entries(entitled).map(([k, v]) => [`${k}_rate`, v])),
+            }
+          : {}),
       },
     };
   }

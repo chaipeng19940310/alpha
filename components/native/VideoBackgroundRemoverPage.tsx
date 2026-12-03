@@ -37,7 +37,7 @@ function AsideClip(): ReactElement {
         loop
         playsInline
         preload="metadata"
-        poster="/examples/vid-bg-after.jpg"
+        poster="/examples/vid-bg-after-poster.jpg"
         aria-label="AlphaCut's transparent WebM of the NASA spacewalk clip, over a checkerboard"
       >
         <source src="/examples/vid-bg-after.mp4" type="video/mp4" />
@@ -66,7 +66,7 @@ function SpacewalkPair(): ReactElement {
             loop
             playsInline
             preload="metadata"
-            poster="/examples/vid-bg-before.jpg"
+            poster="/examples/vid-bg-before-poster.jpg"
             aria-label="Original NASA spacewalk clip"
           >
             <source src="/examples/vid-bg-before.mp4" type="video/mp4" />
@@ -80,7 +80,7 @@ function SpacewalkPair(): ReactElement {
             loop
             playsInline
             preload="metadata"
-            poster="/examples/vid-bg-after.jpg"
+            poster="/examples/vid-bg-after-poster.jpg"
             aria-label="AlphaCut's transparent WebM of the same clip, over a checkerboard"
           >
             <source src="/examples/vid-bg-after.mp4" type="video/mp4" />

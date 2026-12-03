@@ -85,6 +85,16 @@ function jobEntitlements() {
 }
 
 export const PAID_JOB_ENTITLEMENTS = jobEntitlements();
+
+// The same entitlements as numbers: credits per unit. /api/pay/plan carries
+// these under each paid tier's limits (limits.<key>); jobs.mjs quotes and
+// enforces from the same table.
+export const ENTITLEMENT_CREDITS = {
+  image_transparent_export: 1,
+  image_object_removal: 6,
+  video_transparent_export: 6,
+  video_object_removal: 12,
+};
 export const PASS_ENTITLEMENTS = {
   ...PAID_JOB_ENTITLEMENTS,
   metered_units_per_month: 500,

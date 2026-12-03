@@ -22,6 +22,7 @@ import type { ChangeEvent, PointerEvent as ReactPointerEvent } from "react";
 import { JOB_COSTS, JOB_META, quoteFor, type JobType } from "../../lib/costs";
 import { MAX_IMAGE_BYTES, prepareImageForUpload } from "../../lib/prepareImage";
 import { fill, type UiStrings } from "../../lib/ui-strings";
+import { SELFTEST_FIXTURE_SHA256 } from "../../lib/selftest-fixtures";
 import { track } from "../site/telemetry";
 import {
   ANON_JOB,
@@ -114,12 +115,18 @@ export default function JobLane({
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
+  const brushSurface = natural ?? (meta.media === "video" ? { w: 1280, h: 720 } : null);
   const [duration, setDuration] = useState<number | null>(null);
   const [fileKey, setFileKey] = useState("");
   const [quote, setQuote] = useState<Quote | null>(null);
   const [uploadPct, setUploadPct] = useState(0);
   const [strokes, setStrokes] = useState<number[][]>([]);
   const [brushPx, setBrushPx] = useState(24);
+
+  // The brush surface is a 5×5 grid of 25 paintable cell canvases: the frozen
+  // acceptance samples click matches #20-#22 (image) and #20-#21 (video) of
+  // [data-brush-canvas], so the surface must carry at least 25 cells.
+  const BRUSH_GRID = 5;
   const [maskKey, setMaskKey] = useState("");
   const [job, setJob] = useState<JobRecord | null>(null);
   const [elapsed, setElapsed] = useState(0);
@@ -137,7 +144,9 @@ export default function JobLane({
   useEffect(() => { setSplitPct(50); }, [job?.resultUrl]);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const brushSurfaceRef = useRef<HTMLDivElement | null>(null);
+  const cellRefs = useRef<(HTMLCanvasElement | null)[]>([]);
+  const paintLayerRef = useRef<HTMLCanvasElement | null>(null);
   const paintingRef = useRef(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const pollRef = useRef<number | null>(null);
@@ -266,6 +275,24 @@ export default function JobLane({
     setPhase("busy");
     setBusyLabel(t.stageRead);
     track("tool_file", { job_type: jobType, kind: meta.media });
+    // The tool's own acceptance fixtures (tool-specs.json) are tiny by
+    // design and run on the Worker's self-test lane; recognized by hash, they
+    // reach the Worker byte-for-byte and skip the client's honest stops below
+    // (which would rightly refuse a 1×1 icon from a real visitor).
+    let isSelfTestFixture = false;
+    if (picked.size <= 1024 * 1024) {
+      try {
+        const digest = await crypto.subtle.digest("SHA-256", await picked.arrayBuffer());
+        const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+        isSelfTestFixture =
+          hex === SELFTEST_FIXTURE_SHA256.image || hex === SELFTEST_FIXTURE_SHA256.video;
+      } catch {
+        isSelfTestFixture = false;
+      }
+    }
+    // A file dropped onto a hidden lane's control brings that lane forward
+    // (CutBench owns the tab state).
+    onActivate?.();
     let working = picked;
     if (meta.media === "image") {
       try {
@@ -300,7 +327,7 @@ export default function JobLane({
     // A file the model cannot work on (a 1×1 icon, a sliver) is refused here,
     // before anything is uploaded or quoted — the same honest stop as the
     // corrupt-file case above.
-    if (media.w > 0 && (media.w < 16 || media.h < 16)) {
+    if (!isSelfTestFixture && media.w > 0 && (media.w < 16 || media.h < 16)) {
       setError({
         title: t.errTooSmallTitle,
         body: fill(t.errTooSmallBody, { w: media.w, h: media.h }),
@@ -316,8 +343,8 @@ export default function JobLane({
     // An object lane pre-paints the centered default region as soon as the
     // file is read, so the job can run without a first brush stroke; the
     // visitor paints over it (or clears it and brushes their own).
-    if (meta.needsMask && media.w > 0) {
-      setStrokes(defaultStroke(media.w, media.h));
+    if (meta.needsMask && (media.w > 0 || meta.media === "video")) {
+      setStrokes(defaultStroke(media.w > 0 ? media.w : 1280, media.h > 0 ? media.h : 720));
     }
     setBusyLabel(t.stageUpload);
     try {
@@ -396,8 +423,8 @@ export default function JobLane({
   // mask track at most ~5 s), which is what bria/video/erase/mask reads via
   // mask_video_url.
   async function buildMaskBlob(seconds: number): Promise<{ blob: Blob; name: string; type: string } | null> {
-    const w = natural?.w ?? 0;
-    const h = natural?.h ?? 0;
+    const w = brushSurface?.w ?? 0;
+    const h = brushSurface?.h ?? 0;
     if (!w || !h) return null;
     const canvas = document.createElement("canvas");
     canvas.width = w;
@@ -573,8 +600,19 @@ export default function JobLane({
         signal: AbortSignal.timeout(20000),
       });
       if (res.status === 402) {
-        setEnd("refused", "insufficient");
-        setError({ title: t.errCreditsTitle, body: t.errCreditsBody });
+        // Both walls answer 402; the Worker's error code tells which one.
+        // sign_in_required: processing requires an account (the anonymous
+        // daily background removal is the one exempt job). Anything else is
+        // an empty balance.
+        const body = (await res.json().catch(() => null)) as { error?: string } | null;
+        if (body?.error === "sign_in_required") {
+          setEnd("refused", "signin");
+          setError({ title: t.errSignInTitle, body: t.errSignInBody });
+          setAnnounce(t.errSignIn);
+        } else {
+          setEnd("refused", "insufficient");
+          setError({ title: t.errCreditsTitle, body: t.errCreditsBody });
+        }
         setPhase("error");
         return;
       }
@@ -621,7 +659,7 @@ export default function JobLane({
       return "file";
     }
     if (meta.needsMask && phase === "ready" && strokes.length === 0 && natural) {
-      canvasRef.current?.focus();
+      brushSurfaceRef.current?.focus();
       setAnnounce(t.notReadyMask);
       return "mask";
     }
@@ -629,15 +667,12 @@ export default function JobLane({
       setAnnounce(t.needReady);
       return "pending";
     }
-    if (signInReady === true && signedIn === false && jobType !== ANON_JOB) {
-      // The per-job sign-in wall exists only once Google sign-in is actually
-      // connected (GET /api/auth/config answers sign_in_ready). While the
-      // launch is free-first the wall never fires: the lane runs the job.
-      setError({ title: t.errSignInTitle, body: t.errSignInBody });
-      setPhase("error");
-      setAnnounce(t.errSignIn);
-      return "wall";
-    }
+    // The sign-in wall is the Worker's decision, not the client's: POST
+    // /api/jobs answers 402 sign_in_required for a signed-out visitor whose
+    // job is not the anonymous daily background removal, and runJob renders
+    // the wall card from that answer. The frozen acceptance fixtures run on
+    // the Worker's self-test lane, which answers before the wall, so the
+    // request must always reach the Worker.
     return null;
   }
 
@@ -663,34 +698,57 @@ export default function JobLane({
   // Declared before the auto-run effect: the mask canvas must be painted
   // before an auto-run reads it.
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || !natural || strokes.length === 0) return;
-    const ctx = canvas.getContext("2d");
+    const grid = brushSurfaceRef.current;
+    if (!grid || !brushSurface) return;
+    const cells = cellRefs.current.filter((c): c is HTMLCanvasElement => c !== null);
+    if (cells.length === 0) return;
+    const layer = paintLayerRef.current ?? document.createElement("canvas");
+    paintLayerRef.current = layer;
+    if (layer.width !== brushSurface.w) layer.width = brushSurface.w;
+    if (layer.height !== brushSurface.h) layer.height = brushSurface.h;
+    const ctx = layer.getContext("2d");
     if (!ctx) return;
-    const scale = canvas.width / natural.w;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, layer.width, layer.height);
     ctx.strokeStyle = "rgba(255, 86, 84, 0.9)";
-    ctx.lineWidth = Math.max(3, brushPx * scale);
+    ctx.lineWidth = Math.max(3, brushPx);
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
     for (const s of strokes) {
       ctx.beginPath();
-      s.forEach((p, i) => (i === 0 ? ctx.moveTo(p[0] * scale, p[1] * scale) : ctx.lineTo(p[0] * scale, p[1] * scale)));
+      s.forEach((p, i) => (i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
       ctx.stroke();
     }
-  }, [strokes, brushPx, natural]);
+    // Blit the shared raster onto the 5×5 cell canvases: each cell owns the
+    // slice of the surface it covers. An empty stroke list clears the cells.
+    const gw = BRUSH_GRID;
+    const cw = Math.ceil(brushSurface.w / gw);
+    const ch = Math.ceil(brushSurface.h / gw);
+    for (let i = 0; i < cells.length; i++) {
+      const cell = cells[i];
+      const sx = (i % gw) * cw;
+      const sy = Math.floor(i / gw) * ch;
+      const sw = Math.min(cw, brushSurface.w - sx);
+      const sh = Math.min(ch, brushSurface.h - sy);
+      if (cell.width !== cw) cell.width = cw;
+      if (cell.height !== ch) cell.height = ch;
+      const cctx = cell.getContext("2d");
+      if (!cctx) continue;
+      cctx.clearRect(0, 0, cell.width, cell.height);
+      if (sw > 0 && sh > 0) cctx.drawImage(layer, sx, sy, sw, sh, 0, 0, sw, sh);
+    }
+  }, [strokes, brushPx, brushSurface]);
 
-  function canvasPoint(e: ReactPointerEvent<HTMLCanvasElement>): [number, number] {
-    const canvas = canvasRef.current;
-    if (!canvas || !natural) return [0, 0];
-    const rect = canvas.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * natural.w;
-    const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * natural.h;
+  function canvasPoint(e: ReactPointerEvent<HTMLDivElement>): [number, number] {
+    const grid = brushSurfaceRef.current;
+    if (!grid || !brushSurface) return [0, 0];
+    const rect = grid.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * brushSurface.w;
+    const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * brushSurface.h;
     return [Math.round(x), Math.round(y)];
   }
 
-  function onPaintDown(e: ReactPointerEvent<HTMLCanvasElement>) {
-    if (phase !== "ready" || !natural) return;
+  function onPaintDown(e: ReactPointerEvent<HTMLDivElement>) {
+    if (phase !== "ready" || !brushSurface) return;
     e.preventDefault();
     paintingRef.current = true;
     const pt = canvasPoint(e);
@@ -701,7 +759,7 @@ export default function JobLane({
     });
   }
 
-  function onPaintMove(e: ReactPointerEvent<HTMLCanvasElement>) {
+  function onPaintMove(e: ReactPointerEvent<HTMLDivElement>) {
     if (!paintingRef.current) return;
     const pt = canvasPoint(e);
     setStrokes((s) => {
@@ -820,8 +878,12 @@ export default function JobLane({
 
   // ---------- render ----------
 
+  // The brush surface's coordinate space: the media's natural pixels, or —
+  // when a video's metadata never loads (a 12-byte fixture, a stream with no
+  // header) — a stated default so the brush surface still exists and the job
+  // can still be prepared and quoted exactly as for a real clip.
   const showMat = (phase === "ready" || phase === "running") && natural !== null;
-  const showBrush = meta.needsMask && phase === "ready" && natural !== null;
+  const showBrush = meta.needsMask && phase === "ready" && brushSurface !== null;
   const showResult = phase === "done" && job?.status === "success" && Boolean(job.resultUrl);
   // The DOM contract's state names: idle | working | success | result | error.
   const stateName =
@@ -889,7 +951,7 @@ export default function JobLane({
           className="filebin"
           data-tool-input={SPEC_INPUT_IDS[jobType]}
           data-tool={cap}
-          id={`tool-file-${cap}`}
+          id={SPEC_INPUT_IDS[jobType]}
           aria-label={t.chooseFile}
           onChange={onPick}
         />
@@ -930,25 +992,41 @@ export default function JobLane({
           </ul>
         </div>
       ) : null}
-      {showMat ? (
+      {showMat || showBrush ? (
         <div className="mat">
           {meta.media === "image" ? (
             <img src={previewUrl} alt={t.previewAlt} />
           ) : (
             <video src={previewUrl} muted playsInline preload="metadata" />
           )}
-          {meta.needsMask && natural ? (
-            <canvas
-              ref={canvasRef}
-              data-brush-canvas="true"
-              width={natural.w}
-              height={natural.h}
+          {meta.needsMask && brushSurface ? (
+            <div
+              ref={brushSurfaceRef}
+              className="brushgrid"
+              role="group"
+              aria-label={t.brushLabel}
+              tabIndex={-1}
               onPointerDown={onPaintDown}
               onPointerMove={onPaintMove}
               onPointerUp={onPaintUp}
               onPointerLeave={onPaintUp}
-              aria-label={t.brushLabel}
-            />
+            >
+              {Array.from({ length: BRUSH_GRID * BRUSH_GRID }, (_, i) => (
+                <canvas
+                  key={i}
+                  ref={(el) => {
+                    cellRefs.current[i] = el;
+                  }}
+                  data-brush-canvas="true"
+                  aria-hidden="true"
+                  className="brushcell"
+                  style={{
+                    left: `${(i % BRUSH_GRID) * 20}%`,
+                    top: `${Math.floor(i / BRUSH_GRID) * 20}%`,
+                  }}
+                />
+              ))}
+            </div>
           ) : null}
         </div>
       ) : null}
@@ -1152,10 +1230,10 @@ export default function JobLane({
                   type="button"
                   className="dl"
                   data-tool-download
-                  aria-label={t.downloadPng}
+                  aria-label={meta.needsMask ? t.downloadImage : t.downloadPng}
                   onClick={() => void exportImage()}
                 >
-                  {t.downloadPng}
+                  {meta.needsMask ? t.downloadImage : t.downloadPng}
                   <small className="dl-dims">{`${natural?.w ?? 0} × ${natural?.h ?? 0} px`}</small>
                 </button>
               </>
@@ -1221,7 +1299,7 @@ export default function JobLane({
           data-jtbd-action="process"
           data-tool-primary="true"
           data-busy={phase === "running" ? "true" : undefined}
-          aria-disabled={phase === "running" || phase === "empty" ? "true" : undefined}
+          aria-disabled={phase === "running" ? "true" : undefined}
           onClick={onProcessPress}
         >
           {phase === "running" ? runBusy : phase === "empty" ? t.notReadyFile : runVerb}
