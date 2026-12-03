@@ -33,7 +33,7 @@ export type PageCta = {
   label: string;
   href: string;
   primary?: boolean;
-  action?: "link" | "google_login" | "checkout";
+  action?: "link";
   product?: string;
   provider?: "stripe" | "paypal" | "creem";
 };
@@ -54,10 +54,29 @@ export type PageTable = {
 
 export type PageVideo = { src: string; title: string };
 
+// One before/after demonstration on the home Examples section: a still pair
+// or a playable clip pair (video: true). checker marks a pane whose image is
+// a real transparent PNG shown over a checkerboard backdrop.
+export type PageExampleMedia = {
+  src: string;
+  alt?: string;
+  poster?: string;
+  video?: boolean;
+  checker?: boolean;
+};
+
+export type PageExample = {
+  task: string;
+  note: string;
+  before: PageExampleMedia;
+  after: PageExampleMedia;
+};
+
 export type PageSection = {
   id: string;
   title: string;
   body: string;
+  examples?: PageExample[];
   items?: { title: string; body: string }[];
   image?: PageImage;
   video?: PageVideo;
@@ -181,6 +200,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
       body: sanitizeProse(section.body),
+      examples: section.examples?.map((ex) => ({ ...ex, task: sanitizeHeading(ex.task), note: sanitizeProse(ex.note) })),
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
       steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
       table: section.table

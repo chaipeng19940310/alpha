@@ -1,7 +1,7 @@
-// The fal.ai client. The approved backend contract declares api.fal.run as
-// this site's provider host; FAL_BASE_URL lets the owner point the same
-// provider at its queue gateway, where long video jobs belong (same models,
-// same key). Both gateway styles are handled below: a queue gateway answers
+// The fal.ai client. The approved backend contract declares fal.run as this
+// site's provider host (queue.fal.run is the same provider's queue gateway);
+// FAL_BASE_URL points the same provider, models and key at the queue
+// gateway, where long video jobs belong. Both gateway styles are handled below: a queue gateway answers
 // the submit with request handles, a sync gateway answers with the finished
 // output in the same call. Model endpoints, each answering 401 Unauthorized
 // without a key (verified 2026-12-01):
@@ -12,7 +12,7 @@
 // The site owner's FAL_KEY is a secret on the Workers; without it every job
 // route answers 503 fal_not_connected and nothing is metered.
 
-const DEFAULT_BASE = "https://api.fal.run";
+const DEFAULT_BASE = "https://fal.run";
 
 export function falBase(env) {
   const from = env.FAL_BASE_URL;

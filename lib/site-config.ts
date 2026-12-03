@@ -138,6 +138,7 @@ export type ToolSpec = {
 };
 
 export type SiteConfig = {
+  analyticsTags?: string[];
   title: string;
   description: string;
   brandName: string;

@@ -18,6 +18,16 @@ function stripeSecret(env) {
   return env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || null;
 }
 
+// STRIPE_PRICE_<TIER> vars hold the price ids the setup script created in
+// this environment (test ids on the preview, live ids on production), each
+// tagged shipsite_project_id + shipsite_tier_id, so the amount a visitor is
+// charged is exactly the pricing contract's price object. A price change is
+// a new price, never an edit.
+function stripePriceId(env, plan) {
+  const value = env[`STRIPE_PRICE_${plan.toUpperCase()}`];
+  return typeof value === "string" && value.startsWith("price_") ? value : null;
+}
+
 function endOfMonthIso() {
   const d = new Date();
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toISOString();
@@ -86,7 +96,9 @@ export async function handlePlan(request, env, db) {
 export async function handleCheckout(request, env, db) {
   const url = new URL(request.url);
   const wantsHtml = (request.headers.get("accept") || "").includes("text/html");
-  const plan = url.searchParams.get("plan") ?? "";
+  // Contract ids are hyphenated (starter-annual, pass-500); this site's tier
+  // ids are the same words with underscores. Accept either spelling.
+  const plan = (url.searchParams.get("plan") ?? "").replace(/-/g, "_");
   if (!PLANS[plan] || plan === "free") {
     if (wantsHtml) return redirect("/pricing/?checkout=unknown_plan");
     return errJson("unknown_plan", `Unknown plan. Valid plans: ${Object.keys(PLANS).filter((p) => p !== "free").join(", ")}.`, 400);
@@ -114,23 +126,36 @@ export async function handleCheckout(request, env, db) {
   params.set("client_reference_id", user.id);
   if (session.user_email) params.set("customer_email", session.user_email);
   params.set("line_items[0][quantity]", "1");
-  params.set("line_items[0][price_data][currency]", "usd");
-  params.set("line_items[0][price_data][product_data][name]", `AlphaCut ${tier.label}`);
-  params.set("line_items[0][price_data][unit_amount]", String(Math.round(tier.price_usd * 100)));
+  const priceId = stripePriceId(env, plan);
+  if (priceId) {
+    params.set("line_items[0][price]", priceId);
+  } else {
+    params.set("line_items[0][price_data][currency]", "usd");
+    params.set("line_items[0][price_data][product_data][name]", `AlphaCut ${tier.label}`);
+    params.set("line_items[0][price_data][unit_amount]", String(Math.round(tier.price_usd * 100)));
+    if (mode === "subscription") {
+      params.set("line_items[0][price_data][recurring][interval]", plan.endsWith("_annual") ? "year" : "month");
+    }
+  }
+  // Session-level metadata is what checkout.session.completed reads; without
+  // it a subscription purchase records the event but never activates the plan.
+  params.set("metadata[user_id]", user.id);
+  params.set("metadata[plan]", plan);
+  params.set("metadata[shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "prj_60b9e137-4e2");
   if (mode === "subscription") {
-    params.set("line_items[0][price_data][recurring][interval]", plan.endsWith("_annual") ? "year" : "month");
     params.set("subscription_data[metadata][user_id]", user.id);
     params.set("subscription_data[metadata][plan]", plan);
     params.set("subscription_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "prj_60b9e137-4e2");
     // The $1.49 first month is a first-time customer coupon applied here once
     // setup saves its Stripe coupon id in STRIPE_INTRO_COUPON_ID.
     if (tier.intro_first_month_usd && env.STRIPE_INTRO_COUPON_ID && (user.plan ?? "free") === "free") {
-      params.set("discounts[0][coupon]", env.STRIPE_INTRO_COUPON_ID);
+      // The intro is a first-time-customer promotion code (promo_…, Stripe's
+      // restrictions.first_time_transaction); a plain coupon id also works if
+      // setup ever provides one.
+      const intro = env.STRIPE_INTRO_COUPON_ID;
+      if (intro.startsWith("promo_")) params.set("discounts[0][promotion_code]", intro);
+      else params.set("discounts[0][coupon]", intro);
     }
-  } else {
-    params.set("metadata[user_id]", user.id);
-    params.set("metadata[plan]", plan);
-    params.set("metadata[shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "prj_60b9e137-4e2");
   }
   await writeEvent(db, "checkout_started", "/api/pay/checkout", { plan });
   const response = await fetch(`${STRIPE_API}/checkout/sessions`, {
