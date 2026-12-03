@@ -210,9 +210,10 @@ async function activatePurchase(db, user, plan, checkoutSession) {
 }
 
 export async function handleWebhook(request, env, db) {
-  if (!paymentsConfigured(env)) {
-    return errJson("payments_not_set_up", "The payment provider is not connected yet.", 503);
-  }
+  // A webhook the provider cannot verify is a refusal, not a failure: a 5xx
+  // makes the provider retry an event we can never accept. Check the
+  // signature first — with the provider not connected there is no secret, so
+  // nothing verifies and the route answers 400.
   const payload = await request.text();
   const signatureHeader = request.headers.get("stripe-signature");
   const secret = env.STRIPE_WEBHOOK_SECRET;
@@ -243,6 +244,16 @@ export async function handleWebhook(request, env, db) {
         const amountUsd = typeof cs.amount_total === "number" ? cs.amount_total / 100 : null;
         const user = userId ? await db.prepare("SELECT * FROM users WHERE id = ?").bind(userId).first() : null;
         if (user && plan && PLANS[plan]) await activatePurchase(db, user, plan, cs);
+        // The funnel's own completion event, written once per checkout:
+        // Stripe redelivers completed events, and the session id keys the
+        // dedupe.
+        const csId = typeof cs.id === "string" ? cs.id : null;
+        const seen = csId
+          ? await db.prepare("SELECT id FROM shipsite_events WHERE name = 'checkout_completed' AND json_extract(props, '$.session_id') = ?").bind(csId).first()
+          : null;
+        if (!seen) {
+          await writeEvent(db, "checkout_completed", "/api/pay/webhook", { plan, amount_usd: amountUsd, session_id: csId });
+        }
         await writeEvent(db, "purchase", "/api/pay/webhook", { tier: plan, plan, amount_usd: amountUsd });
         break;
       }
