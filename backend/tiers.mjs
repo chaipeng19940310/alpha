@@ -6,8 +6,8 @@
 export const JOB_COSTS = {
   image_background_removal: { credits: 1, per: "job" },
   image_object_removal: { credits: 6, per: "job" },
-  video_background_removal: { credits: 12, per: "second", min_seconds: 2 },
-  video_object_removal: { credits: 24, per: "second", min_seconds: 2 },
+  video_background_removal: { credits: 6, per: "second", min_seconds: 2 },
+  video_object_removal: { credits: 12, per: "second", min_seconds: 2 },
 };
 
 export const PLANS = {
@@ -53,7 +53,7 @@ export const PLANS = {
 //   image jobs: flat (1 / 6 credits).
 //   video jobs: credits per second, rounded up to whole seconds, with a
 //   2-second minimum billable duration (a stub or unreadable duration quotes
-//   the minimum: 2 x 12 = 24, 2 x 24 = 48).
+//   the minimum: 2 x 6 = 12, 2 x 12 = 24).
 export function quoteFor(jobType, durationSeconds) {
   const cost = JOB_COSTS[jobType];
   if (!cost) return null;
@@ -92,8 +92,8 @@ export const PAID_JOB_ENTITLEMENTS = jobEntitlements();
 export const ENTITLEMENT_CREDITS = {
   image_transparent_export: 1,
   image_object_removal: 6,
-  video_transparent_export: 12,
-  video_object_removal: 24,
+  video_transparent_export: 6,
+  video_object_removal: 12,
 };
 export const PASS_ENTITLEMENTS = {
   ...PAID_JOB_ENTITLEMENTS,

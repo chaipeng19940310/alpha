@@ -1151,7 +1151,7 @@ export default function JobLane({
                   onClick={() => void runSample(s)}
                 >
                   {s.thumb || meta.media === "image" ? (
-                    <img src={s.thumb ?? s.src} alt="" />
+                    <img src={s.thumb ?? s.src} alt={s.name} />
                   ) : (
                     <span className="samplethumb-fallback">{s.name}</span>
                   )}

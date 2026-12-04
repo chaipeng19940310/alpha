@@ -19,8 +19,8 @@ export const JOB_COSTS: Record<
 > = {
   image_background_removal: { credits: 1, per: "job" },
   image_object_removal: { credits: 6, per: "job" },
-  video_background_removal: { credits: 12, per: "second", minSeconds: 2 },
-  video_object_removal: { credits: 24, per: "second", minSeconds: 2 },
+  video_background_removal: { credits: 6, per: "second", minSeconds: 2 },
+  video_object_removal: { credits: 12, per: "second", minSeconds: 2 },
 };
 
 export const FREE_PLAN = { creditsPerMonth: 30, signupCredits: 5 };

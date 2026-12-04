@@ -26,7 +26,7 @@ const HOME_SAMPLES: Sample[] = [
     jobType: "video_background_removal",
     src: "/samples/sample-clip.mp4",
     thumb: "/samples/sample-clip-poster.jpg",
-    credit: "NASA — public domain · 12 credits per second",
+    credit: "NASA — public domain · 6 credits per second",
   },
   {
     name: "NASA aircraft photo",
@@ -39,7 +39,7 @@ const HOME_SAMPLES: Sample[] = [
     jobType: "video_object_removal",
     src: "/examples/vid-object-before.mp4",
     thumb: "/examples/vid-object-before-poster.jpg",
-    credit: "NASA — public domain · 24 credits per second",
+    credit: "NASA — public domain · 12 credits per second",
   },
 ];
 

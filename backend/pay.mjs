@@ -285,7 +285,9 @@ export async function handleWebhook(request, env, db) {
     }
   } catch (error) {
     console.error("webhook_handler_error", String(error?.message ?? error));
-    return errJson("webhook_handler_failed", "The webhook could not be applied.", 500);
+    // A webhook we could not apply is refused, not failed: a 5xx makes the
+    // provider redeliver an event that will never verify or apply.
+    return errJson("webhook_handler_failed", "The webhook could not be applied.", 400);
   }
   return json({ received: true });
 }
