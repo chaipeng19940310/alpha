@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 const t = uiStringsFor("en");
@@ -29,19 +29,22 @@ export type PlanCard = {
 };
 
 function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null }) {
+  const id = useId();
   return (
-    <div className={`plan${c.popular ? " popular" : ""}`}>
-      <h3>
-        {c.name}
+    <article className={`plan${c.popular ? " popular" : ""}`} aria-labelledby={`${id}-name`} aria-describedby={`${id}-terms`}>
+      <header className="plan-head">
+        <h3 id={`${id}-name`}>{c.name}</h3>
         {c.popular ? <span className="plan-tag">{t.planPopular}</span> : null}
-      </h3>
-      <p className="price-line">
-        <span className="price">{c.price}</span>
-        {c.was ? <s className="price-was">{c.was}</s> : null}
-      </p>
-      {c.per ? <p className="per">{c.per}</p> : null}
-      {c.then ? <p className="price-then">{c.then}</p> : null}
-      {c.billed ? <p className="price-then">{c.billed}</p> : null}
+      </header>
+      <div id={`${id}-terms`}>
+        <p className="price-line">
+          <span className="price">{c.price}</span>
+          {c.was ? <s className="price-was">{c.was}</s> : null}
+        </p>
+        {c.per ? <p className="per">{c.per}</p> : null}
+        {c.then ? <p className="price-then">{c.then}</p> : null}
+        {c.billed ? <p className="price-then">{c.billed}</p> : null}
+      </div>
       {c.save ? <p className="price-save">{c.save}</p> : null}
       {c.forLine ? <p className="for">{c.forLine}</p> : null}
       <ul>
@@ -65,12 +68,13 @@ function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null
           data-shipsite-cta="true"
           data-shipsite-moment="page"
           data-shipsite-offer={c.product}
+          aria-describedby={`${id}-terms`}
           data-product={c.product}
         >
           {c.ctaLabel}
         </a>
       )}
-    </div>
+    </article>
   );
 }
 
