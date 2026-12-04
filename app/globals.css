@@ -1322,7 +1322,7 @@ input[type="range"]:focus-visible {
 }
 .plans {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
   align-items: stretch;
   margin-top: 32px;
@@ -1348,6 +1348,16 @@ input[type="range"]:focus-visible {
   padding: 3px 12px;
   align-self: flex-start;
   margin-bottom: 8px;
+}
+.plan-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.plan > .btn { margin-top: auto; }
+@media (min-width: 701px) and (max-width: 1050px) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .plan h3 {
   font-size: 20px;

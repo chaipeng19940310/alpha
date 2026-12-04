@@ -22,7 +22,7 @@ const ID = {
   CLUSTER_TIMESTAMP: 0xe7,
   CUES: 0x1c53bb6b,
   CUE_POINT: 0xbb,
-  CUE_TIME: 0x61,
+  CUE_TIME: 0xb3,
   CUE_TRACK_POSITIONS: 0xb7,
   CUE_TRACK: 0xf7,
   CUE_CLUSTER_POSITION: 0xf1,
@@ -34,7 +34,7 @@ const ID = {
 const ELEMENT = {
   CUES: [0x1c, 0x53, 0xbb, 0x6b],
   CUE_POINT: [0xbb],
-  CUE_TIME: [0xe1],
+  CUE_TIME: [0xb3],
   CUE_TRACK_POSITIONS: [0xb7],
   CUE_TRACK: [0xf7],
   CUE_CLUSTER_POSITION: [0xf1],
@@ -146,7 +146,7 @@ function readFloatAt(bytes, el) {
 function vintEncode(value) {
   if (!Number.isFinite(value) || value < 0 || value > 2 ** 49) throw new Error("vint_out_of_range");
   let width = 1;
-  while (width < 8 && value > 2 ** (7 * width) - 1) width++;
+  while (width < 8 && value >= 2 ** (7 * width) - 1) width++;
   const out = new Uint8Array(width);
   let rest = value;
   for (let i = width - 1; i >= 1; i--) {
@@ -212,6 +212,20 @@ function buildInfoPayload(bytes, infoChildren, durationUnits) {
   return concatBytes(parts);
 }
 
+function videoTrackNumber(bytes, children) {
+  const tracks = children.find(c => c.id === ID.TRACKS);
+  for (const entry of readChildren(bytes, tracks.dataStart, tracks.dataEnd, null) ?? []) {
+    if (entry.id !== 0xae) continue;
+    const fields = readChildren(bytes, entry.dataStart, entry.dataEnd, null);
+    const field = id => {
+      const el = fields?.find(c => c.id === id);
+      return el && readUintAt(bytes, el.dataStart, el.dataEnd);
+    };
+    if (field(0x83) === 1) return field(0xd7);
+  }
+  return null;
+}
+
 function buildCues(points) {
   const stride = Math.max(1, Math.ceil(points.length / MAX_CUE_POINTS));
   const parts = [];
@@ -220,7 +234,7 @@ function buildCues(points) {
     const positions = elementBytes(
       ELEMENT.CUE_TRACK_POSITIONS,
       concatBytes([
-        elementBytes(ELEMENT.CUE_TRACK, new Uint8Array([0x81])), // track 0
+        elementBytes(ELEMENT.CUE_TRACK, uintBytes(point.track)),
         elementBytes(ELEMENT.CUE_CLUSTER_POSITION, uintBytes(point.offset)),
       ]),
     );
@@ -327,7 +341,7 @@ function derivedUnitsOf(clusters) {
 // asks). A stale index — written before bytes shifted — makes Chromium's
 // demuxer fail and report no measurable duration, which is the very defect
 // this module fixes, so an inconsistent index never counts as finished.
-function cueIndexMatches(bytes, cuesEl, segChildren, segPayloadBase) {
+function cueIndexMatches(bytes, cuesEl, segChildren, segPayloadBase, track) {
   const cueChildren = readChildren(bytes, cuesEl.dataStart, cuesEl.dataEnd, null);
   if (!cueChildren) return false;
   const actual = [];
@@ -339,12 +353,13 @@ function cueIndexMatches(bytes, cuesEl, segChildren, segPayloadBase) {
   for (const point of cueChildren) {
     if (point.id !== ID.CUE_POINT) continue;
     const parts = readChildren(bytes, point.dataStart, point.dataEnd, null);
-    if (!parts) return false;
+    if (!parts?.some(c => c.id === ID.CUE_TIME)) return false;
     for (const trackPos of parts.filter((c) => c.id === ID.CUE_TRACK_POSITIONS)) {
       const inner = readChildren(bytes, trackPos.dataStart, trackPos.dataEnd, null);
       if (!inner) return false;
       const clusterPosEl = inner.find((c) => c.id === ID.CUE_CLUSTER_POSITION);
-      if (!clusterPosEl) return false;
+      const trackEl = inner.find(c => c.id === ID.CUE_TRACK);
+      if (!clusterPosEl || !trackEl || readUintAt(bytes, trackEl.dataStart, trackEl.dataEnd) !== track) return false;
       positions.push(readUintAt(bytes, clusterPosEl.dataStart, clusterPosEl.dataEnd));
     }
   }
@@ -381,6 +396,8 @@ export function patchWebm(input) {
     }
 
     const cuesEl = parsed.children.find((c) => c.id === ID.CUES);
+    const track = videoTrackNumber(bytes, parsed.children);
+    if (!track) return null;
     const hasSeekHead = parsed.children.some((c) => c.id === ID.SEEKHEAD);
     // Leave the bytes untouched only for a finished, self-consistent
     // container: a real Duration, a real Cues index, no SeekHead (the
@@ -392,7 +409,7 @@ export function patchWebm(input) {
       existing > 0 &&
       cuesEl &&
       !hasSeekHead &&
-      cueIndexMatches(bytes, cuesEl, parsed.children, top.segHeaderEnd)
+      cueIndexMatches(bytes, cuesEl, parsed.children, top.segHeaderEnd, track)
     ) {
       return { bytes, durationSeconds, changed: false };
     }
@@ -415,7 +432,7 @@ export function patchWebm(input) {
         continue;
       }
       if (child.id === ID.CLUSTER) {
-        cuePoints.push({ time: clusters[clusterIndex++].ts, offset: bodyLength });
+        cuePoints.push({ time: clusters[clusterIndex++].ts, offset: bodyLength, track });
       }
       pushBody(bytes.subarray(child.pos, child.dataEnd));
     }

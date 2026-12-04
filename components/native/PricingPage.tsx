@@ -103,10 +103,11 @@ export default function PricingPage({
       forLine: starter.forLine,
       price: "$1.49",
       was: "$9",
+      per: "for the first month",
       then: "then $9 a month",
       features: sentences(starter.body),
       product: "starter",
-      ctaLabel: "Get Starter – $1.49 first month",
+      ctaLabel: "Get Starter – $1.49 first month, then $9/month",
     },
     {
       name: pro.name,
@@ -116,7 +117,7 @@ export default function PricingPage({
       features: sentences(pro.body),
       popular: true,
       product: "pro",
-      ctaLabel: "Get Pro",
+      ctaLabel: "Get Pro – $24/month",
     },
   ];
   const yearly: PlanCard[] = [
@@ -155,6 +156,16 @@ export default function PricingPage({
     },
   ];
 
+  const creditPass: PlanCard = {
+    name: pass.name,
+    forLine: pass.forLine,
+    price: "$19",
+    per: "one-time · 500 credits · 31 days",
+    features: sentences(pass.body),
+    product: "pass-500",
+    ctaLabel: pui.passCta,
+  };
+
   return (
     <>
       <SiteHeader config={siteConfig} currentPath="/pricing/" />
@@ -167,33 +178,7 @@ export default function PricingPage({
         <section className="wrap" id="plans">
           <h2>{plans?.title}</h2>
           {plans?.body ? <p className="sub">{inline(plans.body)}</p> : null}
-          <PlansArea monthly={monthly} yearly={yearly} />
-          <div className="packband">
-            <div className="pk">
-              <h3>{pass.name}</h3>
-              <p className="price-line">
-                <span className="price">$19</span>
-              </p>
-              <p className="per">one-time · 500 credits · 31 days</p>
-              <p className="for">{pass.forLine}</p>
-              <ul>
-                {sentences(pass.body).map((f, i) => (
-                  <li key={i}>{f}</li>
-                ))}
-              </ul>
-              <a
-                className="btn primary buy"
-                href="/api/pay/checkout?plan=pass-500"
-                data-shipsite-checkout="true"
-                data-shipsite-cta="true"
-                data-shipsite-moment="page"
-                data-shipsite-offer="pass-500"
-                data-product="pass-500"
-              >
-                {pui.passCta}
-              </a>
-            </div>
-          </div>
+          <PlansArea monthly={[...monthly, creditPass]} yearly={[...yearly, creditPass]} />
           <p className="portal-line">
             <a href="/api/pay/portal" data-shipsite-billing-portal="true">
               Billing portal
