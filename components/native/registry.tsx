@@ -11,7 +11,11 @@ import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundsPage from "./RefundsPage";
+import RemoveObjectFromPhotoPage from "./RemoveObjectFromPhotoPage";
+import RemoveObjectFromVideoPage from "./RemoveObjectFromVideoPage";
 import TermsPage from "./TermsPage";
+import TransparentPngPage from "./TransparentPngPage";
+import VideoBackgroundRemoverPage from "./VideoBackgroundRemoverPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -31,6 +35,10 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refunds/": RefundsPage,
+  "/remove-object-from-photo/": RemoveObjectFromPhotoPage,
+  "/remove-object-from-video/": RemoveObjectFromVideoPage,
   "/terms/": TermsPage,
+  "/transparent-png/": TransparentPngPage,
+  "/video-background-remover/": VideoBackgroundRemoverPage,
 };
 

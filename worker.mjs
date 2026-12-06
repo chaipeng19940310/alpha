@@ -156,8 +156,17 @@ export default {
     // without a declared type is served as plain text, so the block message
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
+    // HTML never survives a deploy in an edge or browser cache: a page
+    // cached from the previous build points at that build's hashed asset
+    // names, which no longer exist — the visitor gets an unstyled page
+    // (the stale-HTML → 404-CSS failure seen in run_2873ca24 and again in
+    // this QA round). Hashed static files keep their year-long policy from
+    // cacheControlFor; only documents are forced to re-fetch.
+    if ((headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+      headers.set("Cache-Control", "no-store");
+    }
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
+    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");

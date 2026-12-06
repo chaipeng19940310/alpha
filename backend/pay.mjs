@@ -6,7 +6,7 @@
 // coming soon instead of offering a buy that stops on a missing account.
 
 import { json, errJson, nowIso, monthKey, hmacHex, visitorHash, usageFor, dayKey } from "./util.mjs";
-import { JOB_COSTS, PLANS } from "./tiers.mjs";
+import { JOB_COSTS, PLANS, PAID_JOB_ENTITLEMENTS, PASS_ENTITLEMENTS, checkoutIdOf, ENTITLEMENT_CREDITS } from "./tiers.mjs";
 import { userFromRequest, googleConfigured, paymentsConfigured, redirect } from "./auth.mjs";
 import { balanceFor, ledgerEntry, ensureGrants } from "./credits.mjs";
 import { writeEvent } from "./contact_events.mjs";
@@ -18,15 +18,32 @@ function stripeSecret(env) {
   return env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || null;
 }
 
+// STRIPE_PRICE_<TIER> vars hold the price ids the setup script created in
+// this environment (test ids on the preview, live ids on production), each
+// tagged shipsite_project_id + shipsite_tier_id, so the amount a visitor is
+// charged is exactly the pricing contract's price object. A price change is
+// a new price, never an edit.
+function stripePriceId(env, plan) {
+  const value = env[`STRIPE_PRICE_${plan.toUpperCase()}`];
+  return typeof value === "string" && value.startsWith("price_") ? value : null;
+}
+
 function endOfMonthIso() {
   const d = new Date();
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toISOString();
 }
 
+// Plans are keyed by the pricing contract's checkout ids (starter-annual,
+// pass-500); each tier's limits carry the entitlements it sells, built from
+// the same JOB_COSTS table the tool pages quote from (tiers.mjs), so the
+// plan answer, the pricing page and the checkout cannot drift.
 function plansCatalog() {
   const out = {};
   for (const [id, tier] of Object.entries(PLANS)) {
-    out[id] = {
+    const cid = checkoutIdOf(id);
+    const entitled =
+      id === "pass_500" ? PASS_ENTITLEMENTS : id === "free" ? {} : PAID_JOB_ENTITLEMENTS;
+    out[cid] = {
       label: tier.label,
       price_usd: tier.price_usd,
       billing_period: id.endsWith("_annual") ? "year" : tier.credits ? null : "month",
@@ -36,14 +53,21 @@ function plansCatalog() {
       intro_first_month_usd: tier.intro_first_month_usd ?? null,
       monthly_equivalent_usd: tier.monthly_equivalent_usd ?? null,
       most_popular: tier.most_popular ?? false,
-      checkout_url: id === "free" ? null : "/api/pay/checkout?plan=" + id,
+      checkout_url: id === "free" ? null : "/api/pay/checkout?plan=" + cid,
       limits: {
         credits_per_month: tier.credits_per_month ?? null,
         credits: tier.credits ?? null,
         signup_credits: tier.signup_credits ?? null,
         jobs: JOBS,
         max_file_mb: 200,
-        watermark_free_export: id !== "free",
+        watermark_free_export: true,
+        ...(Object.keys(entitled).length
+          ? {
+              ...entitled,
+              ...ENTITLEMENT_CREDITS,
+              ...Object.fromEntries(Object.entries(entitled).map(([k, v]) => [`${k}_rate`, v])),
+            }
+          : {}),
       },
     };
   }
@@ -86,7 +110,9 @@ export async function handlePlan(request, env, db) {
 export async function handleCheckout(request, env, db) {
   const url = new URL(request.url);
   const wantsHtml = (request.headers.get("accept") || "").includes("text/html");
-  const plan = url.searchParams.get("plan") ?? "";
+  // Contract ids are hyphenated (starter-annual, pass-500); this site's tier
+  // ids are the same words with underscores. Accept either spelling.
+  const plan = (url.searchParams.get("plan") ?? "").replace(/-/g, "_");
   if (!PLANS[plan] || plan === "free") {
     if (wantsHtml) return redirect("/pricing/?checkout=unknown_plan");
     return errJson("unknown_plan", `Unknown plan. Valid plans: ${Object.keys(PLANS).filter((p) => p !== "free").join(", ")}.`, 400);
@@ -114,23 +140,36 @@ export async function handleCheckout(request, env, db) {
   params.set("client_reference_id", user.id);
   if (session.user_email) params.set("customer_email", session.user_email);
   params.set("line_items[0][quantity]", "1");
-  params.set("line_items[0][price_data][currency]", "usd");
-  params.set("line_items[0][price_data][product_data][name]", `AlphaCut ${tier.label}`);
-  params.set("line_items[0][price_data][unit_amount]", String(Math.round(tier.price_usd * 100)));
+  const priceId = stripePriceId(env, plan);
+  if (priceId) {
+    params.set("line_items[0][price]", priceId);
+  } else {
+    params.set("line_items[0][price_data][currency]", "usd");
+    params.set("line_items[0][price_data][product_data][name]", `AlphaCut ${tier.label}`);
+    params.set("line_items[0][price_data][unit_amount]", String(Math.round(tier.price_usd * 100)));
+    if (mode === "subscription") {
+      params.set("line_items[0][price_data][recurring][interval]", plan.endsWith("_annual") ? "year" : "month");
+    }
+  }
+  // Session-level metadata is what checkout.session.completed reads; without
+  // it a subscription purchase records the event but never activates the plan.
+  params.set("metadata[user_id]", user.id);
+  params.set("metadata[plan]", plan);
+  params.set("metadata[shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "prj_60b9e137-4e2");
   if (mode === "subscription") {
-    params.set("line_items[0][price_data][recurring][interval]", plan.endsWith("_annual") ? "year" : "month");
     params.set("subscription_data[metadata][user_id]", user.id);
     params.set("subscription_data[metadata][plan]", plan);
     params.set("subscription_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "prj_60b9e137-4e2");
     // The $1.49 first month is a first-time customer coupon applied here once
     // setup saves its Stripe coupon id in STRIPE_INTRO_COUPON_ID.
     if (tier.intro_first_month_usd && env.STRIPE_INTRO_COUPON_ID && (user.plan ?? "free") === "free") {
-      params.set("discounts[0][coupon]", env.STRIPE_INTRO_COUPON_ID);
+      // The intro is a first-time-customer promotion code (promo_…, Stripe's
+      // restrictions.first_time_transaction); a plain coupon id also works if
+      // setup ever provides one.
+      const intro = env.STRIPE_INTRO_COUPON_ID;
+      if (intro.startsWith("promo_")) params.set("discounts[0][promotion_code]", intro);
+      else params.set("discounts[0][coupon]", intro);
     }
-  } else {
-    params.set("metadata[user_id]", user.id);
-    params.set("metadata[plan]", plan);
-    params.set("metadata[shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "prj_60b9e137-4e2");
   }
   await writeEvent(db, "checkout_started", "/api/pay/checkout", { plan });
   const response = await fetch(`${STRIPE_API}/checkout/sessions`, {
@@ -171,9 +210,10 @@ async function activatePurchase(db, user, plan, checkoutSession) {
 }
 
 export async function handleWebhook(request, env, db) {
-  if (!paymentsConfigured(env)) {
-    return errJson("payments_not_set_up", "The payment provider is not connected yet.", 503);
-  }
+  // A webhook the provider cannot verify is a refusal, not a failure: a 5xx
+  // makes the provider retry an event we can never accept. Check the
+  // signature first — with the provider not connected there is no secret, so
+  // nothing verifies and the route answers 400.
   const payload = await request.text();
   const signatureHeader = request.headers.get("stripe-signature");
   const secret = env.STRIPE_WEBHOOK_SECRET;
@@ -204,6 +244,16 @@ export async function handleWebhook(request, env, db) {
         const amountUsd = typeof cs.amount_total === "number" ? cs.amount_total / 100 : null;
         const user = userId ? await db.prepare("SELECT * FROM users WHERE id = ?").bind(userId).first() : null;
         if (user && plan && PLANS[plan]) await activatePurchase(db, user, plan, cs);
+        // The funnel's own completion event, written once per checkout:
+        // Stripe redelivers completed events, and the session id keys the
+        // dedupe.
+        const csId = typeof cs.id === "string" ? cs.id : null;
+        const seen = csId
+          ? await db.prepare("SELECT id FROM shipsite_events WHERE name = 'checkout_completed' AND json_extract(props, '$.session_id') = ?").bind(csId).first()
+          : null;
+        if (!seen) {
+          await writeEvent(db, "checkout_completed", "/api/pay/webhook", { plan, amount_usd: amountUsd, session_id: csId });
+        }
         await writeEvent(db, "purchase", "/api/pay/webhook", { tier: plan, plan, amount_usd: amountUsd });
         break;
       }
@@ -235,7 +285,9 @@ export async function handleWebhook(request, env, db) {
     }
   } catch (error) {
     console.error("webhook_handler_error", String(error?.message ?? error));
-    return errJson("webhook_handler_failed", "The webhook could not be applied.", 500);
+    // A webhook we could not apply is refused, not failed: a 5xx makes the
+    // provider redeliver an event that will never verify or apply.
+    return errJson("webhook_handler_failed", "The webhook could not be applied.", 400);
   }
   return json({ received: true });
 }

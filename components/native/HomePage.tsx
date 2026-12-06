@@ -1,25 +1,14 @@
-import type { ReactElement } from "react";
+"use client";
 
-import type { PageContent } from "../../lib/content";
-import { uiStringsFor } from "../../lib/ui-strings";
 import CutBench, { type Sample } from "./CutBench";
+import { FaqBlock, SectionView } from "../site/SectionView";
 import { inline } from "../site/inline";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { siteConfig } from "../../lib/site-config";
+import type { PageContent } from "../../lib/content";
+import raw from "../../content/home.json";
 
-// The home: the approved first screen (dark cutting bench, copy column and
-// the tool beside it), then the approved sections in their order, then the
-// FAQ, ending back at the tool. Every word below the first screen comes from
-// content/home.json; the first screen's h1 and lede are its approved copy too.
-
-type Section = NonNullable<PageContent["sections"]>[number];
-type Cta = NonNullable<PageContent["ctas"]>[number];
-type DataTable = NonNullable<Section["table"]>;
-
-// Real, public-domain sample files (public/samples/): NASA Image Library
-// photos and clip. A sample run goes through the same quote-and-process
-// pipeline as the visitor's own file and costs the same credits.
-const samples: Sample[] = [
+const HOME_SAMPLES: Sample[] = [
   {
     name: "NASA portrait photo",
     jobType: "image_background_removal",
@@ -36,151 +25,166 @@ const samples: Sample[] = [
     name: "NASA spacewalk clip",
     jobType: "video_background_removal",
     src: "/samples/sample-clip.mp4",
+    thumb: "/samples/sample-clip-poster.jpg",
     credit: "NASA — public domain · 6 credits per second",
+  },
+  {
+    name: "NASA aircraft photo",
+    jobType: "image_object_removal",
+    src: "/examples/img-object-before.jpg",
+    credit: "NASA — experimental aircraft, public domain · 6 credits",
+  },
+  {
+    name: "NASA balloon clip",
+    jobType: "video_object_removal",
+    src: "/examples/vid-object-before.mp4",
+    thumb: "/examples/vid-object-before-poster.jpg",
+    credit: "NASA — public domain · 12 credits per second",
   },
 ];
 
-function Table({ t }: { t: DataTable }): ReactElement {
-  return (
-    <>
-      <table className="restack">
-        <caption>{t.caption}</caption>
-        <thead>
-          <tr>
-            {t.columns.map((c) => (
-              <th key={c} scope="col">
-                {c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {t.rows.map((r) => (
-            <tr key={r.cells[0]}>
-              {r.cells.map((c, j) =>
-                j === 0 ? (
-                  <th key={j} scope="row">
-                    {c}
-                  </th>
-                ) : (
-                  <td key={j} data-label={t.columns[j]}>{inline(c)}</td>
-                ),
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {t.lastCheckedAt ? (
-        <p className="updated">
-          Checked <time dateTime={t.lastCheckedAt}>{t.lastCheckedAt}</time>
-        </p>
-      ) : null}
-    </>
-  );
-}
+const C = raw as unknown as PageContent;
 
-function HomeSection({ s, backHref }: { s: Section; backHref: string }): ReactElement {
-  const plain = !s.steps && !s.table && !s.items;
-  return (
-    <section className="block wrap" id={s.id}>
-      <h2>{s.title}</h2>
-      {s.body && !plain ? <p className="sub">{inline(s.body)}</p> : null}
-      {s.steps ? (
-        <div className="prose-wide">
-          <ol className="steps">
-            {s.steps.map((st) => (
-              <li key={st.title}>
-                <h3>{st.title}</h3>
-                <p>{inline(st.body)}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ) : null}
-      {s.table ? <Table t={s.table} /> : null}
-      {s.items ? (
-        <div className="cards">
-          {s.items.map((it) => (
-            <div className="card" key={it.title}>
-              <h3>{it.title}</h3>
-              <p>{inline(it.body)}</p>
-            </div>
-          ))}
-        </div>
-      ) : null}
-      {plain ? (
-        <div className="close">
-          <p className="sub">{inline(s.body ?? "")}</p>
-          <a className="big" href={backHref}>
-            Remove a background now
-          </a>
-        </div>
-      ) : null}
-    </section>
-  );
-}
+// One real output of this tool per job card — the evidence the "One tool,
+// four jobs" cards sit on (all NASA material, public domain, cut by the
+// site's own lanes). Keyed by the copy's item title; an unknown title falls
+// back to the plain card, so reordering or renaming in the Studio still works.
+const TASK_MEDIA: Record<string, { src: string; alt: string; href: string }> = {
+  "Image background removal": {
+    src: "/examples/img-bg-after.png",
+    alt: "",
+    href: "/transparent-png/",
+  },
+  "Photo object removal": {
+    src: "/examples/img-object-after.jpg",
+    alt: "",
+    href: "/remove-object-from-photo/",
+  },
+  "Video background removal": {
+    src: "/examples/vid-bg-after-poster.jpg",
+    alt: "",
+    href: "/video-background-remover/",
+  },
+  "Video object removal": {
+    src: "/examples/vid-object-after-poster.jpg",
+    alt: "",
+    href: "/remove-object-from-video/",
+  },
+};
 
-export default function HomePage({ content }: { content: PageContent }): ReactElement {
-  const sections = content.sections ?? [];
-  const faq = content.faq ?? [];
-  const ctas = content.ctas ?? [];
-  const backCta: Cta | undefined = ctas.find((c) => c.primary) ?? ctas[0];
+export default function HomePage() {
+  const sentences = C.heroText.match(/[^.!?]+[.!?]+["']?/g) ?? [C.heroText];
+  const lede = sentences[0] ?? "";
+  const factline = sentences[sentences.length - 1] ?? "";
+  const note = sentences.slice(1, -1).join(" ");
+  const backLabel = "Drop in a photo and remove its background now";
+  const panelHref = "#panel-alpha-image-background-removal";
   return (
     <>
       <SiteHeader config={siteConfig} currentPath="/" />
       <main id="main">
-        <div className="hero">
-          <div className="hero-bg" aria-hidden="true">
-            <img src="/images/hero-cutout-stage.png" alt="" />
-          </div>
-          <div className="wrap stage">
-            <div>
-              <h1>{content.h1}</h1>
-              <p className="lede">{inline(content.heroText)}</p>
-              {ctas.length > 0 && (
-                <div className="ctas">
-                  {ctas.map((c) =>
-                    c.primary ? (
-                      <a key={c.href} className="btn" href={c.href}>
-                        {c.label}
-                      </a>
-                    ) : (
-                      <a key={c.href} className="link-quiet" href={c.href}>
-                        {c.label}
-                      </a>
-                    ),
-                  )}
-                </div>
-              )}
-            </div>
-            <div id="tool">
-              <CutBench language="en" samples={samples} />
-            </div>
-          </div>
-        </div>
-        {sections.map((s) => (
-          <HomeSection key={s.id} s={s} backHref={backCta ? backCta.href : "#tool"} />
-        ))}
-        {faq.length > 0 && (
-          <section className="block wrap" id="faq">
-            <h2>{uiStringsFor("en").faqHeading}</h2>
-            <ul className="faq-list">
-              {faq.map((f) => (
-                <li key={f.question}>
-                  <details>
-                    <summary>{f.question}</summary>
-                    <p>{inline(f.answer)}</p>
-                  </details>
-                </li>
+        <section className="stage wrap" id="tool">
+          <div className="stage-copy">
+            <h1>{C.h1}</h1>
+            <p className="lede">{lede}</p>
+            <figure className="print-frame">
+              <img
+                src="/images/hero-cutout-stage.png"
+                alt="A portrait photo beside its cut-out, the background replaced by a transparency checkerboard"
+                width={760}
+                height={520}
+              />
+            </figure>
+            <p className="factline">{factline}</p>
+            <div className="stage-ctas">
+              {C.ctas.map((cta) => (
+                <a key={cta.href} className="link-quiet" href={cta.href}>
+                  {cta.label}
+                </a>
               ))}
-            </ul>
-          </section>
-        )}
-        <div className="wrap">
-          <p className="updated">
-            Last updated: <time dateTime="2026-12-01">1 December 2026</time>
-          </p>
-        </div>
+            </div>
+          </div>
+          <div className="tool-col">
+            <CutBench language="en" samples={HOME_SAMPLES} />
+          </div>
+        </section>
+        {note ? <p className="stage-note wrap">{note}</p> : null}
+        {C.sections.map((s) => {
+          if (s.id === "how-it-works") {
+            return (
+              <div key={s.id} className="how-band wrap">
+                <SectionView s={s} />
+                <figure className="how-figure">
+                  <img
+                    src="/examples/img-bg-after.png"
+                    alt="A portrait with the background cut away, shown on a transparency checkerboard"
+                    loading="lazy"
+                  />
+                  <figcaption>Cut with this tool. Image: NASA, public domain.</figcaption>
+                </figure>
+              </div>
+            );
+          }
+          if (s.id === "who-for") {
+            return (
+              <div key={s.id} className="how-band wrap">
+                <SectionView s={s} />
+                <figure className="how-figure">
+                  <img
+                    src="/examples/vid-bg-after-poster.jpg"
+                    alt="A frame of the sample video with its background cut away, shown on a transparency checkerboard"
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    A frame of the sample video after the background is removed, on the transparency
+                    checkerboard. Video: NASA, public domain.
+                  </figcaption>
+                </figure>
+              </div>
+            );
+          }
+          if (s.id === "four-tasks") {
+            return (
+              <section className="block wrap" key={s.id} id={s.id}>
+                <h2>{s.title}</h2>
+                {s.body ? <p className="sub">{inline(s.body)}</p> : null}
+                <div className="cards task-grid">
+                  {(s.items ?? []).map((it) => {
+                    const media = TASK_MEDIA[it.title];
+                    return (
+                      <div className="card task-card" key={it.title}>
+                        {media ? (
+                          <a href={media.href} className="task-thumb" tabIndex={-1} aria-hidden="true">
+                            <img src={media.src} alt="" loading="lazy" />
+                          </a>
+                        ) : null}
+                        <h3>{media ? <a href={media.href}>{it.title}</a> : it.title}</h3>
+                        <p>{inline(it.body)}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          }
+          if (s.id === "closing-cta") {
+            return (
+              <SectionView
+                key={s.id}
+                s={s}
+                backLabel={backLabel}
+                backHref={panelHref}
+              />
+            );
+          }
+          return <SectionView key={s.id} s={s} />;
+        })}
+        <FaqBlock faq={C.faq} />
+        <p className="faq-close wrap">
+          <a className="link-quiet" href={panelHref}>
+            {backLabel}
+          </a>
+        </p>
       </main>
       <SiteFooter config={siteConfig} />
     </>

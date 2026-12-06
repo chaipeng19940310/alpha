@@ -1,45 +1,69 @@
 {
-  "title": "Cookie Policy — AlphaCut",
-  "description": "Cookie Policy for AlphaCut: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for AlphaCut. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Cookie Policy | AlphaCut",
+  "description": "How AlphaCut uses cookies: keeping you signed in, remembering tool preferences, and counting anonymous visits. No advertising trackers.",
+  "h1": "AlphaCut cookie policy",
+  "heroText": "AlphaCut uses a small number of cookies: they keep you signed in, remember how you like the tools set up, and count visits anonymously. We do not run advertising trackers or sell browsing data.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    },
+    {
+      "label": "Contact us about cookies",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are enabled later, this page will be updated to list them first.",
+      "id": "what-we-set",
+      "title": "What we set",
+      "body": "AlphaCut sets only the cookies listed here. Each one does a single job, and none of them follows you to other websites.",
       "items": [
         {
-          "title": "Session cookie",
-          "body": "Set after you sign in, so your credit balance and job history load as yours. Cleared when you sign out or when the session expires."
+          "title": "Keeping you signed in",
+          "body": "A login cookie remembers your session after you sign in with Google. Without it you would have to sign in again on every page."
         },
         {
-          "title": "Checkout security cookies",
-          "body": "During payment, Stripe sets its own cookies to protect the checkout. Their use is covered by Stripe's own policies and they stop once the payment finishes."
+          "title": "Tool preferences",
+          "body": "A small preference cookie remembers choices you made on a tool page, so your next visit to remove object from photo starts where you left off."
+        },
+        {
+          "title": "Anonymous visit counts",
+          "body": "A statistics cookie records that a page was visited, with no name attached. It tells us which tasks visitors use most, not who they are."
         }
       ]
     },
     {
-      "id": "no-tracking",
-      "title": "No tracking",
-      "body": "No analytics, advertising or cross-site tracking cookies are used, so there is no consent banner to dismiss."
+      "id": "what-we-do-not-do",
+      "title": "What we do not do",
+      "body": "AlphaCut carries no advertising network tags, no cross-site retargeting pixels and no social-media share trackers. We do not build advertising profiles and we do not share cookie data with data brokers."
     },
     {
-      "id": "clearing",
-      "title": "Clearing cookies",
-      "body": "Your browser's site-data settings clear these cookies like any others. The only effect of clearing them is that you are signed out."
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "You can clear or block cookies in your browser settings at any time. Blocking the login cookie means you stay signed out and use the tool as a visitor with the daily allowance; blocking the statistics cookie changes nothing about how the tools work for you."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to accept cookies to use AlphaCut?",
+      "answer": "No. The background and object removal tools work without any cookie. Cookies only matter if you sign in: the login cookie keeps your session open so your credits and task history stay attached to your account."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "question": "Do you use Google Analytics or similar?",
+      "answer": "We count page visits with a simple anonymous statistics cookie. It stores no name, no email and no input files, and it is not shared with advertising networks."
+    },
+    {
+      "question": "How long do the cookies last?",
+      "answer": "The login cookie lasts until you sign out or for 30 days, whichever comes first. The preference and statistics cookies last 12 months. Clearing your browser cookies removes them immediately."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-01"
+    "name": "AlphaCut cookie policy",
+    "url": "https://alphacutonline.com/cookies/"
   }
 }

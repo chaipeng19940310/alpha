@@ -1,0 +1,120 @@
+{
+  "title": "Remove Object from Video Online — AI Background Fill | AlphaCut",
+  "description": "Brush out an object from your video and AI fills the area in every frame. Get the clean full video back at its original resolution, with the credit cost shown first.",
+  "h1": "Video object removal: remove object from video online",
+  "heroText": "Mark the thing you want gone — a passerby, a logo, a stray cable — and AlphaCut fills the marked region in every frame with generated background that matches the scene. Upload is free to prepare; the exact credit cost is shown before processing starts, and each visitor gets one free credit a day to try.",
+  "ctas": [
+    {
+      "label": "Clean up my video",
+      "href": "/remove-object-from-video/",
+      "primary": true
+    },
+    {
+      "label": "See what credits cost",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How a cleanup runs",
+      "body": "Four steps from raw clip to a finished video with the object gone.",
+      "steps": [
+        {
+          "title": "Upload your clip",
+          "body": "Bring in the video file. Preparing the upload costs nothing and needs no account — you only commit when you start processing."
+        },
+        {
+          "title": "Brush over the object",
+          "body": "Paint over whatever should disappear. The brush covers the region you mark in every frame, so nearby detail you want to keep is never touched."
+        },
+        {
+          "title": "Approve the quoted cost",
+          "body": "Before anything runs, the tool states the credit cost for this job — this page's tool section states the per-task price of video object removal, and your clip's exact figure appears before processing starts. Processing starts only after you accept it."
+        },
+        {
+          "title": "Download the clean video",
+          "body": "AlphaCut returns the full video, with the marked region filled in every frame by generated background consistent with the surrounding scene."
+        }
+      ]
+    },
+    {
+      "id": "what-it-removes",
+      "title": "What this tool handles well",
+      "body": "Object removal works best on things that occupy a clear, bounded part of the frame. Working on a still photo instead? Use [remove object from photo](/remove-object-from-photo/).",
+      "items": [
+        {
+          "title": "People in the shot",
+          "body": "Strangers walking through a landmark shot or a product scene disappear, and the background they covered is rebuilt to match what surrounds it."
+        },
+        {
+          "title": "Logos and text overlays",
+          "body": "Old branding baked into footage can be brushed out, which is useful when refreshing b-roll you no longer have the source files for."
+        },
+        {
+          "title": "Small clutter",
+          "body": "Cables, signs, litter and reflections on surfaces — the kind of detail that ruins an otherwise clean frame — come out without a reshoot."
+        },
+        {
+          "title": "Whole-frame background",
+          "body": "When the background itself should go rather than one object, use the [tool that exports a transparent WebM](/video-background-remover/); this page's tool keeps the scene and removes what you mark."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What fills the space after the object is removed?",
+      "answer": "A generated background. AlphaCut rebuilds the marked region in every frame so it stays consistent with the scene around it — sky continues as sky, pavement as pavement. You get the clean full video, not a hole or a blur patch."
+    },
+    {
+      "question": "Does the export keep my video's resolution and length?",
+      "answer": "Yes. The returned video preserves the source clip's resolution, frame rate and duration. Nothing is trimmed, scaled or re-timed; only the marked region changes."
+    },
+    {
+      "question": "When do I need to sign in?",
+      "answer": "You can upload and prepare freely, and every visitor has one free credit a day without an account. Signing in adds a monthly free allowance, and if a job needs more credits than you hold, the tool says so before it runs."
+    },
+    {
+      "question": "What happens when my credits run out?",
+      "answer": "The tool tells you honestly that the allowance is used and shows the exact credit cost of the job, with a link to [plans and one-off credit packs](/pricing/). No job starts on an empty balance, and no fake result is shown."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AlphaCut",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "url": "https://alphacutonline.com/remove-object-from-video/",
+        "description": "Remove an object from a video and fill the marked region in every frame with AI-generated background."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AlphaCut",
+            "item": "https://alphacutonline.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Remove object from video",
+            "item": "https://alphacutonline.com/remove-object-from-video/"
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/edit-suite-desk.png",
+    "alt": "Video editing workspace where a clip is cleaned up with AlphaCut",
+    "credit": "Josh Sorenson via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/design-templates-on-a-flat-screen-computer-monitor-1714202/"
+  }
+}
