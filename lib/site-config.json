@@ -2022,6 +2022,10 @@
   ],
   "footerNote": "AlphaCut is an independent tool and is not affiliated with fal.ai, Adobe, Apple or Blackmagic Design. Failed jobs are refunded in credits automatically; exact per-job prices are shown in the tool before processing.",
   "analyticsTags": {
-    "ga4": "G-B5TRN5ZTHL"
+    "ga4": "G-B5TRN5ZTHL",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "alphacutonline.com"
+    }
   }
 }

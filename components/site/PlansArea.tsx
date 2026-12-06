@@ -115,11 +115,13 @@ export function PlansArea({
           {t.billingYearly}
         </button>
       </div>
-      <div className="plans">
-        {(period === "month" ? monthly : yearly).map((c) => (
-          <Card key={c.name} c={c} paymentsReady={paymentsReady} />
-        ))}
-      </div>
+      {([['month', monthly], ['year', yearly]] as const).map(([billing, cards]) => (
+        <div key={billing} className="plans" hidden={billing !== period}>
+          {cards.map((c) => (
+            <Card key={c.name} c={c} paymentsReady={paymentsReady} />
+          ))}
+        </div>
+      ))}
     </>
   );
 }
