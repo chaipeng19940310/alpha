@@ -2,7 +2,7 @@
   "title": "Remove Object from Video Online — AI Background Fill | AlphaCut",
   "description": "Brush out an object from your video and AI fills the area in every frame. Get the clean full video back at its original resolution, with the credit cost shown first.",
   "h1": "Video object removal: remove object from video online",
-  "heroText": "Mark the thing you want gone — a passerby, a logo, a stray cable — and AlphaCut fills the marked region in every frame with generated background that matches the scene. Upload is free to prepare; the exact credit cost is shown before processing starts, and each visitor gets one free credit a day to try.",
+  "heroText": "Mark the thing you want gone — a passerby, a logo, a stray cable — and AlphaCut fills the marked region in every frame with generated background that matches the scene. Upload is free to prepare; the exact credit cost is shown before processing starts, and you sign in to run your job.",
   "ctas": [
     {
       "label": "Clean up my video",
@@ -74,7 +74,7 @@
     },
     {
       "question": "When do I need to sign in?",
-      "answer": "You can upload and prepare freely, and every visitor has one free credit a day without an account. Signing in adds a monthly free allowance, and if a job needs more credits than you hold, the tool says so before it runs."
+      "answer": "You can upload a clip and get a quote without an account. Processing requires Google sign-in. Free accounts include a monthly allowance, and if a job needs more credits than you hold, the tool says so before it runs."
     },
     {
       "question": "What happens when my credits run out?",

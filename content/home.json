@@ -1,8 +1,8 @@
 {
   "title": "Background Remover for Images & Videos | AlphaCut",
-  "description": "Remove backgrounds from photos and videos with AlphaCut. Watermark-free transparent PNG and WebM exports. Your first image each day is free, no sign-up needed.",
+  "description": "Upload a photo or video for a free quote without signing in. Sign in to remove the background and export a watermark-free transparent PNG or WebM.",
   "h1": "Background remover for images and videos",
-  "heroText": "Upload a photo or a video and AlphaCut cuts the subject away from the background. Images come back as transparent PNG files with a real alpha channel, videos as transparent WebM. Every export is watermark-free. Your first image each day is free, no account needed.",
+  "heroText": "Upload a photo or a video and AlphaCut cuts the subject away from the background. Images come back as transparent PNG files with a real alpha channel, videos as transparent WebM. Every export is watermark-free. Upload for a quote without an account. Sign in to process your file.",
   "ctas": [
     {
       "label": "Remove a background now",
@@ -92,10 +92,10 @@
         "rows": [
           {
             "cells": [
-              "Anonymous try",
+              "Signed-out visitor",
               "Free",
-              "1 credit a day",
-              "No sign-in needed"
+              "No processing credits",
+              "Free quotes and prepared examples"
             ],
             "status": "working",
             "recordKey": "anonymous-try",
@@ -191,14 +191,14 @@
     },
     {
       "id": "closing-cta",
-      "title": "Start with a free cut",
+      "title": "Start with a quote",
       "body": "Pick the task that matches your file above, and your cutout is a download away."
     }
   ],
   "faq": [
     {
       "question": "Do I need an account to remove a background?",
-      "answer": "You can upload and prepare a job without one. Processing asks you to sign in with Google. Every visitor gets 1 free credit a day to try an image first, and a free account adds 30 credits a month."
+      "answer": "You can upload and prepare a job without one. Processing asks you to sign in with Google. Viewing prepared examples is free. A free account includes 30 credits a month."
     },
     {
       "question": "Are the exports watermarked?",
@@ -231,7 +231,7 @@
             "name": "Do I need an account to remove a background?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can upload and prepare a job without one. Processing asks you to sign in with Google. Every visitor gets 1 free credit a day to try an image first, and a free account adds 30 credits a month."
+              "text": "You can upload and prepare a job without one. Processing asks you to sign in with Google. Viewing prepared examples is free. A free account includes 30 credits a month."
             }
           },
           {

@@ -1,8 +1,8 @@
 {
   "title": "Background Remover Pricing — Plans & Credits | AlphaCut",
-  "description": "AlphaCut pricing: try a background remover job free each day, sign in for 30 credits a month, or buy Starter, Pro or a 31-day credit pass.",
+  "description": "AlphaCut pricing: get a quote without signing in, sign in for 30 free credits a month, or buy Starter, Pro or a 31-day credit pass.",
   "h1": "AlphaCut pricing — plans and credit costs",
-  "heroText": "AlphaCut removes image and video backgrounds and erases unwanted objects with AI background fill. Plans are for people who need more than the free daily credit: pick a monthly allowance, a yearly rate or a one-off pass.",
+  "heroText": "AlphaCut removes image and video backgrounds and erases unwanted objects with AI background fill. Plans are for people who need more than the free account’s monthly allowance: pick a monthly allowance, a yearly rate or a one-off pass.",
   "ctas": [
     {
       "label": "See the plans",
@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free — visitors and signed-in users",
-          "body": "No account needed for 1 credit a day. Signing in with Google replaces it with 30 credits a month. New accounts also get a small starting grant."
+          "body": "Upload for a quote without an account. Sign in with Google to process files with 30 free credits a month. New accounts also get a small starting grant."
         },
         {
           "title": "Starter",
@@ -127,7 +127,7 @@
           {
             "cells": [
               "Credits",
-              "1 daily / 30 monthly",
+              "30 monthly",
               "200 monthly",
               "600 monthly",
               "500 credits, 31 days"
@@ -139,7 +139,7 @@
           {
             "cells": [
               "Sign-in",
-              "none for the daily credit",
+              "Google sign-in",
               "Google sign-in",
               "Google sign-in",
               "Google sign-in"
@@ -182,7 +182,7 @@
   "faq": [
     {
       "question": "Is there a free way to try it?",
-      "answer": "Yes. Your first job each day needs no account, and a Google sign-in starts a monthly allowance at no cost. The numbers are on the plan cards above."
+      "answer": "Yes. Viewing prepared examples is free. You can upload your own file for a quote without an account. Sign in to run the job with your free monthly credits. The numbers are on the plan cards above."
     },
     {
       "question": "How does the first-month price work?",
@@ -190,7 +190,7 @@
     },
     {
       "question": "What happens when my credits run out?",
-      "answer": "The tool tells you before a job starts that the allowance is used. You can wait for the next month or day, or buy Starter, Pro or the 31-day pass."
+      "answer": "The tool tells you before a job starts that the allowance is used. You can wait for your monthly credits to renew, or buy Starter, Pro or the 31-day pass."
     },
     {
       "question": "Do unused credits roll over?",

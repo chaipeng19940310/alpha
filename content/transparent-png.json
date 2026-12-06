@@ -1,8 +1,8 @@
 {
   "title": "Transparent PNG Maker — Image Background Remover | AlphaCut",
-  "description": "Turn any photo into a transparent PNG with a real alpha channel. See the result before you pay, with no signup required to start and no watermark on the export.",
+  "description": "Turn any photo into a transparent PNG with a real alpha channel. Upload for a quote without signing in. Sign in to export your cutout without a watermark.",
   "h1": "Image cutout: transparent PNG maker",
-  "heroText": "Upload a photo and AlphaCut cuts the subject out and hands you a transparent PNG you can drop straight into a design, a store listing or a slide. Every job's credit cost is shown before it runs, and your first look each day costs nothing — no signup required.",
+  "heroText": "Upload a photo and AlphaCut cuts the subject out and hands you a transparent PNG you can drop straight into a design, a store listing or a slide. Upload without signing in to see the credit cost. Sign in to make your cutout.",
   "ctas": [
     {
       "label": "Make my PNG transparent",
@@ -50,7 +50,7 @@
         },
         {
           "title": "No watermark",
-          "body": "Exports carry no watermark, on the free daily try and on paid credits alike. What you download is the finished file."
+          "body": "Exports carry no watermark, whether you use free account credits or paid credits. What you download is the finished file."
         },
         {
           "title": "Color accuracy",
@@ -89,11 +89,11 @@
     },
     {
       "question": "Is there a watermark on the export?",
-      "answer": "No. Every download from AlphaCut is a watermark-free transparent PNG, including the one you get on the free daily try. You never pay to remove a watermark, because there is none."
+      "answer": "No. Every download from AlphaCut is a watermark-free transparent PNG, whether you use free account credits or paid credits. You never pay to remove a watermark, because there is none."
     },
     {
       "question": "Do I need an account to try it?",
-      "answer": "No signup required to start. Each visitor gets one free credit a day, enough to cut out an image and see the result before deciding anything. Sign in only when you want more: a free account adds a monthly credit allowance, and [paid plans](/pricing/) add more on top."
+      "answer": "You can view prepared examples for free or upload a photo for a quote without signing in. To process your own photo, sign in with Google. A free account includes a monthly credit allowance, and [paid plans](/pricing/) add more on top."
     },
     {
       "question": "Can I remove the background from a video too?",

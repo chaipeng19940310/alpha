@@ -80,11 +80,11 @@
     {
       "id": "costs",
       "title": "What a job costs",
-      "body": "This task is billed in credits and every job shows its credit cost before you commit — never a surprise charge. Your first try each day needs no account.",
+      "body": "This task is billed in credits and every job shows its credit cost before you commit — never a surprise charge. Sign in to process your photo.",
       "items": [
         {
           "title": "Free use",
-          "body": "1 credit a day without an account; 30 credits a month once you sign in with Google, plus a small grant for new accounts."
+          "body": "Upload for a quote without an account. Get 30 credits a month once you sign in with Google, plus a small grant for new accounts."
         },
         {
           "title": "When you need more",
@@ -105,7 +105,7 @@
     },
     {
       "question": "What happens if I run out of credits?",
-      "answer": "The job stops before spending anything and says your allowance is used, with the next step: sign in, or buy Starter, Pro or the 31-day pass."
+      "answer": "The job stops before spending anything and tells you if your balance is too low. You can wait for your monthly credits or buy Starter, Pro or the 31-day pass."
     },
     {
       "question": "Do I need to install anything?",

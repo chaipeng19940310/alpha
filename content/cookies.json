@@ -43,13 +43,13 @@
     {
       "id": "controlling-cookies",
       "title": "Controlling cookies",
-      "body": "You can clear or block cookies in your browser settings at any time. Blocking the login cookie means you stay signed out and use the tool as a visitor with the daily allowance; blocking the statistics cookie changes nothing about how the tools work for you."
+      "body": "You can clear or block cookies in your browser settings at any time. Blocking the login cookie means you stay signed out and can upload and get a quote but cannot process your files; blocking the statistics cookie changes nothing about how the tools work for you."
     }
   ],
   "faq": [
     {
       "question": "Do I need to accept cookies to use AlphaCut?",
-      "answer": "No. The background and object removal tools work without any cookie. Cookies only matter if you sign in: the login cookie keeps your session open so your credits and task history stay attached to your account."
+      "answer": "Not for uploading or checking a quote. To process your own files, sign in. The login cookie keeps your session open so your credits and task history stay attached to your account."
     },
     {
       "question": "Do you use Google Analytics or similar?",
