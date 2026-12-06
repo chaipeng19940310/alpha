@@ -38,7 +38,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-11-28 · 产品简报按站长决定回退 Brief v0 范围：四项付费任务全做（图片与视频各透明导出、去物件补背景），图片视频并重；处理统一走第三方付费模型 API（后端调用、计费在后端），不自托管模型；免费额度给得很少（只到预览与少量首登积分）。 — why: 上一版简报把范围缩成只做图片线并改走自托管模型，站长两次明确纠正「要做视频的，要经第三方接口的，回退到 Brief v0」，后续规划与构建不得再收窄范围。 (from dijiang:turn_6124b5077403434693e1)
 
 ## Open issues
-- 2026-12-06 · QA keeps finding: route-1:jtbd-e2e-failed:remove-background,remove-background,remove-object,remove-background,remove-object:remove-image-background:sample:quote-one-credit:tool-spec-setup-surface-invalid:remove-image-bac — why: it blocked 12 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 12×] (from run_6fee1361-807)
+- 2026-12-06 · QA keeps finding: route-1:jtbd-e2e-failed:remove-background,remove-background,remove-object,remove-background,remove-object:remove-image-background:sample:quote-one-credit:tool-spec-setup-surface-invalid:remove-image-bac — why: it blocked 12 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 12×] (from run_9f3ce793-dbb-infra-qa)
 - 2026-12-06 · QA keeps finding: route-2:jtbd-e2e-failed:tool-spec:alpha-image-background-removal:sample:sample-cutout:acceptance_failed:alpha-image-background-removal:sample-cutout: download "Download PNG": nothing on the page matches — why: it blocked 6 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 6×] (from run_6fee1361-807)
 
 ## Lessons

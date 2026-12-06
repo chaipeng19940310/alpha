@@ -34,26 +34,22 @@ export async function ledgerEntry(db, { userId = null, visitorHash = null, delta
 // their first month's 30 credits land on first use together with the bonus.
 export async function ensureGrants(db, user) {
   const month = monthKey();
-  let delta = 0;
-  if (!user.signup_granted) {
-    await ledgerEntry(db, { userId: user.id, delta: 5, reason: "signup_bonus" });
-    delta += 5;
-  }
+  // Evaluate eligibility inside the transaction, not on a user row read
+  // before another request could have posted the same allowance.
   const tier = PLANS[user.plan] ?? PLANS.free;
   const monthly = tier.credits_per_month ?? 0;
-  if (monthly > 0 && user.period_start !== month) {
-    await ledgerEntry(db, {
-      userId: user.id,
-      delta: monthly,
-      reason: user.plan === "free" ? "monthly_grant" : "monthly_renewal",
-    });
-    delta += monthly;
-  }
-  if (delta > 0) {
-    await db
-      .prepare("UPDATE users SET period_start = ?, signup_granted = 1, updated_at = ? WHERE id = ?")
-      .bind(month, nowIso(), user.id)
-      .run();
+  if (!user.signup_granted || (monthly > 0 && user.period_start !== month)) {
+    const now = nowIso();
+    await db.batch([
+      db.prepare(`INSERT INTO credit_ledger (id,user_id,delta,reason,created_at)
+        SELECT ?,id,?,'signup_bonus',? FROM users WHERE id=? AND signup_granted=0`)
+        .bind("l_" + hex(8), PLANS.free.signup_credits, now, user.id),
+      db.prepare(`INSERT INTO credit_ledger (id,user_id,delta,reason,created_at)
+        SELECT ?,id,?,?,? FROM users WHERE id=? AND plan=? AND ?>0 AND period_start IS NOT ?`)
+        .bind("l_" + hex(8), monthly, user.plan === "free" ? "monthly_grant" : "monthly_renewal", now, user.id, user.plan, monthly, month),
+      db.prepare(`UPDATE users SET signup_granted=1,period_start=CASE WHEN plan=? AND ?>0 THEN ? ELSE period_start END,updated_at=? WHERE id=?`)
+        .bind(user.plan, monthly, month, now, user.id),
+    ]);
   }
   return balanceFor(db, user.id);
 }

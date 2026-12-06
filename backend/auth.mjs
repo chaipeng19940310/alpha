@@ -10,8 +10,14 @@ export function googleConfigured(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
+export function stripeSecret(env) {
+  if (env.SHIPSITE_ENVIRONMENT === "production") return /^(sk|rk)_live_/.test(env.PAYMENT_SECRET_KEY || "") ? env.PAYMENT_SECRET_KEY : null;
+  if (env.SHIPSITE_ENVIRONMENT === "preview") return /^(sk|rk)_test_/.test(env.PAYMENT_TEST_SECRET_KEY || "") ? env.PAYMENT_TEST_SECRET_KEY : null;
+  return null;
+}
+
 export function paymentsConfigured(env) {
-  return Boolean(env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY);
+  return Boolean(stripeSecret(env));
 }
 
 export function redirect(location, status = 302, extraHeaders = {}) {

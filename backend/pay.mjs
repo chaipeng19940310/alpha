@@ -7,15 +7,16 @@
 
 import { json, errJson, nowIso, monthKey, hmacHex, visitorHash, usageFor, dayKey } from "./util.mjs";
 import { JOB_COSTS, PLANS, PAID_JOB_ENTITLEMENTS, PASS_ENTITLEMENTS, checkoutIdOf, ENTITLEMENT_CREDITS } from "./tiers.mjs";
-import { userFromRequest, googleConfigured, paymentsConfigured, redirect } from "./auth.mjs";
+import { userFromRequest, googleConfigured, paymentsConfigured, stripeSecret, redirect } from "./auth.mjs";
 import { balanceFor, ledgerEntry, ensureGrants } from "./credits.mjs";
 import { writeEvent } from "./contact_events.mjs";
 
 const STRIPE_API = "https://api.stripe.com/v1";
 const JOBS = ["image_background_removal", "image_object_removal", "video_background_removal", "video_object_removal"];
 
-function stripeSecret(env) {
-  return env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || null;
+export function handlePayStatus(env) {
+  const key = stripeSecret(env);
+  return json({ keysBound: Boolean(key), mode: key ? (key.includes("_live_") ? "live" : "test") : null });
 }
 
 // STRIPE_PRICE_<TIER> vars hold the price ids the setup script created in
@@ -138,19 +139,15 @@ export async function handleCheckout(request, env, db) {
   params.set("success_url", `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`);
   params.set("cancel_url", `${url.origin}/pricing/?checkout=cancelled`);
   params.set("client_reference_id", user.id);
-  if (session.user_email) params.set("customer_email", session.user_email);
+  if (user.customer_id) params.set("customer", user.customer_id);
+  else if (session.user_email) params.set("customer_email", session.user_email);
   params.set("line_items[0][quantity]", "1");
   const priceId = stripePriceId(env, plan);
-  if (priceId) {
-    params.set("line_items[0][price]", priceId);
-  } else {
-    params.set("line_items[0][price_data][currency]", "usd");
-    params.set("line_items[0][price_data][product_data][name]", `AlphaCut ${tier.label}`);
-    params.set("line_items[0][price_data][unit_amount]", String(Math.round(tier.price_usd * 100)));
-    if (mode === "subscription") {
-      params.set("line_items[0][price_data][recurring][interval]", plan.endsWith("_annual") ? "year" : "month");
-    }
+  if (!priceId) {
+    if (wantsHtml) return redirect("/pricing/?checkout=unavailable");
+    return errJson("price_missing", "Checkout is unavailable for this plan. Nothing was charged.", 503);
   }
+  params.set("line_items[0][price]", priceId);
   // Session-level metadata is what checkout.session.completed reads; without
   // it a subscription purchase records the event but never activates the plan.
   params.set("metadata[user_id]", user.id);
@@ -160,15 +157,16 @@ export async function handleCheckout(request, env, db) {
     params.set("subscription_data[metadata][user_id]", user.id);
     params.set("subscription_data[metadata][plan]", plan);
     params.set("subscription_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "prj_60b9e137-4e2");
-    // The $1.49 first month is a first-time customer coupon applied here once
-    // setup saves its Stripe coupon id in STRIPE_INTRO_COUPON_ID.
-    if (tier.intro_first_month_usd && env.STRIPE_INTRO_COUPON_ID && (user.plan ?? "free") === "free") {
-      // The intro is a first-time-customer promotion code (promo_…, Stripe's
-      // restrictions.first_time_transaction); a plain coupon id also works if
-      // setup ever provides one.
-      const intro = env.STRIPE_INTRO_COUPON_ID;
-      if (intro.startsWith("promo_")) params.set("discounts[0][promotion_code]", intro);
-      else params.set("discounts[0][coupon]", intro);
+    if (tier.intro_first_month_usd && !user.customer_id && user.plan === "free") {
+      const prior = await db.prepare("SELECT 1 FROM credit_ledger WHERE user_id = ? AND reason IN ('monthly_renewal','purchase') LIMIT 1").bind(user.id).first();
+      if (!prior) {
+        const intro = env.STRIPE_INTRO_COUPON_ID;
+        if (!intro?.startsWith("promo_")) {
+          if (wantsHtml) return redirect("/pricing/?checkout=unavailable");
+          return errJson("offer_unavailable", "The first-month offer is unavailable. Nothing was charged.", 503);
+        }
+        params.set("discounts[0][promotion_code]", intro);
+      }
     }
   }
   await writeEvent(db, "checkout_started", "/api/pay/checkout", { plan });
@@ -210,14 +208,16 @@ async function activatePurchase(db, user, plan, checkoutSession) {
 }
 
 export async function handleWebhook(request, env, db) {
-  // A webhook the provider cannot verify is a refusal, not a failure: a 5xx
-  // makes the provider retry an event we can never accept. Check the
-  // signature first — with the provider not connected there is no secret, so
-  // nothing verifies and the route answers 400.
+  // Production carries one signing secret per Stripe endpoint (the workers.dev
+  // endpoint and the site's own-domain endpoint share this route), so a
+  // signature is accepted when it verifies against any configured secret.
+  const candidates = [env.STRIPE_WEBHOOK_SECRET, env.STRIPE_WEBHOOK_SECRET_ALT].filter(
+    (value) => typeof value === "string" && value.length > 0
+  );
+  if (candidates.length === 0) return errJson("webhook_not_configured", "Webhook signing is not configured.", 503);
   const payload = await request.text();
   const signatureHeader = request.headers.get("stripe-signature");
-  const secret = env.STRIPE_WEBHOOK_SECRET;
-  if (!signatureHeader || !secret) {
+  if (!signatureHeader) {
     return errJson("webhook_unverifiable", "The webhook signature is missing.", 400);
   }
   const parts = {};
@@ -225,8 +225,8 @@ export async function handleWebhook(request, env, db) {
     const eq = piece.indexOf("=");
     if (eq > 0) parts[piece.slice(0, eq).trim()] = piece.slice(eq + 1).trim();
   }
-  const expected = await hmacHex(secret, `${parts.t ?? ""}.${payload}`);
-  if (!parts.v1 || parts.v1 !== expected) {
+  const expected = await Promise.all(candidates.map((candidate) => hmacHex(candidate, `${parts.t ?? ""}.${payload}`)));
+  if (!parts.v1 || !expected.includes(parts.v1)) {
     return errJson("webhook_bad_signature", "The webhook signature did not verify.", 400);
   }
   let event;
@@ -235,6 +235,14 @@ export async function handleWebhook(request, env, db) {
   } catch {
     return errJson("bad_payload", "The webhook body is not JSON.", 400);
   }
+  // Stripe delivers at-least-once (retries and more than one endpoint can
+  // carry the same event), so an already-applied event id is answered
+  // without applying its effects a second time.
+  const eventId = typeof event?.id === "string" ? event.id : null;
+  const seenEvent = eventId
+    ? await db.prepare("SELECT id FROM shipsite_events WHERE name = 'webhook_event' AND json_extract(props, '$.event_id') = ?").bind(eventId).first()
+    : null;
+  if (seenEvent) return json({ received: true, duplicate: true });
   try {
     switch (event.type) {
       case "checkout.session.completed": {
@@ -288,6 +296,9 @@ export async function handleWebhook(request, env, db) {
     // A webhook we could not apply is refused, not failed: a 5xx makes the
     // provider redeliver an event that will never verify or apply.
     return errJson("webhook_handler_failed", "The webhook could not be applied.", 400);
+  }
+  if (eventId) {
+    await writeEvent(db, "webhook_event", "/api/pay/webhook", { event_id: eventId, type: event.type });
   }
   return json({ received: true });
 }

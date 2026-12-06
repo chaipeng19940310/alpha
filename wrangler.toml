@@ -71,7 +71,7 @@ STRIPE_PRICE_STARTER_ANNUAL = "price_1UiSbK7JY3eZ68Jhd78KD6CD"
 STRIPE_PRICE_PRO = "price_1UiSbL7JY3eZ68Jhlr7jd5to"
 STRIPE_PRICE_PRO_ANNUAL = "price_1UiSbL7JY3eZ68JhdWAOfdwC"
 STRIPE_PRICE_PASS_500 = "price_1UiSbM7JY3eZ68Jhld8IF0wD"
-NEXT_PUBLIC_SITE_URL = "https://prj-60b9e137-4e2-alpha.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://alphacutonline.com"
 SHIPSITE_ENVIRONMENT = "production"
 # The fal.ai queue gateway: same provider, same key, where long video jobs belong.
 FAL_BASE_URL = "https://queue.fal.run"

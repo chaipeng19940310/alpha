@@ -7,7 +7,7 @@ import { errJson } from "./util.mjs";
 import { handleQuote, handleCreateJob, handleJobStatus } from "./jobs.mjs";
 import { handleUpload, handleUploadPut, handleFile } from "./storage.mjs";
 import { handleConfig, handleMe, handleGoogleStart, handleGoogleCallback, handleLogout } from "./auth.mjs";
-import { handlePlan, handleCheckout, handlePayReturn, handleWebhook, handlePortal } from "./pay.mjs";
+import { handlePayStatus, handlePlan, handleCheckout, handlePayReturn, handleWebhook, handlePortal } from "./pay.mjs";
 import { handleContact, handleEvents } from "./contact_events.mjs";
 import { ensureSchema } from "./schema.mjs";
 
@@ -17,6 +17,7 @@ export async function handleApiRequest(request, env, ctx) {
   const db = env.DB;
   const method = request.method.toUpperCase();
   try {
+    if (path === "/api/pay/status" && method === "GET") return handlePayStatus(env);
     if (!db || typeof db.prepare !== "function") {
       return errJson("db_missing", "The site database is not bound to this Worker.", 503);
     }
