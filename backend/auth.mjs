@@ -4,6 +4,7 @@
 // OAuth flow writes the same table (plus the contract's sessions table).
 
 import { json, errJson, getCookie, cookieHeader, hex, sha256Hex, nowIso, sameOriginPath, monthKey } from "./util.mjs";
+import { balanceFor } from "./credits.mjs";
 
 export function googleConfigured(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
@@ -64,12 +65,15 @@ export async function handleConfig(request, env) {
 
 // GET /api/auth/me
 export async function handleMe(request, env, db) {
-  const { session } = await userFromRequest(request, db);
+  const { session, user } = await userFromRequest(request, db);
   if (!session) return json({ signed_in: false });
-  const balance = await balanceFor(db, session.user_sub);
+  // The ledger and the jobs table key off users.id; the session's sub is
+  // Google's id and must not be used as a balance or history key.
+  const uid = user?.id ?? session.user_sub;
+  const balance = await balanceFor(db, uid);
   const jobs = await db
     .prepare("SELECT id, job_type, status, credits, created_at FROM jobs WHERE user_id = ? ORDER BY created_at DESC LIMIT 10")
-    .bind(session.user_sub)
+    .bind(uid)
     .all();
   return json({
     signed_in: true,

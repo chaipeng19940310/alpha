@@ -1,682 +1,494 @@
 {
-  "title": "AlphaCut – Background Remover for Images & Video",
-  "description": "Remove image and video backgrounds online. Upload free, see the exact credit price before processing, and export watermark-free transparent PNG or WebM.",
+  "title": "AlphaCut — Background Remover for Images & Videos",
+  "description": "Remove backgrounds from photos and videos online. Transparent PNG and WebM exports, no watermark, exact credit price shown before every job.",
   "brandName": "AlphaCut",
-  "domain": "alpha.shipsite-preview.dev",
+  "domain": "alphacutonline.com",
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Background Remover – Images & Video | AlphaCut",
-    "description": "The background remover for images and video: transparent PNG export, object removal, transparent WebM. Exact credit quote before every job.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Background Remover",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "576ed8adef4cf475e922c3eb3de86d5b3241054ca1860345d515bf22cb452906",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:d2a67d8be9e19f12d85e5c7bf8c06e5f701d4f05f33af2eafedc1d7484ec29ae",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-01"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Background remover pricing & credit costs | AlphaCut",
-    "description": "Plans for every workload: a free daily credit, Starter, Pro, and a one-time 500-credit 31-day pass. Credits work on image and video background removal jobs.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "d540fcc8aa961e3c5c7fbae3eb200daa37c36f6169031bfda7f19d950103a826",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:e5da80f2e8dc07dae5c86f1696df1015085752b7268124542a5c18600c865ad1",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-01"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact & Support | AlphaCut",
-    "description": "Write to AlphaCut about a job that went wrong, your credits or a billing question. Tell us what you ran and what you expected, and we reply by email.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4f8d97ccbd80c2e00cf455942420fb2b6d83bc90ef58a05eb90803237a4d175d",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:e33e1fba9859ad4b84cc8878f2cfbcf1bb596ac3ab076e87cf88caf1b9377685",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-01"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy | AlphaCut",
-    "description": "What AlphaCut collects when you remove a background, where your files go for processing, and what is kept and deleted. Last updated November 2026.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "57165aaf626308d873ba2eef8700df97f5e69593a879d4d1702c60781d7acbf7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:7a03e7e73982e8a1084ed349bff256b79b4e4d30e1a80df5344bba4fc368eb84",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-01"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service | AlphaCut",
-    "description": "The terms for using AlphaCut: acceptable use, your rights to uploaded material, credits, and subscriptions. Last updated November 2026.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "cc3429b0d769ed0a5dffbd31b9184af3909dd03f336a39afdc964e20d156a239",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:c9df1b97379c4918f4b36cdfc0f1c1618c4727f2fcd23bd7bf215b03cf4b4514",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-01"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy | AlphaCut",
-    "description": "AlphaCut uses only the cookies the site needs to run: your session after sign-in and the security cookies our payment provider sets during checkout.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2a96d80a0f02a2361a69690512d5108dedb2e60274e074767609158ba117066e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a5f46f6f8fe8fa11597bdf603918b6ea97c140945d2a235662aca9a5d4b693a5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-01"
-  },
-  {
-    "path": "/refunds/",
-    "contentKey": "refunds",
-    "title": "Refund & Cancellation Policy | AlphaCut",
-    "description": "How to cancel an AlphaCut plan, what happens to credits when you do, and when a refund is due. Last updated November 2026.",
-    "index": false,
-    "canonical": "/refunds/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refunds/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c60aefde35882079ef0a3e55a2d678629b3f13d8e5de5a2fd5b2aa780d796f3c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:077c0c11748b751c42ff784a19a1a4801947dfc18b15a392c362789a21a9e9f1",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-01"
-  },
-  {
-    "path": "/account/",
-    "contentKey": "account",
-    "title": "Your Account & Credits | AlphaCut",
-    "description": "Sign in to see your AlphaCut credit balance, job history and invoices, and cancel a plan. Every job is listed with its credit cost.",
-    "index": false,
-    "canonical": "/account/",
-    "navLabel": "Account",
-    "role": "detail",
-    "routeArchetype": "account",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/account/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "01ada9b5b43618b837001c524a4ede0617202661e626c98a2673773778e42e9f",
-    "requiredStates": [
-      "unauthenticated_redirect",
-      "loading",
-      "ready",
-      "error",
-      "session_expired"
-    ],
-    "requiredActions": [
-      "load_session_identity",
-      "navigate_account_sections",
-      "logout"
-    ],
-    "copyContractRef": "copy:f81ab26c0d06cbd7cad8d638269e16220b8249debf28b390ca5090c86516340f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-01"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Background Remover for Images & Videos | AlphaCut",
+      "description": "Remove backgrounds from photos and videos with AlphaCut. Watermark-free transparent PNG and WebM exports. Your first image each day is free, no sign-up needed.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "68a166214f219407c83fe417c72a89b6be3dbdea239a6deb01a327a410ad0a7e",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:ca096d7d552063e978995900d197c6728bd4fac86260e34aa577981ab43b8f9a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/transparent-png/",
+      "contentKey": "transparent-png",
+      "title": "Transparent PNG Maker — Image Background Remover | AlphaCut",
+      "description": "Turn any photo into a transparent PNG with a real alpha channel. See the result before you pay, with no signup required to start and no watermark on the export.",
+      "index": true,
+      "canonical": "/transparent-png/",
+      "navLabel": "Image Cutout",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/transparent-png/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b0a22264f35daa78549fe5a5499cd2f329f6cb65700502ff7e2961fb8edda537",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:cd1fce10fd43a6a17555b73a70c8844b44afadac7582d184b505598eb32cca9d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/remove-object-from-photo/",
+      "contentKey": "remove-object-from-photo",
+      "title": "Remove Object from Photo Online — AI Background Fill | AlphaCut",
+      "description": "Remove an object from a photo and let AI rebuild the background behind it. Mark the area, see the exact credit cost, get the clean full image.",
+      "index": true,
+      "canonical": "/remove-object-from-photo/",
+      "navLabel": "Photo Object Removal",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/remove-object-from-photo/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "58c25ce51d1f9fa5f8a389a68d50c531bfb754611c1fb0ca1010830783ff2dfe",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:202d1b4b601f8bb059d3dcd806fad62966ddc48c2a2bea74018872596cb72630",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/video-background-remover/",
+      "contentKey": "video-background-remover",
+      "title": "Video Background Remover — Transparent WebM Export | AlphaCut",
+      "description": "Remove the background from a video and export a transparent WebM with a real alpha channel. Frame-accurate cutouts, watermark-free, priced in credits before processing.",
+      "index": true,
+      "canonical": "/video-background-remover/",
+      "navLabel": "Video Cutout",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/video-background-remover/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "533a4c732f4493bd4f913b0c3406ffe42440e69389f4b03fd970515ec26c76a2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:05a149458906ce5134c0bf95398afcd30afe2d359acbc1b9fffe0e5d5021ee57",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/remove-object-from-video/",
+      "contentKey": "remove-object-from-video",
+      "title": "Remove Object from Video Online — AI Background Fill | AlphaCut",
+      "description": "Brush out an object from your video and AI fills the area in every frame. Get the clean full video back at its original resolution, with the credit cost shown first.",
+      "index": true,
+      "canonical": "/remove-object-from-video/",
+      "navLabel": "Video Object Removal",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/remove-object-from-video/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d8ce07521686e93c2b80cfe3559e4111b4bbe63844cec0b69d933223b9a3c536",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7ccfd4f6049dae48e979a2d2f6db9d825e328654fe3f8f57fc3b6b8b6629e2b4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Background Remover Pricing — Plans & Credits | AlphaCut",
+      "description": "AlphaCut pricing: try a background remover job free each day, sign in for 30 credits a month, or buy Starter, Pro or a 31-day credit pass.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "7067916424c77c7484780020d749a42a8aa0b64504ab49b981515962ac921d90",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:75ac264339260ca82d8c02d0448d0bbda9eb61298d2456751b2f3580a85e7e00",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact AlphaCut",
+      "description": "Write to AlphaCut through the message form: report a wrong result, ask about credits or billing, or request deletion of your data.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8f597b61ed66138f8eacef29a9440eecc2f007bf0924830dc3d8c122cf88afd0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4344b116609a0d1662074ee669b6e71903fa0896f1454ccdbb354f3d35e7c104",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy | AlphaCut",
+      "description": "How AlphaCut handles your uploads, account data and results: what is stored, how processing works, and how to have your data deleted.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:539e520da15ca245caac99059b572c94232963144e9d779958fe19d7d6401aeb",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service | AlphaCut",
+      "description": "The terms for using AlphaCut: accounts, credits and billing, acceptable use of uploads, and limits of liability.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Service",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fc1081e6abb978e879cd224916bdea66a447c6493df5b2b49d33508be2878471",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy | AlphaCut",
+      "description": "How AlphaCut uses cookies: keeping you signed in, remembering tool preferences, and counting anonymous visits. No advertising trackers.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f5a75c0d4e2f637ca14b739f9c23d87c373f4dbe47084f551b94981614853187",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "Refund Policy | AlphaCut",
+      "description": "AlphaCut refund policy: failed tasks get credits back automatically, unused credits refunded within 14 days, and cancellation stops future charges.",
+      "index": true,
+      "canonical": "/refunds/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:890bb7d23fd6498f13e47f7fa592f2d20871e9fcda750438edb94dc382000c07",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/account/",
+      "contentKey": "account",
+      "title": "Your Account | AlphaCut",
+      "description": "Your AlphaCut account in one place: credit balance, this month's usage, your current plan, and the history of every background and object removal task.",
+      "index": false,
+      "canonical": "/account/",
+      "navLabel": "Account",
+      "role": "detail",
+      "routeArchetype": "account",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/account/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "d8d08dbb768af6138495945a783bf872cf6e0c5f69da565c9638a64939973c84",
+      "requiredStates": [
+        "unauthenticated_redirect",
+        "loading",
+        "ready",
+        "error",
+        "session_expired"
+      ],
+      "requiredActions": [
+        "load_session_identity",
+        "navigate_account_sections",
+        "logout"
+      ],
+      "copyContractRef": "copy:4c95ddfc26679b9e144d63fb9fe6b904bf4876aeeb9d0c178c59dff7657a2861",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    }
+  ],
   "nav": [
-  {
-    "label": "Background Remover",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
-  "navGroups": [],
+    {
+      "label": "Image Cutout",
+      "href": "/transparent-png/"
+    },
+    {
+      "label": "Photo Object",
+      "href": "/remove-object-from-photo/"
+    },
+    {
+      "label": "Video Cutout",
+      "href": "/video-background-remover/"
+    },
+    {
+      "label": "Video Object",
+      "href": "/remove-object-from-video/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Image Cutout",
+          "href": "/transparent-png/"
+        },
+        {
+          "label": "Photo Object Removal",
+          "href": "/remove-object-from-photo/"
+        },
+        {
+          "label": "Video Cutout",
+          "href": "/video-background-remover/"
+        },
+        {
+          "label": "Video Object Removal",
+          "href": "/remove-object-from-video/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#14181d",
-  "surface": "#1d242b",
-  "text": "#edf1f4",
-  "accent": "#3fe081",
-  "font": "system-ui, sans-serif"
-},
+    "background": "#0a1418",
+    "surface": "#122229",
+    "text": "#e9eef1",
+    "accent": "#f2b544",
+    "font": "system-ui, sans-serif"
+  },
   "visual": {
-  "layoutArchetype": "Bench layout: a single wide tool card dominates the first sc",
-  "navigationModel": "Header with logo left, three grouped links (Background Remov",
-  "heroComposition": "Display headline and one lede of at most two lines on the in",
-  "radiusFamily": "One family: 14px cards, 10px controls, inner corner = outer",
-  "buttonGeometry": "Primary: solid accent fill 44-48px tall, 10px radius; hover",
-  "surfaceTreatment": "Surfaces sit one tone step above the ink ground with no rest",
-  "backgroundTexture": "The checkerboard mat is a tiled raster (a 2x2 two-tone tile",
-  "dataDisplay": "Tables on surface tone with row padding and tabular figures;",
-  "iconLanguage": "2px stroke line icons drawn in code; the only filled mark is",
-  "sectionSequence": [
-    "tool-bench",
-    "how-it-works",
-    "formats-and-outputs",
-    "credit-pricing",
-    "use-cases",
-    "faq",
-    "back-to-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "the quote slip slides in under the file the moment its price",
-    "progress bar fills with the stage named beside it",
-    "the split slider handle drags the original across the mat"
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
-    "background": "#14181d",
-    "surface": "#1d242b",
-    "text": "#edf1f4",
-    "accent": "#3fe081",
-    "secondary": "#9db6c4",
-    "gradient": {
-      "angle": 195,
-      "from": "#193029",
-      "to": "#21543b"
+    "layoutArchetype": "A single dominant studio card per page, framed by a 1200px c",
+    "navigationModel": "Header groups the four task links close together left of cen",
+    "heroComposition": "Two-line display headline and one short lede on the left, th",
+    "radiusFamily": "One 14px radius on cards and canvases, 10px on controls; an",
+    "buttonGeometry": "Filled rounded rectangles, 44px minimum height, one amber pr",
+    "surfaceTreatment": "Cards are one tone step (#122229) above the #0a1418 ground w",
+    "backgroundTexture": "None beyond the tool's own checkerboard result canvas — the",
+    "dataDisplay": "Real HTML tables for plans and history; credit quotes and ba",
+    "iconLanguage": "No icon tiles; where a mark is needed it is drawn in code fr",
+    "sectionSequence": [
+      "hero-and-tool",
+      "how-it-works",
+      "who-it-is-for",
+      "four-tasks",
+      "formats",
+      "credit-pricing",
+      "closing-return-to-tool",
+      "faq"
+    ],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "The result lands on the checkerboard with a 200ms fade-rise,",
+      "The progress panel names each stage in words and fills one b",
+      "Press deepens the fill (150ms); hover answers with a visible"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#0a1418",
+      "surface": "#122229",
+      "text": "#e9eef1",
+      "accent": "#f2b544",
+      "secondary": "#3aa8a0",
+      "gradient": {
+        "angle": 195,
+        "from": "#26271d",
+        "to": "#504425"
+      },
+      "font": "'Figtree', 'Segoe UI', sans-serif",
+      "headingFont": "'Gabarito', system-ui, sans-serif"
     },
-    "font": "'Instrument Sans', system-ui, sans-serif",
-    "headingFont": "'Bricolage Grotesque', system-ui, sans-serif"
-  },
-  "variantDefaults": {
-    "tool": "One bounded bench card on surface tone; every control inside",
-    "hero": "Two-line display headline, no eyebrow, no badge row.",
-    "table": "Surface fill, no hairline rules between content rows; header"
-  },
-  "aestheticDirection": "darkroom cutting bench",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.3
+    "variantDefaults": {
+      "hero": "Two-line display headline, one lede, no eyebrow, no badge ro",
+      "cards": "Surface-fill cards, one tone step from the ground, padding i",
+      "buttons": "One family, one flat fill: primary is solid amber with dark",
+      "controls": "All fields are one family: text input and select styled on s"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0.06,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Every frame, cut clean.",
-    "lede": "Upload an image or video, see the exact credit price first, and export a watermark-free transparent PNG or WebM."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "darkroom proof sheet",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.3
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "display headline on ink ground, two lines maximum, one lede",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "tool",
-                "variant": "bench card: one bounded surface holding the job radios, drop",
-                "label": "id=tool",
-                "capability": "remove-image-background"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "stack",
-        "children": [
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "steps",
-                "source": "how-it-works",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "edit-suite photo in a rounded frame with a checkerboard mat",
-                "source": "how-it-works",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "table",
-            "variant": "jobs and outputs table on surface tone, generous row padding",
-            "source": "supported-formats",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "table",
-                "variant": "credit cost table styled as green slip rows",
-                "source": "credit-pricing",
-                "span": 6,
-                "mobilePresentation": "cards"
-              },
-              {
-                "type": "prose",
-                "source": "credit-pricing",
-                "span": 6
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "four use-case cards, tone-step fill, no icons",
-                "source": "what-you-can-make",
-                "span": 8
-              },
-              {
-                "type": "media",
-                "source": "what-you-can-make",
-                "span": 4
-              }
-            ]
-          },
-          {
-            "type": "faq"
-          },
-          {
-            "type": "actions",
-            "variant": "single quiet closing band, one link back to #tool using the",
-            "source": "get-started"
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.15,
+      "textureOpacity": 0.06,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "short pricing headline with billing toggle",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "plan cards side by side, recommended tier marked, big first-",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "plan comparison table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Background remover for images and videos",
+      "lede": "Upload a photo or video and AlphaCut returns a watermark-free transparent PNG or WebM, priced in credits before the job runs."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "write-about"
-        },
-        {
-          "type": "prose",
-          "source": "reply-time"
-        },
-        {
-          "type": "prose",
-          "source": "cannot-help"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/account/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "dataGrid",
-          "variant": "credit balance as lead data figures with expiry per source",
-          "source": "balance"
-        },
-        {
-          "type": "table",
-          "variant": "job history rows with credit cost",
-          "source": "history",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "table",
-          "source": "invoices",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "cancel"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-collect"
-        },
-        {
-          "type": "prose",
-          "source": "processing"
-        },
-        {
-          "type": "prose",
-          "source": "retention"
-        },
-        {
-          "type": "prose",
-          "source": "your-rights"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "the-service"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "credits"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "which-cookies"
-        },
-        {
-          "type": "prose",
-          "source": "no-tracking"
-        },
-        {
-          "type": "prose",
-          "source": "clearing"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refunds/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "cancelling"
-        },
-        {
-          "type": "prose",
-          "source": "refunds"
-        },
-        {
-          "type": "prose",
-          "source": "credits"
-        },
-        {
-          "type": "prose",
-          "source": "disputes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -685,735 +497,1535 @@
         },
         {
           "type": "row",
+          "collapse": "stack",
           "children": [
             {
               "type": "group",
               "span": 5,
+              "collapse": "stack",
               "children": [
                 {
                   "type": "hero",
-                  "variant": "display headline on ink ground, two lines maximum, one lede",
+                  "variant": "two-line display headline set left on the deep teal ground,",
                   "emphasis": "lead"
+                },
+                {
+                  "type": "media",
+                  "variant": "the darkroom portrait as a rounded-corner print with a thin"
                 }
               ]
             },
             {
               "type": "group",
               "span": 7,
+              "collapse": "stack",
               "children": [
                 {
                   "type": "tool",
-                  "variant": "bench card: one bounded surface holding the job radios, drop",
-                  "label": "id=tool",
-                  "capability": "remove-image-background"
+                  "variant": "studio card: four task tabs across the top, a dropzone with",
+                  "capability": "alpha-image-background-removal"
                 }
               ]
             }
           ]
         },
         {
-          "type": "stack",
+          "type": "row",
+          "collapse": "stack",
           "children": [
             {
-              "type": "row",
-              "children": [
-                {
-                  "type": "steps",
-                  "source": "how-it-works",
-                  "span": 7
-                },
-                {
-                  "type": "media",
-                  "variant": "edit-suite photo in a rounded frame with a checkerboard mat",
-                  "source": "how-it-works",
-                  "span": 5
-                }
-              ]
+              "type": "prose",
+              "variant": "three steps in one horizontal band, each step's small figure",
+              "source": "how-it-works",
+              "span": 7
             },
+            {
+              "type": "prose",
+              "variant": "three short audiences, one line each, no icon tiles",
+              "source": "who-for",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "four task cards in a row; each card's hover edge is a checke",
+          "source": "four-tasks",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "variant": "three format blocks with the alpha-channel cross-section dra",
+          "source": "supported-formats",
+          "span": 12
+        },
+        {
+          "type": "row",
+          "collapse": "stack",
+          "children": [
             {
               "type": "table",
-              "variant": "jobs and outputs table on surface tone, generous row padding",
-              "source": "supported-formats",
-              "mobilePresentation": "cards"
-            },
-            {
-              "type": "row",
-              "children": [
-                {
-                  "type": "table",
-                  "variant": "credit cost table styled as green slip rows",
-                  "source": "credit-pricing",
-                  "span": 6,
-                  "mobilePresentation": "cards"
-                },
-                {
-                  "type": "prose",
-                  "source": "credit-pricing",
-                  "span": 6
-                }
-              ]
-            },
-            {
-              "type": "row",
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "four use-case cards, tone-step fill, no icons",
-                  "source": "what-you-can-make",
-                  "span": 8
-                },
-                {
-                  "type": "media",
-                  "source": "what-you-can-make",
-                  "span": 4
-                }
-              ]
-            },
-            {
-              "type": "faq"
+              "variant": "the plans table set tabular with amber reserved for the reco",
+              "source": "credit-pricing",
+              "span": 8
             },
             {
               "type": "actions",
-              "variant": "single quiet closing band, one link back to #tool using the",
-              "source": "get-started"
+              "variant": "one action, the tool's own verb, linking back to the tool ca",
+              "source": "closing-cta",
+              "span": 4
             }
           ]
+        },
+        {
+          "type": "faq",
+          "variant": "four questions, answer lines at reading measure",
+          "span": 8
         },
         {
           "type": "footer"
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/transparent-png/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "the home studio card preset for PNG cutout: PNG naming in th",
+                    "capability": "alpha-image-background-removal"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "sticky": true,
+                "collapse": "hide",
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "the product-studio photograph as a quiet framed figure"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "PNG and alpha facts beside the tool",
+                    "source": "formats"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "steps with the checkerboard proof drawn in code",
+            "source": "how-it-works",
+            "span": 8
+          },
+          {
+            "type": "prose",
+            "source": "use-cases",
+            "span": 8
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/remove-object-from-photo/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "studio card with the brush canvas: marks render in the amber",
+                    "capability": "alpha-image-object-removal"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "sticky": true,
+                "collapse": "hide",
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "how the fill works",
+                    "source": "background-fill"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "framed figure of the printed photographs"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works",
+            "span": 8
+          },
+          {
+            "type": "prose",
+            "variant": "the 6-credit quote explained once, beside a worked before/af",
+            "source": "costs",
+            "span": 8
+          },
+          {
+            "type": "prose",
+            "source": "limitations",
+            "span": 8
+          },
+          {
+            "type": "actions",
+            "variant": "one action back to the tool card",
+            "source": "closing-cta",
+            "span": 8
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/video-background-remover/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "studio card with a video dropzone and a playable sample clip",
+                    "capability": "alpha-video-background-removal"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "sticky": true,
+                "collapse": "hide",
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "WebM alpha and editor import facts",
+                    "source": "formats"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "the editing-suite desk figure"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works",
+            "span": 8
+          },
+          {
+            "type": "prose",
+            "variant": "a real input/output pair with the in-page playable sample",
+            "source": "worked-example",
+            "span": 8
+          },
+          {
+            "type": "prose",
+            "source": "limitations",
+            "span": 8
+          },
+          {
+            "type": "actions",
+            "source": "closing-cta",
+            "span": 8
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/remove-object-from-video/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "studio card with the brush-over-video canvas and per-second",
+                    "capability": "alpha-video-object-removal"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "sticky": true,
+                "collapse": "hide",
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "what the brush takes out, per object type",
+                    "source": "what-it-removes"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "framed figure of hands cleaning up footage at a desk"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works",
+            "span": 8
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line pricing headline",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "three paid plan cards side by side plus the free-path card:",
+            "source": "plans",
+            "span": 12
+          },
+          {
+            "type": "table",
+            "variant": "one compact comparison table only about what a cutout buyer",
+            "source": "comparison",
+            "span": 10
+          },
+          {
+            "type": "faq",
+            "source": "faq",
+            "span": 8
+          },
+          {
+            "type": "media",
+            "variant": "the pricing-desk photograph as a quiet closing figure"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "what to include per request type",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "the sticky-note desk figure"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "what support does not handle, quiet",
+                    "source": "not-handled"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/account/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "dataGrid",
+                "variant": "balance, monthly allowance and plan as lead figures set as d",
+                "source": "balance-and-plan",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "variant": "the coin-mat photograph as a small balance figure",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "task history as rows with per-task state and credits",
+            "source": "task-history",
+            "span": 8
+          },
+          {
+            "type": "prose",
+            "source": "running-out",
+            "span": 8
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "two-line display headline set left on the deep teal ground,",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "the darkroom portrait as a rounded-corner print with a thin"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "studio card: four task tabs across the top, a dropzone with",
+                    "capability": "alpha-image-background-removal"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "three steps in one horizontal band, each step's small figure",
+                "source": "how-it-works",
+                "span": 7
+              },
+              {
+                "type": "prose",
+                "variant": "three short audiences, one line each, no icon tiles",
+                "source": "who-for",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "four task cards in a row; each card's hover edge is a checke",
+            "source": "four-tasks",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "variant": "three format blocks with the alpha-channel cross-section dra",
+            "source": "supported-formats",
+            "span": 12
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "table",
+                "variant": "the plans table set tabular with amber reserved for the reco",
+                "source": "credit-pricing",
+                "span": 8
+              },
+              {
+                "type": "actions",
+                "variant": "one action, the tool's own verb, linking back to the tool ca",
+                "source": "closing-cta",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "four questions, answer lines at reading measure",
+            "span": 8
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "remove-image-background",
-    "title": "Remove image background",
-    "jtbd": "Remove the background from an uploaded image and export the subject as a watermark-free transparent PNG at up to the original resolution; charged 1 credit per image, quoted before processing.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Drop a photo or choose a file",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "a 12 MP phone JPEG, 2-8 MB"
+    {
+      "id": "alpha-image-background-removal",
+      "title": "Image background removal",
+      "jtbd": "Remove the background from an uploaded image and export a watermark-free transparent PNG with a real alpha channel; subject pixels stay unchanged and the background becomes fully transparent.",
+      "inputs": [
+        {
+          "id": "ibg-file",
+          "kind": "file",
+          "label": "Choose an image",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a 12 MP phone JPEG, 3-6 MB"
+          }
         }
-      }
-    ],
-    "output": {
-      "label": "Transparent PNG",
-      "description": "The quote slip [data-quote] shows the exact credit price as soon as the file is read; after processing the cutout sits on the checkerboard mat with a split slider and Download PNG beside it."
+      ],
+      "output": {
+        "label": "Transparent PNG download",
+        "description": "The cutout as a 32-bit PNG with a real alpha channel at the original resolution, shown on the checkerboard canvas with a draggable before/after split and a Download PNG button that names the pixel dim"
+      },
+      "acceptance": [
+        {
+          "id": "sample-cutout",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "ibg-file",
+              "fixture": "image-png"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-quote]",
+              "contains": "1 credit"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-result]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "download",
+              "target": "Download PNG",
+              "minBytes": 100,
+              "type": "png"
+            }
+          ],
+          "files": {
+            "ibg-file": {
+              "name": "sample-product.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            }
+          }
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "The upload is sent to AlphaCut's server, which runs the job on the owner's paid fal.ai model API; uploads are kept 7 days and never shared."
     },
-    "acceptance": [
-      {
-        "id": "quote-one-credit",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "1 credit"
-          }
-        ],
-        "files": {
-          "source": {
-            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
-            "mimeType": "image/png",
-            "name": "sample.png"
+    {
+      "id": "alpha-image-object-removal",
+      "title": "Photo object removal",
+      "jtbd": "Remove an object the visitor brushes or describes in an uploaded photo and fill the area with generated background matching the surrounding scene, returning the clean full image at its original resolution.",
+      "inputs": [
+        {
+          "id": "iob-file",
+          "kind": "file",
+          "label": "Choose a photo",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a 12 MP phone JPEG, 3-6 MB"
           }
         }
-      }
+      ],
+      "output": {
+        "label": "Cleaned image download",
+        "description": "The full image at its original resolution with the brushed object removed and the area filled with generated background; shown before/after on the result canvas with a Download image button."
+      },
+      "acceptance": [
+        {
+          "id": "brush-and-fill",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "iob-file",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "[data-brush-canvas]",
+              "nth": [
+                20,
+                21,
+                22
+              ]
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-quote]",
+              "contains": "6 credits"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-result]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "download",
+              "target": "Download image",
+              "minBytes": 100,
+              "type": "png"
+            }
+          ],
+          "files": {
+            "iob-file": {
+              "name": "sample-scene.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            }
+          }
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "The upload is sent to AlphaCut's server, which runs the job on the owner's paid fal.ai model API; uploads are kept 7 days and never shared."
+    },
+    {
+      "id": "alpha-video-background-removal",
+      "title": "Video background removal",
+      "jtbd": "Remove the background from an uploaded video and export a watermark-free transparent WebM with a real alpha channel, preserving the source clip's resolution, frame rate and duration.",
+      "inputs": [
+        {
+          "id": "vbg-file",
+          "kind": "file",
+          "label": "Choose a video",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "a 10-60 second 1080p MP4 clip, 20-150 MB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Transparent WebM download",
+        "description": "A VP9 WebM with a real alpha channel at the source resolution, frame rate and duration, playable on the result canvas with a Download WebM button that names the clip length."
+      },
+      "acceptance": [
+        {
+          "id": "sample-clip",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "vbg-file",
+              "fixture": "video-mp4"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-quote]",
+              "contains": "12 credits"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-result]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "download",
+              "target": "Download WebM",
+              "type": "webm",
+              "minSeconds": 1
+            }
+          ],
+          "files": {
+            "vbg-file": {
+              "name": "shipsite-test-video.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAGGZ0eXBpc29t"
+            }
+          }
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "The upload is sent to AlphaCut's server, which runs the job on the owner's paid fal.ai model API; uploads are kept 7 days and never shared."
+    },
+    {
+      "id": "alpha-video-object-removal",
+      "title": "Video object removal",
+      "jtbd": "Remove an object the visitor marks with a brush in an uploaded video and fill the marked region in every frame with generated background consistent with the scene, returning the clean full video.",
+      "inputs": [
+        {
+          "id": "vob-file",
+          "kind": "file",
+          "label": "Choose a video",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "a 10-60 second 1080p MP4 clip, 20-150 MB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Cleaned video download",
+        "description": "The full video with the brushed object removed from every frame and the region filled with generated background, exported as WebM at source resolution and duration."
+      },
+      "acceptance": [
+        {
+          "id": "brush-and-fill-clip",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "vob-file",
+              "fixture": "video-mp4"
+            },
+            {
+              "do": "click",
+              "target": "[data-brush-canvas]",
+              "nth": [
+                20,
+                21
+              ]
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-quote]",
+              "contains": "24 credits"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-result]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "download",
+              "target": "Download video",
+              "type": "webm",
+              "minSeconds": 1
+            }
+          ],
+          "files": {
+            "vob-file": {
+              "name": "shipsite-test-video.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAGGZ0eXBpc29t"
+            }
+          }
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "The upload is sent to AlphaCut's server, which runs the job on the owner's paid fal.ai model API; uploads are kept 7 days and never shared."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Remove the background from an uploaded image and export a watermark-free transparent PNG with a real alpha channel; subject pixels stay unchanged and the background becomes fully transparent.",
+      "Remove an object the visitor brushes or describes in an uploaded photo and fill the area with generated background matching the surrounding scene, returning the clean full image at its original resolution.",
+      "Remove the background from an uploaded video and export a watermark-free transparent WebM with a real alpha channel, preserving the source clip's resolution, frame rate and duration.",
+      "Remove an object the visitor marks with a brush in an uploaded video and fill the marked region in every frame with generated background consistent with the scene, returning the clean full video."
     ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "The file is uploaded to AlphaCut's server, which calls the fal-ai/birefnet endpoint with the owner's key; the file is kept only long enough to deliver the result."
+    "requiresAuth": true,
+    "requiresBilling": true
   },
-  {
-    "id": "remove-image-object",
-    "title": "Remove object from photo",
-    "jtbd": "Remove selected objects from an uploaded photo and fill the area with a generated background, exporting a clean full image; charged 6 credits per image, quoted before processing.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Drop a photo or choose a file",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "a 12 MP phone JPEG, 2-8 MB"
-        }
-      }
-    ],
-    "output": {
-      "label": "Cleaned image",
-      "description": "Quote slip [data-quote] shows 6 credits for the image before processing; the brushed mask area is replaced and the full-frame result is exported."
-    },
-    "acceptance": [
-      {
-        "id": "quote-six-credits",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "6 credits"
-          }
-        ],
-        "files": {
-          "source": {
-            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
-            "mimeType": "image/png",
-            "name": "sample.png"
-          }
-        }
-      }
-    ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "The file is uploaded to AlphaCut's server, which calls a fal.ai inpainting endpoint (fal-ai/lama family confirmed 2026-12-01) with the owner's key; the file is kept only long enough to deliver the res"
+  "publicSalesAllowed": true,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
   },
-  {
-    "id": "remove-video-background",
-    "title": "Remove video background",
-    "jtbd": "Remove the background from an uploaded video and export a transparent WebM video with an alpha channel; charged 6 credits per second of footage, quoted from the video's length before processing.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Drop a clip or choose a file",
-        "required": true,
-        "typical": {
-          "kind": "video",
-          "profile": "a 10-60 s 1080p MP4, 20-200 MB"
-        }
-      }
-    ],
-    "output": {
-      "label": "Transparent WebM",
-      "description": "Quote slip [data-quote] reads the clip's length and prints seconds x 6 credits before processing; the result plays on the mat with its alpha shown against the checkerboard."
-    },
-    "acceptance": [
-      {
-        "id": "quote-twelve-credits",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "12 credits"
-          }
-        ],
-        "files": {
-          "source": {
-            "base64": "AAAAGGZ0eXBpc29t",
-            "mimeType": "video/mp4",
-            "name": "shipsite-test-video.mp4"
-          }
-        }
-      }
-    ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "The clip is uploaded to AlphaCut's server, which calls the veed/video-background-removal/fast endpoint with the owner's key; the file is kept only long enough to deliver the result."
-  },
-  {
-    "id": "remove-video-object",
-    "title": "Remove object from video",
-    "jtbd": "Remove selected objects from an uploaded video and fill the background behind them, exporting a clean video; charged 12 credits per second of footage, quoted before processing.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Drop a clip or choose a file",
-        "required": true,
-        "typical": {
-          "kind": "video",
-          "profile": "a 10-60 s 1080p MP4, 20-200 MB"
-        }
-      }
-    ],
-    "output": {
-      "label": "Cleaned video",
-      "description": "Quote slip [data-quote] prints seconds x 12 credits before processing; masked objects are removed and the background rebuilt in the exported video."
-    },
-    "acceptance": [
-      {
-        "id": "quote-twentyfour-credits",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "24 credits"
-          }
-        ],
-        "files": {
-          "source": {
-            "base64": "AAAAGGZ0eXBpc29t",
-            "mimeType": "video/mp4",
-            "name": "shipsite-test-video.mp4"
-          }
-        }
-      }
-    ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "The clip is uploaded to AlphaCut's server, which calls a fal.ai video inpainting endpoint with the owner's key; the file is kept only long enough to deliver the result."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Remove the background from an uploaded image and export the subject as a watermark-free transparent PNG at up to the original resolution; charged 1 credit per image, quoted before processing.","Remove selected objects from an uploaded photo and fill the area with a generated background, exporting a clean full image; charged 6 credits per image, quoted before processing.","Remove the background from an uploaded video and export a transparent WebM video with an alpha channel; charged 6 credits per second of footage, quoted from the video's length before processing.","Remove selected objects from an uploaded video and fill the background behind them, exporting a clean video; charged 12 credits per second of footage, quoted before processing."],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "c329cf5941c4fd371ceaa5af2486928797209e499612ab141025f4784307c0af",
   "assetPlan": [
-  {
-    "path": "/images/hero-cutout-stage.png",
-    "subject": "The cutting bench stage: a dark studio table where printed photos lie on a transparency checkerboard mat, one print sliced diagonally with its background piece lifted away",
-    "purpose": "",
-    "alt": "Printed photographs lying on a grey-and-white checkerboard mat on a dark studio table",
-    "source": "https://images.pexels.com/photos/7206578/pexels-photo-7206578.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/portrait-of-someone-on-black-surface-7206578/",
-    "license": "pexels-license",
-    "attribution": "Tima Miroshnichenko via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as a wide dimmed backdrop behind the hero band at low contrast, darkened toward the tool card so the bench stays dominant; a thin checkerboard mat strip run",
-    "shape": "full-bleed band with a soft ink scrim toward the right",
-    "caption": "The checkerboard mat every editor reads as 'transparent'."
-  },
-  {
-    "path": "/images/edit-suite-desk.png",
-    "subject": "A dark editing suite: monitors glowing over a desk where a cut is being reviewed",
-    "purpose": "",
-    "alt": "A dark editing workspace with a glowing monitor over a desk",
-    "source": "https://images.pexels.com/photos/1714202/pexels-photo-1714202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/design-templates-on-a-flat-screen-computer-monitor-1714202/",
-    "license": "pexels-license",
-    "attribution": "Josh Sorenson via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Rounded card frame on surface tone with a checkerboard mat strip beneath, echoing the result canvas"
-  },
-  {
-    "path": "/images/studio-product-shoot.png",
-    "subject": "A small product studio: a single product on a white sweep being photographed",
-    "purpose": "",
-    "alt": "A product photographed on a white sweep in a small studio",
-    "source": "https://images.pexels.com/photos/9900796/pexels-photo-9900796.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/monochrome-photo-of-a-studio-9900796/",
-    "license": "pexels-license",
-    "attribution": "Alexey Demidov via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "what-you-can-make",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Tall rounded frame on surface tone, slightly dimmed so cards lead"
-  },
-  {
-    "path": "/images/quote-desk-prints.png",
-    "subject": "Printed photographs spread on a desk beside a notebook of prices",
-    "purpose": "",
-    "alt": "Printed photographs and a notebook spread on a desk",
-    "source": "https://images.pexels.com/photos/9219057/pexels-photo-9219057.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/pictures-on-notebook-on-table-9219057/",
-    "license": "pexels-license",
-    "attribution": "PNW Production via Pexels",
-    "kind": "decorative",
-    "role": "gallery-media",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Small rounded figure with a one-line caption, quieter than the studio frame"
-  },
-  {
-    "path": "/images/pricing-plans-desk.png",
-    "subject": "A freelancer's desk with a laptop and a short list of numbers on paper",
-    "purpose": "",
-    "alt": "A laptop and a handwritten list of numbers on a desk",
-    "source": "https://images.pexels.com/photos/5668491/pexels-photo-5668491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/laptop-and-notepad-near-cup-of-coffee-5668491/",
-    "license": "pexels-license",
-    "attribution": "Sora Shimazaki via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/pricing/",
-    "sectionId": "plans",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Small rounded figure beside the plan cards' column edge, dimmed"
-  },
-  {
-    "path": "/images/contact-note-desk.png",
-    "subject": "A handwritten note and pen on a desk",
-    "purpose": "",
-    "alt": "A handwritten note and a pen on a wooden desk",
-    "source": "https://images.pexels.com/photos/33344612/pexels-photo-33344612.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/desk-organizer-with-sticky-notes-and-pen-33344612/",
-    "license": "pexels-license",
-    "attribution": "Petra Ryan via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/contact/",
-    "sectionId": "write-about",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Small rounded figure under the form column, quiet"
-  },
-  {
-    "path": "/images/account-balance-mat.png",
-    "subject": "A desk mat with coins stacked in small groups",
-    "purpose": "",
-    "alt": "Coins stacked in small groups on a dark desk mat",
-    "source": "https://images.pexels.com/photos/7723711/pexels-photo-7723711.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/stacks-of-bronze-coins-on-wooden-surface-7723711/",
-    "license": "pexels-license",
-    "attribution": "Daniel Ellis via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/account/",
-    "sectionId": "balance",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Small rounded figure beside the balance figures, dimmed"
-  },
-  {
-    "path": "/images/entities/fmt-image-transparent.svg",
-    "subject": "Image background removal",
-    "purpose": "",
-    "alt": "Image background removal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "fmt-image-transparent",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/fmt-image-object.svg",
-    "subject": "Image object removal",
-    "purpose": "",
-    "alt": "Image object removal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "fmt-image-object",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/fmt-video-transparent.svg",
-    "subject": "Video background removal",
-    "purpose": "",
-    "alt": "Video background removal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "fmt-video-transparent",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/fmt-video-object.svg",
-    "subject": "Video object removal",
-    "purpose": "",
-    "alt": "Video object removal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "fmt-video-object",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cost-image-transparent.svg",
-    "subject": "Image background removal (transparent PNG)",
-    "purpose": "",
-    "alt": "Image background removal (transparent PNG)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cost-image-transparent",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cost-image-object.svg",
-    "subject": "Image object removal with background fill",
-    "purpose": "",
-    "alt": "Image object removal with background fill",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cost-image-object",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cost-video-transparent.svg",
-    "subject": "Video background removal (transparent WebM)",
-    "purpose": "",
-    "alt": "Video background removal (transparent WebM)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cost-video-transparent",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cost-video-object.svg",
-    "subject": "Video object removal with background fill",
-    "purpose": "",
-    "alt": "Video object removal with background fill",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cost-video-object",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-credits.svg",
-    "subject": "Credits",
-    "purpose": "",
-    "alt": "Credits",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-credits",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-billing.svg",
-    "subject": "Billing",
-    "purpose": "",
-    "alt": "Billing",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-billing",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-renewal.svg",
-    "subject": "Renewal",
-    "purpose": "",
-    "alt": "Renewal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-renewal",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-watermark.svg",
-    "subject": "Export watermark",
-    "purpose": "",
-    "alt": "Export watermark",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-watermark",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-priority.svg",
-    "subject": "Priority processing",
-    "purpose": "",
-    "alt": "Priority processing",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-priority",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-validity.svg",
-    "subject": "Credit validity",
-    "purpose": "",
-    "alt": "Credit validity",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-validity",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
-  "recipeCss": ":root{--background:#14181D;--surface:#1D242B;--surface-2:#242E38;--text:#EDF1F4;--text-dim:#9DB6C4;--accent:#3FE081;--accent-ink:#0B1F14;--radius-card:14px;--radius-control:10px;--space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;--font-display:'Bricolage Grotesque',system-ui,sans-serif;--font-body:'Instrument Sans',system-ui,sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em;text-wrap:balance;line-height:1.15}p,li,figcaption{text-wrap:pretty}a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.btn{min-height:44px;border-radius:var(--radius-control);border:none;padding:12px 24px;font-family:var(--font-body);font-size:16px;cursor:pointer}.btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-primary:hover{background:#5CE99A}.btn-primary:active{background:#2FBF6C}.btn-primary[aria-disabled=true]{background:none;border:1.5px solid #3a4a56;color:var(--accent);cursor:not-allowed}.btn-secondary{background:none;border:1.5px solid #465663;color:var(--text)}.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}.btn-secondary:active{background:var(--surface-2)}.quote-slip{background:var(--surface-2);border-left:3px solid var(--accent);color:var(--text);padding:10px 16px}.mat{background:conic-gradient(var(--surface-2) 25%,var(--surface) 0 50%,var(--surface-2) 0 75%,var(--surface) 0);background-size:24px 24px}header,footer{border:none}.header-sep{background:var(--surface-2);height:2px}@media (max-width:900px){table{display:block;overflow-x:auto}table td,table th{white-space:normal}.row-cards td{display:block;border:none;padding:6px 18px}.row-cards td:first-child{font-weight:600;color:var(--text-dim);padding-top:14px}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+    {
+      "path": "/images/hero-cutout-stage.png",
+      "subject": "A photographic print of a tilted face lying on a darkroom bench under red safelight — a freshly developed portrait waiting to be checked",
+      "purpose": "",
+      "alt": "A photographic print of a face lying on a darkroom bench under red safelight",
+      "source": "https://images.pexels.com/photos/7206578/pexels-photo-7206578.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-someone-on-black-surface-7206578/",
+      "license": "pexels-license",
+      "attribution": "Tima Miroshnichenko via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a small framed print with a thin checkerboard strip along its bottom edge, anchored to the left column under the hero copy — a proof sheet on the bench,",
+      "shape": "rounded-corner print with checkerboard bottom strip",
+      "caption": "A print fresh out the developer, laid on the checking bench."
+    },
+    {
+      "path": "/images/home-hands-crop.png",
+      "subject": "Hands cropping or cutting a photograph at a desk",
+      "purpose": "",
+      "alt": "Hands working over a photograph at a desk",
+      "source": "https://images.pexels.com/photos/10472995/pexels-photo-10472995.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-holding-black-and-white-photo-10472995/",
+      "license": "pexels-license",
+      "attribution": "Ron Lach via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A small framed figure beside the three-step band, toned dark to sit in the palette"
+    },
+    {
+      "path": "/images/home-marketplace-listing.png",
+      "subject": "An online store product listing scene: a product photographed on a clean ground",
+      "purpose": "",
+      "alt": "A product photographed on a clean background for an online listing",
+      "source": "https://images.pexels.com/photos/9900796/pexels-photo-9900796.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/monochrome-photo-of-a-studio-9900796/",
+      "license": "pexels-license",
+      "attribution": "Alexey Demidov via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "four-tasks",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Framed figure beside the four task cards"
+    },
+    {
+      "path": "/images/home-video-timeline.png",
+      "subject": "A video editing timeline visible on a screen at a desk",
+      "purpose": "",
+      "alt": "A video editing timeline on a screen",
+      "source": "https://images.pexels.com/photos/29505140/pexels-photo-29505140.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/video-editing-software-interface-close-up-29505140/",
+      "license": "pexels-license",
+      "attribution": "Abdulkadir Emiroğlu via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "supported-formats",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Framed figure beside the format blocks"
+    },
+    {
+      "path": "/images/studio-product-shoot.png",
+      "subject": "A small monochrome product studio: a white sweep on a table holding small objects",
+      "purpose": "",
+      "alt": "A small product studio with a white sweep and objects on a table",
+      "source": "https://images.pexels.com/photos/9900796/pexels-photo-9900796.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/monochrome-photo-of-a-studio-9900796/",
+      "license": "pexels-license",
+      "attribution": "Alexey Demidov via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/transparent-png/",
+      "sectionId": "use-cases",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Quiet framed figure in the sticky rail, monochrome to sit inside the dark palette",
+      "caption": "Store product shots are the everyday job: the sweep becomes the alpha channel."
+    },
+    {
+      "path": "/images/quote-desk-prints.png",
+      "subject": "Printed photographs stacked on a notebook on a white desk",
+      "purpose": "",
+      "alt": "Printed photographs stacked on a notebook on a white desk",
+      "source": "https://images.pexels.com/photos/9219057/pexels-photo-9219057.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/pictures-on-notebook-on-table-9219057/",
+      "license": "pexels-license",
+      "attribution": "PNW Production via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/remove-object-from-photo/",
+      "sectionId": "background-fill",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Framed figure beside the background-fill explanation, toned with a dark edge to sit on the dark ground",
+      "caption": "Old prints are where object removal earns its keep: take the stranger out, keep the scene."
+    },
+    {
+      "path": "/images/edit-suite-desk.png",
+      "subject": "A dark desk workspace with a monitor showing a layout application",
+      "purpose": "",
+      "alt": "A dark desk with a monitor displaying a design application",
+      "source": "https://images.pexels.com/photos/1714202/pexels-photo-1714202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/design-templates-on-a-flat-screen-computer-monitor-1714202/",
+      "license": "pexels-license",
+      "attribution": "Josh Sorenson via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/video-background-remover/",
+      "sectionId": "formats",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Framed figure in the sticky rail beside the format facts; the desk's own darkness matches the page ground",
+      "caption": "The alpha WebM imports straight into the timeline you already work in."
+    },
+    {
+      "path": "/images/contact-note-desk.png",
+      "subject": "A pink sticky note with a handwritten reminder and a pen on a wooden desk",
+      "purpose": "",
+      "alt": "A sticky note with a handwritten reminder and a pen on a desk",
+      "source": "https://images.pexels.com/photos/33344612/pexels-photo-33344612.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/desk-organizer-with-sticky-notes-and-pen-33344612/",
+      "license": "pexels-license",
+      "attribution": "Petra Ryan via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "what-to-write",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small framed figure beside the what-to-write list"
+    },
+    {
+      "path": "/images/pricing-plans-desk.png",
+      "subject": "A laptop keyboard, a cup of black coffee, an open blank notebook with a pen on a wooden table",
+      "purpose": "",
+      "alt": "A laptop, coffee and an open notebook on a wooden table",
+      "source": "https://images.pexels.com/photos/5668491/pexels-photo-5668491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/laptop-and-notepad-near-cup-of-coffee-5668491/",
+      "license": "pexels-license",
+      "attribution": "Sora Shimazaki via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "faq",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Quiet small figure at the page's end, never beside the price figures"
+    },
+    {
+      "path": "/images/account-balance-mat.png",
+      "subject": "Copper coins stacked in small groups on a dark desk mat",
+      "purpose": "",
+      "alt": "Stacks of copper coins on a dark desk mat",
+      "source": "https://images.pexels.com/photos/7723711/pexels-photo-7723711.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/stacks-of-bronze-coins-on-wooden-surface-7723711/",
+      "license": "pexels-license",
+      "attribution": "Daniel Ellis via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/account/",
+      "sectionId": "balance-and-plan",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small figure beside the balance figures, cropped to a strip so the data leads"
+    },
+    {
+      "path": "/images/video-cleanup-hands.png",
+      "subject": "Hands at a desk cleaning up footage on a tablet or editing surface",
+      "purpose": "",
+      "alt": "Hands working over footage on a screen at a desk",
+      "source": "https://images.pexels.com/photos/29645160/pexels-photo-29645160.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/digital-artist-using-tablet-and-stylus-pen-29645160/",
+      "license": "pexels-license",
+      "attribution": "Jakub Zerdzicki via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/remove-object-from-video/",
+      "sectionId": "what-it-removes",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Framed figure beside the what-it-removes list"
+    },
+    {
+      "path": "/images/entities/anonymous-try.svg",
+      "subject": "Anonymous try",
+      "purpose": "",
+      "alt": "Anonymous try",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "anonymous-try",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free-account.svg",
+      "subject": "Free account",
+      "purpose": "",
+      "alt": "Free account",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "free-account",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/starter.svg",
+      "subject": "Starter",
+      "purpose": "",
+      "alt": "Starter",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "starter",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/starter-yearly.svg",
+      "subject": "Starter yearly",
+      "purpose": "",
+      "alt": "Starter yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "starter-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro-yearly.svg",
+      "subject": "Pro yearly",
+      "purpose": "",
+      "alt": "Pro yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pro-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pass-500.svg",
+      "subject": "500-Credit 31-Day Pass",
+      "purpose": "",
+      "alt": "500-Credit 31-Day Pass",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pass-500",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-starter.svg",
+      "subject": "Starter",
+      "purpose": "",
+      "alt": "Starter",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-starter",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-pro.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-pass.svg",
+      "subject": "31-Day Pass",
+      "purpose": "",
+      "alt": "31-Day Pass",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-pass",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-credits.svg",
+      "subject": "Credits",
+      "purpose": "",
+      "alt": "Credits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-credits",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-signin.svg",
+      "subject": "Sign-in",
+      "purpose": "",
+      "alt": "Sign-in",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-signin",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-fit.svg",
+      "subject": "Best for",
+      "purpose": "",
+      "alt": "Best for",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-fit",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-starter-monthly.svg",
+      "subject": "Starter, monthly",
+      "purpose": "",
+      "alt": "Starter, monthly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-starter-monthly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-starter-yearly.svg",
+      "subject": "Starter, yearly",
+      "purpose": "",
+      "alt": "Starter, yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-starter-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-pro-monthly.svg",
+      "subject": "Pro, monthly",
+      "purpose": "",
+      "alt": "Pro, monthly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-pro-monthly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-pro-yearly.svg",
+      "subject": "Pro, yearly",
+      "purpose": "",
+      "alt": "Pro, yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-pro-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-credit-pass.svg",
+      "subject": "500-Credit 31-Day Pass",
+      "purpose": "",
+      "alt": "500-Credit 31-Day Pass",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-credit-pass",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#0a1418;--surface:#122229;--surface-2:#1a2e36;--text:#e9eef1;--text-muted:#a9bcc4;--accent:#f2b544;--accent-ink:#231703;--teal:#3aa8a0;--checker-light:#d8dde0;--checker-dark:#9aa4a9;--space-related:12px;--space-group:28px;--space-section:64px;--radius:14px;--radius-btn:10px;--container:1200px;--font-display:'Gabarito',system-ui,sans-serif;--font-body:'Figtree','Segoe UI',sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}body{margin:0}h1,h2,h3,.lead{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;text-wrap:balance}p,li,figcaption{text-wrap:pretty}.container{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}.checker{background-image:conic-gradient(var(--checker-light) 90deg,var(--checker-dark) 0 180deg,var(--checker-light) 0 270deg,var(--checker-dark) 0);background-size:16px 16px}.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:var(--radius-btn);border:1px solid transparent;font-weight:600;cursor:pointer;transition:background .15s ease,color .15s ease}.btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-primary:hover{background:#f6c36a}.btn-primary:active{background:#d99e2e}.btn-primary[aria-disabled=true]{background:#5a5342;color:#c9c2b2;cursor:not-allowed}.btn-secondary{background:transparent;color:var(--text);border-color:#3c505a}.btn-secondary:hover{border-color:var(--text)}.btn:focus-visible,.dropzone:focus-visible,.tab:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.text-link{text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-block}.dropzone{border:1.5px dashed #3c505a;border-radius:var(--radius);background:var(--surface);padding:28px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer}.dropzone:hover,.dropzone.is-dragover{border-color:var(--accent);background:var(--surface-2)}.tab{min-height:44px;padding:8px 16px;border-radius:var(--radius-btn);background:transparent;color:var(--text-muted);border:1px solid transparent}.tab[aria-selected=true]{background:var(--surface-2);color:var(--text);border-color:#3c505a}.tab:hover{color:var(--text)}input[type=text],input[type=search],select{appearance:none;background:var(--surface-2);border:1px solid #3c505a;border-radius:var(--radius-btn);color:var(--text);padding:10px 36px 10px 12px;min-height:44px}.select-field{position:relative;display:inline-flex}.select-field::after{content:\"\";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}select:hover{border-color:var(--text)}input[type=range]{accent-color:var(--accent);min-height:44px}[data-brush-canvas]{position:relative;border-radius:var(--radius);overflow:hidden;cursor:crosshair;touch-action:none}.brush-mark{position:absolute;background:rgba(242,181,68,.55);border-radius:50%}.progress-panel{background:var(--surface);border-radius:var(--radius);padding:16px}.progress-panel .bar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}.progress-panel .bar>span{display:block;height:100%;background:var(--accent);transition:width .4s ease}.result-canvas{border-radius:var(--radius);position:relative}.result-canvas img{display:block;max-width:100%}@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "remove-image-background",
-    "remove-image-object",
-    "remove-video-background",
-    "remove-video-object"
-  ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"],
-  "ogImage": "/images/hero-cutout-stage.png",
+    "executableCapabilityIds": [
+      "alpha-image-background-removal",
+      "alpha-image-object-removal",
+      "alpha-video-background-removal",
+      "alpha-video-object-removal"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [],
+  "ogImage": "/images/studio-product-shoot.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Background Remover",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Your Account & Credits",
-        "href": "/account/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Contact & Support",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund & Cancellation Policy",
-        "href": "/refunds/"
-      }
-    ]
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "Image Cutout",
+          "href": "/transparent-png/"
+        },
+        {
+          "label": "Photo Object Removal",
+          "href": "/remove-object-from-photo/"
+        },
+        {
+          "label": "Video Cutout",
+          "href": "/video-background-remover/"
+        },
+        {
+          "label": "Video Object Removal",
+          "href": "/remove-object-from-video/"
+        }
+      ]
+    },
+    {
+      "title": "Plans",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Account",
+          "href": "/account/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refunds/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AlphaCut is an independent tool and is not affiliated with fal.ai, Adobe, Apple or Blackmagic Design. Failed jobs are refunded in credits automatically; exact per-job prices are shown in the tool before processing.",
+  "analyticsTags": {
+    "ga4": "G-B5TRN5ZTHL",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "alphacutonline.com"
+    }
   }
-],
-  "footerNote": "AlphaCut is an independent tool and is not affiliated with Canva, remove.bg, Pixelcut, Removal.AI, Clipping Magic or fal.ai. Credit prices are shown before every job; failed jobs cost nothing."
 }

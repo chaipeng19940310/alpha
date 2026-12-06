@@ -10,11 +10,39 @@ export type UiStrings = {
   fileLabel: string;
   changeFile: string;
   jobsLegend: string;
+  jobLabels: {
+    image_background_removal: string;
+    image_object_removal: string;
+    video_background_removal: string;
+    video_object_removal: string;
+  };
+  stageUploaded: string;
+  stageQueued: string;
+  stageProcessing: string;
+  stageDone: string;
+  runStageLine: string;
+  runMediaImage: string;
+  runMediaVideo: string;
+  compareAria: string;
+  compareShow: string;
+  retentionOn: string;
+  retentionOff: string;
+  nextStepLabels: {
+    image_background_removal: string;
+    image_object_removal: string;
+    video_background_removal: string;
+    video_object_removal: string;
+  };
+  quotePending: string;
+  errTimeoutTitle: string;
+  errTimeoutBody: string;
   quoteBefore: string;
   quoteFreeLine: string;
   quoteSignedLine: string;
   notReadyFile: string;
   notReadyMask: string;
+  needFile: string;
+  needReady: string;
   notReadySignIn: string;
   runImageBg: string;
   runImageObj: string;
@@ -43,6 +71,7 @@ export type UiStrings = {
   bgLabel: string;
   bgTransparent: string;
   bgWhite: string;
+  bgBlur: string;
   bgCustom: string;
   featherLabel: string;
   play: string;
@@ -50,12 +79,12 @@ export type UiStrings = {
   videoResultLabel: string;
   imageResultLabel: string;
   downloadPng: string;
+  downloadImage: string;
   downloadWebm: string;
+  downloadVideo: string;
   downloadPrepared: string;
   dimsTransparent: string;
   dimsComposited: string;
-  watermarkNote: string;
-  upgradeLine: string;
   resultReady: string;
   jobFailed: string;
   // errors (human words; the reason code stays in the event)
@@ -71,8 +100,6 @@ export type UiStrings = {
   errMask: string;
   errJob: string;
   retry: string;
-  signInToRun: string;
-  seePlans: string;
   // chrome
   signIn: string;
   signInComingSoon: string;
@@ -106,6 +133,7 @@ export type UiStrings = {
   acctBalance: string;
   acctBalanceNote: string;
   acctManage: string;
+  passCta: string;
   acctBuy: string;
   acctPortalNote: string;
   acctJobs: string;
@@ -129,6 +157,8 @@ export type UiStrings = {
   errVideoOnly: string;
   errCorruptTitle: string;
   errCorruptBody: string;
+  errTooSmallTitle: string;
+  errTooSmallBody: string;
   errNoDuration: string;
   errTooLargeTitle: string;
   errTooLargeImage: string;
@@ -141,6 +171,7 @@ export type UiStrings = {
   errCreditsTitle: string;
   errCreditsBody: string;
   errServiceTitle: string;
+  errNotConnectedTitle: string;
   errServiceBody: string;
   announceImageDone: string;
   announceVideoDone: string;
@@ -158,11 +189,16 @@ export type UiStrings = {
   quoteSignedBalance: string;
   startOver: string;
   progressLabel: string;
-  stageDone: string;
   failedRefund: string;
   previewAlt: string;
   resultAlt: string;
   samplesSource: string;
+  samplesRun: string;
+  dropzoneReady: string;
+  acceptHintVideo: string;
+  acceptHintImage: string;
+  dropHereVideo: string;
+  dropHereImage: string;
   planPopular: string;
   billingMonthly: string;
   billingYearly: string;
@@ -172,16 +208,50 @@ export type UiStrings = {
 const en: UiStrings = {
   lang: "en",
   chooseFile: "Choose file",
+  dropHereImage: "Drop a photo here",
+  dropHereVideo: "Drop a clip here",
+  acceptHintImage: "JPG, PNG or WebP",
+  acceptHintVideo: "MP4 or WebM",
+  dropzoneReady: "ready",
+  samplesRun: "View example:",
+  notReadyFile: "Choose a file to start",
   dropHint: "or drop a photo or clip here",
   fileLabel: "Your file",
   changeFile: "Change file",
-  jobsLegend: "Choose the job",
+  jobsLegend: "Pick the task",
+  jobLabels: {
+    image_background_removal: "Image: remove background",
+    image_object_removal: "Image: remove object",
+    video_background_removal: "Video: remove background",
+    video_object_removal: "Video: remove object",
+  },
+  stageUploaded: "Uploaded",
+  stageQueued: "Queued",
+  stageProcessing: "Processing",
+  stageDone: "Done",
+  runStageLine: "Running on AlphaCut's server — usually {lo}–{hi}s for {media}.",
+  runMediaImage: "an image",
+  runMediaVideo: "a video",
+  compareAria: "Compare original and result: drag the handle or use the arrow keys",
+  compareShow: "Compare before and after",
+  retentionOn: "Keep this file for up to 7 days to help improve AlphaCut (auto-deleted after)",
+  retentionOff: "Delete my file as soon as the job finishes",
+  nextStepLabels: {
+    image_background_removal: "Next: cut the background out of a video",
+    image_object_removal: "Next: make a transparent PNG from a photo",
+    video_background_removal: "Next: erase an object from your footage",
+    video_object_removal: "Next: remove a video background",
+  },
+  quotePending: "Getting this job's exact quote…",
+  errTimeoutTitle: "This job took too long",
+  errTimeoutBody: "This job failed — you were not charged. Try again or use a smaller file.",
   quoteBefore: "— this job, quoted before it runs",
-  quoteFreeLine: "Failed jobs never cost credits. Your first image cut each day is free — sign in to run the bigger jobs.",
-  quoteSignedLine: "Failed jobs never cost credits. Failed jobs are refunded automatically.",
-  notReadyFile: "Add a file to quote",
+  quoteFreeLine: "Failed jobs never cost credits. Free launch — this job runs free, with no account.",
+  quoteSignedLine: "Failed jobs are refunded automatically.",
   notReadyMask: "Brush over the object to remove",
-  notReadySignIn: "Sign in to run this job",
+  needFile: "Choose a file first — the job starts from your file.",
+  needReady: "Your file is still preparing — the job will start on its own the moment it's ready.",
+  notReadySignIn: "Needs an account — accounts open soon",
   runImageBg: "Remove the background",
   runImageObj: "Remove the object",
   runVideoBg: "Cut the background out",
@@ -207,6 +277,7 @@ const en: UiStrings = {
   bgLabel: "Result background",
   bgTransparent: "Transparent",
   bgWhite: "White",
+  bgBlur: "Blur",
   bgCustom: "Custom colour",
   featherLabel: "Edge feather",
   play: "Play",
@@ -214,28 +285,26 @@ const en: UiStrings = {
   videoResultLabel: "Result video with its transparency shown against the checkerboard",
   imageResultLabel: "Cutout result shown against the checkerboard",
   downloadPng: "Download PNG",
+  downloadImage: "Download image",
   downloadWebm: "Download WebM",
+  downloadVideo: "Download video",
   downloadPrepared: "Preparing your download…",
   dimsTransparent: "{w} × {h} · transparent · watermark-free",
   dimsComposited: "{w} × {h} · {bg} background · watermark-free",
-  watermarkNote: "Free-credit results carry a small AlphaCut mark. Paid plans export clean.",
-  upgradeLine: "Want this export watermark-free? Paid plans start at $9 a month.",
   resultReady: "Your result is ready. Download it below.",
   jobFailed: "This job failed. Nothing was charged.",
   errTitle: "The job did not run",
   errFal: "The model API isn't connected yet — the site owner finishes this step. Your file is fine; nothing was charged. Check back soon.",
   errInsufficient: "This job needs {needed} credits and your balance is {balance}. Top up on the pricing page and run it again — nothing was charged.",
-  errAnonGone: "Your 1 free image job today is used. Sign in to get 30 credits a month plus a one-time 5-credit welcome grant.",
-  errAnonImageOnly: "The free daily job covers image background removal. Sign in to run the other jobs with your credits.",
-  errSignIn: "Sign in with Google to run jobs on your credits. Upload and the quote stay free.",
+  errAnonGone: "Today's free jobs are used up — they reset tomorrow (UTC). Failed jobs never cost credits, and the exact quote on every job stays free.",
+  errAnonImageOnly: "The free daily cuts cover image background removal only. The other jobs need an account — sign in with Google (new accounts start with 35 credits) and they run.",
+  errSignIn: "This job runs on your AlphaCut account. Sign in with Google — new accounts start with 35 credits — and run it. Uploading and the exact quote stay free.",
   errRate: "Too many attempts in a row — wait a minute and try again.",
   errTooLarge: "That file is over the 200 MB limit.",
   errUnsupported: "That file type isn't supported. Use a photo (JPEG, PNG, WebP) or a clip (MP4, WebM).",
   errMask: "Brush over the object to remove first — the model needs to know what to take out.",
   errJob: "Something went wrong starting the job. Nothing was charged.",
   retry: "Try again",
-  signInToRun: "Sign in to run it",
-  seePlans: "see plans",
   signIn: "Sign in",
   signInComingSoon: "Sign-in coming soon",
   signOut: "Sign out",
@@ -252,8 +321,8 @@ const en: UiStrings = {
   resultOptions: "Result options",
   bgCustomLabel: "Custom background colour",
   feather: "Feather the edges",
-  samplesLabel: "Try a real sample file:",
-  samplesCredit: "Licenced for commercial use (CC0 / public domain) — a sample run uses credits like your own file.",
+  samplesLabel: "Try one:",
+  samplesCredit: "Public-domain NASA media. Viewing a prepared example uses no credits.",
   faqHeading: "Common questions",
   cfEmailLabel: "Your email",
   cfMessageLabel: "Message",
@@ -265,6 +334,7 @@ const en: UiStrings = {
   acctBalance: "Credit balance",
   acctBalanceNote: "1 credit = one image background removal. Video jobs bill per second; the exact quote always shows before a run.",
   acctManage: "Manage billing",
+  passCta: "Get the 500-Credit Pass",
   acctBuy: "Buy credits",
   acctPortalNote: "Billing, invoices and cancellation open your payment provider's customer portal.",
   acctJobs: "Recent jobs",
@@ -287,6 +357,8 @@ const en: UiStrings = {
   errVideoOnly: "This lane cuts clips only. Pick an image lane for a photo.",
   errCorruptTitle: "That file looks damaged",
   errCorruptBody: "It didn't open as a readable photo or clip. Re-export it, or try another file — nothing has been charged.",
+  errTooSmallTitle: "That image is too small",
+  errTooSmallBody: "This file is {w} × {h} px — the model needs at least 16 × 16 to work on. Nothing was uploaded or charged.",
   errNoDuration: "We couldn't read that clip's length. Re-export it as MP4 or WebM and try again.",
   errTooLargeTitle: "That file is over the upload limit",
   errTooLargeImage: "Photos can be up to {mb} MB — export a smaller file and retry.",
@@ -294,11 +366,12 @@ const en: UiStrings = {
   errUnsupportedBody: "Use a photo (JPEG, PNG or WebP) for an image lane, or a clip (MP4 or WebM) for a video lane.",
   errNetworkTitle: "The upload didn't finish",
   errNetworkBody: "The connection dropped before the file landed. Nothing has been charged — check your network and try again.",
-  errSignInTitle: "Sign in to run this job",
-  errSignInBody: "Processing runs on paid model APIs, so it needs an account. You can still upload and see the exact quote first — quotes are free.",
+  errSignInTitle: "This job needs an account",
+  errSignInBody: "You can upload and check your quote without an account. Sign in with Google to process this file using your credits.",
   errCreditsTitle: "Not enough credits for this job",
   errCreditsBody: "This job costs more than your current balance holds. Top up with a plan or a one-time pack on the pricing page — failed jobs never cost credits.",
   errServiceTitle: "The model service didn't answer",
+  errNotConnectedTitle: "The model API isn't connected yet",
   errServiceBody: "Our processing provider is unreachable right now. Nothing was charged — try again in a minute.",
   announceImageDone: "Your cut-out image is ready below.",
   announceVideoDone: "Your cut-out video is ready below.",
@@ -326,7 +399,6 @@ const en: UiStrings = {
   quoteSignedBalance: "Balance after this job: {balance} credits.",
   startOver: "Start over with a different file",
   progressLabel: "Progress",
-  stageDone: "Done",
   failedRefund: "Credits for a failed job are returned automatically.",
   previewAlt: "Your uploaded file, shown before processing",
   resultAlt: "Your cut-out result",

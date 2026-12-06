@@ -1,50 +1,65 @@
 {
-  "title": "Contact & Support | AlphaCut",
-  "description": "Write to AlphaCut about a job that went wrong, your credits or a billing question. Tell us what you ran and what you expected, and we reply by email.",
+  "title": "Contact AlphaCut",
+  "description": "Write to AlphaCut through the message form: report a wrong result, ask about credits or billing, or request deletion of your data.",
   "h1": "Contact AlphaCut",
-  "heroText": "AlphaCut is run by its owner, and messages go straight to them. Write through the form on this page about a result that looks wrong, a credit or billing question, or a feature you are missing.",
+  "heroText": "The message form below reaches the owner of AlphaCut directly. Tell us what you need and include the details listed for your kind of message, so we can act on it in one reply.",
   "ctas": [
     {
-      "label": "See pricing and credit costs",
-      "href": "/pricing/",
-      "primary": false
+      "label": "Back to the tools",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "write-about",
-      "title": "What to write about",
-      "body": "Each kind of message needs a little different detail. Pick the one that matches and include what it asks for.",
+      "id": "what-to-write",
+      "title": "What to include in your message",
+      "body": "One line about the topic, then the details for that topic.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the file you uploaded, the job you ran, and the result you expected. For a hair edge or a leftover patch, a screenshot of the output helps most."
+          "body": "Attach or describe the input you used, the output you got, and what you expected instead. With those three things we can rerun the job and see the same failure."
         },
         {
-          "title": "Credits and billing",
-          "body": "Include the email on your account, the plan or pass you bought, and the date and amount of the charge. Questions about the credit cost of a job are answered here too."
+          "title": "Credits, plans or billing",
+          "body": "Tell us the email on the account and roughly when the charge or credit change happened. Questions about what each plan includes are answered on the [pricing page](/pricing/)."
         },
         {
-          "title": "A feature request",
-          "body": "Tell us the job you were trying to finish and where the tool stopped short. A concrete example gets taken further than a general wish."
+          "title": "Privacy or deletion requests",
+          "body": "Name the account or files in question and what you want removed. We confirm in a reply once it is done, as described in the [privacy policy](/privacy/)."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where the tool fell short. Requests go straight into the work list."
         }
       ]
     },
     {
-      "id": "reply-time",
-      "title": "When to expect an answer",
-      "body": "Messages get read daily and most answers go out within two business days. Billing disputes that need a payment provider lookup can take a little longer."
-    },
-    {
-      "id": "cannot-help",
-      "title": "What AlphaCut cannot help with",
-      "body": "Support covers this site's own tool and orders. We cannot process files for you by email, restore a job deleted from your history, or advise on other background removal services."
+      "id": "not-handled",
+      "title": "What we cannot help with",
+      "body": "Said once, so you know before you write.",
+      "items": [
+        {
+          "title": "Rights disputes",
+          "body": "AlphaCut processes the files you give it. We cannot judge who owns a photo or clip, or settle a copyright claim between you and someone else — use only material you have the rights to."
+        },
+        {
+          "title": "Manual edits",
+          "body": "We cannot hand-fix an individual file for you. If a result is wrong, report it as above and we fix the tool, which fixes every job after yours."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Contact AlphaCut",
-    "url": "https://site.example/contact/"
+    "url": "https://alphacutonline.com/contact/"
+  },
+  "hero": {
+    "src": "/images/contact-note-desk.png",
+    "alt": "Desk with notes, symbolizing a message left for AlphaCut",
+    "credit": "Petra Ryan via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/desk-organizer-with-sticky-notes-and-pen-33344612/"
   }
 }

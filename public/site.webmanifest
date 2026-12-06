@@ -1,11 +1,11 @@
 {
   "name": "AlphaCut",
   "short_name": "AlphaCut",
-  "description": "Remove image and video backgrounds online. Upload free, see the exact credit price before processing, and export watermark-free transparent PNG or WebM.",
+  "description": "Remove backgrounds from photos and videos online. Transparent PNG and WebM exports, no watermark, exact credit price shown before every job.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#14181d",
-  "theme_color": "#14181d",
+  "background_color": "#0a1418",
+  "theme_color": "#0a1418",
   "icons": [
     {
       "src": "/favicon.svg",

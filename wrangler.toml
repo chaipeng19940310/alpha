@@ -39,12 +39,15 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+STRIPE_PRICE_STARTER = "price_1UiSbG7JY3eZ68JhHjT7Z1l1"
+STRIPE_PRICE_STARTER_ANNUAL = "price_1UiSbH7JY3eZ68Jh7NqSYbzS"
+STRIPE_PRICE_PRO = "price_1UiSbH7JY3eZ68JhRHmwJnmD"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UiSbI7JY3eZ68JhJNSWFsKt"
+STRIPE_PRICE_PASS_500 = "price_1UiSbI7JY3eZ68JhIqR6Nhmw"
 NEXT_PUBLIC_SITE_URL = "https://prj-60b9e137-4e2-alpha.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
-# Model provider gateway (backend contract: api.fal.run). The provider's
-# queue gateway — where multi-minute video jobs belong — is one line away:
-# set FAL_BASE_URL = "https://queue.fal.run" once FAL_KEY is connected.
-FAL_BASE_URL = "https://api.fal.run"
+# The fal.ai queue gateway: same provider, same key, where long video jobs belong.
+FAL_BASE_URL = "https://queue.fal.run"
 
 [env.production]
 name = "shipsite-site-prj-60b9e137-4e2-alpha"
@@ -63,12 +66,15 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+STRIPE_PRICE_STARTER = "price_1UiSbJ7JY3eZ68Jhra8tKIZF"
+STRIPE_PRICE_STARTER_ANNUAL = "price_1UiSbK7JY3eZ68Jhd78KD6CD"
+STRIPE_PRICE_PRO = "price_1UiSbL7JY3eZ68Jhlr7jd5to"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UiSbL7JY3eZ68JhdWAOfdwC"
+STRIPE_PRICE_PASS_500 = "price_1UiSbM7JY3eZ68Jhld8IF0wD"
 NEXT_PUBLIC_SITE_URL = "https://prj-60b9e137-4e2-alpha.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
-# Model provider gateway (backend contract: api.fal.run). The provider's
-# queue gateway — where multi-minute video jobs belong — is one line away:
-# set FAL_BASE_URL = "https://queue.fal.run" once FAL_KEY is connected.
-FAL_BASE_URL = "https://api.fal.run"
+# The fal.ai queue gateway: same provider, same key, where long video jobs belong.
+FAL_BASE_URL = "https://queue.fal.run"
 
 [[env.preview.d1_databases]]
 binding = "DB"

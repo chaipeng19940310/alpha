@@ -1,17 +1,17 @@
 {
-  "title": "Background Remover – Images & Video | AlphaCut",
-  "description": "The background remover for images and video: transparent PNG export, object removal, transparent WebM. Exact credit quote before every job.",
-  "h1": "Background remover for images and video",
-  "heroText": "Upload an image or a video and cut the background away in one pass. AlphaCut gives you four jobs: transparent PNG export for photos, object removal with background fill, background removal from video, and object removal from video. Every job shows its exact credit quote before it runs, uploads need no account, and each visitor gets 1 credit a day free to try a real image — that daily cut runs with no signup at all, and bigger jobs ask you to sign in when processing starts.",
+  "title": "Background Remover for Images & Videos | AlphaCut",
+  "description": "Remove backgrounds from photos and videos with AlphaCut. Watermark-free transparent PNG and WebM exports. Your first image each day is free, no sign-up needed.",
+  "h1": "Background remover for images and videos",
+  "heroText": "Upload a photo or a video and AlphaCut cuts the subject away from the background. Images come back as transparent PNG files with a real alpha channel, videos as transparent WebM. Every export is watermark-free. Your first image each day is free, no account needed.",
   "ctas": [
     {
       "label": "Remove a background now",
-      "href": "/",
+      "href": "/transparent-png/",
       "primary": true
     },
     {
-      "label": "See plans and prices",
-      "href": "/pricing/",
+      "label": "Cut out a video",
+      "href": "/video-background-remover/",
       "primary": false
     }
   ],
@@ -19,198 +19,246 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Four steps from a raw file to a finished export, and the price is never a surprise.",
+      "body": "Three steps, and the price in credits is shown before any job starts.",
       "steps": [
         {
           "title": "Upload your file",
-          "body": "Drop in a photo or a video clip. You can upload and preview without an account, and nothing runs until you choose a job."
+          "body": "Drop in a photo or a video. Uploading needs no account."
         },
         {
-          "title": "Pick the job and see the quote",
-          "body": "Choose transparent export or object removal. AlphaCut prices the job in credits from your file, so you see the exact cost before you commit."
+          "title": "Pick the task",
+          "body": "Background cutout or object removal. The exact credit cost appears before you confirm."
         },
         {
-          "title": "Sign in only to run it",
-          "body": "Your first image cut each day is free — one credit, no signup. Beyond the daily credit, Google sign-in appears at the processing step, not before, and a new account starts with 30 credits a month plus a one-time 5-credit welcome grant. You can check your balance any time on [Your Account & Credits](/account/)."
+          "title": "Download the result",
+          "body": "A watermark-free PNG or WebM, saved straight from the results page."
+        }
+      ]
+    },
+    {
+      "id": "four-tasks",
+      "title": "One tool, four jobs",
+      "body": "AlphaCut covers the whole cutout job for both photos and footage.",
+      "items": [
+        {
+          "title": "Image background removal",
+          "body": "Your subject on a fully transparent background, exported as a PNG with true alpha. Try it on the [image cutout page](/transparent-png/)."
         },
         {
-          "title": "Export the result",
-          "body": "Paid jobs export a watermark-free transparent PNG up to the original resolution, or a transparent WebM video with a real alpha channel. Failed jobs never cost credits."
+          "title": "Photo object removal",
+          "body": "Brush out a person, a logo or clutter and AI fills the gap with background that matches the scene. See [photo object removal](/remove-object-from-photo/)."
+        },
+        {
+          "title": "Video background removal",
+          "body": "A transparent WebM of your subject, frame by frame, on the [video cutout page](/video-background-remover/)."
+        },
+        {
+          "title": "Video object removal",
+          "body": "Mark an object once and it disappears from every frame, with background filled in. That runs on [video object removal](/remove-object-from-video/)."
         }
       ]
     },
     {
       "id": "supported-formats",
-      "title": "Formats and outputs",
-      "body": "Each job takes one input and returns one finished file. Images export at up to the original resolution, so a listing photo stays listing-sharp; video exports keep every frame as separate footage your editor can layer.",
-      "table": {
-        "caption": "Four jobs, four outputs",
-        "columns": [
-          "Job",
-          "You upload",
-          "You get"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Image background removal",
-              "A photo",
-              "A transparent PNG of the subject"
-            ],
-            "status": "working",
-            "recordKey": "fmt-image-transparent",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          },
-          {
-            "cells": [
-              "Image object removal",
-              "A photo",
-              "The same photo, full frame, with the object gone and the background filled in"
-            ],
-            "status": "working",
-            "recordKey": "fmt-image-object",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          },
-          {
-            "cells": [
-              "Video background removal",
-              "A video clip",
-              "A transparent WebM video with an alpha channel"
-            ],
-            "status": "working",
-            "recordKey": "fmt-video-transparent",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          },
-          {
-            "cells": [
-              "Video object removal",
-              "A video clip",
-              "A clean video with the object removed and the background rebuilt behind it"
-            ],
-            "status": "working",
-            "recordKey": "fmt-video-object",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          }
-        ]
-      }
-    },
-    {
-      "id": "credit-pricing",
-      "title": "What a job costs",
-      "body": "Credits are the only currency here, and the cost per job is fixed and public. A credit buys different amounts of work because the jobs differ in weight: a straight background eraser pass on a photo is the lightest, and rebuilding the background behind a removed object in a video is the heaviest. The whole market sells this way — [ExportAlpha](https://exportalpha.com/pricing), [Removal.AI](https://removal.ai/pricing/) and [Clipping Magic](https://clippingmagic.com/pricing) all price by credit, as their own pricing pages showed on 28 Nov 2026.",
-      "table": {
-        "caption": "Credit cost per job",
-        "columns": [
-          "Job",
-          "Credit cost"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Image background removal (transparent PNG)",
-              "1 credit per image"
-            ],
-            "status": "working",
-            "recordKey": "cost-image-transparent",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          },
-          {
-            "cells": [
-              "Image object removal with background fill",
-              "6 credits per image"
-            ],
-            "status": "working",
-            "recordKey": "cost-image-object",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          },
-          {
-            "cells": [
-              "Video background removal (transparent WebM)",
-              "6 credits per second of footage"
-            ],
-            "status": "working",
-            "recordKey": "cost-video-transparent",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          },
-          {
-            "cells": [
-              "Video object removal with background fill",
-              "12 credits per second of footage"
-            ],
-            "status": "working",
-            "recordKey": "cost-video-object",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          }
-        ]
-      }
-    },
-    {
-      "id": "what-you-can-make",
-      "title": "What people use it for",
-      "body": "The same four jobs cover most of the cutting work sellers and creators repeat every week.",
+      "title": "Formats and exports",
+      "body": "AlphaCut works as a background eraser for both media: photos and video files.",
       "items": [
         {
-          "title": "Product listings",
-          "body": "A transparent PNG of your product drops onto any marketplace template or white-background requirement without reshooting."
+          "title": "Transparent PNG",
+          "body": "32-bit images with a real alpha channel, ready for store listings, thumbnails and design files."
         },
         {
-          "title": "Social posts",
-          "body": "Cut a subject out of a photo, put it on a new backdrop, and post it the same hour."
+          "title": "Transparent WebM",
+          "body": "Video exports with alpha that import into Premiere Pro, After Effects and DaVinci Resolve, and sit alongside ProRes export workflows in Final Cut Pro."
         },
         {
-          "title": "Video overlays",
-          "body": "Transparent WebM output layers your subject over new footage in any editor that reads alpha channels."
-        },
-        {
-          "title": "Photo cleanup",
-          "body": "Object removal erases a passer-by, a bin or a cable, and the background fill leaves the scene looking untouched."
+          "title": "Original quality kept",
+          "body": "Video exports keep the source clip's resolution, frame rate and duration; image exports come back at the original resolution."
         }
       ]
     },
     {
-      "id": "get-started",
-      "title": "Your file is ready when you are",
-      "body": "The tool sits at the top of this page: upload, see the quote, export. If a billing question comes up first, [contact us](/contact/) and we will answer it."
+      "id": "credit-pricing",
+      "title": "Credit pricing",
+      "body": "Every job costs credits, and the cost of your exact file is quoted before processing starts. Each tool page states what its own task costs, and the pricing page lists the plans and the credits each carries.",
+      "table": {
+        "caption": "Plans and allowances",
+        "columns": [
+          "Plan",
+          "Price",
+          "Credits",
+          "Notes"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Anonymous try",
+              "Free",
+              "1 credit a day",
+              "No sign-in needed"
+            ],
+            "status": "working",
+            "recordKey": "anonymous-try",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "Free account",
+              "Free",
+              "30 credits a month",
+              "Sign in with Google"
+            ],
+            "status": "working",
+            "recordKey": "free-account",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "Starter",
+              "$9 a month",
+              "200 credits a month",
+              "First month $1.49 for new customers"
+            ],
+            "status": "working",
+            "recordKey": "starter",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "Starter yearly",
+              "$90 a year",
+              "200 credits a month",
+              "Two months' price saved"
+            ],
+            "status": "working",
+            "recordKey": "starter-yearly",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "Pro",
+              "$24 a month",
+              "600 credits a month",
+              "For heavy weekly use"
+            ],
+            "status": "working",
+            "recordKey": "pro",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "Pro yearly",
+              "$240 a year",
+              "600 credits a month",
+              "Same credits, lower rate"
+            ],
+            "status": "working",
+            "recordKey": "pro-yearly",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "500-Credit 31-Day Pass",
+              "$19 once",
+              "500 credits over 31 days",
+              "Does not auto-renew"
+            ],
+            "status": "working",
+            "recordKey": "pass-500",
+            "observedAt": "2026-11-28"
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-for",
+      "title": "Who it is for",
+      "body": "People who need the subject only, without a studio or an editor on staff.",
+      "items": [
+        {
+          "title": "Online sellers",
+          "body": "Product shots with clean cutouts for store listings and marketplace thumbnails."
+        },
+        {
+          "title": "Content creators",
+          "body": "Thumbnails, posts and profile graphics that need the subject alone."
+        },
+        {
+          "title": "Video editors",
+          "body": "Subject clips with alpha for overlays and compositing, without green-screen shooting."
+        }
+      ]
+    },
+    {
+      "id": "closing-cta",
+      "title": "Start with a free cut",
+      "body": "Pick the task that matches your file above, and your cutout is a download away."
     }
   ],
   "faq": [
     {
-      "question": "Do you export ProRes video with alpha?",
-      "answer": "No. Transparent video exports as WebM with a full alpha channel, which Premiere Pro, DaVinci Resolve, Final Cut and After Effects all import directly. If your workflow strictly requires ProRes 4444, export the WebM and convert it in your editor."
+      "question": "Do I need an account to remove a background?",
+      "answer": "You can upload and prepare a job without one. Processing asks you to sign in with Google. Every visitor gets 1 free credit a day to try an image first, and a free account adds 30 credits a month."
     },
     {
-      "question": "What happens if a job fails?",
-      "answer": "Nothing is charged. A failed job costs no credits, and your balance stays exactly where it was. You can re-run the job once the problem is fixed, and the quote you saw before processing is the quote that applies."
+      "question": "Are the exports watermarked?",
+      "answer": "No. Image jobs return watermark-free transparent PNG files and video jobs return watermark-free WebM files, with the subject pixels unchanged."
     },
     {
-      "question": "How exact is the quote?",
-      "answer": "Exact to the credit. AlphaCut reads your file, applies the job's credit rate, and shows the precise number before processing starts. For video jobs the quote is calculated from the clip's actual length, so a longer clip simply quotes more credits up front."
+      "question": "Where is my file processed?",
+      "answer": "Your upload goes to AlphaCut's server, where each job runs on paid AI models. Processing does not happen on your device, so it works the same on a laptop or a phone."
     },
     {
-      "question": "How long can my video be?",
-      "answer": "There is no fixed limit on length. Because video jobs are priced per second, the quote grows with the clip, and a quote larger than your remaining credits prompts you to top up before anything runs. You always see the number first."
+      "question": "Can I get a refund on a plan?",
+      "answer": "Refunds follow the policy on the [refund page](/refunds/). If a result looks wrong, write to us through the [contact form](/contact/) with your input file and what you expected."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "name": "AlphaCut",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "Organization",
-        "name": "AlphaCut",
-        "url": "https://site.example/"
-      },
-      {
         "@type": "SoftwareApplication",
         "name": "AlphaCut",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web",
-        "description": "Background remover for images and video: transparent PNG export, object removal with background fill, and transparent WebM video export, priced per credit with an exact quote before each job.",
-        "url": "https://site.example/"
+        "url": "https://alphacutonline.com/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an account to remove a background?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can upload and prepare a job without one. Processing asks you to sign in with Google. Every visitor gets 1 free credit a day to try an image first, and a free account adds 30 credits a month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the exports watermarked?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Image jobs return watermark-free transparent PNG files and video jobs return watermark-free WebM files, with the subject pixels unchanged."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is my file processed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your upload goes to AlphaCut's server, where each job runs on paid AI models. Processing does not happen on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund on a plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow the policy on the refund page. If a result looks wrong, write through the contact form with your input file and what you expected."
+            }
+          }
+        ]
       }
     ]
   }

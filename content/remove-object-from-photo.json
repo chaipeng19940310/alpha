@@ -1,0 +1,153 @@
+{
+  "title": "Remove Object from Photo Online — AI Background Fill | AlphaCut",
+  "description": "Remove an object from a photo and let AI rebuild the background behind it. Mark the area, see the exact credit cost, get the clean full image.",
+  "h1": "Photo object removal — remove an object from a photo online",
+  "heroText": "Brush over anything you want gone — a passer-by, a bin, a power line — and AlphaCut erases it, rebuilding the area to match the scene around it. Upload is free; you see the job's exact credit cost before it runs.",
+  "ctas": [
+    {
+      "label": "Remove an object now",
+      "href": "/remove-object-from-photo/",
+      "primary": true
+    },
+    {
+      "label": "See credit costs",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, one photo.",
+      "steps": [
+        {
+          "title": "Upload the photo",
+          "body": "A JPG or PNG. Uploading needs no account."
+        },
+        {
+          "title": "Mark the object",
+          "body": "Brush over it, or type what it is if marking is easier by description."
+        },
+        {
+          "title": "Confirm and run",
+          "body": "The page shows the credit cost for this job first. Confirm, and processing erases the marked area and rebuilds the scene behind it."
+        }
+      ]
+    },
+    {
+      "id": "background-fill",
+      "title": "Background fill, not a blank patch",
+      "body": "The area left behind is generated to continue the photo, so the result is a usable picture, not a hole.",
+      "items": [
+        {
+          "title": "Scene-matched result",
+          "body": "The rebuilt area follows the lighting, colour and texture around the object, so the fix does not read as an edit."
+        },
+        {
+          "title": "Worked example",
+          "body": "A street photo with a stranger on the right: brush the stranger, and the pavement and wall continue through where they stood. The output is the full original photo with that person gone."
+        },
+        {
+          "title": "Nothing else changes",
+          "body": "Only the marked region is rewritten. The rest of the photo keeps its original pixels."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Where it helps most — and does not",
+      "body": "Object removal is strongest when the area behind the object can be guessed from its surroundings.",
+      "items": [
+        {
+          "title": "Works well",
+          "body": "People, signs, litter, cables and cars on pavement, walls, sky or foliage — backgrounds with a clear pattern to continue."
+        },
+        {
+          "title": "Harder cases",
+          "body": "Very large removals, or objects hiding fine repeated detail like faces behind fingers, may need a second, tighter pass."
+        },
+        {
+          "title": "Videos are a different tool",
+          "body": "A moving subject needs frame-by-frame work — use the [video object removal tool](/remove-object-from-video/) instead."
+        },
+        {
+          "title": "This is not a cutout tool",
+          "body": "The result is a full photo, not a transparent image with an alpha channel. To cut a subject out instead, use the [image background removal tool](/transparent-png/)."
+        }
+      ]
+    },
+    {
+      "id": "costs",
+      "title": "What a job costs",
+      "body": "This task is billed in credits and every job shows its credit cost before you commit — never a surprise charge. Your first try each day needs no account.",
+      "items": [
+        {
+          "title": "Free use",
+          "body": "1 credit a day without an account; 30 credits a month once you sign in with Google, plus a small grant for new accounts."
+        },
+        {
+          "title": "When you need more",
+          "body": "The [pricing page](/pricing/) lists Starter, Pro and a 31-day pass."
+        }
+      ]
+    },
+    {
+      "id": "closing-cta",
+      "title": "Ready to clean up your photo?",
+      "body": "Mark the object and see the fixed photo in one pass."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What exactly do I get back?",
+      "answer": "The clean full image at the photo's original resolution, with the object replaced by generated background fill and no watermark. You download it directly."
+    },
+    {
+      "question": "What happens if I run out of credits?",
+      "answer": "The job stops before spending anything and says your allowance is used, with the next step: sign in, or buy Starter, Pro or the 31-day pass."
+    },
+    {
+      "question": "Do I need to install anything?",
+      "answer": "No. You upload the photo from your device and download the finished image; there is nothing to install and it works on a modern desktop or phone."
+    },
+    {
+      "question": "Can it handle video too?",
+      "answer": "Yes, on a separate tool built for clips: see the [video object removal page](/remove-object-from-video/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AlphaCut Photo Object Removal",
+        "applicationCategory": "PhotoEditingApplication",
+        "operatingSystem": "Web",
+        "description": "Online tool that removes an object from a photo and fills the area with AI-generated background.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://alphacutonline.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Remove Object from Photo",
+            "item": "https://alphacutonline.com/remove-object-from-photo/"
+          }
+        ]
+      }
+    ]
+  }
+}

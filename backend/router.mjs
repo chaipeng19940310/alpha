@@ -9,6 +9,7 @@ import { handleUpload, handleUploadPut, handleFile } from "./storage.mjs";
 import { handleConfig, handleMe, handleGoogleStart, handleGoogleCallback, handleLogout } from "./auth.mjs";
 import { handlePlan, handleCheckout, handlePayReturn, handleWebhook, handlePortal } from "./pay.mjs";
 import { handleContact, handleEvents } from "./contact_events.mjs";
+import { ensureSchema } from "./schema.mjs";
 
 export async function handleApiRequest(request, env, ctx) {
   const url = new URL(request.url);
@@ -19,11 +20,14 @@ export async function handleApiRequest(request, env, ctx) {
     if (!db || typeof db.prepare !== "function") {
       return errJson("db_missing", "The site database is not bound to this Worker.", 503);
     }
+    // Any fresh database (new environment, local dev) gets its schema on the
+    // first API request; on the migrated databases this is a no-op.
+    await ensureSchema(db);
     // ---- tools (upload is anonymous; jobs meter and charge) ----
     if (path === "/api/quote" && method === "POST") return handleQuote(request, env, db);
     if (path === "/api/upload" && method === "POST") return handleUpload(request, env, db);
     if (path === "/api/upload/put" && (method === "PUT" || method === "POST")) return handleUploadPut(request, env, db);
-    if (path === "/api/jobs" && method === "POST") return handleCreateJob(request, env, db);
+    if (path === "/api/jobs" && method === "POST") return handleCreateJob(request, env, db, ctx);
     if (path.startsWith("/api/jobs/") && method === "GET") {
       return handleJobStatus(request, env, db, decodeURIComponent(path.slice("/api/jobs/".length)));
     }

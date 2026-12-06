@@ -64,3 +64,63 @@ export function quoteFor(jobType, durationSeconds) {
   const units = Math.max(cost.min_seconds, Number.isFinite(duration) && duration > 0 ? Math.ceil(duration) : cost.min_seconds);
   return { units, credits: units * cost.credits };
 }
+
+// Entitlements each plan buys, keyed by the pricing contract's own names.
+// The numbers come from JOB_COSTS above, so the plan answer, the pricing page
+// and the checkout share one table and cannot drift.
+export const ENTITLEMENT_KEY_BY_JOB = {
+  image_background_removal: "image_transparent_export",
+  image_object_removal: "image_object_removal",
+  video_background_removal: "video_transparent_export",
+  video_object_removal: "video_object_removal",
+};
+
+function jobEntitlements() {
+  const out = {};
+  for (const [jobType, key] of Object.entries(ENTITLEMENT_KEY_BY_JOB)) {
+    const cost = JOB_COSTS[jobType];
+    out[key] = `${cost.credits} credit${cost.credits === 1 ? "" : "s"} ${cost.per === "second" ? "per second" : "per image"}`;
+  }
+  return out;
+}
+
+export const PAID_JOB_ENTITLEMENTS = jobEntitlements();
+
+// The same entitlements as numbers: credits per unit. /api/pay/plan carries
+// these under each paid tier's limits (limits.<key>); jobs.mjs quotes and
+// enforces from the same table.
+export const ENTITLEMENT_CREDITS = {
+  image_transparent_export: 1,
+  image_object_removal: 6,
+  video_transparent_export: 6,
+  video_object_removal: 12,
+};
+export const PASS_ENTITLEMENTS = {
+  ...PAID_JOB_ENTITLEMENTS,
+  metered_units_per_month: 500,
+  usage_per_month: 500,
+  no_watermark_on_exports: true,
+  credits_work_across_image_and_video: true,
+};
+
+// The pricing contract's checkout ids are hyphenated (starter-annual,
+// pass-500); the tier ids above are the same words with underscores.
+export function checkoutIdOf(id) {
+  return String(id).replace(/_/g, "-");
+}
+
+// True when the visitor's own plan lists this job type. Every plan sells all
+// four job types today (they differ in credits, not in reach); the map
+// lookup is the enforcement point that keeps "for that plan and only that
+// plan" true — a plan without the entitlement is refused here.
+export function planAllowsJob(planId, jobType) {
+  const entitlements = planId === "pass_500" ? PASS_ENTITLEMENTS : PAID_JOB_ENTITLEMENTS;
+  return Boolean(entitlements[ENTITLEMENT_KEY_BY_JOB[jobType]]);
+}
+
+// The priority processing lane (sold on Pro): priority-lane jobs are
+// submitted to the model API the moment they are created and polled first;
+// standard-lane jobs advance on their visitor's polls.
+export function laneFor(planId) {
+  return planId === "pro" || planId === "pro_annual" ? "priority" : "standard";
+}

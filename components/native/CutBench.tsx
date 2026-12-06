@@ -1,965 +1,123 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+// The bench hosts the four declared job lanes. Every lane is a complete,
+// self-contained tool surface (see JobLane.tsx): its own file control, its
+// own quote, its own run, its own result. This component holds what is
+// genuinely shared across lanes — the sign-in state, the credit balance and,
+// on the home, the approved comp's task tab strip. A pinned page (each tool
+// page hosts its own variant) draws no tab strip and never hides its lane.
+
+import { useEffect, useMemo, useState } from "react";
 import { uiStringsFor } from "../../lib/ui-strings";
-import {
-  JOB_COSTS,
-  JOB_TYPES,
-  JOB_META,
-  type JobType,
-  quoteFor,
-} from "../../lib/costs";
 import { track } from "../site/telemetry";
+import JobLane from "./JobLane";
+import { ANON_JOB, JOB_TYPES, type Sample } from "./bench-shared";
 
-// The bench: AlphaCut's one tool. Choose a job, give it a file, see the exact
-// credit quote, run it, compare and export. The Worker meters and charges;
-// this component only paints what the API answers.
-
-type Phase = "empty" | "busy" | "ready" | "running" | "done" | "error";
-
-type Quote = { units: number; credits: number };
-
-type JobState = {
-  id: string;
-  status: "queued" | "processing" | "success" | "failed";
-  creditsCharged: number;
-  watermark: boolean;
-  resultUrl?: string;
-  resultMime?: string;
-  failureReason?: string;
-};
-
-export type Sample = {
-  name: string;
-  jobType: JobType;
-  src: string;
-  credit: string;
-};
-
-const ANON_JOB = "image_background_removal";
-
-function isImageFile(f: { type: string; name: string }): boolean {
-  return f.type.startsWith("image/") || /\.(png|jpe?g|webp)$/i.test(f.name);
-}
-function isVideoFile(f: { type: string; name: string }): boolean {
-  return f.type.startsWith("video/") || /\.(mp4|webm|mov|m4v)$/i.test(f.name);
-}
+export type { Sample } from "./bench-shared";
 
 export default function CutBench({
   language = "en",
   samples = [],
+  pin,
 }: {
   language?: string;
   samples?: Sample[];
+  pin?: (typeof JOB_TYPES)[number];
 }) {
   const t = useMemo(() => uiStringsFor(language), [language]);
-  const [jobType, setJobType] = useState<JobType>(ANON_JOB);
-  const meta = JOB_META[jobType];
-
-  const [phase, setPhase] = useState<Phase>("empty");
-  const [file, setFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string>("");
-  const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
-  const [duration, setDuration] = useState<number | null>(null);
-  const [fileKey, setFileKey] = useState<string>("");
-  const [quote, setQuote] = useState<Quote | null>(null);
-  const [uploadPct, setUploadPct] = useState(0);
-
-  const [strokes, setStrokes] = useState<[number, number][][]>([]);
-  const [brushPx, setBrushPx] = useState(24);
-  const [maskKey, setMaskKey] = useState("");
-
+  const [jobType, setJobType] = useState<(typeof JOB_TYPES)[number]>(pin ?? ANON_JOB);
+  // A page can pin one lane (each tool page hosts its own variant); the home
+  // hosts all four behind the comp's task tabs, and a file dropped onto a
+  // hidden lane's control brings that lane forward (JobLane calls onActivate).
+  const lanes = pin ? [pin] : JOB_TYPES;
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [signInReady, setSignInReady] = useState<boolean | null>(null);
   const [balance, setBalance] = useState<number | null>(null);
 
-  const [job, setJob] = useState<JobState | null>(null);
-  const [elapsed, setElapsed] = useState(0);
-  const [busyLabel, setBusyLabel] = useState("");
-  const [error, setError] = useState<{ title: string; body: string } | null>(null);
-  const [announce, setAnnounce] = useState("");
-
-  // result-side options
-  const [bgMode, setBgMode] = useState<"transparent" | "white" | "custom">("transparent");
-  const [bgColor, setBgColor] = useState("#ffffff");
-  const [feather, setFeather] = useState(false);
-  const [compare, setCompare] = useState(50);
-  const [playing, setPlaying] = useState(false);
-
-  const inputRef = useRef<HTMLInputElement>(null);
-  const matRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const paintRef = useRef(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const pollRef = useRef<number | null>(null);
-  const tickRef = useRef<number | null>(null);
-  const startRef = useRef<number>(0);
-
   useEffect(() => {
-    fetch("/api/auth/me", { credentials: "same-origin" })
-      .then((r) => (r.ok ? r.json() : { signed_in: false }))
-      .then((d) => setSignedIn(Boolean(d.signed_in)))
-      .catch(() => setSignedIn(false));
+    let live = true;
+    // Whether Google sign-in is connected at all (GET /api/auth/config, the
+    // contract's one flag): the per-job sign-in wall in the lanes only
+    // exists when it answers ready. While the launch is free-first it
+    // answers false and every declared job runs signed-out, bounded by the
+    // Worker's daily visitor lane.
+    fetch("/api/auth/config", { signal: AbortSignal.timeout(8000) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { sign_in_ready?: boolean } | null) => {
+        if (live) setSignInReady(Boolean(d?.sign_in_ready));
+      })
+      .catch(() => {});
+    fetch("/api/auth/me", { signal: AbortSignal.timeout(8000) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { signed_in?: boolean; credits?: number } | null) => {
+        if (!live || !d) return;
+        setSignedIn(Boolean(d.signed_in));
+        if (typeof d.credits === "number") setBalance(d.credits);
+      })
+      .catch(() => {});
     return () => {
-      if (pollRef.current) window.clearInterval(pollRef.current);
-      if (tickRef.current) window.clearInterval(tickRef.current);
+      live = false;
     };
   }, []);
 
-  // ---------- helpers ----------
-
-  const resetFile = useCallback(() => {
-    setFile(null);
-    setPreviewUrl("");
-    setNatural(null);
-    setDuration(null);
-    setFileKey("");
-    setQuote(null);
-    setStrokes([]);
-    setMaskKey("");
-    setUploadPct(0);
-    setJob(null);
-    setError(null);
-    setAnnounce("");
-    setPlaying(false);
-    setPhase("empty");
-  }, []);
-
-  const readMedia = useCallback(
-    (f: File) =>
-      new Promise<{ w: number; h: number; duration: number | null }>((resolve, reject) => {
-        if (isImageFile(f)) {
-          const img = new Image();
-          img.onload = () => resolve({ w: img.naturalWidth, h: img.naturalHeight, duration: null });
-          img.onerror = () => reject(new Error("corrupt"));
-          img.src = URL.createObjectURL(f);
-        } else {
-          const v = document.createElement("video");
-          v.preload = "metadata";
-          v.onloadedmetadata = () =>
-            resolve({
-              w: v.videoWidth,
-              h: v.videoHeight,
-              duration: Number.isFinite(v.duration) ? v.duration : null,
-            });
-          v.onerror = () => reject(new Error("corrupt"));
-          v.src = URL.createObjectURL(f);
-        }
-      }),
-    []
-  );
-
-  function putWithProgress(url: string, f: File, onPct: (p: number) => void): Promise<void> {
-    return new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest();
-      xhr.open("PUT", url);
-      xhr.setRequestHeader("Content-Type", f.type || "application/octet-stream");
-      xhr.upload.onprogress = (e) => {
-        if (e.lengthComputable) onPct(Math.round((e.loaded / e.total) * 100));
-      };
-      xhr.onload = () => (xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(`put ${xhr.status}`)));
-      xhr.onerror = () => reject(new Error("put network"));
-      xhr.send(f);
-    });
-  }
-
-  const uploadMask = useCallback(async (strokesNow: [number, number][]): Promise<string> => {
-    if (!natural || !canvasRef.current) return "";
-    const c = canvasRef.current;
-    const out = document.createElement("canvas");
-    out.width = natural.w;
-    out.height = natural.h;
-    const ctx = out.getContext("2d");
-    if (!ctx) return "";
-    // The display canvas is already at natural resolution; copy it (white
-    // strokes on transparency — white is the area the model erases).
-    ctx.drawImage(c, 0, 0);
-    const blob: Blob = await new Promise((res) => out.toBlob((b) => res(b as Blob), "image/png"));
-    const res = await fetch("/api/upload", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "same-origin",
-      body: JSON.stringify({
-        filename: "mask.png",
-        content_type: "image/png",
-        size_bytes: blob.size,
-      }),
-    });
-    if (!res.ok) throw new Error("mask upload");
-    const up = (await res.json()) as { upload_url: string; file_key: string };
-    await fetch(up.upload_url, { method: "PUT", body: blob, headers: { "Content-Type": "image/png" } });
-    return up.file_key;
-  }, [natural]);
-
-  // ---------- painting ----------
-
-  const redraw = useCallback(() => {
-    const c = canvasRef.current;
-    if (!c || !natural) return;
-    const ctx = c.getContext("2d");
-    if (!ctx) return;
-    ctx.clearRect(0, 0, c.width, c.height);
-    ctx.strokeStyle = "rgba(255,255,255,0.92)";
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    const dispW = c.clientWidth || natural.w;
-    const scale = dispW / natural.w;
-    for (const stroke of strokes) {
-      ctx.lineWidth = Math.max(2, brushPx / scale);
-      ctx.beginPath();
-      stroke.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
-      if (stroke.length === 1) {
-        ctx.lineTo(stroke[0][0] + 0.01, stroke[0][1]);
-      }
-      ctx.stroke();
-    }
-  }, [strokes, brushPx, natural]);
-
-  useEffect(() => {
-    redraw();
-  }, [redraw]);
-
-  function pointerPos(e: React.PointerEvent<HTMLCanvasElement>): [number, number] {
-    const c = e.currentTarget;
-    const r = c.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * (natural?.w ?? c.width);
-    const y = ((e.clientY - r.top) / r.height) * (natural?.h ?? c.height);
-    return [Math.round(x), Math.round(y)];
-  }
-
-  function onPaintStart(e: React.PointerEvent<HTMLCanvasElement>) {
-    if (!meta.needsMask || phase !== "ready") return;
-    paintRef.current = true;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    const p = pointerPos(e);
-    setStrokes((s) => [...s, [p]]);
-  }
-
-  function onPaintMove(e: React.PointerEvent<HTMLCanvasElement>) {
-    if (!paintRef.current) return;
-    const p = pointerPos(e);
-    setStrokes((s) => {
-      const last = s[s.length - 1];
-      if (!last) return s;
-      const prev = last[last.length - 1];
-      if (prev && Math.abs(prev[0] - p[0]) < 3 && Math.abs(prev[1] - p[1]) < 3) return s;
-      return [...s.slice(0, -1), [...last, p]];
-    });
-  }
-
-  function onPaintEnd() {
-    paintRef.current = false;
-  }
-
-  // ---------- file flow ----------
-
-  const chooseFile = useCallback(
-    async (picked: File) => {
-      setError(null);
-      setJob(null);
-      setPlaying(false);
-      if (meta.media === "image" && !isImageFile(picked)) {
-        setError({ title: t.errUnsupportedTitle, body: t.errImageOnly });
-        setPhase("error");
-        return;
-      }
-      if (meta.media === "video" && !isVideoFile(picked)) {
-        setError({ title: t.errUnsupportedTitle, body: t.errVideoOnly });
-        setPhase("error");
-        return;
-      }
-      setPhase("busy");
-      setBusyLabel(t.stageRead);
-      let media;
-      try {
-        media = await readMedia(picked);
-      } catch {
-        setError({ title: t.errCorruptTitle, body: t.errCorruptBody });
-        setPhase("error");
-        return;
-      }
-      if (meta.media === "video" && (media.duration === null || media.duration <= 0)) {
-        setError({ title: t.errUnsupportedTitle, body: t.errNoDuration });
-        setPhase("error");
-        return;
-      }
-      setFile(picked);
-      setNatural({ w: media.w, h: media.h });
-      setDuration(media.duration);
-      setPreviewUrl(URL.createObjectURL(picked));
-      setStrokes([]);
-      setMaskKey("");
-      setBusyLabel(t.stageUpload);
-      setUploadPct(0);
-      try {
-        const res = await fetch("/api/upload", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "same-origin",
-          body: JSON.stringify({
-            filename: picked.name,
-            content_type: picked.type || (media.duration ? "video/mp4" : "image/jpeg"),
-            size_bytes: picked.size,
-          }),
-        });
-        if (res.status === 413) {
-          const d = (await res.json()) as { max_image_mb?: number; max_video_mb?: number };
-          setError({
-            title: t.errTooLargeTitle,
-            body: (meta.media === "video" ? t.errTooLargeVideo : t.errTooLargeImage).replace(
-              "{mb}",
-              String(meta.media === "video" ? d.max_video_mb ?? 500 : d.max_image_mb ?? 30)
-            ),
-          });
-          setPhase("error");
-          return;
-        }
-        if (res.status === 415) {
-          setError({ title: t.errUnsupportedTitle, body: t.errUnsupportedBody });
-          setPhase("error");
-          return;
-        }
-        if (!res.ok) throw new Error(`upload ${res.status}`);
-        const up = (await res.json()) as { upload_url: string; file_key: string };
-        await putWithProgress(up.upload_url, picked, setUploadPct);
-        setFileKey(up.file_key);
-        // The exact quote, priced from the stored file by the Worker.
-        const q = await fetch("/api/quote", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "same-origin",
-          body: JSON.stringify({
-            job_type: jobType,
-            file_key: up.file_key,
-            duration_seconds: media.duration ?? undefined,
-          }),
-        });
-        if (!q.ok) throw new Error(`quote ${q.status}`);
-        const quoteData = (await q.json()) as { credits: number; units: number };
-        setQuote({ units: quoteData.units, credits: quoteData.credits });
-        setPhase("ready");
-        setAnnounce("");
-        track("quote_shown", { job_type: jobType, credits: quoteData.credits });
-      } catch {
-        setError({ title: t.errNetworkTitle, body: t.errNetworkBody });
-        setPhase("error");
-      }
-    },
-    [jobType, meta.media, readMedia, t]
-  );
-
-  // Switching the job with a file already loaded: re-quote from the same file,
-  // or clear it when the media kind no longer fits.
-  function changeJob(next: JobType) {
-    setJobType(next);
-    track("job_select", { job_type: next });
-    if (!file) return;
-    const nextMeta = JOB_META[next];
-    const kind = isVideoFile(file) ? "video" : "image";
-    if (nextMeta.media !== kind) {
-      resetFile();
-      return;
-    }
-    setQuote(null);
-    setPhase("busy");
-    setBusyLabel(t.quoteBefore);
-    fetch("/api/quote", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "same-origin",
-      body: JSON.stringify({
-        job_type: next,
-        file_key: fileKey,
-        duration_seconds: duration ?? undefined,
-      }),
-    })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d: { credits: number; units: number }) => {
-        setQuote({ credits: d.credits, units: d.units });
-        setPhase("ready");
-      })
-      .catch(() => {
-        setPhase("ready");
-      });
-  }
-
-  // ---------- run ----------
-
-  const needsSignIn = signedIn === false && jobType !== ANON_JOB;
-
-  function startRefusal(): string | null {
-    if (!file) return t.notReadyFile;
-    if (meta.needsMask && strokes.length === 0) return t.notReadyMask;
-    if (needsSignIn) return t.notReadySignIn;
-    return null;
-  }
-
-  const refusal = startRefusal();
-
-  function onProcessPress() {
-    if (phase === "running") return;
-    if (refusal) {
-      if (!file) {
-        inputRef.current?.click();
-        track("nudge", { what: "file" });
-      } else if (meta.needsMask && strokes.length === 0) {
-        canvasRef.current?.focus();
-        track("nudge", { what: "mask" });
-      } else if (needsSignIn) {
-        track("sign_in_click", { where: "bench", job_type: jobType });
-        window.location.href = `/api/auth/google/start?return=${encodeURIComponent(
-          window.location.pathname + "#tool"
-        )}`;
-      }
-      return;
-    }
-    runJob();
-  }
-
-  async function runJob() {
-    if (!file || !fileKey) return;
-    setError(null);
-    setPhase("running");
-    startRef.current = Date.now();
-    setElapsed(0);
-    tickRef.current = window.setInterval(() => setElapsed(Math.round((Date.now() - startRef.current) / 1000)), 1000);
-    track("job_start", { job_type: jobType });
-    try {
-      let mk = maskKey;
-      if (meta.needsMask && strokes.length > 0 && !mk) {
-        setBusyLabel(t.stageSave);
-        mk = await uploadMask(strokes.flat());
-        setMaskKey(mk);
-      }
-      const res = await fetch("/api/jobs", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "same-origin",
-        body: JSON.stringify({
-          job_type: jobType,
-          file_key: fileKey,
-          duration_seconds: duration ?? undefined,
-          mask_key: mk || undefined,
-          brush_px: meta.needsMask ? brushPx : undefined,
-        }),
-      });
-      if (res.status === 402 || res.status === 429) {
-        const d = (await res.json()) as { sign_in_required?: boolean; balance?: number };
-        if (d.balance !== undefined) setBalance(d.balance);
-        if (d.sign_in_required) {
-          setError({ title: t.errSignInTitle, body: t.errSignInBody });
-        } else {
-          setError({ title: t.errCreditsTitle, body: t.errCreditsBody });
-        }
-        setPhase("error");
-        return;
-      }
-      if (res.status === 503) {
-        setError({ title: t.errServiceTitle, body: t.errServiceBody });
-        setPhase("error");
-        return;
-      }
-      if (!res.ok) throw new Error(`jobs ${res.status}`);
-      const created = (await res.json()) as {
-        job_id: string;
-        credits_charged: number;
-        balance?: number;
-        watermark?: boolean;
-      };
-      if (created.balance !== undefined) setBalance(created.balance);
-      setJob({
-        id: created.job_id,
-        status: "queued",
-        creditsCharged: created.credits_charged,
-        watermark: Boolean(created.watermark),
-      });
-      pollRef.current = window.setInterval(() => void pollJob(created.job_id), 2500);
-    } catch {
-      setError({ title: t.errNetworkTitle, body: t.errNetworkBody });
-      setPhase("error");
-    }
-  }
-
-  async function pollJob(id: string) {
-    try {
-      const res = await fetch(`/api/jobs/${id}`, { credentials: "same-origin" });
-      if (!res.ok) return;
-      const d = (await res.json()) as {
-        status: JobState["status"];
-        credits_charged: number;
-        watermark?: boolean;
-        result_url?: string;
-        failure_reason?: string;
-      };
-      setJob({
-        id,
-        status: d.status,
-        creditsCharged: d.credits_charged,
-        watermark: Boolean(d.watermark),
-        resultUrl: d.result_url,
-        failureReason: d.failure_reason,
-      });
-      if (d.status === "success" && d.result_url) {
-        if (pollRef.current) window.clearInterval(pollRef.current);
-        if (tickRef.current) window.clearInterval(tickRef.current);
-        setPhase("done");
-        setCompare(50);
-        setAnnounce(meta.media === "image" ? t.announceImageDone : t.announceVideoDone);
-        track("job_done", { job_type: jobType, seconds: Math.round((Date.now() - startRef.current) / 1000) });
-      } else if (d.status === "failed") {
-        if (pollRef.current) window.clearInterval(pollRef.current);
-        if (tickRef.current) window.clearInterval(tickRef.current);
-        const reason = d.failure_reason ?? "";
-        if (reason.includes("subject")) {
-          setError({ title: t.errNoSubjectTitle, body: t.errNoSubjectBody });
-        } else if (reason.includes("corrupt") || reason.includes("decode")) {
-          setError({ title: t.errCorruptTitle, body: t.errCorruptBody });
-        } else if (reason.includes("unsupported")) {
-          setError({ title: t.errUnsupportedTitle, body: t.errUnsupportedBody });
-        } else if (reason.includes("not_connected")) {
-          setError({ title: t.errServiceTitle, body: t.errServiceBody });
-        } else {
-          setError({ title: t.errFailedTitle, body: t.errFailedBody });
-        }
-        setPhase("error");
-        track("job_failed", { job_type: jobType, reason });
-      }
-    } catch {
-      /* transient network hiccup: keep polling */
-    }
-  }
-
-  function retry() {
-    setError(null);
-    setJob(null);
-    setPhase("ready");
-  }
-
-  // ---------- result ----------
-
-  const estimate = useMemo(() => {
-    if (!quote) return meta.estimateSeconds(duration ?? 2);
-    return meta.estimateSeconds(quote.units);
-  }, [quote, meta, duration]);
-
-  const pct = phase === "done" ? 100 : Math.min(96, Math.round((elapsed / Math.max(estimate, 1)) * 100));
-
-  async function exportImage() {
-    if (!job?.resultUrl) return;
-    try {
-      const img = new Image();
-      img.src = job.resultUrl;
-      await img.decode();
-      const c = document.createElement("canvas");
-      c.width = img.naturalWidth;
-      c.height = img.naturalHeight;
-      const ctx = c.getContext("2d");
-      if (!ctx) return;
-      if (feather) ctx.filter = "blur(1.2px)";
-      if (bgMode !== "transparent") {
-        ctx.fillStyle = bgMode === "white" ? "#ffffff" : bgColor;
-        ctx.fillRect(0, 0, c.width, c.height);
-      }
-      ctx.drawImage(img, 0, 0);
-      if (job.watermark) {
-        // Free-credit exports carry the small AlphaCut mark.
-        ctx.filter = "none";
-        const pad = Math.max(12, Math.round(c.width * 0.012));
-        const h = Math.max(18, Math.round(c.width * 0.022));
-        ctx.font = `600 ${h}px system-ui, sans-serif`;
-        const label = "AlphaCut";
-        const w = ctx.measureText(label).width + h * 1.6;
-        const x = c.width - w - pad;
-        const y = c.height - h - pad * 1.2;
-        ctx.fillStyle = "rgba(20,24,29,0.55)";
-        ctx.beginPath();
-        ctx.roundRect(x, y, w, h + pad * 0.8, (h + pad * 0.8) / 4);
-        ctx.fill();
-        ctx.fillStyle = "#3fe081";
-        ctx.beginPath();
-        ctx.arc(x + h * 0.7, y + (h + pad * 0.8) / 2, h * 0.28, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(label, x + h * 1.2, y + h * 0.95);
-      }
-      const blob: Blob = await new Promise((res) => c.toBlob((b) => res(b as Blob), "image/png"));
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `alphacut-${jobType.replace(/_/g, "-")}.png`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-      track("download", { format: "png", job_type: jobType });
-    } catch {
-      /* the result URL may have expired; the retry flow re-quotes */
-      setError({ title: t.errFailedTitle, body: t.errExpiredBody });
-    }
-  }
-
-  async function exportVideo() {
-    if (!job?.resultUrl) return;
-    try {
-      const res = await fetch(job.resultUrl, { credentials: "same-origin" });
-      const blob = await res.blob();
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `alphacut-${jobType.replace(/_/g, "-")}.webm`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-      track("download", { format: "webm", job_type: jobType });
-    } catch {
-      setError({ title: t.errFailedTitle, body: t.errExpiredBody });
-    }
-  }
-
-  function togglePlay() {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      void v.play();
-      setPlaying(true);
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
-  }
-
-  // ---------- render ----------
-
-  const processLabel =
-    phase === "running"
-      ? meta.media === "image"
-        ? t.workingImageBg && jobType === "image_background_removal"
-          ? t.workingImageBg
-          : t.workingImageObj
-        : jobType === "video_background_removal"
-          ? t.workingVideoBg
-          : t.workingVideoObj
-      : refusal
-        ? refusal
-        : meta.media === "image"
-          ? jobType === "image_background_removal"
-            ? t.runImageBg
-            : t.runImageObj
-          : jobType === "video_background_removal"
-            ? t.runVideoBg
-            : t.runVideoObj;
-
-  const showBrush = meta.needsMask && phase === "ready";
-
-  const quoteLine = quote
-    ? `${quote.credits} ${quote.credits === 1 ? t.creditOne : t.creditMany}`
-    : `${JOB_COSTS[jobType].credits} ${t.creditPerUnit[jobType]}`;
-
   return (
-    <div className="bench" id="tool" role="region" aria-label={t.benchLabel}>
-      <div className="jobs" role="radiogroup" aria-label={t.jobsLegend}>
-        {JOB_TYPES.map((jt) => (
-          <label className="job" key={jt}>
-            <input
-              type="radio"
-              name="job"
-              value={jt}
-              aria-label={t.jobLabel[jt]}
-              checked={jobType === jt}
-              onChange={() => changeJob(jt)}
-              disabled={phase === "running" && jt !== jobType}
+    <div className="bench tool-card" role="group" aria-label={t.benchLabel}>
+      {!pin ? (
+        <div className="task-tabs" role="tablist" aria-label={t.jobsLegend}>
+          {JOB_TYPES.map((jt) => (
+            <button
+              key={jt}
+              type="button"
+              role="tab"
+              id={`tab-${jt}`}
+              aria-selected={jobType === jt}
+              aria-controls={`panel-${jt}`}
+              className={jobType === jt ? "task-tab is-active" : "task-tab"}
+              onClick={() => {
+                setJobType(jt);
+                track("job_select", { job_type: jt });
+              }}
+            >
+              {t.jobLabels[jt]}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <div className="lanes">
+        {lanes.map((jt) => (
+          <div
+            key={jt}
+            role="tabpanel"
+            id={`panel-${jt}`}
+            aria-labelledby={`tab-${jt}`}
+            hidden={pin ? undefined : jobType !== jt}
+            className="lane-wrap"
+          >
+            <JobLane
+              key={jt}
+              jobType={jt}
+              active={pin ? true : jobType === jt}
+              onActivate={() => {
+                setJobType(jt);
+                track("job_select", { job_type: jt });
+              }}
+              signedIn={signedIn}
+              signInReady={signInReady}
+              onBalance={setBalance}
+              samples={samples.filter((s) => s.jobType === jt)}
+              t={t}
             />
-            <span>{t.jobLabel[jt]}</span>
-          </label>
+          </div>
         ))}
       </div>
-
-      <div
-        className={file ? "drop hasfile" : "drop"}
-        id="drop"
-        onDragOver={(e) => {
-          e.preventDefault();
-          e.currentTarget.classList.add("drag");
-        }}
-        onDragLeave={(e) => e.currentTarget.classList.remove("drag")}
-        onDrop={(e) => {
-          e.preventDefault();
-          e.currentTarget.classList.remove("drag");
-          const f = e.dataTransfer.files?.[0];
-          if (f) void chooseFile(f);
-        }}
-      >
-        <input
-          ref={inputRef}
-          type="file"
-          accept={meta.accept}
-          className="sr"
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) void chooseFile(f);
-            e.currentTarget.value = "";
-          }}
-          aria-label={t.chooseFile}
-        />
-        <button className="choose" type="button" onClick={() => inputRef.current?.click()}>
-          {file ? t.changeFile : t.chooseFile}
-        </button>
-        <p>{file ? file.name : t.dropHint}</p>
-      </div>
-
-      {showBrush && (
-        <div className="brush">
-          <span>{t.brushLabel}</span>
-          <input
-            type="range"
-            min={5}
-            max={60}
-            value={brushPx}
-            onChange={(e) => setBrushPx(Number(e.target.value))}
-            aria-label={t.brushSize}
-          />
-          <output>{brushPx} px</output>
-          <button className="clear" type="button" onClick={() => setStrokes([])} disabled={strokes.length === 0}>
-            {t.brushClear}
-          </button>
-        </div>
-      )}
-      {showBrush && strokes.length === 0 && <p className="brushtint">{t.brushHint}</p>}
-
-      <div className="slip" role="status" data-quote>
-        <b>{quoteLine}</b> — {t.quoteBefore}
-        <small>
-          {t.failedJobsFree}{" "}
-          {signedIn
-            ? balance !== null
-              ? t.quoteSignedBalance.replace("{n}", String(balance))
-              : t.quoteSignedLine
-            : t.quoteFreeLine}
+      {samples.length > 0 ? (
+        <small className="samplescredit" data-shipsite-example-credit>
+          {t.samplesCredit}{" "}
+          <a href="https://images.nasa.gov" target="_blank" rel="noreferrer noopener">
+            {t.samplesSource}
+          </a>
         </small>
-      </div>
-
-      <div className="row">
-        <button
-          className="process"
-          type="button"
-          aria-disabled={phase !== "running" && Boolean(refusal)}
-          onClick={onProcessPress}
-        >
-          {processLabel}
-        </button>
-        {file && phase !== "running" && (
-          <button className="clearfile" type="button" onClick={resetFile}>
-            {t.startOver}
-          </button>
-        )}
-      </div>
-
-      {(phase === "running" || phase === "done") && (
-        <div
-          className="progress"
-          role="progressbar"
-          aria-valuenow={pct}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={t.progressLabel}
-        >
-          <div className="bar">
-            <div className="fill" style={{ width: `${pct}%` }} />
-          </div>
-          <p>
-            {phase === "done"
-              ? t.stageDone
-              : `${t.stageProcess} — ${t.estimateAbout.replace("{s}", String(Math.max(estimate - elapsed, 1)))}`}
-          </p>
-        </div>
-      )}
-
-      {error && (
-        <div className="errstate" role="alert">
-          <p className="errtitle">{error.title}</p>
-          <p>{error.body}</p>
-          <p className="errnote">{t.failedRefund}</p>
-          <div className="erractions">
-            {file && (
-              <button className="retry" type="button" onClick={retry}>
-                {t.retry}
-              </button>
-            )}
-            <button className="clearfile" type="button" onClick={resetFile}>
-              {t.startOver}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {phase === "ready" && meta.needsMask && natural && (
-        <div className="mat" ref={matRef}>
-          {/* preview with the mask painted over it */}
-          {meta.media === "image" ? (
-            <img src={previewUrl} alt={t.previewAlt} />
-          ) : (
-            <video src={previewUrl} muted playsInline controls={false} />
-          )}
-          <canvas
-            ref={canvasRef}
-            width={natural.w}
-            height={natural.h}
-            className="maskcanvas"
-            onPointerDown={onPaintStart}
-            onPointerMove={onPaintMove}
-            onPointerUp={onPaintEnd}
-            onPointerCancel={onPaintEnd}
-            tabIndex={0}
-            aria-label={t.brushHint}
-          />
-        </div>
-      )}
-
-      {phase === "done" && job?.resultUrl && meta.media === "image" && (
-        <figure className="result">
-          <div
-            className="mat"
-            style={
-              bgMode === "transparent"
-                ? undefined
-                : { background: bgMode === "white" ? "#ffffff" : bgColor }
-            }
-          >
-            <img src={previewUrl} alt="" className="orig" style={{ clipPath: `inset(0 ${100 - compare}% 0 0)` }} />
-            <img src={job.resultUrl} alt={t.resultAlt} className="cut" />
-            <input
-              type="range"
-              min={0}
-              max={100}
-              value={compare}
-              onChange={(e) => setCompare(Number(e.target.value))}
-              className="knob"
-              aria-label={t.compareLabel}
-            />
-          </div>
-          <figcaption className="explain">{t.compareHint}</figcaption>
-        </figure>
-      )}
-
-      {phase === "done" && job?.resultUrl && meta.media === "video" && (
-        <figure className="result">
-          <div className="mat videomat">
-            <video
-              ref={videoRef}
-              src={job.resultUrl}
-              loop
-              muted
-              playsInline
-              onPlay={() => setPlaying(true)}
-              onPause={() => setPlaying(false)}
-            />
-            <button className="playtoggle" type="button" onClick={togglePlay} aria-pressed={playing}>
-              {playing ? t.pause : t.play}
-            </button>
-          </div>
-          <figcaption className="explain">{t.videoHint}</figcaption>
-        </figure>
-      )}
-
-      {phase === "done" && job && (
-        <div className="export">
-          <button className="dl" type="button" onClick={meta.media === "image" ? exportImage : exportVideo}>
-            {meta.media === "image" ? t.downloadPng : t.downloadWebm}
-          </button>
-          <small>
-            {natural ? `${natural.w} × ${natural.h} · ` : ""}
-            {meta.media === "image"
-              ? bgMode === "transparent"
-                ? t.exportTransparent
-                : bgMode === "white"
-                  ? t.exportWhite
-                  : t.exportCustom
-              : t.exportAlphaWebm}
-            {job.watermark ? ` · ${t.watermarkNote}` : ` · ${t.watermarkFree}`}
-          </small>
-          {job.watermark && (
-            <p className="upgrade">
-              {t.upgradeLine} <a href="/pricing/">{t.seePlans}</a>
-            </p>
-          )}
-          <p className="sr" role="status" aria-live="polite">
-            {announce}
-          </p>
-        </div>
-      )}
-
-      {/* Result-side options: they only exist once there is a result to
-          change, so the first screen stays one path. */}
-      {phase === "done" && meta.media === "image" && (
-        <div className="restools" role="group" aria-label={t.resultOptions}>
-          <div className="bgswitch">
-            <button
-              type="button"
-              className={bgMode === "transparent" ? "chip on" : "chip"}
-              onClick={() => setBgMode("transparent")}
-              aria-pressed={bgMode === "transparent"}
-            >
-              {t.bgTransparent}
-            </button>
-            <button
-              type="button"
-              className={bgMode === "white" ? "chip on" : "chip"}
-              onClick={() => setBgMode("white")}
-              aria-pressed={bgMode === "white"}
-            >
-              {t.bgWhite}
-            </button>
-            <button
-              type="button"
-              className={bgMode === "custom" ? "chip on" : "chip"}
-              onClick={() => setBgMode("custom")}
-              aria-pressed={bgMode === "custom"}
-            >
-              {t.bgCustom}
-            </button>
-            {bgMode === "custom" && (
-              <input
-                type="color"
-                value={bgColor}
-                onChange={(e) => setBgColor(e.target.value)}
-                aria-label={t.bgCustomLabel}
-              />
-            )}
-          </div>
-          <label className="feather">
-            <input type="checkbox" checked={feather} onChange={(e) => setFeather(e.target.checked)} />
-            {t.feather}
-          </label>
-        </div>
-      )}
-
-      {samples.length > 0 && (
-        <div className="samples">
-          <span>{t.samplesLabel}</span>
-          <ul>
-            {samples.map((s) => (
-              <li key={s.name}>
-                <button
-                  type="button"
-                  className="samplelink"
-                  title={s.credit}
-                  onClick={() => {
-                    track("sample_run", { sample: s.name });
-                    void fetch(s.src)
-                      .then((r) => r.blob())
-                      .then((b) =>
-                        new File([b], s.src.split("/").pop() ?? s.name, { type: b.type }),
-                      )
-                      .then((f) => chooseFile(f));
-                  }}
-                >
-                  {s.name}
-                </button>
-              </li>
-            ))}
-          </ul>
-          <small>
-            {t.samplesCredit}{" "}
-            <a href="https://images.nasa.gov" target="_blank" rel="noopener noreferrer">
-              {t.samplesSource}
-            </a>
-          </small>
-        </div>
-      )}
+      ) : null}
     </div>
   );
 }
