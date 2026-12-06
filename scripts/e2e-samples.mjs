@@ -39,7 +39,7 @@ async function play(t, sample, { rushStart = false, label } = {}) {
   const consoleErrors = [];
   page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text().slice(0, 200)); });
   const scope = "#panel-" + t.id; // the active tool surface; other lanes on the page must not satisfy it
-  const q = (sel) => `${scope} ${sel}`;
+  const q = (sel) => (sel.startsWith("#panel-") ? sel : `${scope} ${sel}`); // config targets are already scoped
   const out = { run: label ?? sample.id, tool: t.id, steps: [], consoleErrors };
   try {
     await page.goto(BASE + ROUTES[t.id], { waitUntil: "domcontentloaded", timeout: 30000 });
