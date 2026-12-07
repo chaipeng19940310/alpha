@@ -22,23 +22,23 @@
         },
         {
           "title": "Starter",
-          "body": "$9 a month, 200 credits. First month $1.49 for new customers, then $9 a month."
+          "body": "Nothing runs or waits on your own machine — every job is processed on the backend and comes back watermark-free. 200 credits a month."
         },
         {
           "title": "Starter yearly",
-          "body": "$90 a year for 200 credits a month — a $7.50 monthly rate, saving about 17%."
+          "body": "Two months free against paying monthly, on the same 200 credits a month."
         },
         {
           "title": "Pro",
-          "body": "$24 a month, 600 credits. Your jobs take the priority processing lane — submitted to the model API ahead of the standard queue."
+          "body": "Your jobs are submitted to the model API ahead of the standard queue, so they come back sooner at busy times. 600 credits a month for heavier image and video work."
         },
         {
           "title": "Pro yearly",
-          "body": "$240 a year for 600 credits a month, at the cheaper yearly rate."
+          "body": "The priority lane and 600 monthly credits for a full year, at the cheaper yearly rate."
         },
         {
           "title": "500-Credit 31-Day Pass",
-          "body": "$19 once, 500 credits, valid 31 days."
+          "body": "A burst of processing without a subscription: 500 credits that run any of the four job types, live for 31 days."
         }
       ],
       "table": {
@@ -182,7 +182,7 @@
   "faq": [
     {
       "question": "Is there a free way to try it?",
-      "answer": "Yes. Viewing prepared examples is free. You can upload your own file for a quote without an account. Sign in to run the job with your free monthly credits. The numbers are on the plan cards above."
+      "answer": "Yes. Viewing prepared examples is free, and uploading your own file costs nothing — the tool shows the credit quote before any job runs. Sign in when you want to process it, using your free monthly credits."
     },
     {
       "question": "How does the first-month price work?",
