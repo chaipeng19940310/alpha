@@ -6,8 +6,9 @@ import { uiStringsFor } from "../../lib/ui-strings";
 const t = uiStringsFor("en");
 
 // One card per plan, the billing period behind a two-button toggle that opens
-// on monthly (price_display.default_billing). Render only the selected period
-// so assistive technology and page readers never encounter duplicate cards.
+// on monthly (price_display.default_billing). Both periods' cards stay in the
+// page's HTML; the toggle only switches which set shows (the unselected set is
+// hidden, so assistive technology and page readers never encounter duplicates).
 // Checkout links carry the plan's product id: /api/pay/plan reports whether the
 // owner's payment keys are connected, without claiming a checkout succeeded.
 export type PlanCard = {
@@ -115,9 +116,14 @@ export function PlansArea({
           {t.billingYearly}
         </button>
       </div>
-      <div className="plans">
-        {(period === "month" ? monthly : yearly).map((c) => (
-          <Card key={c.name} c={c} paymentsReady={paymentsReady} />
+      <div className="plans" hidden={period !== "month"}>
+        {monthly.map((c) => (
+          <Card key={`m-${c.name}`} c={c} paymentsReady={paymentsReady} />
+        ))}
+      </div>
+      <div className="plans" hidden={period !== "year"}>
+        {yearly.map((c) => (
+          <Card key={`y-${c.name}`} c={c} paymentsReady={paymentsReady} />
         ))}
       </div>
     </>

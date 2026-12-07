@@ -38,7 +38,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-11-28 · 产品简报按站长决定回退 Brief v0 范围：四项付费任务全做（图片与视频各透明导出、去物件补背景），图片视频并重；处理统一走第三方付费模型 API（后端调用、计费在后端），不自托管模型；免费额度给得很少（只到预览与少量首登积分）。 — why: 上一版简报把范围缩成只做图片线并改走自托管模型，站长两次明确纠正「要做视频的，要经第三方接口的，回退到 Brief v0」，后续规划与构建不得再收窄范围。 (from dijiang:turn_6124b5077403434693e1)
 
 ## Open issues
-_(none yet)_
+- 2026-12-07 · QA keeps finding: commerce:site-payment-unwired:starter-annual:/pricing/ — the pricing page sells the "starter-annual" plan but has no checkout link for it: give that plan's call to action <a href="/api/pay/checkout?plan — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_e342699c-a5a-infra-qa)
 
 ## Lessons
 - 2026-12-06 · This runner intermittently cannot reach github.com:443 (DNS returns a blocked IP like 57.155.223.240 while api.github.com and alternate GitHub IPs answer). Fix already applied: `git config --global http.https://github.co — why: run_build_check run_03346619-bd6 #2 passed the build but could not push ("Failed to connect... port 443"); the global curloptResolve pin made `git push` succeed in seconds, and the previously refused commit shipped on the next check. (from run_03346619-bd6)
