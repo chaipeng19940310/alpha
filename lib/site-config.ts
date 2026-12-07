@@ -138,6 +138,15 @@ export type ToolSpec = {
 };
 
 export type SiteConfig = {
+  /** The owner's analytics ids, a keyed map. AnalyticsTags renders one loader
+   * per key present, on the production build only. */
+  analyticsTags?: {
+    ga4?: string;
+    gtm?: string;
+    clarity?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string };
+  };
   title: string;
   description: string;
   brandName: string;

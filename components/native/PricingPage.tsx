@@ -103,10 +103,14 @@ export default function PricingPage({
       forLine: starter.forLine,
       price: "$1.49",
       was: "$9",
+      per: "for the first month",
       then: "then $9 a month",
       features: sentences(starter.body),
+      popular: true,
       product: "starter",
-      ctaLabel: "Get Starter – $1.49 first month",
+      ctaLabel: "Get Starter – $1.49 first month, then $9/month",
+      ctaMoment: "pricing",
+      ctaOffer: "starter-intro",
     },
     {
       name: pro.name,
@@ -114,9 +118,9 @@ export default function PricingPage({
       price: "$24",
       per: "per month",
       features: sentences(pro.body),
-      popular: true,
       product: "pro",
-      ctaLabel: "Get Pro",
+      ctaLabel: "Get Pro – $24/month",
+      ctaMoment: "pricing",
     },
   ];
   const yearly: PlanCard[] = [
@@ -138,8 +142,9 @@ export default function PricingPage({
       save: "save 17% — two months free",
       billed: "billed $90 a year",
       features: sentences(starterY.body),
-      product: "starter_annual",
+      product: "starter-annual",
       ctaLabel: "Get Starter yearly",
+      ctaMoment: "pricing",
     },
     {
       name: proY.name,
@@ -147,13 +152,25 @@ export default function PricingPage({
       price: "$20",
       per: "per month",
       was: "$24",
-      save: "save 17% — two months free",
+      save: "save $48 a year vs monthly",
       billed: "billed $240 a year",
       features: sentences(proY.body),
-      product: "pro_annual",
+      product: "pro-annual",
       ctaLabel: "Get Pro yearly",
+      ctaMoment: "pricing",
     },
   ];
+
+  const creditPass: PlanCard = {
+    name: pass.name,
+    forLine: pass.forLine,
+    price: "$19",
+    per: "one-time · 500 credits · 31 days",
+    features: sentences(pass.body),
+    product: "pass-500",
+    ctaLabel: pui.passCta,
+    ctaMoment: "pricing",
+  };
 
   return (
     <>
@@ -167,25 +184,13 @@ export default function PricingPage({
         <section className="wrap" id="plans">
           <h2>{plans?.title}</h2>
           {plans?.body ? <p className="sub">{inline(plans.body)}</p> : null}
-          <PlansArea monthly={monthly} yearly={yearly} />
-          <div className="packband">
-            <div className="pk">
-              <h3>{pass.name}</h3>
-              <p className="price-line">
-                <span className="price">$19</span>
-              </p>
-              <p className="per">one-time · 500 credits · 31 days</p>
-              <p className="for">{pass.forLine}</p>
-              <ul>
-                {sentences(pass.body).map((f, i) => (
-                  <li key={i}>{f}</li>
-                ))}
-              </ul>
-              <p className="soon">
-                {pui.checkoutComing}. <a href="/contact/">{pui.checkoutAsk}</a>
-              </p>
-            </div>
-          </div>
+          <PlansArea monthly={[...monthly, creditPass]} yearly={[...yearly, creditPass]} />
+          <p className="portal-line">
+            <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+              Billing portal
+            </a>{" "}
+            — manage or cancel your plan and payment method any time.
+          </p>
         </section>
         {comparison?.table ? (
           <section className="wrap" id="comparison">

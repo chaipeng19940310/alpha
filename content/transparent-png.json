@@ -1,0 +1,139 @@
+{
+  "title": "Transparent PNG Maker — Image Background Remover | AlphaCut",
+  "description": "Turn any photo into a transparent PNG with a real alpha channel. Upload for a quote without signing in. Sign in to export your cutout without a watermark.",
+  "h1": "Image cutout: transparent PNG maker",
+  "heroText": "Upload a photo and AlphaCut cuts the subject out and hands you a transparent PNG you can drop straight into a design, a store listing or a slide. Upload without signing in to see the credit cost. Sign in to make your cutout.",
+  "ctas": [
+    {
+      "label": "Make my PNG transparent",
+      "href": "/transparent-png/",
+      "primary": true
+    },
+    {
+      "label": "See plans and credit costs",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "Three steps to a cutout",
+      "body": "The tool sits at the top of this page. Here is the whole job from file to finished PNG; the other three AlphaCut tasks are listed on the [home page](/).",
+      "steps": [
+        {
+          "title": "Upload the image",
+          "body": "Drop in a JPG, PNG or WebP. You can prepare and upload without an account, and you see your photo in the preview before anything runs."
+        },
+        {
+          "title": "Run the cutout",
+          "body": "One click starts the job. AlphaCut separates the subject from its background and makes the background fully transparent, leaving subject pixels untouched."
+        },
+        {
+          "title": "Download the PNG",
+          "body": "The result is a watermark-free transparent PNG with a real alpha channel, ready for any editor or platform that accepts PNG."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Formats and output",
+      "body": "This page's tool always exports the same format, so you know what you get before you upload.",
+      "items": [
+        {
+          "title": "True alpha channel",
+          "body": "The exported PNG carries a real alpha channel, not a fake checkerboard layer. Software reads the transparency as actual data, so the cutout composites cleanly onto any new background."
+        },
+        {
+          "title": "Original resolution",
+          "body": "Your image comes back at the resolution it went in at. No resizing, no recompression of the subject — only the background pixels change to transparent."
+        },
+        {
+          "title": "No watermark",
+          "body": "Exports carry no watermark, whether you use free account credits or paid credits. What you download is the finished file."
+        },
+        {
+          "title": "Color accuracy",
+          "body": "The PNG keeps your photo's color profile, so a cutout made on this page matches the rest of your design work without a color correction pass."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "Where people use these cutouts",
+      "body": "A transparent PNG is the file format almost every design and listing workflow asks for first.",
+      "items": [
+        {
+          "title": "Product listings",
+          "body": "Marketplaces and store themes expect product images on transparency so the page background shows through. Shoot once, cut out here, and reuse the same PNG across every channel."
+        },
+        {
+          "title": "Presentation slides",
+          "body": "Drop a person, a product or a logo onto a slide without a white box around it. The alpha channel lets the slide's own design sit behind the subject."
+        },
+        {
+          "title": "Video overlays",
+          "body": "Editors layer transparent PNGs over footage for lower thirds, thumbnails and callouts. A clean cutout means no fringe where the old background used to be."
+        },
+        {
+          "title": "Marketing assets",
+          "body": "Email headers, social posts and web banners reuse one cutout at many sizes. Because the export is watermark-free, the file is ready for client work. Need the clutter gone but the background kept? That job belongs to [photo object removal](/remove-object-from-photo/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the transparent PNG keep a real alpha channel?",
+      "answer": "Yes. The background is set to fully transparent alpha data, not painted white or checkered. Any editor — Photoshop, Figma, Canva, a video editor — reads it as genuine transparency and composites your subject over whatever you place behind it."
+    },
+    {
+      "question": "Is there a watermark on the export?",
+      "answer": "No. Every download from AlphaCut is a watermark-free transparent PNG, whether you use free account credits or paid credits. You never pay to remove a watermark, because there is none."
+    },
+    {
+      "question": "Do I need an account to try it?",
+      "answer": "You can view prepared examples for free or upload a photo for a quote without signing in. To process your own photo, sign in with Google. A free account includes a monthly credit allowance, and [paid plans](/pricing/) add more on top."
+    },
+    {
+      "question": "Can I remove the background from a video too?",
+      "answer": "Yes. A separate tool on this site handles footage: to remove background from video, AlphaCut exports a transparent WebM that keeps your clip's resolution, frame rate and duration. Open the [video background remover](/video-background-remover/) when your subject moves."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AlphaCut",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "url": "https://alphacutonline.com/transparent-png/",
+        "description": "Image background remover that exports watermark-free transparent PNG files with a real alpha channel."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AlphaCut",
+            "item": "https://alphacutonline.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Transparent PNG maker",
+            "item": "https://alphacutonline.com/transparent-png/"
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/studio-product-shoot.png",
+    "alt": "Studio product photo of the kind AlphaCut turns into a transparent PNG",
+    "credit": "Alexey Demidov via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/monochrome-photo-of-a-studio-9900796/"
+  }
+}

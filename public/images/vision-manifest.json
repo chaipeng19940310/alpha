@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T19:22:47.444Z",
+  "updatedAt": "2026-12-03T03:12:19.447Z",
   "assets": {
     "/images/account-balance-mat.png": {
       "path": "/images/account-balance-mat.png",
@@ -138,6 +138,103 @@
       "annotatedAt": "2026-12-01T19:22:47.444Z",
       "sourceEtag": "4f3e2c0ecec6df41c3b8a20280f8f0cb"
     },
+    "/images/home-hands-crop.png": {
+      "path": "/images/home-hands-crop.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#1a1a1b",
+        "#242627",
+        "#1d1e22",
+        "#1d2125",
+        "#68594a"
+      ],
+      "contentDescription": "Close-up of two hands holding a small printed photograph against a dark, out-of-focus background.",
+      "subjectTags": [
+        "hands",
+        "photograph",
+        "close-up",
+        "dark",
+        "editing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T03:12:19.447Z",
+      "sourceEtag": "db84f830e4a3d68d20f7760ebb8de9eb"
+    },
+    "/images/home-marketplace-listing.png": {
+      "path": "/images/home-marketplace-listing.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#141414",
+        "#787878",
+        "#2a2a2a",
+        "#d7d7d7",
+        "#6e6e6e"
+      ],
+      "contentDescription": "Black-and-white photo of a small product arrangement on white paper atop a table in a studio-like setup with lighting stands.",
+      "subjectTags": [
+        "product",
+        "studio",
+        "setup",
+        "monochrome",
+        "listing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 55,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T03:12:19.447Z",
+      "sourceEtag": "fe729df76caeb94146e5b521fb692b15"
+    },
+    "/images/home-video-timeline.png": {
+      "path": "/images/home-video-timeline.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#181519",
+        "#07050b",
+        "#130e12",
+        "#242021",
+        "#221e1d"
+      ],
+      "contentDescription": "Close-up of a screen showing a video editing application with a timeline, playhead controls, and a timecode readout.",
+      "subjectTags": [
+        "video-editing",
+        "timeline",
+        "screen",
+        "software",
+        "ui"
+      ],
+      "composition": "ui-screenshot",
+      "textDensity": "some",
+      "qualityScore": 70,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T03:12:19.447Z",
+      "sourceEtag": "a4b2eadbf0afd6725bdf078589e696f4"
+    },
     "/images/pricing-plans-desk.png": {
       "path": "/images/pricing-plans-desk.png",
       "width": 1880,
@@ -240,9 +337,42 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-01T19:22:47.444Z",
       "sourceEtag": "fe729df76caeb94146e5b521fb692b15"
+    },
+    "/images/video-cleanup-hands.png": {
+      "path": "/images/video-cleanup-hands.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#7a6957",
+        "#93867d",
+        "#dce5e9",
+        "#966353",
+        "#adb6ab"
+      ],
+      "contentDescription": "A hand holding a white stylus works on a tablet screen, with a blurred colorful monitor and desk in the background.",
+      "subjectTags": [
+        "hands",
+        "stylus",
+        "tablet",
+        "editing",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T03:12:19.447Z",
+      "sourceEtag": "ca416a688e8bd0b24380dd17ce1b3e06"
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-01T19:22:47.444Z"
+    "lastVlmSuccessAt": "2026-12-03T03:12:19.447Z"
   }
 }

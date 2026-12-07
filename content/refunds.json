@@ -1,35 +1,130 @@
 {
-  "title": "Refund & Cancellation Policy | AlphaCut",
-  "description": "How to cancel an AlphaCut plan, what happens to credits when you do, and when a refund is due. Last updated November 2026.",
-  "h1": "Refund & Cancellation Policy",
-  "heroText": "Subscriptions can be cancelled at any time and remain active until the paid period ends. This page states when a refund is due and how to request one.",
-  "ctas": [],
+  "title": "Refund Policy | AlphaCut",
+  "description": "AlphaCut refund policy: failed tasks get credits back automatically, unused credits refunded within 14 days, and cancellation stops future charges.",
+  "h1": "Refund policy",
+  "heroText": "AlphaCut refunds failed jobs in credits automatically, and you can request a refund for unused credits within 14 days of a purchase. Cancelling a subscription stops all future charges and takes effect immediately.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and credit costs",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
+      "id": "failed-tasks",
+      "title": "Failed tasks",
+      "body": "If a processing task fails and produces no result, the credits it quoted are returned to your balance automatically. You do not need to ask. If a task completes but the output is unusable — for example a transparent video export that arrives with a broken alpha channel or a corrupt WebM file — write to us through the contact form within 7 days and we refund those credits after checking the file."
+    },
+    {
+      "id": "credit-refunds",
+      "title": "Refunds on credit purchases",
+      "body": "For a new subscription or credit pack, contact us within 14 days of the charge and ask for a refund. We refund the unused portion: credits you have not spent come back as money, credits you already spent on finished jobs do not. Requests after 14 days are considered case by case, mainly for duplicate charges or a purchase made in error."
+    },
+    {
       "id": "cancelling",
-      "title": "Cancelling a plan",
-      "body": "Cancel from your account page or by writing through the contact form. Cancellation stops the next charge and your plan stays active, with its full monthly allowance, until the end of the period you already paid for."
+      "title": "Cancelling a subscription",
+      "body": "You can cancel any subscription at any time from your account page or by writing to us. Cancellation stops the next charge immediately and takes effect at the end of the period you already paid for. Credits left in your balance stay usable until that date. Cancelling is not the same as a refund: it prevents future charges, it does not return money for time already used.",
+      "table": {
+        "caption": "What each plan refunds",
+        "columns": [
+          "Plan",
+          "Price",
+          "Refund rule"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Starter, monthly",
+              "$9 a month, 200 credits a month",
+              "Unused credits refunded within 14 days of the charge"
+            ],
+            "status": "working",
+            "recordKey": "refund-starter-monthly",
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://alphacutonline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Starter, yearly",
+              "$90 a year, 200 credits a month",
+              "Unused credits refunded within 14 days of the charge"
+            ],
+            "status": "working",
+            "recordKey": "refund-starter-yearly",
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://alphacutonline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Pro, monthly",
+              "$24 a month, 600 credits a month",
+              "Unused credits refunded within 14 days of the charge"
+            ],
+            "status": "working",
+            "recordKey": "refund-pro-monthly",
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://alphacutonline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Pro, yearly",
+              "$240 a year, 600 credits a month",
+              "Unused credits refunded within 14 days of the charge"
+            ],
+            "status": "working",
+            "recordKey": "refund-pro-yearly",
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://alphacutonline.com/pricing/"
+          },
+          {
+            "cells": [
+              "500-Credit 31-Day Pass",
+              "$19 once, 500 credits over 31 days",
+              "Unused credits refunded within 14 days of purchase"
+            ],
+            "status": "working",
+            "recordKey": "refund-credit-pass",
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://alphacutonline.com/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01"
+      }
     },
     {
-      "id": "refunds",
-      "title": "When a refund is due",
-      "body": "A refund is due when a job failed for a technical fault on our side and your credits were deducted, or when you were charged after cancelling. Write through the contact form with the email on your account, the charge date and amount, and what went wrong; approved refunds are returned to the original payment method."
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Write through the form on the contact page. Include the email address on the account, the date and amount of the charge, and what went wrong if the refund follows a failed job. We reply within two business days, and approved refunds go back to the original payment method."
+    }
+  ],
+  "faq": [
+    {
+      "question": "I used the free credits, then paid. Can I get the payment back?",
+      "answer": "Yes, if you ask within 14 days and have not spent the purchased credits. Free account credits you used before paying are not charged and not refunded, because they cost you nothing."
     },
     {
-      "id": "credits",
-      "title": "Credits",
-      "body": "Credits are a usage allowance and are not redeemable for cash. Unused monthly credits expire with the period they belong to; a pass lasts for the window shown on its card and does not extend. A plan bought at an introductory first-month price is billed at the regular rate when it renews, and cancelling before renewal avoids that charge."
+      "question": "My video export came out wrong. What happens to my credits?",
+      "answer": "Send us the task through the contact form within 7 days. If the transparent video export is genuinely broken, we return the credits the task cost, and you can run it again at no charge."
     },
     {
-      "id": "disputes",
-      "title": "Before a card dispute",
-      "body": "A failed job or a duplicate charge is resolved faster through the contact form than through a card dispute, and the result is the same refund. Please write first so the owner can check the job record on your account."
+      "question": "Does cancelling delete my history?",
+      "answer": "No. Cancelling a subscription only stops future charges. Your account, credit balance and task history stay in place, and you keep access until the paid period ends."
+    },
+    {
+      "question": "How fast do refunds arrive?",
+      "answer": "Approved refunds go back to the card or payment method you paid with. Most appear within 5 to 10 business days, depending on your bank or payment provider."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund & Cancellation Policy",
-    "url": "https://site.example/refunds/"
+    "name": "Refund policy",
+    "url": "https://alphacutonline.com/refunds/"
   }
 }

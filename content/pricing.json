@@ -1,89 +1,111 @@
 {
-  "title": "Background remover pricing & credit costs | AlphaCut",
-  "description": "Plans for every workload: a free daily credit, Starter, Pro, and a one-time 500-credit 31-day pass. Credits work on image and video background removal jobs.",
-  "h1": "Pricing",
-  "heroText": "AlphaCut sells work by the credit. Pick a subscription for a steady weekly workload, or a 31-day pass for one bulk project. Every plan draws on the same balance, and every job shows its exact credit quote before it runs.",
+  "title": "Background Remover Pricing — Plans & Credits | AlphaCut",
+  "description": "AlphaCut pricing: get a quote without signing in, sign in for 30 free credits a month, or buy Starter, Pro or a 31-day credit pass.",
+  "h1": "AlphaCut pricing — plans and credit costs",
+  "heroText": "AlphaCut removes image and video backgrounds and erases unwanted objects with AI background fill. Plans are for people who need more than the free account’s monthly allowance: pick a monthly allowance, a yearly rate or a one-off pass.",
   "ctas": [
     {
-      "label": "Start free",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Get Starter – $1.49 first month",
+      "label": "See the plans",
       "href": "/pricing/",
-      "primary": false,
-      "product": "starter",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Starter yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "product": "starter-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy the 31-Day Pass",
-      "href": "/pricing/",
-      "primary": false,
-      "product": "pass-500",
-      "provider": "stripe"
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Monthly billing is shown first; yearly costs the same as ten months. Secure checkout with Stripe. Cancel anytime.",
+      "title": "Plans and passes",
+      "body": "Every plan is billed in credits: one credit runs one processing job. The bigger the job, the more credits it quotes.",
       "items": [
         {
-          "title": "Free – for trying a real job",
-          "body": "$0. 1 credit a day without an account. After you sign in: 30 credits a month plus a one-time 5-credit welcome grant. Free credits export with our small logo; paid credits export clean."
+          "title": "Free — visitors and signed-in users",
+          "body": "Upload for a quote without an account. Sign in with Google to process files with 30 free credits a month. New accounts also get a small starting grant."
         },
         {
-          "title": "Starter – for sellers and creators with a weekly workload",
-          "body": "$1.49 for your first month, then $9 a month. 200 credits every month. Watermark-free transparent PNG export, video jobs included, exact quote before every job."
+          "title": "Starter",
+          "body": "Nothing runs or waits on your own machine — every job is processed on the backend and comes back watermark-free. 200 credits a month."
         },
         {
-          "title": "Starter yearly – same credits, two months free",
-          "body": "$7.50 a month equivalent, billed $90 yearly. Save 17% against monthly. 200 credits every month, all image and video jobs, exact quote before every job."
+          "title": "Starter yearly",
+          "body": "Two months free against paying monthly, on the same 200 credits a month."
         },
         {
-          "title": "Pro – most popular, for video-heavy workflows",
-          "body": "$24 a month. 600 credits every month. Priority processing lane. Exact quote before every job; failed jobs never cost credits."
+          "title": "Pro",
+          "body": "Your jobs are submitted to the model API ahead of the standard queue, so they come back sooner at busy times. 600 credits a month for heavier image and video work."
         },
         {
-          "title": "Pro yearly – the same lane, two months free",
-          "body": "$20 a month equivalent, billed $240 yearly. Save about 17%. 600 credits every month and priority processing."
+          "title": "Pro yearly",
+          "body": "The priority lane and 600 monthly credits for a full year, at the cheaper yearly rate."
         },
         {
-          "title": "500-Credit 31-Day Pass – for one bulk project",
-          "body": "$19 once. 500 credits valid for 31 days, no renewal. Works across all four job types, images and video, watermark-free exports."
+          "title": "500-Credit 31-Day Pass",
+          "body": "A burst of processing without a subscription: 500 credits that run any of the four job types, live for 31 days."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Plan snapshot",
+        "columns": [
+          "Plan",
+          "Price",
+          "Credits",
+          "Period"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "$0",
+              "1/day, or 30/month signed in",
+              "ongoing"
+            ],
+            "status": "working",
+            "recordKey": "plan-free",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          },
+          {
+            "cells": [
+              "Starter",
+              "$9/mo ($1.49 first month)",
+              "200/month",
+              "monthly"
+            ],
+            "status": "working",
+            "recordKey": "plan-starter",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          },
+          {
+            "cells": [
+              "Pro",
+              "$24/mo",
+              "600/month",
+              "monthly"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          },
+          {
+            "cells": [
+              "31-Day Pass",
+              "$19",
+              "500",
+              "31 days"
+            ],
+            "status": "working",
+            "recordKey": "plan-pass",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          }
+        ],
+        "lastCheckedAt": null
+      }
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "The differences, row by row.",
+      "title": "Which plan fits",
+      "body": "The rows below are the only differences that matter when you choose.",
       "table": {
-        "caption": "Plan comparison",
+        "caption": "What separates the plans",
         "columns": [
+          "",
           "Free",
           "Starter",
           "Pro",
@@ -92,10 +114,23 @@
         "rows": [
           {
             "cells": [
+              "Price",
+              "$0",
+              "$9/mo, $90/yr",
+              "$24/mo, $240/yr",
+              "$19 once"
+            ],
+            "status": "working",
+            "recordKey": "cmp-price",
+            "observedAt": "2026-11-28T14:19:41.949Z"
+          },
+          {
+            "cells": [
               "Credits",
-              "30 a month + 5 one-time grant",
-              "200 a month",
-              "600 a month"
+              "30 monthly",
+              "200 monthly",
+              "600 monthly",
+              "500 credits, 31 days"
             ],
             "status": "working",
             "recordKey": "cmp-credits",
@@ -103,149 +138,96 @@
           },
           {
             "cells": [
-              "Billing",
-              "none",
-              "$9 monthly or $90 yearly",
-              "$24 monthly or $240 yearly"
+              "Sign-in",
+              "Google sign-in",
+              "Google sign-in",
+              "Google sign-in",
+              "Google sign-in"
             ],
             "status": "working",
-            "recordKey": "cmp-billing",
+            "recordKey": "cmp-signin",
             "observedAt": "2026-11-28T14:19:41.949Z"
           },
           {
             "cells": [
-              "Renewal",
-              "none",
-              "monthly or yearly",
-              "monthly or yearly"
+              "Best for",
+              "a quick try",
+              "steady light use",
+              "heavier image and video work",
+              "a burst of heavy work"
             ],
             "status": "working",
-            "recordKey": "cmp-renewal",
+            "recordKey": "cmp-fit",
             "observedAt": "2026-11-28T14:19:41.949Z"
           },
           {
             "cells": [
-              "Export watermark",
-              "small logo on free-credit exports",
-              "none",
-              "none"
-            ],
-            "status": "working",
-            "recordKey": "cmp-watermark",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          },
-          {
-            "cells": [
-              "Priority processing",
-              "no",
-              "no",
-              "yes"
-            ],
-            "status": "working",
-            "recordKey": "cmp-priority",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          },
-          {
-            "cells": [
-              "Credit validity",
-              "resets monthly while signed in",
-              "rolls over within your billing month",
-              "rolls over within your billing month"
-            ],
-            "status": "working",
-            "recordKey": "cmp-validity",
-            "observedAt": "2026-11-28T14:19:41.949Z"
+              "Priority processing lane",
+              "—",
+              "—",
+              "Included",
+              "—"
+            ]
           }
-        ]
+        ],
+        "lastCheckedAt": null
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "The rules that govern billing live on the legal pages linked from the footer, and the answers below point to them."
+      "body": "Payments run through Stripe checkout. Cancelling stops the next renewal; refund terms live on the Refund Policy page."
     }
   ],
   "faq": [
     {
-      "question": "Can I cancel my subscription?",
-      "answer": "Yes, at any time, from [Your Account & Credits](/account/). Per the [terms of service](/terms/), remaining credits are cleared when a subscription is cancelled, so use your balance or time the cancellation for the end of your billing month."
+      "question": "Is there a free way to try it?",
+      "answer": "Yes. Viewing prepared examples is free, and uploading your own file costs nothing — the tool shows the credit quote before any job runs. Sign in when you want to process it, using your free monthly credits."
     },
     {
-      "question": "How do refunds work?",
-      "answer": "Refunds and cancellations follow the policy on our [Refund & Cancellation Policy](/refunds/) page. Failed jobs never cost credits in the first place, which removes most reasons to ask for one."
+      "question": "How does the first-month price work?",
+      "answer": "New customers pay $1.49 for the first month of Starter. The second month onward charges the regular $9 rate to the same payment method until you cancel."
     },
     {
-      "question": "Are prices final?",
-      "answer": "Prices are in US dollars and shown without tax; checkout adds any tax your region requires before you pay. Starter's $1.49 first month is a new-customer offer that applies once, then billing continues at the regular monthly price."
+      "question": "What happens when my credits run out?",
+      "answer": "The tool tells you before a job starts that the allowance is used. You can wait for your monthly credits to renew, or buy Starter, Pro or the 31-day pass."
     },
     {
-      "question": "Where do I see my credit balance?",
-      "answer": "On [Your Account & Credits](/account/) after signing in with Google. The balance shows credits remaining, what you have spent, and when your monthly allowance or pass resets. If a charge looks wrong, write to us through [Contact & Support](/contact/)."
+      "question": "Do unused credits roll over?",
+      "answer": "No. Monthly allowances reset each month and the pass's credits expire when the pass ends. Yearly plans still grant credits every month of the year."
+    },
+    {
+      "question": "Can I cancel?",
+      "answer": "Yes — open the billing portal on this page (the Billing portal button, at /api/pay/portal) any time. Cancelling stops the next charge; see the [refund policy](/refunds/) for what happens to a payment already made."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Product",
+        "name": "AlphaCut Starter",
+        "description": "Monthly credit plan for the AlphaCut background remover and object removal tools.",
+        "offers": {
+          "@type": "Offer",
+          "price": "9.00",
+          "priceCurrency": "USD"
+        }
+      },
+      {
         "@type": "BreadcrumbList",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "AlphaCut",
-            "item": "https://site.example/"
+            "name": "Home",
+            "item": "https://alphacutonline.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Pricing",
-            "item": "https://site.example/pricing/"
-          }
-        ]
-      },
-      {
-        "@type": "Product",
-        "name": "AlphaCut credits",
-        "description": "Credit balance for background removal, object removal and transparent export jobs on images and video.",
-        "brand": {
-          "@type": "Brand",
-          "name": "AlphaCut"
-        },
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Starter",
-            "price": "9.00",
-            "priceCurrency": "USD",
-            "description": "200 credits a month; $1.49 first month for new customers"
-          },
-          {
-            "@type": "Offer",
-            "name": "Starter yearly",
-            "price": "90.00",
-            "priceCurrency": "USD",
-            "description": "200 credits a month, billed yearly"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "24.00",
-            "priceCurrency": "USD",
-            "description": "600 credits a month with priority processing"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "240.00",
-            "priceCurrency": "USD",
-            "description": "600 credits a month, billed yearly"
-          },
-          {
-            "@type": "Offer",
-            "name": "500-Credit 31-Day Pass",
-            "price": "19.00",
-            "priceCurrency": "USD",
-            "description": "500 credits valid 31 days, one-time purchase"
+            "item": "https://alphacutonline.com/pricing/"
           }
         ]
       }

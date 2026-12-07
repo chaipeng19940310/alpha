@@ -1,13 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 const t = uiStringsFor("en");
 
 // One card per plan, the billing period behind a two-button toggle that opens
-// on monthly (price_display.default_billing). Annual plans are the yearly
-// view behind the toggle; checkout links carry the plan product id.
+// on monthly (price_display.default_billing). Both periods' cards stay in the
+// page's HTML; the toggle only switches which set shows (the unselected set is
+// hidden, so assistive technology and page readers never encounter duplicates).
+// Checkout links carry the plan's product id: /api/pay/plan reports whether the
+// owner's payment keys are connected, without claiming a checkout succeeded.
 export type PlanCard = {
   name: string;
   forLine: string;
@@ -23,22 +26,27 @@ export type PlanCard = {
   free?: boolean;
   ctaLabel: string;
   ctaHref?: string;
+  ctaMoment?: string;
+  ctaOffer?: string;
 };
 
-function Card({ c }: { c: PlanCard }) {
+function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null }) {
+  const id = useId();
   return (
-    <div className={`plan${c.popular ? " popular" : ""}`}>
-      <h3>
-        {c.name}
+    <article className={`plan${c.popular ? " popular" : ""}`} aria-labelledby={`${id}-name`} aria-describedby={`${id}-terms`}>
+      <header className="plan-head">
+        <h3 id={`${id}-name`}>{c.name}</h3>
         {c.popular ? <span className="plan-tag">{t.planPopular}</span> : null}
-      </h3>
-      <p className="price-line">
-        <span className="price">{c.price}</span>
-        {c.was ? <s className="price-was">{c.was}</s> : null}
-      </p>
-      {c.per ? <p className="per">{c.per}</p> : null}
-      {c.then ? <p className="price-then">{c.then}</p> : null}
-      {c.billed ? <p className="price-then">{c.billed}</p> : null}
+      </header>
+      <div id={`${id}-terms`}>
+        <p className="price-line">
+          <span className="price">{c.price}</span>
+          {c.was ? <s className="price-was">{c.was}</s> : null}
+        </p>
+        {c.per ? <p className="per">{c.per}</p> : null}
+        {c.then ? <p className="price-then">{c.then}</p> : null}
+        {c.billed ? <p className="price-then">{c.billed}</p> : null}
+      </div>
       {c.save ? <p className="price-save">{c.save}</p> : null}
       {c.forLine ? <p className="for">{c.forLine}</p> : null}
       <ul>
@@ -51,11 +59,21 @@ function Card({ c }: { c: PlanCard }) {
           {c.ctaLabel}
         </a>
       ) : (
-        <p className="soon">
-          {t.checkoutComing}. <a href="/contact/">{t.checkoutAsk}</a>
-        </p>
+        <a
+          className="btn primary buy"
+          href={`/api/pay/checkout?plan=${c.product}`}
+          data-shipsite-checkout="true"
+          data-shipsite-cta="true"
+          data-shipsite-moment={c.ctaMoment ?? "page"}
+          data-shipsite-offer={c.ctaOffer ?? c.product}
+          aria-describedby={`${id}-terms`}
+          data-product={c.product}
+        >
+          {c.ctaLabel}
+        </a>
       )}
-    </div>
+      {!c.free && paymentsReady === false ? <p className="soon">{t.checkoutComing}.</p> : null}
+    </article>
   );
 }
 
@@ -67,7 +85,21 @@ export function PlansArea({
   yearly: PlanCard[];
 }) {
   const [period, setPeriod] = useState<"month" | "year">("month");
-  const plans = period === "month" ? monthly : yearly;
+  const [paymentsReady, setPaymentsReady] = useState<boolean | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/pay/plan")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((p) => {
+        if (alive) setPaymentsReady(Boolean(p && p.payments_ready));
+      })
+      .catch(() => {
+        if (alive) setPaymentsReady(null);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
   return (
     <>
       <div className="billing" role="group" aria-label={t.billingLabel}>
@@ -86,9 +118,14 @@ export function PlansArea({
           {t.billingYearly}
         </button>
       </div>
-      <div className="plans">
-        {plans.map((c) => (
-          <Card key={c.name} c={c} />
+      <div className="plans" hidden={period !== "month"}>
+        {monthly.map((c) => (
+          <Card key={`m-${c.name}`} c={c} paymentsReady={paymentsReady} />
+        ))}
+      </div>
+      <div className="plans" hidden={period !== "year"}>
+        {yearly.map((c) => (
+          <Card key={`y-${c.name}`} c={c} paymentsReady={paymentsReady} />
         ))}
       </div>
     </>

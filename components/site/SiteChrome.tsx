@@ -5,6 +5,7 @@ import type { ReactElement } from "react";
 
 import type { SiteConfig } from "../../lib/site-config";
 import { AuthControls } from "./AuthControls";
+import { AnalyticsTags } from "./AnalyticsTags";
 import { PageTelemetry } from "./telemetry";
 
 // The site's shared chrome: the header and footer every page renders. Drawn
@@ -18,12 +19,13 @@ const CONTACT = { label: "Contact", href: "/contact/" } as const;
 function BrandMark(): ReactElement {
   return (
     <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
-      <rect x="10" y="12" width="20" height="20" fill="#3FE081" />
-      <rect x="10" y="36" width="20" height="20" fill="#3FE081" />
-      <rect x="34" y="36" width="20" height="20" fill="#3FE081" />
-      <path d="M34 12 L54 12 L34 32 Z" fill="#EDF1F4" />
-      <path d="M38 6 L58 6 L58 26 Z" fill="#9DB6C4" />
-    </svg>
+        <rect width="64" height="64" rx="14" fill="#122229" />
+        <rect x="13" y="13" width="13" height="13" fill="#f2b544" />
+        <rect x="38" y="13" width="13" height="13" fill="#1a2e36" />
+        <rect x="13" y="38" width="13" height="13" fill="#1a2e36" />
+        <rect x="38" y="38" width="13" height="13" fill="#f2b544" />
+        <path d="M31 21 L49 43 L31 43 Z" fill="#e9eef1" />
+      </svg>
   );
 }
 
@@ -43,6 +45,7 @@ export function SiteHeader({
       <a className="skip" href="#main">
         Skip to content
       </a>
+      <AnalyticsTags />
       <header className="site-header">
         <div className="wrap bar">
           <a className="brand" href="/" aria-label="AlphaCut home">
@@ -70,6 +73,20 @@ export function SiteHeader({
               </a>
             ))}
           </nav>
+          <details className="mnav">
+            <summary>Menu</summary>
+            <nav aria-label="Primary menu">
+              {rows.map((row) => (
+                <a
+                  key={row.href}
+                  href={row.href}
+                  aria-current={row.href === current ? "page" : undefined}
+                >
+                  {row.label}
+                </a>
+              ))}
+            </nav>
+          </details>
           <AuthControls />
         </div>
       </header>
@@ -116,6 +133,14 @@ export function SiteFooter({ config }: { config: SiteConfig }): ReactElement {
           ))}
         </div>
         <p className="fnote">{config.footerNote}</p>
+        <p className="fnote">
+          Last updated <time dateTime="2026-12-03">December 3, 2026</time>
+        </p>
+        <p className="fnote">
+          <a href="https://shipsite.ai" target="_blank" rel="noopener noreferrer">
+            Made with ShipSite.ai
+          </a>
+        </p>
       </div>
       <PageTelemetry />
     </footer>
