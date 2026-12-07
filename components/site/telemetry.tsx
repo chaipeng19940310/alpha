@@ -37,6 +37,21 @@ export function PageTelemetry(): null {
       external = true;
     }
     track("page_view", { entrance: external && !isReload });
+    // Funnel marking: a click on any element carrying data-shipsite-cta is
+    // recorded here as cta_click with its moment and offer_id. This is the
+    // one recorder — components never call track("cta_click") themselves,
+    // so a click can never fire the event twice.
+    const onCtaClick = (ev: MouseEvent): void => {
+      const target = ev.target instanceof Element ? ev.target : null;
+      const cta = target?.closest("[data-shipsite-cta]");
+      if (!cta) return;
+      track("cta_click", {
+        moment: cta.getAttribute("data-shipsite-moment") ?? undefined,
+        offer_id: cta.getAttribute("data-shipsite-offer") ?? undefined,
+      });
+    };
+    document.addEventListener("click", onCtaClick, true);
+    return () => document.removeEventListener("click", onCtaClick, true);
   }, []);
   return null;
 }

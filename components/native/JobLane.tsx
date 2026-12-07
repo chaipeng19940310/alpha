@@ -24,6 +24,7 @@ import { JOB_META, quoteFor, type JobType } from "../../lib/costs";
 import { MAX_IMAGE_BYTES, prepareImageForUpload } from "../../lib/prepareImage";
 import { fill, type UiStrings } from "../../lib/ui-strings";
 import { track } from "../site/telemetry";
+import { OfferCard } from "../Paywall";
 import {
   CAPABILITY_IDS,
   SPEC_INPUT_IDS,
@@ -708,12 +709,12 @@ export default function JobLane({
         const body = (await res.json().catch(() => null)) as { error?: string } | null;
         if (version !== runVersion.current) return;
         if (body?.error === "sign_in_required") {
-          track("paywall_shown", { where: "processing", reason: "limit", moment: "limit" });
+          track("paywall_shown", { where: "processing", reason: "limit", moment: "limit", offer_id: "starter-intro" });
           setEnd("refused", "signin");
           setError({ title: t.errSignInTitle, body: signInReady === false ? "Sign-in is unavailable right now. Your file has not been processed and no credits were used." : t.errSignInBody, kind: "sign_in_required" });
           setAnnounce(t.errSignIn);
         } else {
-          track("paywall_shown", { where: "processing", reason: "limit", moment: "limit" });
+          track("paywall_shown", { where: "processing", reason: "limit", moment: "limit", offer_id: "starter-intro" });
           setEnd("refused", "insufficient");
           setError({ title: t.errCreditsTitle, body: t.errCreditsBody, kind: "insufficient_credits" });
         }
@@ -1414,15 +1415,11 @@ export default function JobLane({
           </p>
         </div>
       ) : null}
-      {(phase === "error" || phase === "wall") && error ? (
+      {(phase === "error" || phase === "wall") && error && error.kind !== "insufficient_credits" ? (
         <div className="errline" role="alert" data-state={phase === "wall" ? "wall" : "error"}>
           <strong>{error.title}</strong>
           <span>{error.body}</span>
-          {error.kind === "insufficient_credits" ? (
-            <a className="dl ghost signin-cta" href="/pricing/" data-shipsite-cta="true" data-shipsite-moment="limit">
-              See plans and credits
-            </a>
-          ) : signInReady === true && signedIn === false ? (
+          {signInReady === true && signedIn === false ? (
             <a
               className="dl ghost signin-cta"
               data-shipsite-google-login="true"
@@ -1462,6 +1459,28 @@ export default function JobLane({
           {phase === "running" ? runBusy : phase === "empty" ? t.notReadyFile : runVerb}
         </button>
       </div>
+      {phase === "wall" && error?.kind === "insufficient_credits" ? (
+        <div role="alert" data-state="wall" className="offerline">
+          <OfferCard
+            offer={{
+              id: "starter-intro",
+              tierId: "starter",
+              button: "Get Starter — $1.49 first month",
+              terms: "then $9/month",
+              href: "/api/pay/checkout?plan=starter",
+            }}
+            moment="limit"
+            headline={t.errCreditsTitle}
+            compare="Free plan: 30 credits a month. Starter: 200 credits a month."
+            bullets={[
+              "200 credits a month with rollover",
+              "Watermark-free transparent PNG export",
+              "Video background removal and transparent video export",
+            ]}
+            secondary="Free workaround: trim the clip shorter so the job fits the credits you have left."
+          />
+        </div>
+      ) : null}
       {waitOpen && phase === "running" ? (
         <aside className="waitcard" data-shipsite-wait-offer="true">
           <p className="waitcard-title">Still working?</p>

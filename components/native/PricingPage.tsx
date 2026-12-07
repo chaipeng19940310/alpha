@@ -106,8 +106,11 @@ export default function PricingPage({
       per: "for the first month",
       then: "then $9 a month",
       features: sentences(starter.body),
+      popular: true,
       product: "starter",
       ctaLabel: "Get Starter – $1.49 first month, then $9/month",
+      ctaMoment: "pricing",
+      ctaOffer: "starter-intro",
     },
     {
       name: pro.name,
@@ -115,9 +118,9 @@ export default function PricingPage({
       price: "$24",
       per: "per month",
       features: sentences(pro.body),
-      popular: true,
       product: "pro",
       ctaLabel: "Get Pro – $24/month",
+      ctaMoment: "pricing",
     },
   ];
   const yearly: PlanCard[] = [
@@ -141,6 +144,7 @@ export default function PricingPage({
       features: sentences(starterY.body),
       product: "starter-annual",
       ctaLabel: "Get Starter yearly",
+      ctaMoment: "pricing",
     },
     {
       name: proY.name,
@@ -153,6 +157,7 @@ export default function PricingPage({
       features: sentences(proY.body),
       product: "pro-annual",
       ctaLabel: "Get Pro yearly",
+      ctaMoment: "pricing",
     },
   ];
 
@@ -164,6 +169,7 @@ export default function PricingPage({
     features: sentences(pass.body),
     product: "pass-500",
     ctaLabel: pui.passCta,
+    ctaMoment: "pricing",
   };
 
   return (

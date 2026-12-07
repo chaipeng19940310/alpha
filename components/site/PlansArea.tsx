@@ -26,6 +26,8 @@ export type PlanCard = {
   free?: boolean;
   ctaLabel: string;
   ctaHref?: string;
+  ctaMoment?: string;
+  ctaOffer?: string;
 };
 
 function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null }) {
@@ -62,8 +64,8 @@ function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null
           href={`/api/pay/checkout?plan=${c.product}`}
           data-shipsite-checkout="true"
           data-shipsite-cta="true"
-          data-shipsite-moment="page"
-          data-shipsite-offer={c.product}
+          data-shipsite-moment={c.ctaMoment ?? "page"}
+          data-shipsite-offer={c.ctaOffer ?? c.product}
           aria-describedby={`${id}-terms`}
           data-product={c.product}
         >
