@@ -1,12 +1,4 @@
 {
-  "analyticsTags": {
-    "ga4": "G-B5TRN5ZTHL",
-    "clarity": "zp4mraaxf7",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "alphacutonline.com"
-    }
-  },
   "title": "AlphaCut — Background Remover for Images & Videos",
   "description": "Remove backgrounds from photos and videos online. Transparent PNG and WebM exports, no watermark, exact credit price shown before every job.",
   "brandName": "AlphaCut",
