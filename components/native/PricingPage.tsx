@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 
 import type { PageContent } from "../../lib/content";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { RelatedTools } from "../site/RelatedTools";
 import { siteConfig } from "../../lib/site-config";
 import { inline } from "../site/inline";
 import { PlansArea, type PlanCard } from "../site/PlansArea";
@@ -104,11 +105,11 @@ export default function PricingPage({
       price: "$1.49",
       was: "$9",
       per: "for the first month",
-      then: "then $9 a month",
+      then: "then $9/month",
       features: sentences(starter.body),
       popular: true,
       product: "starter",
-      ctaLabel: "Get Starter – $1.49 first month, then $9/month",
+      ctaLabel: "Get Starter — $1.49 first month",
       ctaMoment: "pricing",
       ctaOffer: "starter-intro",
     },
@@ -119,7 +120,10 @@ export default function PricingPage({
       per: "per month",
       features: sentences(pro.body),
       product: "pro",
-      ctaLabel: "Get Pro – $24/month",
+      // Comparison only: the entry offer leads, Pro never outshouts it.
+      comparison: true,
+      save: "save $48/yr",
+      ctaLabel: "Get Pro",
       ctaMoment: "pricing",
     },
   ];
@@ -168,6 +172,7 @@ export default function PricingPage({
     per: "one-time · 500 credits · 31 days",
     features: sentences(pass.body),
     product: "pass-500",
+    comparison: true,
     ctaLabel: pui.passCta,
     ctaMoment: "pricing",
   };
@@ -192,6 +197,7 @@ export default function PricingPage({
             — manage or cancel your plan and payment method any time.
           </p>
         </section>
+        <RelatedTools />
         {comparison?.table ? (
           <section className="wrap" id="comparison">
             <h2>{comparison.title}</h2>

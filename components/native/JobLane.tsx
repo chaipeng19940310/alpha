@@ -624,6 +624,28 @@ export default function JobLane({
     }
   }
 
+  // After-result offer: for a signed-in free-plan user who just finished a
+  // job, the strong entry-offer card sits under the result area.
+  const [resultOffer, setResultOffer] = useState(false);
+  useEffect(() => {
+    if (phase !== "done") return;
+    let alive = true;
+    fetch("/api/auth/me", { signal: AbortSignal.timeout(8000) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m: { plan?: string } | null) => {
+        if (!alive) return;
+        const plan = m?.plan;
+        if (!plan || plan === "free") {
+          setResultOffer(true);
+          track("paywall_shown", { where: "result", reason: "limit", moment: "result", offer_id: "starter-intro" });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [phase, job?.id]);
+
   // The wait-offer card opens 15s into a run and reports paywall_shown once.
   const waitTimerRef = useRef<number | null>(null);
   useEffect(() => {
@@ -637,7 +659,7 @@ export default function JobLane({
   useEffect(() => {
     if (!waitOpen || phase !== "running" || waitFiredRef.current) return;
     waitFiredRef.current = true;
-    track("paywall_shown", { where: "processing", reason: "wait", moment: "wait" });
+    track("paywall_shown", { where: "processing", reason: "wait", moment: "wait", offer_id: "starter-intro" });
   }, [waitOpen, phase]);
 
   // Reported at the first action after the outcome is in: play, download,
@@ -683,6 +705,7 @@ export default function JobLane({
     jobDoneAtRef.current = null;
     waitFiredRef.current = false;
     setWaitOpen(false);
+    setResultOffer(false);
     setElapsed(0);
     if (tickRef.current !== null) window.clearInterval(tickRef.current);
     tickRef.current = window.setInterval(() => setElapsed(Math.round((Date.now() - startRef.current) / 1000)), 1000);
@@ -1481,25 +1504,45 @@ export default function JobLane({
           />
         </div>
       ) : null}
+      {phase === "done" && resultOffer ? (
+        <div className="offerline" data-state="result">
+          <OfferCard
+            offer={{
+              id: "starter-intro",
+              tierId: "starter",
+              button: "Get Starter — $1.49 first month",
+              terms: "then $9/month",
+              href: "/api/pay/checkout?plan=starter",
+            }}
+            moment="result"
+            headline={t.resultOfferTitle}
+            compare="Free plan: 30 credits a month. Starter: 200 credits a month."
+            bullets={[
+              "200 credits a month with rollover",
+              "Watermark-free transparent PNG export",
+              "Video background removal and transparent video export",
+            ]}
+            secondary="Free workaround: trim the clip shorter so the job fits the credits you have left."
+          />
+        </div>
+      ) : null}
       {waitOpen && phase === "running" ? (
-        <aside className="waitcard" data-shipsite-wait-offer="true">
-          <p className="waitcard-title">Still working?</p>
-          <p className="waitcard-body">
-            Free jobs share one queue. Paid plans run on the priority lane — Starter carries 200 credits from $9 a month, Pro carries 600 credits at $24 a month.
-          </p>
-          <div className="waitcard-actions">
-            <a
-              className="dl ghost"
-              href="/pricing/"
-              onClick={() => track("upgrade_clicked", { moment: "wait" })}
-            >
-              See plans and credits
-            </a>
-            <button type="button" className="waitcard-dismiss" onClick={() => setWaitOpen(false)}>
-              Dismiss
-            </button>
-          </div>
-        </aside>
+        <p className="waitline" data-shipsite-wait-offer="true">
+          <span>Still working? Free jobs share one queue —</span>
+          <a
+            href="/api/pay/checkout?plan=starter"
+            data-shipsite-checkout="true"
+            data-shipsite-cta="true"
+            data-shipsite-moment="wait"
+            data-shipsite-offer="starter-intro"
+          >
+            Get Starter — $1.49 first month
+          </a>
+          <span>then $9/month, priority lane.</span>
+          <button type="button" className="waitcard-dismiss" onClick={() => setWaitOpen(false)}>
+            Dismiss
+          </button>
+        </p>
       ) : null}
       {announce ? (
         <p className="statline" role="status" aria-live="polite">

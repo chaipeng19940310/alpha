@@ -40,12 +40,23 @@ export function SiteHeader({
   const current = currentPath ?? pathname;
   const rows = [...config.nav];
   if (!rows.some((l) => l.href === CONTACT.href)) rows.push(CONTACT);
+  // The platform writes the owner's GA4 id either as a list or as a keyed map
+  // (`{"ga4": "G-…"}`). Iterating the map shape as an array threw on every
+  // page's hydration and replaced the document with the error boundary, so
+  // normalize both shapes here.
+  const analyticsTags = Array.isArray(config.analyticsTags)
+    ? config.analyticsTags
+    : config.analyticsTags && typeof config.analyticsTags === "object"
+      ? Object.values(config.analyticsTags).filter(
+          (v): v is string => typeof v === "string" && v.trim() !== "",
+        )
+      : [];
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <AnalyticsTags />
+      <AnalyticsTags tags={analyticsTags} />
       <header className="site-header">
         <div className="wrap bar">
           <a className="brand" href="/" aria-label="AlphaCut home">

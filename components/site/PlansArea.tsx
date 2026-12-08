@@ -22,6 +22,7 @@ export type PlanCard = {
   billed?: string;
   features: string[];
   popular?: boolean;
+  comparison?: boolean;
   product?: string;
   free?: boolean;
   ctaLabel: string;
@@ -33,7 +34,7 @@ export type PlanCard = {
 function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null }) {
   const id = useId();
   return (
-    <article className={`plan${c.popular ? " popular" : ""}`} aria-labelledby={`${id}-name`} aria-describedby={`${id}-terms`}>
+    <article className={`plan${c.popular ? " popular" : ""}${c.comparison ? " comparison" : ""}`} aria-labelledby={`${id}-name`} aria-describedby={`${id}-terms`}>
       <header className="plan-head">
         <h3 id={`${id}-name`}>{c.name}</h3>
         {c.popular ? <span className="plan-tag">{t.planPopular}</span> : null}
@@ -56,6 +57,19 @@ function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null
       </ul>
       {c.free ? (
         <a className="btn ghost" href={c.ctaHref}>
+          {c.ctaLabel}
+        </a>
+      ) : c.comparison ? (
+        <a
+          className="btn ghost buy"
+          href={`/api/pay/checkout?plan=${c.product}`}
+          data-shipsite-checkout="true"
+          data-shipsite-cta="true"
+          data-shipsite-moment={c.ctaMoment ?? "page"}
+          data-shipsite-offer={c.ctaOffer ?? c.product}
+          aria-describedby={`${id}-terms`}
+          data-product={c.product}
+        >
           {c.ctaLabel}
         </a>
       ) : (

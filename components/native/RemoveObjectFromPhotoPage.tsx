@@ -4,6 +4,7 @@ import type { PageContent } from "../../lib/content";
 import CutBench, { type Sample } from "./CutBench";
 import { CtaRow, FaqBlock, SectionView, type Section } from "../site/SectionView";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { RelatedTools } from "../site/RelatedTools";
 import { siteConfig } from "../../lib/site-config";
 import { inline } from "../site/inline";
 
@@ -102,6 +103,7 @@ export default function RemoveObjectFromPhotoPage({ content }: { content: PageCo
           />
         ))}
         <FaqBlock faq={content.faq} />
+        <RelatedTools exclude="/remove-object-from-photo/" />
         <div className="wrap endlink-wrap">
           <p className="endlink">
             <a href="#tool">Remove an object from a photo: back to the tool above</a>

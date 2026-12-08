@@ -4,6 +4,7 @@ import CutBench, { type Sample } from "./CutBench";
 import { FaqBlock, SectionView } from "../site/SectionView";
 import { inline } from "../site/inline";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { RelatedTools } from "../site/RelatedTools";
 import { siteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 import raw from "../../content/home.json";
@@ -54,43 +55,25 @@ const C = raw as unknown as PageContent;
 // four jobs" cards sit on (all NASA material, public domain, cut by the
 // site's own lanes). Keyed by the copy's item title; an unknown title falls
 // back to the plain card, so reordering or renaming in the Studio still works.
-// Before/after pairs in the style the leading tools use: the original beside
-// the result, the result panel on the transparency checkerboard, each pane
-// labelled. All real outputs of this site's own lanes (NASA material, public
-// domain); keyed by the copy's item title, an unknown title falls back to the
-// plain card so reordering or renaming in the Studio still works.
-const TASK_MEDIA: Record<
-  string,
-  { before: string; after: string; alpha?: boolean; beforeLabel: string; afterLabel: string; href: string }
-> = {
+const TASK_MEDIA: Record<string, { src: string; alt: string; href: string }> = {
   "Image background removal": {
-    before: "/samples/sample-photo-1.jpg",
-    after: "/examples/demos/sample-photo-1-cut.png",
-    alpha: true,
-    beforeLabel: "Original",
-    afterLabel: "Transparent PNG",
+    src: "/examples/img-bg-after.png",
+    alt: "",
     href: "/transparent-png/",
   },
   "Photo object removal": {
-    before: "/examples/img-object-before.jpg",
-    after: "/examples/demos/img-object-before-clean.png",
-    beforeLabel: "Original",
-    afterLabel: "Object removed",
+    src: "/examples/img-object-after.jpg",
+    alt: "",
     href: "/remove-object-from-photo/",
   },
   "Video background removal": {
-    before: "/examples/vid-bg-before-poster.jpg",
-    after: "/examples/demos/vid-bg-before-poster-cut.png",
-    alpha: true,
-    beforeLabel: "Original frame",
-    afterLabel: "Transparent",
+    src: "/examples/vid-bg-after-poster.jpg",
+    alt: "",
     href: "/video-background-remover/",
   },
   "Video object removal": {
-    before: "/examples/vid-object-before-poster.jpg",
-    after: "/examples/demos/vid-object-before-poster-clean.png",
-    beforeLabel: "Original frame",
-    afterLabel: "Object removed",
+    src: "/examples/vid-object-after-poster.jpg",
+    alt: "",
     href: "/remove-object-from-video/",
   },
 };
@@ -132,6 +115,7 @@ export default function HomePage() {
           </div>
         </section>
         {note ? <p className="stage-note wrap">{note}</p> : null}
+        <RelatedTools />
         {C.sections.map((s) => {
           if (s.id === "how-it-works") {
             return (
@@ -139,8 +123,8 @@ export default function HomePage() {
                 <SectionView s={s} />
                 <figure className="how-figure">
                   <img
-                    src="/examples/demos/sample-photo-1-cut.png"
-                    alt="A portrait photo with the background cut away, shown on a transparency checkerboard"
+                    src="/examples/img-bg-after.png"
+                    alt="A portrait with the background cut away, shown on a transparency checkerboard"
                     loading="lazy"
                   />
                   <figcaption>Cut with this tool. Image: NASA, public domain.</figcaption>
@@ -154,13 +138,13 @@ export default function HomePage() {
                 <SectionView s={s} />
                 <figure className="how-figure">
                   <img
-                    src="/examples/demos/vid-bg-pair.png"
-                    alt="The sample video frame beside the same frame with its background cut away, shown on a transparency checkerboard"
+                    src="/examples/vid-bg-after-poster.jpg"
+                    alt="A frame of the sample video with its background cut away, shown on a transparency checkerboard"
                     loading="lazy"
                   />
                   <figcaption>
-                    A frame of the sample video, before and after the background is removed, on the
-                    transparency checkerboard. Video: NASA, public domain.
+                    A frame of the sample video after the background is removed, on the transparency
+                    checkerboard. Video: NASA, public domain.
                   </figcaption>
                 </figure>
               </div>
@@ -178,14 +162,7 @@ export default function HomePage() {
                       <div className="card task-card" key={it.title}>
                         {media ? (
                           <a href={media.href} className="task-thumb" tabIndex={-1} aria-hidden="true">
-                            <span className="thumb-pane">
-                              <img src={media.before} alt="" loading="lazy" />
-                              <span className="thumb-tag">{media.beforeLabel}</span>
-                            </span>
-                            <span className={media.alpha ? "thumb-pane alpha" : "thumb-pane"}>
-                              <img src={media.after} alt="" loading="lazy" />
-                              <span className="thumb-tag">{media.afterLabel}</span>
-                            </span>
+                            <img src={media.src} alt="" loading="lazy" />
                           </a>
                         ) : null}
                         <h3>{media ? <a href={media.href}>{it.title}</a> : it.title}</h3>

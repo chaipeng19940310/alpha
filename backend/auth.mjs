@@ -78,6 +78,7 @@ export async function handleMe(request, env, db) {
   return json({
     signed_in: true,
     user: { sub: session.user_sub, email: session.user_email },
+    plan: user?.plan ?? "free",
     balance,
     recent_jobs: (jobs.results ?? []).map((j) => ({
       id: j.id,
