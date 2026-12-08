@@ -29,6 +29,7 @@ export function OfferCard({
   compare,
   bullets,
   secondary,
+  comparison,
 }: {
   offer: PaywallOffer;
   moment: string;
@@ -36,9 +37,16 @@ export function OfferCard({
   compare: string;
   bullets: string[];
   secondary: string;
+  /** One quiet comparison line naming the other paid options — never a second button. */
+  comparison?: string;
 }): ReactElement {
   return (
-    <aside className="offercard" data-shipsite-offer-card="true">
+    <aside
+      className="offercard"
+      data-shipsite-paywall="true"
+      data-shipsite-moment={moment}
+      data-shipsite-offer={offer.id}
+    >
       <p className="offercard-head">{headline}</p>
       <p className="offercard-compare">{compare}</p>
       <ul className="offercard-list">
@@ -58,6 +66,7 @@ export function OfferCard({
         {offer.button}
       </a>
       <p className="offercard-terms">{offer.terms}</p>
+      {comparison ? <p className="offercard-secondary">{comparison}</p> : null}
       <p className="offercard-secondary">{secondary}</p>
     </aside>
   );

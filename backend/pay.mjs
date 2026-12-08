@@ -257,7 +257,14 @@ export async function handleCheckout(request, env, db) {
       else params.set("discounts[0][coupon]", intro);
     }
   }
-  await writeEvent(db, "checkout_started", "/api/pay/checkout", { plan });
+  // The offer the visitor clicked through with (data-shipsite-offer on the CTA,
+  // carried here as ?offer=…) rides on the checkout_started event so the
+  // "Opened checkout" funnel step counts by offer as well as plan.
+  const offerId = (url.searchParams.get("offer") ?? "").slice(0, 64) || undefined;
+  await writeEvent(db, "checkout_started", "/api/pay/checkout", {
+    plan_id: plan,
+    ...(offerId ? { offer_id: offerId } : {}),
+  });
   const response = await fetch(`${STRIPE_API}/checkout/sessions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${stripeSecret(env)}`, "Content-Type": "application/x-www-form-urlencoded" },

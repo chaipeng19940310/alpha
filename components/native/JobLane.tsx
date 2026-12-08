@@ -1490,7 +1490,7 @@ export default function JobLane({
               tierId: "starter",
               button: "Get Starter — $1.49 first month",
               terms: "then $9/month",
-              href: "/api/pay/checkout?plan=starter",
+              href: "/api/pay/checkout?plan=starter&offer=starter-intro",
             }}
             moment="limit"
             headline={t.errCreditsTitle}
@@ -1500,6 +1500,7 @@ export default function JobLane({
               "Watermark-free transparent PNG export",
               "Video background removal and transparent video export",
             ]}
+            comparison="Pro $24/mo · save $48/yr · 500-Credit 31-Day Pass $19 once"
             secondary="Free workaround: trim the clip shorter so the job fits the credits you have left."
           />
         </div>
@@ -1512,7 +1513,7 @@ export default function JobLane({
               tierId: "starter",
               button: "Get Starter — $1.49 first month",
               terms: "then $9/month",
-              href: "/api/pay/checkout?plan=starter",
+              href: "/api/pay/checkout?plan=starter&offer=starter-intro",
             }}
             moment="result"
             headline={t.resultOfferTitle}
@@ -1522,7 +1523,8 @@ export default function JobLane({
               "Watermark-free transparent PNG export",
               "Video background removal and transparent video export",
             ]}
-            secondary="Free workaround: trim the clip shorter so the job fits the credits you have left."
+            comparison="Pro $24/mo · save $48/yr · 500-Credit 31-Day Pass $19 once"
+            secondary="Your free-plan export still carries a watermark."
           />
         </div>
       ) : null}
@@ -1530,7 +1532,7 @@ export default function JobLane({
         <p className="waitline" data-shipsite-wait-offer="true">
           <span>Still working? Free jobs share one queue —</span>
           <a
-            href="/api/pay/checkout?plan=starter"
+            href="/api/pay/checkout?plan=starter&offer=starter-intro"
             data-shipsite-checkout="true"
             data-shipsite-cta="true"
             data-shipsite-moment="wait"
