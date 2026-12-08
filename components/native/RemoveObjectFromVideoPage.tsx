@@ -19,12 +19,12 @@ const JOB = "video_object_removal" as const;
 
 const samples: Sample[] = [
   {
-    name: "NASA balloon clip",
+    name: "Street walk clip",
     jobType: JOB,
     src: "/examples/vid-object-before.mp4",
     thumb: "/examples/vid-object-before-poster.jpg",
     output: "/examples/demos/vid-object.webm",
-    credit: "NASA: public domain",
+    credit: "Pexels, free to use",
   },
 ];
 
@@ -46,9 +46,7 @@ function AsideClip(): ReactElement {
       </video>
       <figcaption>
         This tool's result from the balloon clip: balloon brushed out, background filled back in.{" "}
-        <a href="https://images.nasa.gov" target="_blank" rel="noreferrer noopener">
-          Source: NASA (public domain)
-        </a>
+        Source: Pexels (free to use)
       </figcaption>
     </figure>
   );
@@ -68,7 +66,7 @@ function BalloonPair(): ReactElement {
             playsInline
             preload="metadata"
             poster="/examples/vid-object-before-poster.jpg"
-            aria-label="Original NASA balloon clip"
+            aria-label="Original street walk clip"
           >
             <source src="/examples/vid-object-before.mp4" type="video/mp4" />
           </video>
@@ -90,8 +88,8 @@ function BalloonPair(): ReactElement {
         </figure>
       </div>
       <figcaption className="proofcap">
-        Real input and output from this tool: NASA footage (public domain).{" "}
-        <a href="https://images.nasa.gov" target="_blank" rel="noreferrer noopener">
+        Real input and output from this tool: footage from Pexels (free to use).{" "}
+        <a href="https://www.pexels.com" target="_blank" rel="noreferrer noopener">
           Source
         </a>
       </figcaption>

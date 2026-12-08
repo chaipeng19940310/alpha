@@ -18,32 +18,32 @@ const JOB = "image_object_removal" as const;
 
 const samples: Sample[] = [
   {
-    name: "NASA aircraft photo",
+    name: "Street scene photo",
     jobType: JOB,
     src: "/examples/img-object-before.jpg",
     output: "/examples/demos/img-object-before-clean.png",
-    credit: "NASA: experimental aircraft, public domain",
+    credit: "Pexels, free to use",
   },
   {
-    name: "NASA portrait photo",
+    name: "Portrait photo",
     jobType: JOB,
     src: "/samples/sample-photo-1.jpg",
     output: "/examples/demos/sample-photo-1-clean.png",
-    credit: "NASA: official portrait, public domain",
+    credit: "Pexels, free to use",
   },
   {
-    name: "NASA spacesuit portrait",
+    name: "Studio portrait",
     jobType: JOB,
     src: "/samples/sample-photo-2.jpg",
     output: "/examples/demos/sample-photo-2-clean.png",
-    credit: "NASA: official portrait, public domain",
+    credit: "Pexels, free to use",
   },
   {
-    name: "NASA balloon still",
+    name: "City still",
     jobType: JOB,
     src: "/examples/vid-object-before-poster.jpg",
     output: "/examples/demos/vid-object-before-poster-clean.png",
-    credit: "NASA: balloon still, public domain",
+    credit: "Pexels, free to use",
   },
 ];
 
@@ -55,7 +55,7 @@ function AsidePair(): ReactElement {
       <figure className="ex-pane">
         <img
           src="/examples/img-object-before.jpg"
-          alt="Original NASA aircraft photo with a second aircraft in frame"
+          alt="Original street scene photo with taxis in frame"
           loading="lazy"
         />
         <figcaption>Before</figcaption>

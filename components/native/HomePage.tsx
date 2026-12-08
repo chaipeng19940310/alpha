@@ -11,48 +11,48 @@ import raw from "../../content/home.json";
 
 const HOME_SAMPLES: Sample[] = [
   {
-    name: "NASA portrait photo",
+    name: "Portrait photo",
     jobType: "image_background_removal",
     src: "/samples/sample-photo-1.jpg",
     output: "/examples/demos/sample-photo-1-cut.png",
-    credit: "NASA — official portrait, public domain",
+    credit: "Pexels — free to use",
   },
   {
-    name: "NASA spacesuit portrait",
+    name: "Studio portrait",
     jobType: "image_background_removal",
     src: "/samples/sample-photo-2.jpg",
     output: "/examples/demos/sample-photo-2-cut.png",
-    credit: "NASA — official portrait, public domain",
+    credit: "Pexels — free to use",
   },
   {
-    name: "NASA balloon launch",
+    name: "City street clip",
     jobType: "video_background_removal",
     src: "/examples/vid-bg-before.mp4",
     thumb: "/examples/vid-bg-before-poster.jpg",
     output: "/examples/demos/vid-bg.webm",
-    credit: "NASA — public domain",
+    credit: "Pexels — free to use",
   },
   {
-    name: "NASA aircraft photo",
+    name: "Street scene photo",
     jobType: "image_object_removal",
     src: "/examples/img-object-before.jpg",
     output: "/examples/demos/img-object-before-clean.png",
-    credit: "NASA — experimental aircraft, public domain",
+    credit: "Pexels — free to use",
   },
   {
-    name: "NASA balloon clip",
+    name: "Street walk clip",
     jobType: "video_object_removal",
     src: "/examples/vid-object-before.mp4",
     thumb: "/examples/vid-object-before-poster.jpg",
     output: "/examples/demos/vid-object.webm",
-    credit: "NASA — public domain",
+    credit: "Pexels — free to use",
   },
 ];
 
 const C = raw as unknown as PageContent;
 
 // One real output of this tool per job card — the evidence the "One tool,
-// four jobs" cards sit on (all NASA material, public domain, cut by the
+// four jobs" cards sit on (everyday-scene photos from Pexels, cut by the
 // site's own lanes). Keyed by the copy's item title; an unknown title falls
 // back to the plain card, so reordering or renaming in the Studio still works.
 const TASK_MEDIA: Record<string, { src: string; alt: string; href: string }> = {
@@ -127,7 +127,7 @@ export default function HomePage() {
                     alt="A portrait with the background cut away, shown on a transparency checkerboard"
                     loading="lazy"
                   />
-                  <figcaption>Cut with this tool. Image: NASA, public domain.</figcaption>
+                  <figcaption>Cut with this tool. Image: Pexels, free to use.</figcaption>
                 </figure>
               </div>
             );
@@ -144,7 +144,7 @@ export default function HomePage() {
                   />
                   <figcaption>
                     A frame of the sample video after the background is removed, on the transparency
-                    checkerboard. Video: NASA, public domain.
+                    checkerboard. Video: Pexels, free to use.
                   </figcaption>
                 </figure>
               </div>

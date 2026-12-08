@@ -113,7 +113,7 @@ export default function CutBench({
       {samples.length > 0 ? (
         <small className="samplescredit" data-shipsite-example-credit>
           {t.samplesCredit}{" "}
-          <a href="https://images.nasa.gov" target="_blank" rel="noreferrer noopener">
+          <a href="https://www.pexels.com" target="_blank" rel="noreferrer noopener">
             {t.samplesSource}
           </a>
         </small>

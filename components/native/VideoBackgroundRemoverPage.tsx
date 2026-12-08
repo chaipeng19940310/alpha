@@ -19,12 +19,12 @@ const JOB = "video_background_removal" as const;
 
 const samples: Sample[] = [
   {
-    name: "NASA balloon launch",
+    name: "City street clip",
     jobType: JOB,
     src: "/examples/vid-bg-before.mp4",
     thumb: "/examples/vid-bg-before-poster.jpg",
     output: "/examples/demos/vid-bg.webm",
-    credit: "NASA: public domain",
+    credit: "Pexels, free to use",
   },
 ];
 
@@ -40,16 +40,14 @@ function AsideClip(): ReactElement {
         playsInline
         preload="metadata"
         poster="/examples/vid-bg-after-poster.jpg"
-        aria-label="AlphaCut's transparent WebM of the NASA spacewalk clip, over a checkerboard"
+        aria-label="AlphaCut's transparent WebM of the Pexels spacewalk clip, over a checkerboard"
       >
         <source src="/examples/vid-bg-after.mp4" type="video/mp4" />
       </video>
       <figcaption>
         This tool's transparent WebM from the spacewalk clip: the checkerboard shows where the
         alpha is.{" "}
-        <a href="https://images.nasa.gov" target="_blank" rel="noreferrer noopener">
-          Source: NASA (public domain)
-        </a>
+        Source: Pexels (free to use)
       </figcaption>
     </figure>
   );
@@ -69,7 +67,7 @@ function SpacewalkPair(): ReactElement {
             playsInline
             preload="metadata"
             poster="/examples/vid-bg-before-poster.jpg"
-            aria-label="Original NASA spacewalk clip"
+            aria-label="Original street walk clip"
           >
             <source src="/examples/vid-bg-before.mp4" type="video/mp4" />
           </video>
@@ -91,8 +89,8 @@ function SpacewalkPair(): ReactElement {
         </figure>
       </div>
       <figcaption className="proofcap">
-        Real input and output from this tool: NASA spacewalk footage (public domain).{" "}
-        <a href="https://images.nasa.gov" target="_blank" rel="noreferrer noopener">
+        Real input and output from this tool: street footage (public domain).{" "}
+        <a href="https://www.pexels.com" target="_blank" rel="noreferrer noopener">
           Source
         </a>
       </figcaption>
