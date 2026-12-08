@@ -2144,6 +2144,7 @@
   "analyticsTags": {
     "ga4": "G-B5TRN5ZTHL",
     "clarity": "zp4mraaxf7",
+    "cloudflare": "2a4333922d534107b71d44e4f84452ef",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "alphacutonline.com"
