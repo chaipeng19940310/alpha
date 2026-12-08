@@ -141,7 +141,13 @@ export type SiteConfig = {
   /** The owner's analytics ids. The platform may store them as a list or as a
    * keyed map (`{"ga4": "G-…"}`); SiteChrome normalizes both shapes before the
    * tags reach the client island. */
-  analyticsTags?: string[] | { ga4?: string };
+  analyticsTags?: string[] | {
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string };
+  };
   title: string;
   description: string;
   brandName: string;

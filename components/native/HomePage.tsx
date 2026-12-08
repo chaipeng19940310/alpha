@@ -1,6 +1,7 @@
 "use client";
 
 import CutBench, { type Sample } from "./CutBench";
+import { BeforeAfter } from "../site/BeforeAfter";
 import { FaqBlock, SectionView } from "../site/SectionView";
 import { inline } from "../site/inline";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -86,14 +87,14 @@ export default function HomePage() {
           <div className="stage-copy">
             <h1>{C.h1}</h1>
             <p className="lede">{lede}</p>
-            <figure className="print-frame">
-              <img
-                src="/images/hero-cutout-stage.png"
-                alt="A portrait photo beside its cut-out, the background replaced by a transparency checkerboard"
-                width={760}
-                height={520}
+            <div className="print-frame">
+              <BeforeAfter
+                before="/samples/sample-portrait.jpg"
+                after="/examples/demos/portrait-cut.png"
+                checker
+                alt="Drag the handle to compare a portrait photo with its cut-out, the background replaced by a transparency checkerboard"
               />
-            </figure>
+            </div>
             <p className="factline">{factline}</p>
             <div className="stage-ctas">
               {C.ctas.map((cta) => (

@@ -2070,6 +2070,8 @@ html{scroll-behavior:smooth}
 .stage-copy{display:grid;gap:14px;align-content:start}
 .print-frame{margin:0;border-radius:var(--r-card);overflow:hidden;border:1px solid #1a2e36;background:url("/images/checker-light.svg");background-size:24px 24px}
 .print-frame img{display:block;width:100%;height:auto}
+.print-frame figure.beforeafter .ba-stage{height:min(72vh,560px)}
+.print-frame figure.beforeafter .ba-stage > img{height:100%;width:100%;object-fit:cover;object-position:center 30%}
 .factline{font-size:14px;color:var(--text-dim);border-left:3px solid var(--accent);padding-left:10px}
 .stage-ctas{display:flex;gap:20px;flex-wrap:wrap;margin-top:2px}
 .link-quiet{color:var(--text-dim);text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:24px;display:inline-flex;align-items:center}
