@@ -11,68 +11,61 @@ import raw from "../../content/home.json";
 
 const HOME_SAMPLES: Sample[] = [
   {
-    name: "NASA portrait photo",
+    name: "Portrait photo",
     jobType: "image_background_removal",
-    src: "/samples/sample-photo-1.jpg",
-    output: "/examples/demos/sample-photo-1-cut.png",
-    credit: "NASA — official portrait, public domain",
+    src: "/samples/sample-portrait.jpg",
+    output: "/examples/demos/portrait-cut.png",
+    credit: "Pexels — free to use",
   },
   {
-    name: "NASA spacesuit portrait",
-    jobType: "image_background_removal",
-    src: "/samples/sample-photo-2.jpg",
-    output: "/examples/demos/sample-photo-2-cut.png",
-    credit: "NASA — official portrait, public domain",
-  },
-  {
-    name: "NASA balloon launch",
-    jobType: "video_background_removal",
-    src: "/examples/vid-bg-before.mp4",
-    thumb: "/examples/vid-bg-before-poster.jpg",
-    output: "/examples/demos/vid-bg.webm",
-    credit: "NASA — public domain",
-  },
-  {
-    name: "NASA aircraft photo",
+    name: "Street scene photo",
     jobType: "image_object_removal",
-    src: "/examples/img-object-before.jpg",
-    output: "/examples/demos/img-object-before-clean.png",
-    credit: "NASA — experimental aircraft, public domain",
+    src: "/samples/sample-street.jpg",
+    output: "/examples/demos/street-clean.jpg",
+    credit: "Pexels — free to use",
   },
   {
-    name: "NASA balloon clip",
+    name: "Street walk clip",
+    jobType: "video_background_removal",
+    src: "/examples/demos/walk-before.mp4",
+    thumb: "/examples/demos/walk-alpha-poster.jpg",
+    output: "/examples/demos/walk-alpha.webm",
+    credit: "Pexels — free to use",
+  },
+  {
+    name: "Dog in the park clip",
     jobType: "video_object_removal",
-    src: "/examples/vid-object-before.mp4",
-    thumb: "/examples/vid-object-before-poster.jpg",
-    output: "/examples/demos/vid-object.webm",
-    credit: "NASA — public domain",
+    src: "/examples/demos/dog-before.mp4",
+    thumb: "/examples/demos/dog-object-poster.jpg",
+    output: "/examples/demos/dog-object-removed.webm",
+    credit: "Pexels — free to use",
   },
 ];
 
 const C = raw as unknown as PageContent;
 
 // One real output of this tool per job card — the evidence the "One tool,
-// four jobs" cards sit on (all NASA material, public domain, cut by the
+// four jobs" cards sit on (everyday-scene photos from Pexels, cut by the
 // site's own lanes). Keyed by the copy's item title; an unknown title falls
 // back to the plain card, so reordering or renaming in the Studio still works.
 const TASK_MEDIA: Record<string, { src: string; alt: string; href: string }> = {
   "Image background removal": {
-    src: "/examples/img-bg-after.png",
+    src: "/examples/demos/portrait-cut.png",
     alt: "",
     href: "/transparent-png/",
   },
   "Photo object removal": {
-    src: "/examples/img-object-after.jpg",
+    src: "/examples/demos/street-clean.jpg",
     alt: "",
     href: "/remove-object-from-photo/",
   },
   "Video background removal": {
-    src: "/examples/vid-bg-after-poster.jpg",
+    src: "/examples/demos/walk-alpha-poster.jpg",
     alt: "",
     href: "/video-background-remover/",
   },
   "Video object removal": {
-    src: "/examples/vid-object-after-poster.jpg",
+    src: "/examples/demos/dog-object-poster.jpg",
     alt: "",
     href: "/remove-object-from-video/",
   },
@@ -123,11 +116,11 @@ export default function HomePage() {
                 <SectionView s={s} />
                 <figure className="how-figure">
                   <img
-                    src="/examples/img-bg-after.png"
+                    src="/examples/demos/portrait-cut.png"
                     alt="A portrait with the background cut away, shown on a transparency checkerboard"
                     loading="lazy"
                   />
-                  <figcaption>Cut with this tool. Image: NASA, public domain.</figcaption>
+                  <figcaption>Cut with this tool. Image: Pexels, free to use.</figcaption>
                 </figure>
               </div>
             );
@@ -138,13 +131,13 @@ export default function HomePage() {
                 <SectionView s={s} />
                 <figure className="how-figure">
                   <img
-                    src="/examples/vid-bg-after-poster.jpg"
+                    src="/examples/demos/walk-alpha-poster.jpg"
                     alt="A frame of the sample video with its background cut away, shown on a transparency checkerboard"
                     loading="lazy"
                   />
                   <figcaption>
                     A frame of the sample video after the background is removed, on the transparency
-                    checkerboard. Video: NASA, public domain.
+                    checkerboard. Video: Pexels, free to use.
                   </figcaption>
                 </figure>
               </div>

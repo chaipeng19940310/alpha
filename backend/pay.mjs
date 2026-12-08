@@ -14,8 +14,14 @@ import { writeEvent } from "./contact_events.mjs";
 const STRIPE_API = "https://api.stripe.com/v1";
 const JOBS = ["image_background_removal", "image_object_removal", "video_background_removal", "video_object_removal"];
 
+// The environment decides the key, never which key happens to be bound: the
+// preview (SHIPSITE_ENVIRONMENT=preview) charges test buyers with the test
+// key only, and production always charges with the live key.
 function stripeSecret(env) {
-  return env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || null;
+  if (env.SHIPSITE_ENVIRONMENT === "preview") {
+    return env.PAYMENT_TEST_SECRET_KEY || null;
+  }
+  return env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || null;
 }
 
 // STRIPE_PRICE_<TIER> vars hold the price ids the setup script created in
@@ -75,6 +81,9 @@ function plansCatalog() {
 }
 
 export async function handlePlan(request, env, db) {
+  const url = new URL(request.url);
+  const sessionId = url.searchParams.get("session_id");
+  if (sessionId) return sessionPurchase(db, sessionId, env);
   const { session, user: sessionUser } = await userFromRequest(request, db);
   let creditsBalance = null;
   let plan = sessionUser?.plan ?? null;
@@ -105,6 +114,83 @@ export async function handlePlan(request, env, db) {
     sign_in_ready: googleConfigured(env),
     payments_ready: paymentsConfigured(env),
   });
+}
+
+// handleStatus: the site-facts endpoint the platform's checks read (whether
+// the key the checkout charges with is bound, its mode, the project id and
+// each tier's price id).
+const TIER_PRICE_VARS = Object.fromEntries(
+  Object.keys(PLANS)
+    .filter((p) => p !== "free")
+    .map((p) => [p, `STRIPE_PRICE_${p.toUpperCase()}`]),
+);
+
+export async function handleStatus(request, env) {
+  const key = stripeSecret(env) ?? "";
+  const mode = env.SHIPSITE_ENVIRONMENT === "preview" ? "test" : key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test";
+  const products = {};
+  for (const [tier, priceVar] of Object.entries(TIER_PRICE_VARS)) {
+    const id = env[priceVar];
+    if (id) products[tier] = id;
+  }
+  return json({ keysBound: Boolean(key), mode, project: env.SHIPSITE_PROJECT_ID ?? null, products });
+}
+
+// sessionPurchase: was the purchase this checkout session made ever granted,
+// and what became of it — active / refunded / canceled / pending + paid.
+export async function sessionPurchase(db, sessionId, env) {
+  if (!/^cs_(test|live)_/.test(sessionId)) {
+    return json({ error: "bad_request", message: "session_id must be a checkout session id" }, 400);
+  }
+  const row = await db
+    .prepare("SELECT user_id, reason, delta, created_at FROM credit_ledger WHERE json_extract(COALESCE(meta, '{}'), '$.session_id') = ? AND reason IN ('purchase', 'monthly_renewal') ORDER BY created_at ASC LIMIT 1")
+    .bind(sessionId)
+    .first();
+  if (row) {
+    const user = await db.prepare("SELECT plan, pass_until, subscription_id FROM users WHERE id = ?").bind(row.user_id).first();
+    const tierId = row.reason === "purchase" && row.delta > 0 ? planFromLedger(sessionId, db) : null;
+    let status = "active";
+    if (user) {
+      if (user.plan && user.plan !== "free" && (user.subscription_id || user.pass_until)) {
+        if (user.pass_until && new Date(user.pass_until) < new Date()) status = "canceled";
+        else if (!user.subscription_id && user.pass_until === null) status = "canceled";
+        else status = "active";
+      } else if (!user.plan || user.plan === "free") status = "canceled";
+      else status = "active";
+    }
+    const paid = await stripePaid(db, sessionId, env);
+    return json({ status, plan: tierId ?? user?.plan ?? null, paid: paid === null ? true : paid });
+  }
+  // Never granted here: ask Stripe whether the visitor actually paid.
+  const paid = await stripePaid(db, sessionId, env);
+  if (paid === null) return json({ status: "pending", plan: null, paid: false });
+  return json({ status: "pending", plan: null, paid });
+}
+
+// planFromLedger: the tier recorded with the same session's purchase entry.
+async function planFromLedger(sessionId, db) {
+  const row = await db
+    .prepare("SELECT json_extract(COALESCE(meta, '{}'), '$.plan') AS plan FROM credit_ledger WHERE json_extract(COALESCE(meta, '{}'), '$.session_id') = ? AND reason = 'purchase' ORDER BY created_at ASC LIMIT 1")
+    .bind(sessionId)
+    .first();
+  return row?.plan ?? null;
+}
+
+// stripePaid: true when Stripe holds a paid checkout session for this id,
+// false when the session exists and is unpaid, null when it cannot be read.
+async function stripePaid(db, sessionId, env) {
+  const key = stripeSecret(env);
+  if (!key) return null;
+  try {
+    const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
+      headers: { Authorization: `Bearer ${key}` },
+    });
+    if (!res.ok) return null;
+    const cs = await res.json();
+    return cs.payment_status === "paid";
+  } catch {
+    return null;
+  }
 }
 
 export async function handleCheckout(request, env, db) {

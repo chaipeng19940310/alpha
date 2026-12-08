@@ -1128,7 +1128,7 @@
           "actions": [
             {
               "do": "click",
-              "target": "#panel-alpha-image-background-removal button[data-shipsite-example=\"NASA portrait photo\"]"
+              "target": "#panel-alpha-image-background-removal button[data-shipsite-example=\"Portrait photo\"]"
             },
             {
               "do": "wait-for",
@@ -1234,7 +1234,7 @@
           "actions": [
             {
               "do": "click",
-              "target": "#panel-alpha-image-object-removal button[data-shipsite-example=\"NASA aircraft photo\"]"
+              "target": "#panel-alpha-image-object-removal button[data-shipsite-example=\"Street scene photo\"]"
             },
             {
               "do": "wait-for",
@@ -1331,7 +1331,7 @@
           "actions": [
             {
               "do": "click",
-              "target": "#panel-alpha-video-background-removal button[data-shipsite-example=\"NASA balloon launch\"]"
+              "target": "#panel-alpha-video-background-removal button[data-shipsite-example=\"City street clip\"]"
             },
             {
               "do": "wait-for",
@@ -1436,7 +1436,7 @@
           "actions": [
             {
               "do": "click",
-              "target": "#panel-alpha-video-object-removal button[data-shipsite-example=\"NASA balloon clip\"]"
+              "target": "#panel-alpha-video-object-removal button[data-shipsite-example=\"Street walk clip\"]"
             },
             {
               "do": "wait-for",

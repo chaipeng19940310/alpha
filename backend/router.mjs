@@ -7,7 +7,7 @@ import { errJson } from "./util.mjs";
 import { handleQuote, handleCreateJob, handleJobStatus } from "./jobs.mjs";
 import { handleUpload, handleUploadPut, handleFile } from "./storage.mjs";
 import { handleConfig, handleMe, handleGoogleStart, handleGoogleCallback, handleLogout } from "./auth.mjs";
-import { handlePlan, handleCheckout, handlePayReturn, handleWebhook, handlePortal } from "./pay.mjs";
+import { handlePlan, handleStatus, handleCheckout, handlePayReturn, handleWebhook, handlePortal } from "./pay.mjs";
 import { handleContact, handleEvents } from "./contact_events.mjs";
 import { ensureSchema } from "./schema.mjs";
 
@@ -42,6 +42,7 @@ export async function handleApiRequest(request, env, ctx) {
     if (path === "/api/auth/logout" && (method === "POST" || method === "GET")) return handleLogout(request, env, db);
     // ---- plans, checkout, portal, webhook ----
     if (path === "/api/pay/plan" && method === "GET") return handlePlan(request, env, db);
+    if (path === "/api/pay/status" && method === "GET") return handleStatus(request, env);
     if (path === "/api/pay/checkout" && method === "GET") return handleCheckout(request, env, db);
     if (path === "/api/pay/return" && method === "GET") return handlePayReturn(request, env, db);
     if (path === "/api/pay/webhook" && method === "POST") return handleWebhook(request, env, db);

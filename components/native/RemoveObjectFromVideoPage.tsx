@@ -19,12 +19,12 @@ const JOB = "video_object_removal" as const;
 
 const samples: Sample[] = [
   {
-    name: "NASA balloon clip",
+    name: "Dog in the park clip",
     jobType: JOB,
-    src: "/examples/vid-object-before.mp4",
-    thumb: "/examples/vid-object-before-poster.jpg",
-    output: "/examples/demos/vid-object.webm",
-    credit: "NASA: public domain",
+    src: "/examples/demos/dog-before.mp4",
+    thumb: "/examples/demos/dog-object-poster.jpg",
+    output: "/examples/demos/dog-object-removed.webm",
+    credit: "Pexels — free to use",
   },
 ];
 
@@ -39,16 +39,14 @@ function AsideClip(): ReactElement {
         loop
         playsInline
         preload="metadata"
-        poster="/examples/vid-object-after-poster.jpg"
-        aria-label="AlphaCut's result from the balloon clip: the balloon removed and the background filled in, over a checkerboard"
+        poster="/examples/demos/dog-object-poster.jpg"
+        aria-label="AlphaCut's result from the dog clip: the dog removed and the park background filled in, over a checkerboard"
       >
-        <source src="/examples/vid-object-after.mp4" type="video/mp4" />
+        <source src="/examples/demos/dog-object-removed.webm" type="video/webm" />
       </video>
       <figcaption>
-        This tool's result from the balloon clip: balloon brushed out, background filled back in.{" "}
-        <a href="https://images.nasa.gov" target="_blank" rel="noreferrer noopener">
-          Source: NASA (public domain)
-        </a>
+        This tool's result from the dog clip: dog brushed out, park background filled back in.{" "}
+        Source: Pexels (free to use)
       </figcaption>
     </figure>
   );
@@ -56,7 +54,7 @@ function AsideClip(): ReactElement {
 
 // The steps' evidence: the real input and the real output, playable in the
 // page, side by side.
-function BalloonPair(): ReactElement {
+function DogPair(): ReactElement {
   return (
     <figure className="proofpair wrap">
       <div className="ex-media">
@@ -67,12 +65,12 @@ function BalloonPair(): ReactElement {
             loop
             playsInline
             preload="metadata"
-            poster="/examples/vid-object-before-poster.jpg"
-            aria-label="Original NASA balloon clip"
+            poster="/examples/demos/dog-object-poster.jpg"
+            aria-label="Original dog-in-the-park clip"
           >
-            <source src="/examples/vid-object-before.mp4" type="video/mp4" />
+            <source src="/examples/demos/dog-before.mp4" type="video/mp4" />
           </video>
-          <figcaption>Before: the balloon drifting through the frame</figcaption>
+          <figcaption>Before: the dog moving through the frame</figcaption>
         </figure>
         <figure className="ex-pane">
           <video
@@ -81,17 +79,17 @@ function BalloonPair(): ReactElement {
             loop
             playsInline
             preload="metadata"
-            poster="/examples/vid-object-after-poster.jpg"
-            aria-label="After this tool removed the balloon and filled the background back in"
+            poster="/examples/demos/dog-object-poster.jpg"
+            aria-label="After this tool removed the dog and filled the background back in"
           >
-            <source src="/examples/vid-object-after.mp4" type="video/mp4" />
+            <source src="/examples/demos/dog-object-removed.webm" type="video/webm" />
           </video>
-          <figcaption>After: balloon removed, background filled in</figcaption>
+          <figcaption>After: dog removed, background filled in</figcaption>
         </figure>
       </div>
       <figcaption className="proofcap">
-        Real input and output from this tool: NASA footage (public domain).{" "}
-        <a href="https://images.nasa.gov" target="_blank" rel="noreferrer noopener">
+        Real input and output from this tool: footage from Pexels (free to use).{" "}
+        <a href="https://www.pexels.com" target="_blank" rel="noreferrer noopener">
           Source
         </a>
       </figcaption>
@@ -128,7 +126,7 @@ export default function RemoveObjectFromVideoPage({ content }: { content: PageCo
               backLabel="Remove an object from my video now"
               backHref="#tool"
             />
-            {i === 0 ? <BalloonPair /> : null}
+            {i === 0 ? <DogPair /> : null}
           </div>
         ))}
         <FaqBlock faq={content.faq} />

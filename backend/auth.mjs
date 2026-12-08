@@ -11,6 +11,7 @@ export function googleConfigured(env) {
 }
 
 export function paymentsConfigured(env) {
+  if (env.SHIPSITE_ENVIRONMENT === "preview") return Boolean(env.PAYMENT_TEST_SECRET_KEY);
   return Boolean(env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY);
 }
 

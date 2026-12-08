@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 
 import type { PageContent } from "../../lib/content";
+import { BeforeAfter } from "../site/BeforeAfter";
 import CutBench, { type Sample } from "./CutBench";
 import { CtaRow, FaqBlock, SectionView, type Section } from "../site/SectionView";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -18,56 +19,40 @@ const JOB = "image_object_removal" as const;
 
 const samples: Sample[] = [
   {
-    name: "NASA aircraft photo",
+    name: "Street scene photo",
     jobType: JOB,
-    src: "/examples/img-object-before.jpg",
-    output: "/examples/demos/img-object-before-clean.png",
-    credit: "NASA: experimental aircraft, public domain",
+    src: "/samples/sample-street.jpg",
+    output: "/examples/demos/street-clean.jpg",
+    credit: "Pexels — free to use",
   },
   {
-    name: "NASA portrait photo",
+    name: "Pet photo",
     jobType: JOB,
-    src: "/samples/sample-photo-1.jpg",
-    output: "/examples/demos/sample-photo-1-clean.png",
-    credit: "NASA: official portrait, public domain",
-  },
-  {
-    name: "NASA spacesuit portrait",
-    jobType: JOB,
-    src: "/samples/sample-photo-2.jpg",
-    output: "/examples/demos/sample-photo-2-clean.png",
-    credit: "NASA: official portrait, public domain",
-  },
-  {
-    name: "NASA balloon still",
-    jobType: JOB,
-    src: "/examples/vid-object-before-poster.jpg",
-    output: "/examples/demos/vid-object-before-poster-clean.png",
-    credit: "NASA: balloon still, public domain",
+    src: "/samples/sample-pet.jpg",
+    output: "/examples/demos/pet-clean.png",
+    credit: "Pexels — free to use",
   },
 ];
 
 // The proof, beside the tool: the real before/after this variant produces —
-// the aircraft brushed out, the sky filled back in behind it.
+// the stray object brushed out, the street filled back in behind it. One
+// image with a draggable split, like the competitors show.
 function AsidePair(): ReactElement {
   return (
     <div className="asidepic ex-media">
-      <figure className="ex-pane">
-        <img
-          src="/examples/img-object-before.jpg"
-          alt="Original NASA aircraft photo with a second aircraft in frame"
-          loading="lazy"
-        />
-        <figcaption>Before</figcaption>
-      </figure>
-      <figure className="ex-pane">
-        <img
-          src="/examples/img-object-after.jpg"
-          alt="The same photo after this tool removed the aircraft and filled the sky back in"
-          loading="lazy"
-        />
-        <figcaption>After: object removed, sky filled in</figcaption>
-      </figure>
+      <BeforeAfter
+        before="/samples/sample-street.jpg"
+        after="/examples/demos/street-clean.jpg"
+        alt="A street scene before and after: the stray object removed and the background filled back in"
+        caption="Drag the split: left, the original; right, this tool's finished export."
+        checker
+      />
+      <figcaption className="proofcap">
+        Real output from this tool: object removed, background filled in.{" "}
+        <a href="https://www.pexels.com" target="_blank" rel="noreferrer noopener">
+          Photo: Pexels (free to use)
+        </a>
+      </figcaption>
     </div>
   );
 }

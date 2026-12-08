@@ -2253,3 +2253,16 @@ a.dl.signin-cta{color:var(--accent);border-color:var(--accent)}
    behind the cutout, scaled slightly so the blur never shows a rim. The
    same look is composed into the downloaded file on the export canvas. */
 .result-canvas .blur-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.06);filter:blur(14px);pointer-events:none}
+
+/* Before/after split slider (competitor pattern: one image, draggable split) */
+figure.beforeafter { margin: 0; }
+figure.beforeafter .ba-stage { position: relative; overflow: hidden; touch-action: none; cursor: ew-resize; }
+figure.beforeafter .ba-stage > img { display: block; width: 100%; height: auto; }
+figure.beforeafter .ba-after { position: absolute; top: 0; left: 0; height: 100%; overflow: hidden; }
+figure.beforeafter .ba-after > img { display: block; height: 100%; width: auto; max-width: none; }
+figure.beforeafter .ba-handle { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35); pointer-events: none; }
+figure.beforeafter .ba-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); display: grid; place-items: center; font-size: 13px; color: #222; }
+figure.beforeafter .ba-tag { position: absolute; top: 8px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; pointer-events: none; }
+figure.beforeafter .ba-tag-before { left: 8px; }
+figure.beforeafter .ba-tag-after { right: 8px; }
+figure.beforeafter .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }

@@ -16,37 +16,30 @@ import { inline } from "../site/inline";
 
 const JOB = "image_background_removal" as const;
 
-// Real, public-domain sample photos (public/samples/): NASA Image Library.
+// Sample photos (public/samples/): Pexels, free to use under the Pexels license.
 // A sample run goes through the same quote-and-process pipeline as the
 // visitor's own file and costs the same credits.
 const samples: Sample[] = [
   {
-    name: "NASA portrait photo",
+    name: "Portrait photo",
     jobType: JOB,
-    src: "/samples/sample-photo-1.jpg",
-    output: "/examples/demos/sample-photo-1-cut.png",
-    credit: "NASA: official portrait, public domain",
+    src: "/samples/sample-portrait.jpg",
+    output: "/examples/demos/portrait-cut.png",
+    credit: "Pexels, free to use",
   },
   {
-    name: "NASA spacesuit portrait",
+    name: "Product still",
     jobType: JOB,
-    src: "/samples/sample-photo-2.jpg",
-    output: "/examples/demos/sample-photo-2-cut.png",
-    credit: "NASA: official portrait, public domain",
+    src: "/samples/sample-product.jpg",
+    output: "/examples/demos/product-cut.png",
+    credit: "Pexels, free to use",
   },
   {
-    name: "NASA aircraft photo",
+    name: "Pet portrait",
     jobType: JOB,
-    src: "/examples/img-object-before.jpg",
-    output: "/examples/demos/img-object-before-cut.png",
-    credit: "NASA: experimental aircraft, public domain",
-  },
-  {
-    name: "NASA balloon launch still",
-    jobType: JOB,
-    src: "/examples/vid-bg-before-poster.jpg",
-    output: "/examples/demos/vid-bg-before-poster-cut.png",
-    credit: "NASA: balloon launch still, public domain",
+    src: "/samples/sample-pet.jpg",
+    output: "/examples/demos/pet-cut.png",
+    credit: "Pexels, free to use",
   },
 ];
 
@@ -57,16 +50,14 @@ function AsideCut(): ReactElement {
   return (
     <figure className="asidepic ex-pane ex-checker">
       <img
-        src="/examples/img-bg-after.png"
-        alt="Transparent PNG of the NASA portrait cut out by this tool, shown over a checkerboard"
+        src="/examples/demos/portrait-cut.png"
+        alt="Transparent PNG of the portrait cut out by this tool, shown over a checkerboard"
         loading="lazy"
       />
       <figcaption>
         A cutout this tool produced: the checkerboard is drawn behind it to show the transparent
         area.{" "}
-        <a href="https://images.nasa.gov" target="_blank" rel="noreferrer noopener">
-          Source: NASA (public domain)
-        </a>
+        Source: Pexels (free to use)
       </figcaption>
     </figure>
   );

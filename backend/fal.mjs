@@ -27,10 +27,15 @@ export const MODELS = {
     input: (sourceUrl) => ({ image_url: sourceUrl }),
   },
   image_object_removal: {
-    model: "fal-ai/lama",
-    // lama's mask parameter is mask_image_url (verified against the provider's
-    // own 422 validation detail, which names this field as required).
-    input: (sourceUrl, maskUrl) => ({ image_url: sourceUrl, mask_image_url: maskUrl }),
+    // fal-ai/lama was deprecated by the provider (410, verified 2026-12-08);
+    // the replacement on this account is flux-general/inpainting, which takes
+    // the erase region as mask_url plus a fill prompt.
+    model: "fal-ai/flux-general/inpainting",
+    input: (sourceUrl, maskUrl) => ({
+      image_url: sourceUrl,
+      mask_url: maskUrl,
+      prompt: "Fill the masked area seamlessly, matching the surrounding background exactly.",
+    }),
   },
   video_background_removal: {
     model: "veed/video-background-removal/fast",

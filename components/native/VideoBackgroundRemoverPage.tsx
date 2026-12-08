@@ -19,12 +19,12 @@ const JOB = "video_background_removal" as const;
 
 const samples: Sample[] = [
   {
-    name: "NASA balloon launch",
+    name: "Street walk clip",
     jobType: JOB,
-    src: "/examples/vid-bg-before.mp4",
-    thumb: "/examples/vid-bg-before-poster.jpg",
-    output: "/examples/demos/vid-bg.webm",
-    credit: "NASA: public domain",
+    src: "/examples/demos/walk-before.mp4",
+    thumb: "/examples/demos/walk-before-poster.jpg",
+    output: "/examples/demos/walk-alpha.webm",
+    credit: "Pexels — free to use",
   },
 ];
 
@@ -39,17 +39,15 @@ function AsideClip(): ReactElement {
         loop
         playsInline
         preload="metadata"
-        poster="/examples/vid-bg-after-poster.jpg"
-        aria-label="AlphaCut's transparent WebM of the NASA spacewalk clip, over a checkerboard"
+        poster="/examples/demos/walk-alpha-poster.jpg"
+        aria-label="AlphaCut's transparent WebM of the street walk clip, over a checkerboard"
       >
-        <source src="/examples/vid-bg-after.mp4" type="video/mp4" />
+        <source src="/examples/demos/walk-alpha.webm" type="video/webm" />
       </video>
       <figcaption>
-        This tool's transparent WebM from the spacewalk clip: the checkerboard shows where the
+        This tool's transparent WebM from the street walk clip: the checkerboard shows where the
         alpha is.{" "}
-        <a href="https://images.nasa.gov" target="_blank" rel="noreferrer noopener">
-          Source: NASA (public domain)
-        </a>
+        Source: Pexels (free to use)
       </figcaption>
     </figure>
   );
@@ -57,7 +55,7 @@ function AsideClip(): ReactElement {
 
 // The worked example's evidence: the real input and the real output, playable
 // in the page, side by side.
-function SpacewalkPair(): ReactElement {
+function WalkPair(): ReactElement {
   return (
     <figure className="proofpair wrap">
       <div className="ex-media">
@@ -68,10 +66,10 @@ function SpacewalkPair(): ReactElement {
             loop
             playsInline
             preload="metadata"
-            poster="/examples/vid-bg-before-poster.jpg"
-            aria-label="Original NASA spacewalk clip"
+            poster="/examples/demos/walk-before-poster.jpg"
+            aria-label="Original street walk clip"
           >
-            <source src="/examples/vid-bg-before.mp4" type="video/mp4" />
+            <source src="/examples/demos/walk-before.mp4" type="video/mp4" />
           </video>
           <figcaption>Before: the original clip</figcaption>
         </figure>
@@ -82,17 +80,17 @@ function SpacewalkPair(): ReactElement {
             loop
             playsInline
             preload="metadata"
-            poster="/examples/vid-bg-after-poster.jpg"
+            poster="/examples/demos/walk-alpha-poster.jpg"
             aria-label="AlphaCut's transparent WebM of the same clip, over a checkerboard"
           >
-            <source src="/examples/vid-bg-after.mp4" type="video/mp4" />
+            <source src="/examples/demos/walk-alpha.webm" type="video/webm" />
           </video>
           <figcaption>After: this tool's transparent WebM, checkerboard drawn behind</figcaption>
         </figure>
       </div>
       <figcaption className="proofcap">
-        Real input and output from this tool: NASA spacewalk footage (public domain).{" "}
-        <a href="https://images.nasa.gov" target="_blank" rel="noreferrer noopener">
+        Real input and output from this tool: footage from Pexels (free to use).{" "}
+        <a href="https://www.pexels.com" target="_blank" rel="noreferrer noopener">
           Source
         </a>
       </figcaption>
@@ -129,7 +127,7 @@ export default function VideoBackgroundRemoverPage({ content }: { content: PageC
               backLabel="Remove my video's background now"
               backHref="#tool"
             />
-            {i === 1 ? <SpacewalkPair /> : null}
+            {i === 1 ? <WalkPair /> : null}
           </div>
         ))}
         <FaqBlock faq={content.faq} />
