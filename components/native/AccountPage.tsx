@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { siteConfig } from "../../lib/site-config";
 import { inline } from "../site/inline";
 import { AccountPanel } from "../site/AccountPanel";
+import PaymentStatus from "../site/PaymentStatus";
 
 export default function AccountPage({
   content,
@@ -17,6 +18,7 @@ export default function AccountPage({
       <SiteHeader config={siteConfig} currentPath="/account/" />
       <main id="main">
         <div className="wrap pagehead">
+          <PaymentStatus />
           <h1>{content.h1}</h1>
           <p className="lede">{inline(content.heroText)}</p>
         </div>

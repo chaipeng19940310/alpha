@@ -189,6 +189,7 @@ export type UiStrings = {
   quoteSignedBalance: string;
   startOver: string;
   progressLabel: string;
+  resultOfferTitle: string;
   failedRefund: string;
   previewAlt: string;
   resultAlt: string;
@@ -399,6 +400,7 @@ const en: UiStrings = {
   quoteSignedBalance: "Balance after this job: {balance} credits.",
   startOver: "Start over with a different file",
   progressLabel: "Progress",
+  resultOfferTitle: "Out of free credits? Starter is $1.49 for your first month",
   failedRefund: "Credits for a failed job are returned automatically.",
   previewAlt: "Your uploaded file, shown before processing",
   resultAlt: "Your cut-out result",

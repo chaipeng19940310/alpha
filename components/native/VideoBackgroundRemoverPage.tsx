@@ -4,6 +4,7 @@ import type { PageContent } from "../../lib/content";
 import CutBench, { type Sample } from "./CutBench";
 import { CtaRow, FaqBlock, SectionView, type Section } from "../site/SectionView";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { RelatedTools } from "../site/RelatedTools";
 import { siteConfig } from "../../lib/site-config";
 import { inline } from "../site/inline";
 
@@ -132,6 +133,7 @@ export default function VideoBackgroundRemoverPage({ content }: { content: PageC
           </div>
         ))}
         <FaqBlock faq={content.faq} />
+        <RelatedTools exclude="/video-background-remover/" />
         <div className="wrap endlink-wrap">
           <p className="endlink">
             <a href="#tool">Remove a video background: back to the tool above</a>

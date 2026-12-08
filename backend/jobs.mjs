@@ -9,6 +9,7 @@ import { falConfigured, submitToFal, falStatus, falResultUrl, extractOutputUrl, 
 import { googleConfigured, userFromRequest } from "./auth.mjs";
 import { balanceFor, ensureGrants, ledgerEntry } from "./credits.mjs";
 import { sweepExpired } from "./storage.mjs";
+import { writeEvent } from "./contact_events.mjs";
 import { patchWebm } from "./webm.mjs";
 
 export const IMAGE_JOB_TYPES = ["image_background_removal", "image_object_removal"];
@@ -178,6 +179,19 @@ export async function handleCreateJob(request, env, db, ctx) {
     nowIso(),
     nowIso()
   ).run();
+  // Measurement: the first job a paying user runs after their purchase (or a
+  // renewed billing period) is the first_paid_use funnel event.
+  if (user && user.plan && user.plan !== "free") {
+    try {
+      const earlier = await db
+        .prepare("SELECT id FROM jobs WHERE user_id = ? AND created_at >= ? LIMIT 1")
+        .bind(user.id, user.period_start ?? "1970-01-01")
+        .first();
+      if (!earlier) await writeEvent(db, "first_paid_use", "/api/jobs", { job_type: jobType, plan: user.plan });
+    } catch {
+      // measurement must never break the job
+    }
+  }
   // Priority-lane jobs start processing now: the same advance step the poll
   // route runs, kicked off the moment the job is created, so the model call
   // is already in flight when the visitor's first poll arrives.

@@ -74,16 +74,6 @@ function plansCatalog() {
   return out;
 }
 
-// GET /api/pay/status: { keysBound, mode } read from the key this
-// environment's checkout would actually charge with — live ids live on
-// production, test ids on the preview. Never returns the key itself.
-export async function handleStatus(request, env) {
-  const secret = stripeSecret(env);
-  const mode = secret ? (secret.startsWith("sk_live_") || secret.startsWith("rk_live_") ? "live" : "test") : null;
-  const priceBound = Boolean(stripePriceId(env, "starter"));
-  return json({ keysBound: Boolean(secret && priceBound), mode });
-}
-
 export async function handlePlan(request, env, db) {
   const { session, user: sessionUser } = await userFromRequest(request, db);
   let creditsBalance = null;
@@ -199,22 +189,63 @@ export async function handleCheckout(request, env, db) {
 export async function handlePayReturn(request, env, db) {
   const url = new URL(request.url);
   const target = new URL("/account/", url.origin);
-  target.searchParams.set("payment", "success");
+  const sessionId = url.searchParams.get("session_id");
+  if (!sessionId) {
+    target.searchParams.set("payment", "error");
+    return redirect(target.toString());
+  }
+  // The return hop verifies the session with the provider before anything is
+  // granted: in test mode (the preview) no webhook is registered, so this is
+  // the path that grants; in production the webhook already granted and the
+  // session-id dedupe in activatePurchase keeps the return from granting
+  // again. An unpaid or cancelled session is reported as such, never as
+  // success.
+  if (!paymentsConfigured(env)) {
+    target.searchParams.set("payment", "error");
+    return redirect(target.toString());
+  }
+  const response = await fetch(`${STRIPE_API}/checkout/sessions/${encodeURIComponent(sessionId)}`, {
+    headers: { Authorization: `Bearer ${stripeSecret(env)}` },
+  });
+  const session = await response.json().catch(() => null);
+  if (!response.ok || !session || session.status !== "complete" || session.payment_status !== "paid") {
+    target.searchParams.set("payment", session && session.payment_status === "unpaid" ? "pending" : "error");
+    return redirect(target.toString());
+  }
+  const plan = session.metadata?.plan;
+  const userId = session.client_reference_id ?? session.metadata?.user_id;
+  const user = userId ? await db.prepare("SELECT * FROM users WHERE id = ?").bind(userId).first() : null;
+  let granted = false;
+  if (user && plan && PLANS[plan]) {
+    await activatePurchase(db, user, plan, session);
+    granted = true;
+  }
+  target.searchParams.set("payment", granted ? "success" : "error");
   return redirect(target.toString());
 }
 
 async function activatePurchase(db, user, plan, checkoutSession) {
+  // One grant per checkout session, whichever path reaches here first (the
+  // production webhook or the verified return hop).
+  const csId = typeof checkoutSession.id === "string" ? checkoutSession.id : null;
+  if (csId) {
+    const seen = await db
+      .prepare("SELECT id FROM credit_ledger WHERE json_extract(COALESCE(meta, '{}'), '$.session_id') = ?")
+      .bind(csId)
+      .first();
+    if (seen) return;
+  }
   const tier = PLANS[plan];
   const now = nowIso();
   const customerId = typeof checkoutSession.customer === "string" ? checkoutSession.customer : null;
   if (plan === "pass_500") {
     const expiresAt = new Date(Date.now() + (tier.valid_days ?? 31) * 24 * 3600 * 1000).toISOString();
-    await ledgerEntry(db, { userId: user.id, delta: tier.credits, reason: "purchase", meta: { plan, expires_at: expiresAt } });
+    await ledgerEntry(db, { userId: user.id, delta: tier.credits, reason: "purchase", meta: csId ? { plan, expires_at: expiresAt, session_id: csId } : { plan, expires_at: expiresAt } });
     await db.prepare("UPDATE users SET pass_until = ?, customer_id = ?, updated_at = ? WHERE id = ?")
       .bind(expiresAt, customerId, now, user.id).run();
     return;
   }
-  await ledgerEntry(db, { userId: user.id, delta: tier.credits_per_month, reason: "monthly_renewal" });
+  await ledgerEntry(db, { userId: user.id, delta: tier.credits_per_month, reason: "monthly_renewal", meta: csId ? { session_id: csId } : null });
   await db.prepare("UPDATE users SET plan = ?, period_start = ?, subscription_id = ?, customer_id = ?, updated_at = ? WHERE id = ?")
     .bind(plan, monthKey(), typeof checkoutSession.subscription === "string" ? checkoutSession.subscription : null, customerId, now, user.id).run();
 }
