@@ -74,6 +74,16 @@ function plansCatalog() {
   return out;
 }
 
+// GET /api/pay/status: { keysBound, mode } read from the key this
+// environment's checkout would actually charge with — live ids live on
+// production, test ids on the preview. Never returns the key itself.
+export async function handleStatus(request, env) {
+  const secret = stripeSecret(env);
+  const mode = secret ? (secret.startsWith("sk_live_") || secret.startsWith("rk_live_") ? "live" : "test") : null;
+  const priceBound = Boolean(stripePriceId(env, "starter"));
+  return json({ keysBound: Boolean(secret && priceBound), mode });
+}
+
 export async function handlePlan(request, env, db) {
   const { session, user: sessionUser } = await userFromRequest(request, db);
   let creditsBalance = null;
