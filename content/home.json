@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps, and the price in credits is shown before any job starts.",
+      "body": "Three steps, and the price in credits is shown before any job starts. Whether you want to remove bg from a product shot or clean a clip, the flow is the same.",
       "steps": [
         {
           "title": "Upload your file",
@@ -61,11 +61,11 @@
     {
       "id": "supported-formats",
       "title": "Formats and exports",
-      "body": "AlphaCut works as a background eraser for both media: photos and video files.",
+      "body": "AlphaCut works as an image and video bg remover: upload a photo or a clip, and the background comes out as real transparency.",
       "items": [
         {
           "title": "Transparent PNG",
-          "body": "32-bit images with a real alpha channel, ready for store listings, thumbnails and design files."
+          "body": "When you remove background from image files, you get 32-bit PNGs with a real alpha channel, ready for store listings, thumbnails and design files."
         },
         {
           "title": "Transparent WebM",
@@ -73,14 +73,14 @@
         },
         {
           "title": "Original quality kept",
-          "body": "Video exports keep the source clip's resolution, frame rate and duration; image exports come back at the original resolution."
+          "body": "The AI background remover keeps what matters: video exports keep the source clip's resolution, frame rate and duration, and image exports come back at the original resolution."
         }
       ]
     },
     {
       "id": "credit-pricing",
       "title": "Credit pricing",
-      "body": "Every job costs credits, and the cost of your exact file is quoted before processing starts. Each tool page states what its own task costs, and the pricing page lists the plans and the credits each carries.",
+      "body": "Every job costs credits, and the cost of your exact file is quoted before processing starts. New accounts start with a small free grant and 30 credits a month, so AlphaCut works as a free background remover for your first jobs — no watermark and no card. When you need more, the pricing page lists the plans and the credits each carries.",
       "table": {
         "caption": "Plans and allowances",
         "columns": [
@@ -211,6 +211,18 @@
     {
       "question": "Can I get a refund on a plan?",
       "answer": "Refunds follow the policy on the [refund page](/refunds/). If a result looks wrong, write to us through the [contact form](/contact/) with your input file and what you expected."
+    },
+    {
+      "question": "Is there a free background remover?",
+      "answer": "Yes. Every new account gets a small starting grant, and a free account carries 30 credits a month — enough for several image or video jobs at no cost. Free exports are the same watermark-free files paying customers download, and you never hand over a card to use them."
+    },
+    {
+      "question": "How do I remove a background from an image or video online?",
+      "answer": "Drop the file into the tool on this page, and AlphaCut quotes the credit cost before anything runs. Sign in with Google to start the job, then download the finished file: a transparent PNG for images via the [transparent PNG maker](/transparent-png/), or a transparent WebM for footage via the [video background remover](/video-background-remover/)."
+    },
+    {
+      "question": "What does an AI background remover do differently?",
+      "answer": "It reads the picture, not just its colors: the model tells subject from scenery even where edges are soft, like hair against a wall or a moving hand on film. That is why AlphaCut can remove background from image and video files in one pass while leaving the subject pixels untouched."
     }
   ],
   "schema": {
