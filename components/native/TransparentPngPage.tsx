@@ -1,13 +1,13 @@
 import type { ReactElement } from "react";
 
 import type { PageContent } from "../../lib/content";
-import CutBench, { type Sample } from "./CutBench.tsx";
-import { CtaRow, FaqBlock, SectionView, type Section } from "../site/SectionView.tsx";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
-import { SignedInLede } from "../site/SignedInLede.tsx";
-import { RelatedTools } from "../site/RelatedTools.tsx";
+import CutBench, { type Sample } from "./CutBench";
+import { CtaRow, FaqBlock, SectionView, type Section } from "../site/SectionView";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { SignedInLede } from "../site/SignedInLede";
+import { RelatedTools } from "../site/RelatedTools";
 import { siteConfig } from "../../lib/site-config";
-import { inline } from "../site/inline.tsx";
+import { inline } from "../site/inline";
 
 // /transparent-png/: its own page around the pinned image cut-out lane: the
 // tool beside a sticky aside that shows one real cutout of this tool on the

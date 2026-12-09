@@ -1,12 +1,12 @@
 import type { ReactElement } from "react";
 
 import type { PageContent } from "../../lib/content";
-import { SiteHeader, SiteFooter } from "../site/SiteChrome.tsx";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { siteConfig } from "../../lib/site-config";
-import { inline } from "../site/inline.tsx";
-import { AccountPanel } from "../site/AccountPanel.tsx";
-import { SignedInLede } from "../site/SignedInLede.tsx";
-import PaymentStatus from "../site/PaymentStatus.tsx";
+import { inline } from "../site/inline";
+import { AccountPanel } from "../site/AccountPanel";
+import { SignedInLede } from "../site/SignedInLede";
+import PaymentStatus from "../site/PaymentStatus";
 
 export default function AccountPage({
   content,
