@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { siteConfig } from "../../lib/site-config";
 import { inline } from "../site/inline";
 import { AccountPanel } from "../site/AccountPanel";
+import { SignedInLede } from "../site/SignedInLede";
 import PaymentStatus from "../site/PaymentStatus";
 
 export default function AccountPage({
@@ -20,7 +21,7 @@ export default function AccountPage({
         <div className="wrap pagehead">
           <PaymentStatus />
           <h1>{content.h1}</h1>
-          <p className="lede">{inline(content.heroText)}</p>
+          <SignedInLede mode="account" signedOut={content.heroText} className="lede" />
         </div>
         <div className="wrap">
           <AccountPanel />

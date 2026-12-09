@@ -5,6 +5,7 @@ import { BeforeAfter } from "../site/BeforeAfter";
 import { FaqBlock, SectionView } from "../site/SectionView";
 import { inline } from "../site/inline";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { SignedInLede } from "../site/SignedInLede";
 import { RelatedTools } from "../site/RelatedTools";
 import { siteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
@@ -95,7 +96,7 @@ export default function HomePage() {
                 alt="Drag the handle to compare a portrait photo with its cut-out, the background replaced by a transparency checkerboard"
               />
             </div>
-            <p className="factline">{factline}</p>
+            <SignedInLede mode="home" signedOut={factline} className="factline" />
             <div className="stage-ctas">
               {C.ctas.map((cta) => (
                 <a key={cta.href} className="link-quiet" href={cta.href}>
