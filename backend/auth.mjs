@@ -112,7 +112,10 @@ export async function handleGoogleStart(request, env) {
   authUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
   authUrl.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
   authUrl.searchParams.set("scope", "openid email profile");
-  authUrl.searchParams.set("state", state);
+  // The return path rides in the state too: if the state cookie is lost
+  // (mobile browsers prune cookies aggressively), the callback still sends
+  // the visitor back to what they were doing — checkout, not home.
+  authUrl.searchParams.set("state", `${state}.${btoa(returnTo)}`);
   authUrl.searchParams.set("prompt", "select_account");
   return redirect(authUrl.toString(), 302, {
     "Set-Cookie": cookieHeader("ac_oauth_state", packed, { maxAge: 600 }),
@@ -141,7 +144,17 @@ export async function handleGoogleCallback(request, env, db) {
   } catch {
     return fail("sign_in_failed");
   }
-  if (!code || !state || state !== packedState) return fail("sign_in_failed");
+  // Prefer the state the provider echoes back; the cookie is the fallback.
+  const stateMatch = /^([0-9a-f]{16})\.(.+)$/.exec(state ?? "");
+  if (stateMatch) {
+    packedState = stateMatch[1];
+    try {
+      returnTo = sameOriginPath(atob(stateMatch[2]), returnTo);
+    } catch {
+      /* keep the cookie's returnTo */
+    }
+  }
+  if (!code || !state || state.split(".")[0] !== packedState) return fail("sign_in_failed");
 
   const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",

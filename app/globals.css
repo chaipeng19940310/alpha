@@ -1794,9 +1794,13 @@ button.signin {
 .ex-checker > figcaption {
   color: var(--background);
 }
-.ex-checker > figcaption a,
-.asidepic figcaption a {
+.ex-checker > figcaption a {
   color: var(--background);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.asidepic figcaption a {
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -2007,7 +2011,8 @@ button.signin {
 .aside-items strong { font-size: 15px; }
 .aside-items span { color: var(--text-dim); font-size: 14px; line-height: 1.5; }
 .proofpair { margin: 28px auto 0; max-width: 980px; }
-.proofcap { color: var(--text-dim); font-size: 13.5px; margin-top: 8px; }
+.proofcap { color: #e9eef1; font-size: 13.5px; margin-top: 8px; }
+.proofcap a { color: var(--accent); }
 /* Related tools: visible cross-links between the four tool pages. */
 .related { padding-block: 8px 10px; }
 .related h2 { margin-bottom: 14px; }
@@ -2275,3 +2280,4 @@ figure.beforeafter .ba-tag { position: absolute; top: 8px; font-size: 12px; font
 figure.beforeafter .ba-tag-before { left: 8px; }
 figure.beforeafter .ba-tag-after { right: 8px; }
 figure.beforeafter .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.checkout-note { margin: 0 auto 14px; max-width: 720px; text-align: center; padding: 10px 14px; border: 1px solid var(--line, rgba(255,255,255,.18)); border-radius: 10px; color: #e9eef1; background: rgba(255,255,255,.05); font-size: 14px; }

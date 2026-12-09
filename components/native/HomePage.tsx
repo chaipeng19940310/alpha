@@ -79,7 +79,7 @@ export default function HomePage() {
   const factline = sentences[sentences.length - 1] ?? "";
   const note = sentences.slice(1, -1).join(" ");
   const backLabel = "Drop in a photo and remove its background now";
-  const panelHref = "#panel-alpha-image-background-removal";
+  const panelHref = "#panel-image_background_removal";
   return (
     <>
       <SiteHeader config={siteConfig} currentPath="/" />
