@@ -89,12 +89,14 @@ export default function HomePage() {
             <h1>{C.h1}</h1>
             <p className="lede">{lede}</p>
             <div className="print-frame">
+              <a href={panelHref} className="print-frame-link" aria-label="Open the background remover tool and drop in a photo">
               <BeforeAfter
                 before="/samples/sample-portrait.jpg"
                 after="/examples/demos/portrait-cut.png"
                 checker
                 alt="Drag the handle to compare a portrait photo with its cut-out, the background replaced by a transparency checkerboard"
               />
+              </a>
             </div>
             <SignedInLede mode="home" signedOut={factline} className="factline" />
             <div className="stage-ctas">
@@ -117,11 +119,13 @@ export default function HomePage() {
               <div key={s.id} className="how-band wrap">
                 <SectionView s={s} />
                 <figure className="how-figure">
-                  <img
-                    src="/examples/demos/portrait-cut.png"
-                    alt="A portrait with the background cut away, shown on a transparency checkerboard"
-                    loading="lazy"
-                  />
+                  <a href={panelHref} aria-label="Open the background remover tool and drop in a photo">
+                    <img
+                      src="/examples/demos/portrait-cut.png"
+                      alt="A portrait with the background cut away, shown on a transparency checkerboard"
+                      loading="lazy"
+                    />
+                  </a>
                   <figcaption>Cut with this tool. Image: Pexels, free to use.</figcaption>
                 </figure>
               </div>
@@ -132,11 +136,13 @@ export default function HomePage() {
               <div key={s.id} className="how-band wrap">
                 <SectionView s={s} />
                 <figure className="how-figure">
-                  <img
-                    src="/examples/demos/walk-alpha-poster.jpg"
-                    alt="A frame of the sample video with its background cut away, shown on a transparency checkerboard"
-                    loading="lazy"
-                  />
+                  <a href={panelHref} aria-label="Open the background remover tool and drop in a photo">
+                    <img
+                      src="/examples/demos/walk-alpha-poster.jpg"
+                      alt="A frame of the sample video with its background cut away, shown on a transparency checkerboard"
+                      loading="lazy"
+                    />
+                  </a>
                   <figcaption>
                     A frame of the sample video after the background is removed, on the transparency
                     checkerboard. Video: Pexels, free to use.
@@ -156,7 +162,7 @@ export default function HomePage() {
                     return (
                       <div className="card task-card" key={it.title}>
                         {media ? (
-                          <a href={media.href} className="task-thumb" tabIndex={-1} aria-hidden="true">
+                          <a href={media.href} className="task-thumb" aria-label={`Open the ${it.title} tool`}>
                             <img src={media.src} alt="" loading="lazy" />
                           </a>
                         ) : null}

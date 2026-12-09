@@ -58,6 +58,7 @@ export function BeforeAfter({
           value={Math.round(pos)}
           onChange={(e) => setPos(Number(e.target.value))}
           onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => e.stopPropagation()}
           aria-label="Drag to compare before and after"
           aria-valuetext={`${Math.round(pos)}% after shown`}
         />

@@ -2070,6 +2070,7 @@ html{scroll-behavior:smooth}
 .stage-copy{display:grid;gap:14px;align-content:start}
 .print-frame{margin:0;border-radius:var(--r-card);overflow:hidden;border:1px solid #1a2e36;background:url("/images/checker-light.svg");background-size:24px 24px}
 .print-frame img{display:block;width:100%;height:auto}
+.print-frame .print-frame-link{display:block;color:inherit;text-decoration:none}
 .print-frame figure.beforeafter .ba-stage{height:min(72vh,560px)}
 .print-frame figure.beforeafter .ba-stage > img{height:100%;width:100%;object-fit:cover;object-position:center 30%}
 .factline{font-size:14px;color:var(--text-dim);border-left:3px solid var(--accent);padding-left:10px}
@@ -2146,6 +2147,7 @@ html{scroll-behavior:smooth}
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-group);align-items:start}
 .how-figure{margin:0;border-radius:var(--r-card);overflow:hidden;border:1px solid #3a525d;background:url("/images/checker-light.svg");background-size:24px 24px}
 .how-figure img{display:block;width:100%;height:auto}
+.how-figure a{display:block;color:inherit;text-decoration:none}
 .how-figure figcaption{font-size:13.5px;color:var(--text-dim);padding:10px 14px;background:var(--surface)}
 .tasks-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-group)}
 .faq-close{margin-top:20px}
