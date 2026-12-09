@@ -4,6 +4,7 @@ import type { PageContent } from "../../lib/content";
 import CutBench, { type Sample } from "./CutBench";
 import { CtaRow, FaqBlock, SectionView, type Section } from "../site/SectionView";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { SignedInLede } from "../site/SignedInLede";
 import { RelatedTools } from "../site/RelatedTools";
 import { siteConfig } from "../../lib/site-config";
 import { inline } from "../site/inline";
@@ -73,7 +74,7 @@ export default function TransparentPngPage({ content }: { content: PageContent }
       <main id="main">
         <div className="toolhead wrap">
           <h1>{content.h1}</h1>
-          <p className="lede">{inline(content.heroText)}</p>
+          <SignedInLede mode="cutout" signedOut={content.heroText} className="lede" />
           <CtaRow ctas={content.ctas} selfHref="/transparent-png/" />
         </div>
         <div className="toolrow wrap" id="tool">

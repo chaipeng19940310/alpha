@@ -60,31 +60,58 @@ function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null
           {c.ctaLabel}
         </a>
       ) : c.comparison ? (
-        <a
-          className="btn ghost buy"
-          href={`/api/pay/checkout?plan=${c.product}`}
-          data-shipsite-checkout="true"
-          data-shipsite-cta="true"
-          data-shipsite-moment={c.ctaMoment ?? "page"}
-          data-shipsite-offer={c.ctaOffer ?? c.product}
-          aria-describedby={`${id}-terms`}
-          data-product={c.product}
-        >
-          {c.ctaLabel}
-        </a>
+        <span className="buy-row">
+          <a
+            className="btn ghost buy"
+            href={`/api/pay/checkout?plan=${c.product}`}
+            data-shipsite-checkout="true"
+            data-shipsite-cta="true"
+            data-shipsite-moment={c.ctaMoment ?? "page"}
+            data-shipsite-offer={c.ctaOffer ?? c.product}
+            aria-describedby={`${id}-terms`}
+            data-product={c.product}
+          >
+            {c.ctaLabel}
+          </a>
+          <span className="stripe-mark" aria-label="Secure payment by Stripe">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M10.5 1.5 4 3v6.6c0 3.7-1 4.9-2.5 5.5.6 2.9 1.6 5 3.4 7.4 2.9-1.3 5.6-4.3 5.6-9.3V1.5Z"
+                transform="translate(6 0)"
+              />
+            </svg>
+            Secure payment by Stripe
+          </span>
+        </span>
       ) : (
-        <a
-          className="btn primary buy"
-          href={`/api/pay/checkout?plan=${c.product}`}
-          data-shipsite-checkout="true"
-          data-shipsite-cta="true"
-          data-shipsite-moment={c.ctaMoment ?? "page"}
-          data-shipsite-offer={c.ctaOffer ?? c.product}
-          aria-describedby={`${id}-terms`}
-          data-product={c.product}
-        >
-          {c.ctaLabel}
-        </a>
+        <>
+          <span className="buy-row">
+          <a
+            className="btn primary buy"
+            href={`/api/pay/checkout?plan=${c.product}`}
+            data-shipsite-checkout="true"
+            data-shipsite-cta="true"
+            data-shipsite-moment={c.ctaMoment ?? "page"}
+            data-shipsite-offer={c.ctaOffer ?? c.product}
+            aria-describedby={`${id}-terms`}
+            data-product={c.product}
+          >
+            {c.ctaLabel}
+          </a>
+          <span className="stripe-mark" aria-label="Secure payment by Stripe">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M10.5 1.5 4 3v6.6c0 3.7-1 4.9-2.5 5.5.6 2.9 1.6 5 3.4 7.4 2.9-1.3 5.6-4.3 5.6-9.3V1.5Z"
+                transform="translate(6 0)"
+              />
+            </svg>
+            Secure payment by Stripe
+          </span>
+        </span>
+          {c.then ? <p className="price-billing">Billed through Stripe. Cancel anytime.</p> : null}
+        </>
       )}
       {!c.free && paymentsReady === false ? <p className="soon">{t.checkoutComing}.</p> : null}
     </article>

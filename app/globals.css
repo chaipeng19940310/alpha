@@ -2178,6 +2178,11 @@ a.dl.signin-cta{color:var(--accent);border-color:var(--accent)}
 .offercard-list li{margin:4px 0}
 .offercard .offer-cta{min-height:48px;padding:12px 22px}
 .offercard-terms{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--text-dim)}
+.offercard-billing{margin:2px 0 0;font-size:13px;line-height:1.5;color:var(--text-dim)}
+.price-billing{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--text-dim)}
+.offer-cta-row,.buy-row{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stripe-mark{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--text-dim)}
+.lede-text,.factline-text{display:inline}
 .offercard-secondary{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--text-dim)}
 @media (max-width:640px){.offercard{padding:14px 14px}}
 /* ---------- phone: one short header row, tool first on the stage ---------- */

@@ -1540,7 +1540,7 @@ export default function JobLane({
           >
             Get Starter — $1.49 first month
           </a>
-          <span>then $9/month, priority lane.</span>
+          <span>then $9/month, priority lane. Billed through Stripe. Cancel anytime.</span>
           <button type="button" className="waitcard-dismiss" onClick={() => setWaitOpen(false)}>
             Dismiss
           </button>

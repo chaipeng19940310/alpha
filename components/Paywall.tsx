@@ -54,18 +54,31 @@ export function OfferCard({
           <li key={b}>{b}</li>
         ))}
       </ul>
-      <a
-        className="dl offer-cta"
-        href={offer.href}
-        data-shipsite-checkout="true"
-        data-shipsite-cta="true"
-        data-shipsite-moment={moment}
-        data-shipsite-offer={offer.id}
-        data-product={offer.tierId}
-      >
-        {offer.button}
-      </a>
+      <div className="offer-cta-row">
+        <a
+          className="dl offer-cta"
+          href={offer.href}
+          data-shipsite-checkout="true"
+          data-shipsite-cta="true"
+          data-shipsite-moment={moment}
+          data-shipsite-offer={offer.id}
+          data-product={offer.tierId}
+        >
+          {offer.button}
+        </a>
+        <span className="stripe-mark" aria-label="Secure payment by Stripe">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              d="M10.5 1.5 4 3v6.6c0 3.7-1 4.9-2.5 5.5.6 2.9 1.6 5 3.4 7.4 2.9-1.3 5.6-4.3 5.6-9.3V1.5Z"
+              transform="translate(6 0)"
+            />
+          </svg>
+          Secure payment by Stripe
+        </span>
+      </div>
       <p className="offercard-terms">{offer.terms}</p>
+      <p className="offercard-billing">Billed through Stripe. Cancel anytime.</p>
       {comparison ? <p className="offercard-secondary">{comparison}</p> : null}
       <p className="offercard-secondary">{secondary}</p>
     </aside>
