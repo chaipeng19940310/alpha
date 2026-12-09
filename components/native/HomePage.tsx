@@ -1,12 +1,12 @@
 "use client";
 
-import CutBench, { type Sample } from "./CutBench";
-import { BeforeAfter } from "../site/BeforeAfter";
-import { FaqBlock, SectionView } from "../site/SectionView";
-import { inline } from "../site/inline";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { SignedInLede } from "../site/SignedInLede";
-import { RelatedTools } from "../site/RelatedTools";
+import CutBench, { type Sample } from "./CutBench.tsx";
+import { BeforeAfter } from "../site/BeforeAfter.tsx";
+import { FaqBlock, SectionView } from "../site/SectionView.tsx";
+import { inline } from "../site/inline.tsx";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
+import { SignedInLede } from "../site/SignedInLede.tsx";
+import { RelatedTools } from "../site/RelatedTools.tsx";
 import { siteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 import raw from "../../content/home.json";

@@ -73,7 +73,7 @@ function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null
           >
             {c.ctaLabel}
           </a>
-          <span className="stripe-mark" aria-label="Secure payment by Stripe">
+          <span className="stripe-mark">
             <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
               <path
                 fill="currentColor"
@@ -99,7 +99,7 @@ function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null
           >
             {c.ctaLabel}
           </a>
-          <span className="stripe-mark" aria-label="Secure payment by Stripe">
+          <span className="stripe-mark">
             <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
               <path
                 fill="currentColor"

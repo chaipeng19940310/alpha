@@ -19,12 +19,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChangeEvent, PointerEvent as ReactPointerEvent } from "react";
-import PreparedDemo, { type DemoPair } from "./PreparedDemo";
+import PreparedDemo, { type DemoPair } from "./PreparedDemo.tsx";
 import { JOB_META, quoteFor, type JobType } from "../../lib/costs";
 import { MAX_IMAGE_BYTES, prepareImageForUpload } from "../../lib/prepareImage";
 import { fill, type UiStrings } from "../../lib/ui-strings";
-import { track } from "../site/telemetry";
-import { OfferCard } from "../Paywall";
+import { track } from "../site/telemetry.tsx";
+import { OfferCard } from "../Paywall.tsx";
 import {
   CAPABILITY_IDS,
   SPEC_INPUT_IDS,
@@ -38,7 +38,7 @@ import {
   type Quote,
   type RunStat,
   type Sample,
-} from "./bench-shared";
+} from "./bench-shared.ts";
 
 type JobView = {
   status: "queued" | "processing" | "success" | "failed";
