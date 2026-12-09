@@ -69,7 +69,7 @@
         },
         {
           "title": "Videos are a different tool",
-          "body": "A moving subject needs frame-by-frame work — use the [video object removal tool](/remove-object-from-video/) instead."
+          "body": "A moving subject needs frame-by-frame work — use the [video object removal tool](/remove-object-from-video/) instead. If you would rather have the whole video background gone than filled in, the [video background remover](/video-background-remover/) exports transparent WebM clips."
         },
         {
           "title": "This is not a cutout tool",

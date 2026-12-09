@@ -36,6 +36,29 @@
       ]
     },
     {
+      "id": "how-to",
+      "title": "How to make a PNG transparent, step by step",
+      "body": "The short version for anyone landing here with a file already open: upload, check the quote, sign in, download.",
+      "steps": [
+        {
+          "title": "Upload your image",
+          "body": "Drag a JPG, PNG or WebP into the tool at the top of this page. No account is needed to upload, and your photo appears in the preview immediately."
+        },
+        {
+          "title": "Preview the quote",
+          "body": "Before any processing runs, AlphaCut shows the exact credit cost for your file's size and resolution. You decide whether to go on — nothing is spent until you start the job."
+        },
+        {
+          "title": "Sign in to run it",
+          "body": "One click on Google sign-in unlocks processing. New accounts start with free credits, so the first cutout usually costs nothing."
+        },
+        {
+          "title": "Download the transparent PNG",
+          "body": "Seconds later the finished file is ready: a watermark-free PNG with a real alpha channel, at the resolution your photo went in at."
+        }
+      ]
+    },
+    {
       "id": "formats",
       "title": "Formats and output",
       "body": "This page's tool always exports the same format, so you know what you get before you upload.",
@@ -98,6 +121,14 @@
     {
       "question": "Can I remove the background from a video too?",
       "answer": "Yes. A separate tool on this site handles footage: to remove background from video, AlphaCut exports a transparent WebM that keeps your clip's resolution, frame rate and duration. Open the [video background remover](/video-background-remover/) when your subject moves."
+    },
+    {
+      "question": "How do I make a PNG transparent?",
+      "answer": "Upload it here, review the credit quote, sign in and download the cutout. The steps are laid out in the how-to section above. If your file is already a PNG with a solid background, the job replaces those background pixels with real transparency rather than painting them a new color."
+    },
+    {
+      "question": "Is the transparent PNG maker free to try?",
+      "answer": "Yes. You can upload a photo and see its quote without an account, and new accounts start with a free credit grant plus 30 credits a month — enough to make several transparent PNGs before any payment comes up. Exports are watermark-free whether you pay or not."
     }
   ],
   "schema": {
