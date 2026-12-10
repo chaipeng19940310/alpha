@@ -41,24 +41,24 @@
     },
     {
       "id": "what-it-removes",
-      "title": "What this tool handles well",
-      "body": "Object removal works best on things that occupy a clear, bounded part of the frame. Working on a still photo instead? Use [remove object from photo](/remove-object-from-photo/).",
+      "title": "What can be removed from a video",
+      "body": "Object removal works best on things that occupy a clear, bounded part of the frame. Working on a still photo instead? Use [remove object from photo](/remove-object-from-photo/). When the background itself should go rather than one object, the [tool that exports a transparent WebM](/video-background-remover/) keeps the subject and drops the scenery.",
       "items": [
         {
           "title": "People in the shot",
           "body": "Strangers walking through a landmark shot or a product scene disappear, and the background they covered is rebuilt to match what surrounds it."
         },
         {
-          "title": "Logos and text overlays",
+          "title": "Logos and watermarks",
           "body": "Old branding baked into footage can be brushed out, which is useful when refreshing b-roll you no longer have the source files for."
         },
         {
-          "title": "Small clutter",
-          "body": "Cables, signs, litter and reflections on surfaces — the kind of detail that ruins an otherwise clean frame — come out without a reshoot."
+          "title": "Clutter in the frame",
+          "body": "Signs, litter and reflections on surfaces come out too, so a shot that was almost clean needs no reshoot."
         },
         {
-          "title": "Whole-frame background",
-          "body": "When the background itself should go rather than one object, use the [tool that exports a transparent WebM](/video-background-remover/); this page's tool keeps the scene and removes what you mark."
+          "title": "Wires and rigging",
+          "body": "Cables across a floor or a light stand at the edge of frame can be marked once and filled in with the wall or floor behind them."
         }
       ]
     }

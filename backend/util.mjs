@@ -164,6 +164,17 @@ export async function verifyKeySig(db, key, sig, exp, action) {
   return expected === sig;
 }
 
+// Did a browser open this address as a page (a visitor clicking a link) rather
+// than a script fetching it? A route that answers a visitor entry point has to
+// tell the two apart: a navigation gets a redirect or a page, a fetch gets JSON.
+export function isVisitorNavigation(request) {
+  const method = (request.method || "GET").toUpperCase();
+  if (method !== "GET" && method !== "HEAD") return false;
+  const headers = request.headers;
+  if ((headers.get("sec-fetch-mode") || "").toLowerCase() === "navigate") return true;
+  return (headers.get("accept") || "").includes("text/html");
+}
+
 // A redirect target that stays on this origin.
 export function sameOriginPath(candidate, fallback = "/") {
   if (typeof candidate !== "string" || !candidate.startsWith("/") || candidate.startsWith("//")) return fallback;

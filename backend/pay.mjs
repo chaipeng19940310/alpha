@@ -437,7 +437,9 @@ export async function handlePortal(request, env, db) {
         target.searchParams.set("sign_in", "google_auth_not_configured");
         return redirect(target.toString());
       }
-      return redirect("/api/auth/google/start?return=%2Faccount%2F");
+      return redirect(
+        `/api/auth/google/start?return=${encodeURIComponent("/api/pay/portal")}`,
+      );
     }
     return errJson("sign_in_required", "Sign in to manage your plan.", 401);
   }

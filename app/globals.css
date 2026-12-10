@@ -1790,11 +1790,11 @@ button.signin {
     gap: 8px;
   }
 }
-/* caption sits on the light checkerboard: use the page's own dark ground as ink — passes AA on both squares (#e8ecef, #6c8b97) */
-.ex-checker > figcaption {
+/* caption sits on the light checkerboard: use the page's own dark ground as ink — passes AA on both squares (#e8ecef, #6c8b97). A .proofcap is not on the squares: it sits under the pair on the page ground, where this ink measured 1.00:1 (#0a1418 on #0a1418, run_1a8734a1-03e-infra-qa), so it keeps the page's own text tokens instead. */
+.ex-checker > figcaption:not(.proofcap) {
   color: var(--background);
 }
-.ex-checker > figcaption a {
+.ex-checker > figcaption:not(.proofcap) a {
   color: var(--background);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -2011,7 +2011,7 @@ button.signin {
 .aside-items strong { font-size: 15px; }
 .aside-items span { color: var(--text-dim); font-size: 14px; line-height: 1.5; }
 .proofpair { margin: 28px auto 0; max-width: 980px; }
-.proofcap { color: #e9eef1; font-size: 13.5px; margin-top: 8px; }
+.proofcap { color: var(--text); font-size: 13.5px; margin-top: 8px; }
 .proofcap a { color: var(--accent); }
 /* Related tools: visible cross-links between the four tool pages. */
 .related { padding-block: 8px 10px; }

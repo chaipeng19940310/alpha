@@ -190,6 +190,33 @@
       ]
     },
     {
+      "id": "faq-removal",
+      "title": "Background removal questions",
+      "body": "The questions visitors ask before their first cut, answered in a sentence.",
+      "faq": [
+        {
+          "question": "How do I remove the background from an image?",
+          "answer": "Drop the photo into the tool on the [image cutout page](/transparent-png/) and AlphaCut separates the subject from everything behind it, returning a transparent PNG with a real alpha channel. Uploading and the quote are free; processing asks you to sign in first."
+        },
+        {
+          "question": "Can I remove a background for free?",
+          "answer": "Yes. A free account carries 30 credits a month and every new account starts with a small grant, so the first cutouts cost nothing. Both the [image cutout tool](/transparent-png/) and the [video background remover](/video-background-remover/) run on that allowance, and the exports are never watermarked."
+        },
+        {
+          "question": "What makes an AI background remover different from a color key?",
+          "answer": "It reads the picture rather than its colors, so it tells subject from scenery even where edges are soft, like hair against a wall. That is what lets the [image cutout tool](/transparent-png/) and the [video background remover](/video-background-remover/) work in one pass with no green screen on set."
+        },
+        {
+          "question": "Do image and photo background removers do the same job?",
+          "answer": "They are two names for one job, and both run on the [image cutout page](/transparent-png/), which returns the subject as a transparent PNG. When the thing you want gone is a single object rather than everything behind it, [photo object removal](/remove-object-from-photo/) brushes it out and fills the gap instead."
+        },
+        {
+          "question": "How is removing a background from video different from an image?",
+          "answer": "The cutout has to hold across every frame, so a clip takes longer to process and costs more credits than a still photo. The [video background remover](/video-background-remover/) returns a transparent WebM, while a photo comes back as a PNG from the [image cutout page](/transparent-png/)."
+        }
+      ]
+    },
+    {
       "id": "closing-cta",
       "title": "Start with a quote",
       "body": "Pick the task that matches your file above, and your cutout is a download away."
