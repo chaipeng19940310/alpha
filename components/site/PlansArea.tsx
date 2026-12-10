@@ -127,6 +127,19 @@ export function PlansArea({
 }) {
   const [period, setPeriod] = useState<"month" | "year">("month");
   const [paymentsReady, setPaymentsReady] = useState<boolean | null>(null);
+  // Coming back from a checkout that did not complete: say so plainly, never
+  // leave the visitor on a silently reloaded pricing page.
+  const [checkoutNote, setCheckoutNote] = useState<string | null>(null);
+  useEffect(() => {
+    const note = {
+      cancelled: "Checkout was cancelled — you were not charged. You can start again any time.",
+      unknown_plan: "That plan is not available any more. Pick one below.",
+      coming_soon: "Checkout is not open yet.",
+      unavailable: "Checkout is not available right now. Please try again shortly.",
+      error: "Checkout could not be started. Please try again.",
+    }[new URLSearchParams(window.location.search).get("checkout") ?? ""] ?? null;
+    if (note) setCheckoutNote(note);
+  }, []);
   useEffect(() => {
     let alive = true;
     fetch("/api/pay/plan")
@@ -143,6 +156,11 @@ export function PlansArea({
   }, []);
   return (
     <>
+      {checkoutNote ? (
+        <p className="checkout-note" role="status">
+          {checkoutNote}
+        </p>
+      ) : null}
       <div className="billing" role="group" aria-label={t.billingLabel}>
         <button
           type="button"

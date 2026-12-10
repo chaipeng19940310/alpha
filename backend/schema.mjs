@@ -101,13 +101,52 @@ const SCHEMA = [
 )`,
 ];
 
+const TABLES = [
+  "users",
+  "sessions",
+  "shipsite_sessions",
+  "shipsite_contact_messages",
+  "shipsite_events",
+  "site_secrets",
+  "credit_ledger",
+  "jobs",
+  "usage_counters",
+];
+
+// True when every table above already exists. Read-only and cheap, so a
+// migrated database never runs the DDL batch at all: creating the schema on
+// every cold isolate turned a transient D1 write error into a 500 on every
+// /api route (run_1a8734a1-03e-infra-qa).
+async function schemaPresent(db) {
+  try {
+    const row = await db
+      .prepare(`SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table' AND name IN (${TABLES.map(() => "?").join(", ")})`)
+      .bind(...TABLES)
+      .first();
+    return Number(row?.n ?? 0) === TABLES.length;
+  } catch {
+    return false;
+  }
+}
+
 let ready = null;
 
 // Runs once per isolate; every later request awaits an already-settled
-// promise. On failure the memo resets so the next request retries.
+// promise. On failure the memo resets so the next request retries, and a batch
+// that lost a race with another isolate is not a failure once the schema it
+// wanted is there.
 export function ensureSchema(db) {
   if (!ready) {
-    ready = db.batch(SCHEMA.map((sql) => db.prepare(sql))).catch((error) => {
+    ready = (async () => {
+      if (await schemaPresent(db)) return true;
+      try {
+        await db.batch(SCHEMA.map((sql) => db.prepare(sql)));
+      } catch (error) {
+        if (!(await schemaPresent(db))) throw error;
+        console.warn("schema_batch_race", String(error?.message ?? error));
+      }
+      return true;
+    })().catch((error) => {
       ready = null;
       throw error;
     });

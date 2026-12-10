@@ -78,6 +78,11 @@ export type PageSection = {
   body: string;
   examples?: PageExample[];
   items?: { title: string; body: string }[];
+  // A section that answers questions (title = the question, answer = the
+  // response) renders as the same collapsed list as a page's FAQ block, so a
+  // page can carry a topical question block in content order instead of only
+  // one FAQ at the end.
+  faq?: { question: string; answer: string }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
@@ -202,6 +207,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
       body: sanitizeProse(section.body),
       examples: section.examples?.map((ex) => ({ ...ex, task: sanitizeHeading(ex.task), note: sanitizeProse(ex.note) })),
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
+      faq: section.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
       steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }

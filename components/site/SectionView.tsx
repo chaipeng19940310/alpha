@@ -104,7 +104,7 @@ export function SectionView({
   backHref?: string;
   aside?: boolean;
 }): ReactElement {
-  const plain = !s.steps && !s.table && !s.items && !s.examples;
+  const plain = !s.steps && !s.table && !s.items && !s.examples && !s.faq;
   if (aside) {
     return (
       <section className="aside-sec" id={s.id}>
@@ -161,6 +161,18 @@ export function SectionView({
             </div>
           ))}
         </div>
+      ) : null}
+      {s.faq ? (
+        <ul className="faq-list">
+          {s.faq.map((f) => (
+            <li key={f.question}>
+              <details>
+                <summary>{f.question}</summary>
+                <p>{inline(f.answer)}</p>
+              </details>
+            </li>
+          ))}
+        </ul>
       ) : null}
       {s.examples ? <ExamplesGrid examples={s.examples} /> : null}
       {plain ? (

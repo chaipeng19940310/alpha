@@ -16,6 +16,36 @@ import { PageTelemetry } from "./telemetry";
 
 const CONTACT = { label: "Contact", href: "/contact/" } as const;
 
+// Plain-text links to every tool page, so each page of the site links to all
+// four tools. Rendered in the footer; a link a footer group already carries is
+// not repeated.
+const TOOL_LINKS = [
+  { label: "Transparent PNG", href: "/transparent-png/" },
+  { label: "Remove object from photo", href: "/remove-object-from-photo/" },
+  { label: "Video background remover", href: "/video-background-remover/" },
+  { label: "Remove object from video", href: "/remove-object-from-video/" },
+] as const;
+
+function FooterTools({ config }: { config: SiteConfig }): ReactElement | null {
+  const listed = new Set(
+    (config.footerGroups ?? []).flatMap((group) => group.links.map((link) => link.href)),
+  );
+  const links = TOOL_LINKS.filter((link) => !listed.has(link.href));
+  if (links.length === 0) return null;
+  return (
+    <nav aria-label="Tools">
+      <h4>Tools</h4>
+      <ul>
+        {links.map((link) => (
+          <li key={link.href}>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 function BrandMark(): ReactElement {
   return (
     <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
@@ -120,6 +150,7 @@ export function SiteFooter({ config }: { config: SiteConfig }): ReactElement {
               AlphaCut
             </a>
           </div>
+          <FooterTools config={config} />
           {(config.footerGroups ?? []).map((group) => (
             <nav key={group.title} aria-label={group.title}>
               <h4>{group.title}</h4>
