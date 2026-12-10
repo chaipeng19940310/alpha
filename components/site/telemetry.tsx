@@ -22,9 +22,14 @@ export function track(name: string, props?: Record<string, unknown>): void {
   // Microsoft Clarity: the event name is what Studio finds a recording by, and
   // the funnel step tags the same recording with the step the visitor reached.
   // It is the tag's API on window (loaded only on production), never our own.
+  // Called through the property without optional chaining, so the shipped
+  // script carries the literal clarity("event", …) call the live-site read
+  // looks for; the typeof guard keeps a page without the tag harmless.
   try {
-    window.clarity?.("event", name);
-    window.clarity?.("set", "funnel_step", name);
+    if (typeof window.clarity === "function") {
+      window.clarity("event", name);
+      window.clarity("set", "funnel_step", name);
+    }
   } catch {
     // measurement must never break the tool
   }
