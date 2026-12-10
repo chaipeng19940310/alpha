@@ -123,6 +123,8 @@ export default function PricingPage({
       // Comparison only: the entry offer leads, Pro never outshouts it.
       comparison: true,
       save: "save $48/yr",
+      entryLead:
+        "New here? Starter is $1.49 for the first month, then $9/month — 200 credits a month, against the 30 the free plan gives.",
       ctaLabel: "Get Pro",
       ctaMoment: "pricing",
     },
@@ -147,6 +149,8 @@ export default function PricingPage({
       billed: "billed $90 a year",
       features: sentences(starterY.body),
       product: "starter-annual",
+      entryLead:
+        "Monthly first? Starter is $1.49 for the first month, then $9/month — the same 200 credits a month.",
       ctaLabel: "Get Starter yearly",
       ctaMoment: "pricing",
     },
@@ -160,6 +164,8 @@ export default function PricingPage({
       billed: "billed $240 a year",
       features: sentences(proY.body),
       product: "pro-annual",
+      entryLead:
+        "New here? Starter is $1.49 for the first month, then $9/month — 200 credits a month, against the 30 the free plan gives.",
       ctaLabel: "Get Pro yearly",
       ctaMoment: "pricing",
     },
@@ -173,6 +179,8 @@ export default function PricingPage({
     features: sentences(pass.body),
     product: "pass-500",
     comparison: true,
+    entryLead:
+      "Cheapest start: Starter is $1.49 for the first month, then $9/month for 200 credits a month — this pass is 500 credits once, against the 30 free credits a month.",
     ctaLabel: pui.passCta,
     ctaMoment: "pricing",
   };

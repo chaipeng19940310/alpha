@@ -12,6 +12,17 @@ import { balanceFor, ledgerEntry, ensureGrants } from "./credits.mjs";
 import { writeEvent } from "./contact_events.mjs";
 
 const STRIPE_API = "https://api.stripe.com/v1";
+
+// A funnel mark must never break the purchase path: if the events store is
+// unreachable the checkout goes on and only the mark is lost, so a visitor
+// never sees a raw error where a payment page should open.
+async function markEvent(db, name, props) {
+  try {
+    await writeEvent(db, name, "/api/pay/checkout", props);
+  } catch {
+    // Measurement is best effort; the payment is not.
+  }
+}
 const JOBS = ["image_background_removal", "image_object_removal", "video_background_removal", "video_object_removal"];
 
 // The environment decides the key, never which key happens to be bound: the
@@ -204,12 +215,30 @@ export async function handleCheckout(request, env, db) {
     return errJson("unknown_plan", `Unknown plan. Valid plans: ${Object.keys(PLANS).filter((p) => p !== "free").join(", ")}.`, 400);
   }
   const { session, user } = await userFromRequest(request, db);
+  // Funnel step "opened checkout": written on every entry into the checkout
+  // address, before the sign-in hop, so the drop between the buy click and the
+  // payment page is counted. signed_in:no is the visitor the sign-in wall
+  // holds; checkout_started below marks the payment page actually opening.
+  const offerSeen = (url.searchParams.get("offer") ?? "").slice(0, 64) || undefined;
+  await markEvent(db, "checkout_open", {
+    plan_id: plan,
+    signed_in: session ? "yes" : "no",
+    ...(offerSeen ? { offer_id: offerSeen } : {}),
+  });
+  // With the visitor's consent the plan they were buying is kept, so an
+  // abandoned checkout is offered back once when they return (funnel step 8).
+  if (url.searchParams.get("consent") === "1") {
+    await rememberAbandoned(db, await recoveryKeys(request, env, db, user), plan, offerSeen);
+  }
   if (!session) {
     // The browser is sent to sign in first; the checkout continues after.
     if (wantsHtml) {
       // First hop is always the sign-in start route: it decides between the
-      // Google hand-off and the not-configured bounce, and returns here.
-      return redirect(`/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?plan=${plan}`)}`);
+      // Google hand-off and the not-configured bounce, and returns here with
+      // the plan, offer and consent the visitor arrived with — signing in must
+      // not drop them on the home page or lose the plan they picked.
+      const resume = `/api/pay/checkout?plan=${plan}${offerSeen ? `&offer=${encodeURIComponent(offerSeen)}` : ""}${url.searchParams.get("consent") === "1" ? "&consent=1" : ""}`;
+      return redirect(`/api/auth/google/start?return=${encodeURIComponent(resume)}`);
     }
     return errJson("sign_in_required", "Sign in to buy a plan.", 401);
   }
@@ -218,11 +247,20 @@ export async function handleCheckout(request, env, db) {
     return errJson("payments_not_set_up", "Checkout is not connected yet — the site owner finishes this step. Nothing was charged.", 503);
   }
   const tier = PLANS[plan];
+  // The offer the visitor clicked through with (data-shipsite-offer on the CTA,
+  // carried here as ?offer=…): it rides on the checkout events and on the
+  // cancel return so the pricing page can offer the same plan again.
+  const offerId0 = (url.searchParams.get("offer") ?? "").slice(0, 64) || undefined;
   const mode = tier.credits_per_month ? "subscription" : "payment";
   const params = new URLSearchParams();
   params.set("mode", mode);
   params.set("success_url", `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`);
-  params.set("cancel_url", `${url.origin}/pricing/?checkout=cancelled`);
+  // The cancel return names the plan and the offer the visitor left, so the
+  // pricing page can say what happened and offer the same plan again.
+  params.set(
+    "cancel_url",
+    `${url.origin}/pricing/?checkout=cancelled&plan=${encodeURIComponent(plan)}${offerId0 ? `&offer=${encodeURIComponent(offerId0)}` : ""}`,
+  );
   params.set("client_reference_id", user.id);
   if (session.user_email) params.set("customer_email", session.user_email);
   params.set("line_items[0][quantity]", "1");
@@ -257,14 +295,6 @@ export async function handleCheckout(request, env, db) {
       else params.set("discounts[0][coupon]", intro);
     }
   }
-  // The offer the visitor clicked through with (data-shipsite-offer on the CTA,
-  // carried here as ?offer=…) rides on the checkout_started event so the
-  // "Opened checkout" funnel step counts by offer as well as plan.
-  const offerId = (url.searchParams.get("offer") ?? "").slice(0, 64) || undefined;
-  await writeEvent(db, "checkout_started", "/api/pay/checkout", {
-    plan_id: plan,
-    ...(offerId ? { offer_id: offerId } : {}),
-  });
   const response = await fetch(`${STRIPE_API}/checkout/sessions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${stripeSecret(env)}`, "Content-Type": "application/x-www-form-urlencoded" },
@@ -272,11 +302,91 @@ export async function handleCheckout(request, env, db) {
   });
   const data = await response.json();
   if (!response.ok || !data.url) {
-    await writeEvent(db, "task_error", "/api/pay/checkout", { where: "checkout", plan, error: String(data?.error?.code ?? response.status) });
-    if (wantsHtml) return redirect("/pricing/?checkout=unavailable");
+    await markEvent(db, "checkout_error", { plan_id: plan, error: String(data?.error?.code ?? response.status) });
+    if (wantsHtml) return redirect(`/pricing/?checkout=unavailable&plan=${encodeURIComponent(plan)}`);
     return errJson("checkout_failed", "Checkout could not start — try again.", 502);
   }
+  // The payment page is about to open: this is the funnel's "Opened checkout"
+  // step (a session exists and Stripe answered with its hosted page).
+  await markEvent(db, "checkout_started", {
+    plan_id: plan,
+    ...(offerId0 ? { offer_id: offerId0 } : {}),
+  });
+  // The payment page is open: the recovery has been used, so it is offered
+  // once and never again.
+  await consumeAbandoned(db, await recoveryKeys(request, env, db, user));
   return redirect(data.url, 303);
+}
+
+// ---- abandoned-checkout recovery -----------------------------------------
+// The visitor's consent (?consent=1 on the checkout link) lets the Worker keep
+// the plan and offer an unfinished checkout was for, keyed on the signed-in
+// user and on the visitor itself (so the sign-in wall does not lose it). When
+// they come back, GET /api/pay/recovery answers that plan once and the pricing
+// page offers exactly the plan they left. Opening the payment page or saying
+// "not now" consumes it.
+const RECOVERY_DAYS = 30;
+
+async function recoveryKeys(request, env, db, user) {
+  const keys = [`v:${await visitorHash(env, request, db)}`];
+  if (user?.id) keys.unshift(`u:${user.id}`);
+  return keys;
+}
+
+async function rememberAbandoned(db, keys, plan, offerId) {
+  for (const subject of keys) {
+    await db
+      .prepare(
+        `INSERT INTO abandoned_checkouts (subject, plan, offer_id, created_at, consumed_at)
+         VALUES (?, ?, ?, ?, NULL)
+         ON CONFLICT(subject) DO UPDATE SET
+           plan = excluded.plan, offer_id = excluded.offer_id,
+           created_at = excluded.created_at, consumed_at = NULL`
+      )
+      .bind(subject, plan, offerId ?? null, nowIso())
+      .run();
+  }
+}
+
+async function consumeAbandoned(db, keys) {
+  for (const subject of keys) {
+    await db
+      .prepare("UPDATE abandoned_checkouts SET consumed_at = ? WHERE subject = ? AND consumed_at IS NULL")
+      .bind(nowIso(), subject)
+      .run();
+  }
+}
+
+// The plan names the pages link with are the contract's hyphenated ids
+// (starter-annual, pass-500); the tier table uses underscores.
+export async function handleRecovery(request, env, db) {
+  const { user } = await userFromRequest(request, db);
+  const keys = await recoveryKeys(request, env, db, user);
+  const cutoff = new Date(Date.now() - RECOVERY_DAYS * 86400_000).toISOString();
+  for (const subject of keys) {
+    const row = await db
+      .prepare(
+        `SELECT plan, offer_id FROM abandoned_checkouts
+         WHERE subject = ? AND consumed_at IS NULL AND created_at > ?
+         ORDER BY created_at DESC LIMIT 1`
+      )
+      .bind(subject, cutoff)
+      .first();
+    if (row?.plan && PLANS[row.plan] && row.plan !== "free") {
+      return json({
+        plan: row.plan.replace(/_/g, "-"),
+        offer_id: row.offer_id ?? null,
+        plan_label: PLANS[row.plan].label,
+      });
+    }
+  }
+  return json({ plan: null, offer_id: null });
+}
+
+export async function handleRecoveryConsume(request, env, db) {
+  const { user } = await userFromRequest(request, db);
+  await consumeAbandoned(db, await recoveryKeys(request, env, db, user));
+  return json({ ok: true });
 }
 
 export async function handlePayReturn(request, env, db) {

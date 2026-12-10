@@ -8,6 +8,7 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { SignedInLede } from "../site/SignedInLede";
 import { RelatedTools } from "../site/RelatedTools";
 import { siteConfig } from "../../lib/site-config";
+import type { MouseEvent as ReactMouseEvent } from "react";
 import type { PageContent } from "../../lib/content";
 import raw from "../../content/home.json";
 
@@ -79,7 +80,20 @@ export default function HomePage() {
   const factline = sentences[sentences.length - 1] ?? "";
   const note = sentences.slice(1, -1).join(" ");
   const backLabel = "Drop in a photo and remove its background now";
-  const panelHref = "#panel-image_background_removal";
+  // Each lane's panel is id="panel-<capability>" (CAPABILITY_IDS in
+  // bench-shared), so the photo/row links name the capability, not the job.
+  const panelHref = "#panel-alpha-image-background-removal";
+  // The hero picture and the "drop in a photo" row invite the visit to start:
+  // they open the visible lane's real file input, so the click does what it
+  // looks like it does. When no bench is on the page the anchor's hash jump
+  // (the fixed panel id above) still lands on the tool.
+  const openUpload = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    const input = document.querySelector<HTMLInputElement>('.lane.is-active input[type="file"]');
+    if (!input) return;
+    event.preventDefault();
+    document.getElementById("tool")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    input.click();
+  };
   return (
     <>
       <SiteHeader config={siteConfig} currentPath="/" />
@@ -89,7 +103,7 @@ export default function HomePage() {
             <h1>{C.h1}</h1>
             <p className="lede">{lede}</p>
             <div className="print-frame">
-              <a href={panelHref} className="print-frame-link" aria-label="Open the background remover tool and drop in a photo">
+              <a href={panelHref} className="print-frame-link" onClick={openUpload} aria-label="Open the background remover tool and drop in a photo">
               <BeforeAfter
                 before="/samples/sample-portrait.jpg"
                 after="/examples/demos/portrait-cut.png"
@@ -189,7 +203,7 @@ export default function HomePage() {
         })}
         <FaqBlock faq={C.faq} />
         <p className="faq-close wrap">
-          <a className="link-quiet" href={panelHref}>
+          <a className="link-quiet" href={panelHref} onClick={openUpload}>
             {backLabel}
           </a>
         </p>

@@ -29,10 +29,30 @@ export type PlanCard = {
   ctaHref?: string;
   ctaMoment?: string;
   ctaOffer?: string;
+  // The entry offer, said before this card's own paid control (the owner's
+  // rule: every paid control leads with Starter's $1.49 first month, and the
+  // numbers are the contract's own — 30 credits free, 200 on Starter).
+  entryLead?: string;
 };
 
-function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null }) {
+function planName(plan: string) {
+  return (
+    {
+      starter: "Starter",
+      "starter-annual": "Starter yearly",
+      pro: "Pro",
+      "pro-annual": "Pro yearly",
+      "pass-500": "the 500-credit pass",
+    }[plan] ?? "Your plan"
+  );
+}
+
+function Card({ c, paymentsReady, consent }: { c: PlanCard; paymentsReady: boolean | null; consent: boolean }) {
   const id = useId();
+  // Consent rides on the checkout link the visitor chose: the Worker keeps the
+  // abandoned checkout (plan + offer) only for a visitor who asked to be
+  // reminded, and the pricing page offers it back once when they return.
+  const checkoutHref = (plan?: string) => `/api/pay/checkout?plan=${plan}${consent ? "&consent=1" : ""}`;
   return (
     <article className={`plan${c.popular ? " popular" : ""}${c.comparison ? " comparison" : ""}`} aria-labelledby={`${id}-name`} aria-describedby={`${id}-terms`}>
       <header className="plan-head">
@@ -55,6 +75,7 @@ function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null
           <li key={i}>{f}</li>
         ))}
       </ul>
+      {!c.free && c.entryLead ? <p className="entry-lead">{c.entryLead}</p> : null}
       {c.free ? (
         <a className="btn ghost" href={c.ctaHref}>
           {c.ctaLabel}
@@ -63,7 +84,7 @@ function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null
         <span className="buy-row">
           <a
             className="btn ghost buy"
-            href={`/api/pay/checkout?plan=${c.product}`}
+            href={checkoutHref(c.product)}
             data-shipsite-checkout="true"
             data-shipsite-cta="true"
             data-shipsite-moment={c.ctaMoment ?? "page"}
@@ -89,7 +110,7 @@ function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null
           <span className="buy-row">
           <a
             className="btn primary buy"
-            href={`/api/pay/checkout?plan=${c.product}`}
+            href={checkoutHref(c.product)}
             data-shipsite-checkout="true"
             data-shipsite-cta="true"
             data-shipsite-moment={c.ctaMoment ?? "page"}
@@ -118,6 +139,16 @@ function Card({ c, paymentsReady }: { c: PlanCard; paymentsReady: boolean | null
   );
 }
 
+// What each plan is sold with, in the pricing contract's own numbers, so the
+// recovery banner never shows one plan's price under another plan's name.
+const PLAN_OFFER: Record<string, string> = {
+  starter: "$1.49 for your first month, then $9/month, 200 credits a month instead of the free 30.",
+  "starter-annual": "$90 a year ($7.50/month), 200 credits a month instead of the free 30.",
+  pro: "$24/month, 600 credits a month instead of the free 30.",
+  "pro-annual": "$240 a year ($20/month), 600 credits a month instead of the free 30.",
+  "pass-500": "$19 for 500 credits, valid 31 days, on top of the free 30 a month.",
+};
+
 export function PlansArea({
   monthly,
   yearly,
@@ -130,15 +161,37 @@ export function PlansArea({
   // Coming back from a checkout that did not complete: say so plainly, never
   // leave the visitor on a silently reloaded pricing page.
   const [checkoutNote, setCheckoutNote] = useState<string | null>(null);
+  const [notePlan, setNotePlan] = useState<string | null>(null);
+  // "Keep my place": the one consent the abandoned-checkout recovery needs.
+  // Off by default; when the visitor ticks it the checkout link carries
+  // ?consent=1 and the Worker keeps the plan they were buying.
+  const [consent, setConsent] = useState(false);
+  const [recovery, setRecovery] = useState<{ plan: string; offer: string | null } | null>(null);
+  const [recoveryOff, setRecoveryOff] = useState(false);
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
     const note = {
-      cancelled: "Checkout was cancelled — you were not charged. You can start again any time.",
+      cancelled: "Checkout was cancelled — you were not charged. Nothing was billed to your card.",
       unknown_plan: "That plan is not available any more. Pick one below.",
       coming_soon: "Checkout is not open yet.",
       unavailable: "Checkout is not available right now. Please try again shortly.",
       error: "Checkout could not be started. Please try again.",
-    }[new URLSearchParams(window.location.search).get("checkout") ?? ""] ?? null;
+    }[params.get("checkout") ?? ""] ?? null;
     if (note) setCheckoutNote(note);
+    if (params.get("checkout")) setNotePlan(params.get("plan"));
+  }, []);
+  // A returning visitor who consented sees the offer they left, once.
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/pay/recovery", { signal: AbortSignal.timeout(8000) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { plan?: string | null; offer_id?: string | null } | null) => {
+        if (alive && d && d.plan) setRecovery({ plan: d.plan, offer: d.offer_id ?? null });
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
   }, []);
   useEffect(() => {
     let alive = true;
@@ -158,9 +211,50 @@ export function PlansArea({
     <>
       {checkoutNote ? (
         <p className="checkout-note" role="status">
-          {checkoutNote}
+          {checkoutNote}{" "}
+          {notePlan ? (
+            <a
+              className="btn primary buy retry"
+              href={`/api/pay/checkout?plan=${notePlan}${notePlan === "starter" ? "&offer=starter-intro" : ""}&resume=1${consent ? "&consent=1" : ""}`}
+              data-shipsite-checkout="true"
+              data-shipsite-cta="true"
+              data-shipsite-moment="checkout-retry"
+              data-shipsite-offer={notePlan === "starter" ? "starter-intro" : notePlan}
+            >
+              Try the payment again
+            </a>
+          ) : null}
         </p>
       ) : null}
+      {recovery && !recoveryOff && !checkoutNote ? (
+        <aside className="recovery" role="region" aria-label="Your unfinished checkout">
+          <p>
+            <strong>{planName(recovery.plan)} is still here.</strong> You started checkout and did not
+            finish — nothing was charged. {PLAN_OFFER[recovery.plan] ?? ""}
+          </p>
+          <span className="recovery-actions">
+            <a
+              className="btn primary buy"
+              href={`/api/pay/checkout?plan=${recovery.plan}${recovery.offer ? `&offer=${recovery.offer}` : ""}&resume=1&consent=1`}
+              data-shipsite-checkout="true"
+              data-shipsite-cta="true"
+              data-shipsite-moment="recovery"
+              data-shipsite-offer={recovery.offer ?? recovery.plan}
+            >
+              Pick it up where I left it
+            </a>
+            <button type="button" className="link-quiet" onClick={() => setRecoveryOff(true)}>
+              Not now
+            </button>
+          </span>
+        </aside>
+      ) : null}
+      <label className="consent">
+        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+        <span>
+          Keep my place: if I do not finish paying, show me the plan I picked when I come back.
+        </span>
+      </label>
       <div className="billing" role="group" aria-label={t.billingLabel}>
         <button
           type="button"
@@ -179,12 +273,12 @@ export function PlansArea({
       </div>
       <div className="plans" hidden={period !== "month"}>
         {monthly.map((c) => (
-          <Card key={`m-${c.name}`} c={c} paymentsReady={paymentsReady} />
+          <Card key={`m-${c.name}`} c={c} paymentsReady={paymentsReady} consent={consent} />
         ))}
       </div>
       <div className="plans" hidden={period !== "year"}>
         {yearly.map((c) => (
-          <Card key={`y-${c.name}`} c={c} paymentsReady={paymentsReady} />
+          <Card key={`y-${c.name}`} c={c} paymentsReady={paymentsReady} consent={consent} />
         ))}
       </div>
     </>

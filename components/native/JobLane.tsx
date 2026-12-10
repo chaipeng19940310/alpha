@@ -627,20 +627,31 @@ export default function JobLane({
   // After-result offer: for a signed-in free-plan user who just finished a
   // job, the strong entry-offer card sits under the result area.
   const [resultOffer, setResultOffer] = useState(false);
+  const resultOfferFiredRef = useRef(false);
   useEffect(() => {
     if (phase !== "done") return;
+    // The card goes in the moment the result is there: the visitor has just
+    // felt the value, so it never waits on a network call to appear. A paid
+    // plan confirmed below takes it away again; a slow or failed lookup keeps
+    // the entry offer, which is what a free-plan visitor needs to see.
+    setResultOffer(true);
+    if (!resultOfferFiredRef.current) {
+      resultOfferFiredRef.current = true;
+      track("paywall_shown", { where: "result", reason: "limit", moment: "result", offer_id: "starter-intro" });
+    }
     let alive = true;
-    fetch("/api/auth/me", { signal: AbortSignal.timeout(8000) })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((m: { plan?: string } | null) => {
-        if (!alive) return;
-        const plan = m?.plan;
-        if (!plan || plan === "free") {
-          setResultOffer(true);
-          track("paywall_shown", { where: "result", reason: "limit", moment: "result", offer_id: "starter-intro" });
-        }
-      })
-      .catch(() => {});
+    try {
+      fetch("/api/auth/me", { signal: AbortSignal.timeout(8000) })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((m: { plan?: string } | null) => {
+          if (!alive) return;
+          const plan = m?.plan;
+          if (plan && plan !== "free") setResultOffer(false);
+        })
+        .catch(() => {});
+    } catch {
+      /* a browser without AbortSignal.timeout keeps the card */
+    }
     return () => {
       alive = false;
     };
@@ -704,6 +715,7 @@ export default function JobLane({
     toolJobReportedRef.current = false;
     jobDoneAtRef.current = null;
     waitFiredRef.current = false;
+    resultOfferFiredRef.current = false;
     setWaitOpen(false);
     setResultOffer(false);
     setElapsed(0);

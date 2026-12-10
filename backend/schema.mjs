@@ -91,6 +91,13 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS idx_jobs_user ON jobs(user_id, created_at)`,
   `CREATE INDEX IF NOT EXISTS idx_jobs_visitor ON jobs(visitor_hash, created_at)`,
   `CREATE INDEX IF NOT EXISTS idx_jobs_status ON jobs(status, updated_at)`,
+  `CREATE TABLE IF NOT EXISTS abandoned_checkouts (
+  subject TEXT PRIMARY KEY,
+  plan TEXT NOT NULL,
+  offer_id TEXT,
+  created_at TEXT NOT NULL,
+  consumed_at TEXT
+)`,
   `CREATE TABLE IF NOT EXISTS usage_counters (
   subject TEXT NOT NULL,
   period TEXT NOT NULL,

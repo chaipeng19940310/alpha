@@ -7,7 +7,16 @@ import { errJson } from "./util.mjs";
 import { handleQuote, handleCreateJob, handleJobStatus } from "./jobs.mjs";
 import { handleUpload, handleUploadPut, handleFile } from "./storage.mjs";
 import { handleConfig, handleMe, handleGoogleStart, handleGoogleCallback, handleLogout } from "./auth.mjs";
-import { handlePlan, handleStatus, handleCheckout, handlePayReturn, handleWebhook, handlePortal } from "./pay.mjs";
+import {
+  handlePlan,
+  handleStatus,
+  handleCheckout,
+  handlePayReturn,
+  handleWebhook,
+  handlePortal,
+  handleRecovery,
+  handleRecoveryConsume,
+} from "./pay.mjs";
 import { handleContact, handleEvents } from "./contact_events.mjs";
 import { ensureSchema } from "./schema.mjs";
 
@@ -47,6 +56,8 @@ export async function handleApiRequest(request, env, ctx) {
     if (path === "/api/pay/return" && method === "GET") return handlePayReturn(request, env, db);
     if (path === "/api/pay/webhook" && method === "POST") return handleWebhook(request, env, db);
     if (path === "/api/pay/portal" && method === "GET") return handlePortal(request, env, db);
+    if (path === "/api/pay/recovery" && method === "GET") return handleRecovery(request, env, db);
+    if (path === "/api/pay/recovery" && method === "POST") return handleRecoveryConsume(request, env, db);
     // ---- platform: contact + aggregate events ----
     if (path === "/api/_site/contact" && method === "POST") return handleContact(request, env, db);
     if (path === "/api/_site/events" && method === "POST") return handleEvents(request, env, db);
