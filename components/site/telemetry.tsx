@@ -9,6 +9,8 @@ import { useEffect } from "react";
 declare global {
   interface Window {
     __shipsiteEvents?: { name: string; path: string; at: string; props?: Record<string, unknown> }[];
+    // Loaded by components/site/AnalyticsTags.tsx from analyticsTags.clarity (production only).
+    clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
   }
 }
 
@@ -17,6 +19,15 @@ export function track(name: string, props?: Record<string, unknown>): void {
   const path = window.location.pathname;
   const at = new Date().toISOString();
   (window.__shipsiteEvents ??= []).push({ name, path, at, props });
+  // Microsoft Clarity: the event name is what Studio finds a recording by, and
+  // the funnel step tags the same recording with the step the visitor reached.
+  // It is the tag's API on window (loaded only on production), never our own.
+  try {
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
+  } catch {
+    // measurement must never break the tool
+  }
   try {
     const body = JSON.stringify({ name, path, props: props ?? {} });
     navigator.sendBeacon?.("/api/_site/events", new Blob([body], { type: "application/json" }));
