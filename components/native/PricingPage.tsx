@@ -83,7 +83,7 @@ export default function PricingPage({ config }: { route: Route; content: PageCon
                 <p className="ac-manage-line">
                   <a className="ac-plan-cta ac-plan-cta-quiet" href="/api/pay/portal" data-shipsite-billing-portal="true">
                     Manage or cancel a subscription
-                  </a>
+                  </a>{" "}
                   <span>
                     Signed in with the email you bought with; a monthly or yearly plan can be changed or cancelled
                     there, and sign-in is asked for if you are not.
