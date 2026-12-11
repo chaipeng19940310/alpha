@@ -129,6 +129,9 @@ export default {
       if (apiPreview) apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(apiResponse.body, { status: apiResponse.status, headers: apiHeaders });
     }
+    // /refund/ and /refunds/ both answer their own page (200): the refund
+    // policy is a required legal route, and a redirect is not a route. Both
+    // render the same approved refunds document; each keeps its own URL.
     // Transport rule slash_redirect: a page asked without its trailing slash
     // answers 308 to the slash form (GET/HEAD, same origin and query). API
     // routes never reach this line, and asset paths carry an extension.

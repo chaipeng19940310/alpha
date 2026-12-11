@@ -186,6 +186,34 @@
       "lastModified": "2026-12-11"
     },
     {
+      "path": "/refund/",
+      "contentKey": "refunds",
+      "title": "Refunds and Cancellation | AlphaCut",
+      "description": "Cancel a plan in your account, keep it to the end of the paid period, and ask for a refund within 14 days of a charge when the plan has barely been used.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d3804782f2d701b5894212011a6335c83fc978ce0c40e694898bbdc9087ff5a9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8cfe289b32dbc90fc8976ce8f65052cb5a3e31b87c6ef51b2d39fdb36778fa37",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookies | AlphaCut",
@@ -356,32 +384,6 @@
       "copyContractRef": "copy:641d072de2479dada315296cf5baebffe65e7701366abf54618216e739dca9cd",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Refunds and Cancellation | AlphaCut",
-      "description": "How AlphaCut refunds a paid cloud job or plan within 14 days, how to cancel, and what to include in the request so it can be acted on the same day.",
-      "index": true,
-      "canonical": "/refund/",
-      "routeArchetype": "legal",
-      "coverageMode": "inherited_template",
-      "publicExposure": true,
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "representativeScreenId": null,
-      "designIrHash": "b0063ff5fc8e63f2f2807afcb286c1409ee4402da6d5e3409b63707dee1b2d67",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:e29b22643a8603a48dec46f542ec52d2484b9ac2f005889abb346c7da7c785a6",
-      "verdict": "not_applicable",
       "lastModified": "2026-12-11"
     }
   ],
@@ -1292,59 +1294,6 @@
         ]
       }
     },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "the-window",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "the-window"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "when-a-refund-is-given"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "how-to-cancel"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "unused-jobs"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "how-to-ask"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "scope"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
     "/": {
       "root": {
         "type": "shell",
@@ -1470,6 +1419,51 @@
           {
             "type": "actions",
             "variant": "结尾一条：页内跳到本页工具 #tool，动词就是工具自己的动词"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "cancelling-a-plan",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "cancelling-a-plan"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "when-a-refund-is-given"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "how-a-refund-is-paid"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "fees-and-terms"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "footer"

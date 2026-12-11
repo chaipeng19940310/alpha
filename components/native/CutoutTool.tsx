@@ -10,6 +10,7 @@
 // button, [data-tool-result] with data-state ("working" | "ready" | "error"),
 // [data-tool-output] inside it, [data-quote] before the run, and a download.
 
+import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import {
@@ -30,6 +31,8 @@ type Props = {
   t: UiStrings;
   /** What this page's cloud job deducts, quoted before the run. */
   quote: string;
+  /** The quote shown when the visitor drops a video instead of a photo. */
+  quoteVideo?: string;
   samples?: SamplePhoto[];
   /** The card (or line) a page places under the finished result. */
   resultOffer?: ReactNode;
@@ -44,9 +47,88 @@ type Stroke = { mode: "erase" | "restore"; size: number; points: { x: number; y:
 type Loaded = { file: File; name: string; url: string; width: number; height: number };
 
 const MAX_PIXELS = 40_000_000;
+const MAX_FILE_BYTES = 50 * 1024 * 1024;
+const SIZE_LIMIT_LABEL = "50 MB";
 const PREVIEW_MAX = 1280;
 
-export default function CutoutTool({ t, quote, samples, resultOffer, id = "tool" }: Props) {
+/**
+ * One still frame from a dropped clip. The single upload box on the home page
+ * takes a photo or a clip; a clip's own frame is what the free, on-device cut
+ * can read, so the file type decides the path instead of a task question.
+ */
+function frameFromVideo(file: File): Promise<File> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement("video");
+    let settled = false;
+    const cleanup = () => {
+      URL.revokeObjectURL(url);
+      video.removeAttribute("src");
+    };
+    const giveUp = (code: string) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      reject(new Error(code));
+    };
+    const grab = () => {
+      if (settled) return;
+      const width = video.videoWidth;
+      const height = video.videoHeight;
+      if (!width || !height) {
+        giveUp("format");
+        return;
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        giveUp("out_of_memory");
+        return;
+      }
+      try {
+        ctx.drawImage(video, 0, 0, width, height);
+      } catch {
+        giveUp("format");
+        return;
+      }
+      const base = file.name.replace(/\.[^.]+$/, "") || "clip";
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          giveUp("format");
+          return;
+        }
+        settled = true;
+        cleanup();
+        resolve(new File([blob], `${base}-frame.png`, { type: "image/png" }));
+      }, "image/png");
+    };
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.onloadeddata = () => {
+      const duration = Number.isFinite(video.duration) ? video.duration : 0;
+      const target = duration > 2 ? Math.min(1, duration / 2) : 0;
+      if (target > 0) {
+        try {
+          video.currentTime = target;
+        } catch {
+          grab();
+          return;
+        }
+        window.setTimeout(grab, 4000);
+      } else {
+        grab();
+      }
+    };
+    video.onseeked = () => grab();
+    video.onerror = () => giveUp("format");
+    video.src = url;
+  });
+}
+
+export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer, id = "tool" }: Props) {
   const ids = useId();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const stageRef = useRef<HTMLCanvasElement | null>(null);
@@ -55,6 +137,7 @@ export default function CutoutTool({ t, quote, samples, resultOffer, id = "tool"
 
   const [phase, setPhase] = useState<Phase>("idle");
   const [photo, setPhoto] = useState<Loaded | null>(null);
+  const [clip, setClip] = useState<{ name: string } | null>(null);
   const [progress, setProgress] = useState<{ stage: string; value: number; note?: string }>({ stage: "decode", value: 0 });
   const [cut, setCut] = useState<Cutout | null>(null);
   const [preview, setPreview] = useState<string>("");
@@ -66,8 +149,9 @@ export default function CutoutTool({ t, quote, samples, resultOffer, id = "tool"
   const [brushSize, setBrushSize] = useState(48);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const [isOver, setIsOver] = useState(false);
-  const [error, setError] = useState<{ title: string; body: string } | null>(null);
+  const [error, setError] = useState<{ title: string; body: string; next: string; credits: string } | null>(null);
   const [announce, setAnnounce] = useState("");
+  const [pendingStart, setPendingStart] = useState(false);
 
   const baseMask = useRef<HTMLCanvasElement | null>(null);
   const mask = useRef<HTMLCanvasElement | null>(null);
@@ -102,21 +186,49 @@ export default function CutoutTool({ t, quote, samples, resultOffer, id = "tool"
 
   const fail = useCallback(
     (code: string, detail?: string) => {
-      const map: Record<string, string> = {
-        decode: t.toolErrorDecode,
-        unreadable: t.toolErrorDecode,
-        model_download: t.toolErrorModel,
-        model: t.toolErrorModel,
-        model_failed: t.toolErrorModel,
-        infer: t.toolErrorInfer,
-        out_of_memory: t.toolErrorMemory,
-        no_subject: t.toolErrorNoSubject,
-        encode_failed: t.toolErrorMemory,
-        tooLarge: formatMessage(t.toolErrorTooLarge, { size: detail ?? "", limit: "40 megapixels" }),
+      type Failure = { title: string; body: string; next: string };
+      const limit = "40 megapixels";
+      const busy: Failure = {
+        title: t.toolErrorBusyTitle,
+        body: t.toolErrorBusyBody,
+        next: t.toolErrorBusyNext,
       };
-      setError({ title: t.toolErrorHeading, body: map[code] ?? t.toolErrorInfer });
+      const unreadable: Failure = {
+        title: t.toolErrorFormatTitle,
+        body: t.toolErrorDecode,
+        next: t.toolErrorFormatNext,
+      };
+      const map: Record<string, Failure> = {
+        fileSize: {
+          title: t.toolErrorSizeTitle,
+          body: formatMessage(t.toolErrorFileSize, { size: detail ?? "", limit: SIZE_LIMIT_LABEL }),
+          next: formatMessage(t.toolErrorSizeNext, { limit: SIZE_LIMIT_LABEL }),
+        },
+        format: unreadable,
+        decode: unreadable,
+        unreadable: unreadable,
+        model_download: busy,
+        model: busy,
+        model_failed: busy,
+        service_busy: busy,
+        infer: { title: t.toolErrorHeading, body: t.toolErrorInfer, next: t.toolErrorBusyNext },
+        out_of_memory: { title: t.toolErrorHeading, body: t.toolErrorMemory, next: t.toolErrorMemoryNext },
+        encode_failed: { title: t.toolErrorHeading, body: t.toolErrorMemory, next: t.toolErrorMemoryNext },
+        no_subject: { title: t.toolErrorHeading, body: t.toolErrorNoSubject, next: t.toolErrorNoSubjectNext },
+        tooLarge: {
+          title: t.toolErrorSizeTitle,
+          body: formatMessage(t.toolErrorTooLarge, { size: detail ?? "", limit }),
+          next: formatMessage(t.toolErrorSizeNext, { limit }),
+        },
+      };
+      const failure = map[code] ?? {
+        title: t.toolErrorHeading,
+        body: t.toolErrorInfer,
+        next: t.toolErrorBusyNext,
+      };
+      setError({ ...failure, credits: t.toolErrorCreditsNone });
       setPhase("error");
-      setAnnounce(map[code] ?? t.toolErrorInfer);
+      setAnnounce(`${failure.title}. ${failure.body} ${failure.next} ${t.toolErrorCreditsNone}`);
     },
     [t],
   );
@@ -294,10 +406,30 @@ export default function CutoutTool({ t, quote, samples, resultOffer, id = "tool"
 
   const accept = useCallback(
     async (file: File, autoStart: boolean) => {
-      if (!file.type.startsWith("image/")) {
-        fail("decode");
+      const isVideo = file.type.startsWith("video/");
+      if (!isVideo && !file.type.startsWith("image/")) {
+        fail("format");
         return;
       }
+      if (isVideo) {
+        // The file type picks the path: a clip is a cloud job, so the box
+        // answers with the two video exports instead of a task question.
+        setPhoto(null);
+        setCut(null);
+        setPreview("");
+        setPng(null);
+        setError(null);
+        setStrokes([]);
+        setClip({ name: file.name || "clip" });
+        setPhase("idle");
+        setAnnounce(formatMessage(t.toolClipChosen, { name: file.name || "clip" }));
+        return;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        fail("fileSize", formatBytes(file.size));
+        return;
+      }
+      setClip(null);
       const url = remember(URL.createObjectURL(file));
       const image = await decodeFile(file).catch(() => null);
       if (!image) {
@@ -320,7 +452,6 @@ export default function CutoutTool({ t, quote, samples, resultOffer, id = "tool"
   );
 
   // A sample photo starts the job in one press: it is chosen, then run.
-  const [pendingStart, setPendingStart] = useState(false);
   useEffect(() => {
     if (!pendingStart) return;
     setPendingStart(false);
@@ -423,6 +554,7 @@ export default function CutoutTool({ t, quote, samples, resultOffer, id = "tool"
 
   const startOver = () => {
     setPhoto(null);
+    setClip(null);
     setCut(null);
     setPreview("");
     setPng(null);
@@ -460,7 +592,7 @@ export default function CutoutTool({ t, quote, samples, resultOffer, id = "tool"
             className="ac-file"
             data-tool-input="photo"
             type="file"
-            accept="image/png,image/jpeg,image/webp,image/*"
+            accept="image/png,image/jpeg,image/webp,image/*,video/mp4,video/quicktime,video/webm"
             aria-label={t.toolInputLabel}
             onChange={(event) => onPick(event.target.files)}
           />
@@ -492,10 +624,25 @@ export default function CutoutTool({ t, quote, samples, resultOffer, id = "tool"
           )}
 
           <p className="ac-quote" data-quote>
-            {quote}
+            {clip ? (quoteVideo ?? t.toolQuoteVideo) : quote}
           </p>
 
-          {working ? (
+          {clip ? (
+            <div className="ac-video-panel">
+              <h3 className="ac-video-title">{t.toolVideoTitle}</h3>
+              <p className="ac-video-body">{t.toolVideoBody}</p>
+              <div className="ac-video-links">
+                <Link className="ss-primary" href="/video-background-remover/">
+                  {t.toolVideoTransparent}
+                </Link>
+                <Link className="ss-secondary" href="/remove-object-from-video/">
+                  {t.toolVideoObject}
+                </Link>
+              </div>
+              <p className="ac-hint">{t.toolVideoCredit}</p>
+              <p className="ac-hint">{t.toolVideoKeep}</p>
+            </div>
+          ) : working ? (
             <div className="ac-working" data-tool-result data-state="working">
               <div className="ac-working-stage">
                 <span>{stageLine}</span>
@@ -553,6 +700,10 @@ export default function CutoutTool({ t, quote, samples, resultOffer, id = "tool"
             <div className="ac-error" data-tool-result data-state="error" role="alert">
               <h3>{error.title}</h3>
               <p>{error.body}</p>
+              <p className="ac-error-next">
+                {t.toolErrorNextLabel}: {error.next}
+              </p>
+              <p className="ac-error-credits">{error.credits}</p>
               <div className="ac-tool-row">
                 <button type="button" className="ss-secondary" onClick={() => void start()}>
                   {t.toolRetry}

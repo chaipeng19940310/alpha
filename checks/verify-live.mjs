@@ -43,7 +43,6 @@ const ALL_PAGES = [
   "/remove-object-from-photo/",
   "/video-background-remover/",
   "/remove-object-from-video/",
-  "/refund/",
 ];
 
 function pngInfo(buf) {

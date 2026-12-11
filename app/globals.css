@@ -571,6 +571,7 @@ img { max-width: 100%; }
   .ac-result-bar .ss-primary { width: 100%; }
   .ac-plans { grid-template-columns: minmax(0, 1fr); }
   .ac-table, .ac-table thead, .ac-table tbody, .ac-table tr, .ac-table th, .ac-table td { display: block; }
+  .ac-table caption { display: block; width: 100%; }
   .ac-table thead { display: none; }
   .ac-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
   .ac-table th, .ac-table td { border: 0; padding: 3px 0; }
