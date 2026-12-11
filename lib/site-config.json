@@ -186,6 +186,34 @@
       "lastModified": "2026-12-11"
     },
     {
+      "path": "/refund-policy/",
+      "contentKey": "refunds",
+      "title": "Refunds and Cancellation | AlphaCut",
+      "description": "Cancel a plan in your account, keep it to the end of the paid period, and ask for a refund within 14 days of a charge when the plan has barely been used.",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund-policy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d3804782f2d701b5894212011a6335c83fc978ce0c40e694898bbdc9087ff5a9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8cfe289b32dbc90fc8976ce8f65052cb5a3e31b87c6ef51b2d39fdb36778fa37",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
       "path": "/refund/",
       "contentKey": "refunds",
       "title": "Refunds and Cancellation | AlphaCut",

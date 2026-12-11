@@ -585,6 +585,9 @@ img { max-width: 100%; }
   .ac-tool-row .ss-secondary { flex: 1 1 auto; }
 }
 
+.ac-example { line-height: 1.5; }
+.ac-credit-note { max-inline-size: 80ch; }
+
 /* ---- page blocks (native pages) ---- */
 
 .pg-hero { padding-block: 36px 10px; }

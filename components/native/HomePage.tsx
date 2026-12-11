@@ -41,7 +41,7 @@ const resultOffer = (
   </aside>
 );
 
-export default function HomePage({ config }: { route: Route; content: PageContent; config: SiteConfig }) {
+export default function HomePage({ config, route }: { route: Route; content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language || "en");
   const sections = (content.sections ?? []) as unknown as Section[];
 
@@ -64,6 +64,11 @@ export default function HomePage({ config }: { route: Route; content: PageConten
           />
           {content.heroText ? <p className="pg-hero-note">{inline(content.heroText)}</p> : null}
           <p className="pg-hero-note">JPG, PNG or WebP for a photo · MP4, MOV or WebM for a video.</p>
+          {route.lastModified ? (
+            <p className="pg-hero-note">
+              Last updated <time dateTime={route.lastModified}>{new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(route.lastModified))}</time>
+            </p>
+          ) : null}
         </div>
       </section>
 
