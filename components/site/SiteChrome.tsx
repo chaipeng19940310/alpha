@@ -18,19 +18,28 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-type ChromeProps = { config: SiteConfig; path?: string; language?: string };
+// `currentPath` is optional: the header works out the page being read from the
+// router itself (usePathname), so no page has to pass it; when a page does know
+// its path it can hand it over as `currentPath` (or the older `path`) and that
+// wins.
+export type ChromeProps = { config: SiteConfig; path?: string; currentPath?: string; language?: string };
 
 function samePath(a: string, b: string): boolean {
   const norm = (value: string) => (value === "/" ? "/" : value.replace(/\/+$/, "") + "/");
   return norm(a || "/") === norm(b || "/");
 }
 
-export function SiteHeader({ config, path = "/", language }: ChromeProps) {
+export function SiteHeader({ config, path, currentPath, language }: ChromeProps) {
   const t = uiStringsFor(language || config.language || "en");
+  const routerPath = usePathname();
+  // The page being read: an explicit currentPath from the page, else the
+  // router's own pathname, else the older `path` prop, else the home page.
+  const activePath = currentPath || routerPath || path || "/";
   const [open, setOpen] = useState(false);
 
   // A drawer left open while the viewport grows would cover the desktop bar.
@@ -56,7 +65,7 @@ export function SiteHeader({ config, path = "/", language }: ChromeProps) {
 
         <nav className="ac-nav" aria-label={t.navLabel}>
           {nav.map((item) => {
-            const here = samePath(path, item.href);
+            const here = samePath(activePath, item.href);
             return (
               <Link key={item.href} href={item.href} aria-current={here ? "page" : undefined} className="ac-nav-link">
                 {item.label}
@@ -88,7 +97,7 @@ export function SiteHeader({ config, path = "/", language }: ChromeProps) {
       <div id="ac-menu" className="ac-menu" hidden={!open}>
         <nav className="ac-menu-links" aria-label={t.navLabel}>
           {nav.map((item) => {
-            const here = samePath(path, item.href);
+            const here = samePath(activePath, item.href);
             return (
               <Link
                 key={item.href}
@@ -110,8 +119,11 @@ export function SiteHeader({ config, path = "/", language }: ChromeProps) {
   );
 }
 
-export function SiteFooter({ config, path = "/", language }: ChromeProps) {
+export function SiteFooter({ config, path, currentPath, language }: ChromeProps) {
   const t = uiStringsFor(language || config.language || "en");
+  const routerPath = usePathname();
+  // Same rule as the header: the router knows the page being read.
+  const activePath = currentPath || routerPath || path || "/";
   const groups = config.footerGroups || [];
 
   return (
@@ -132,7 +144,7 @@ export function SiteFooter({ config, path = "/", language }: ChromeProps) {
             <ul className="ac-footer-links">
               {(group.links || []).map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} aria-current={samePath(path, item.href) ? "page" : undefined}>
+                  <Link href={item.href} aria-current={samePath(activePath, item.href) ? "page" : undefined}>
                     {item.label}
                   </Link>
                 </li>
@@ -152,6 +164,7 @@ export function SiteFooter({ config, path = "/", language }: ChromeProps) {
 export function SiteChrome({
   config,
   path,
+  currentPath,
   language,
   children,
 }: ChromeProps & { children: ReactNode }) {
@@ -161,11 +174,11 @@ export function SiteChrome({
       <a className="ac-skip" href="#main">
         {t.skipToContent}
       </a>
-      <SiteHeader config={config} path={path} language={language} />
+      <SiteHeader config={config} path={path} currentPath={currentPath} language={language} />
       <main id="main" className="ac-main">
         {children}
       </main>
-      <SiteFooter config={config} path={path} language={language} />
+      <SiteFooter config={config} path={path} currentPath={currentPath} language={language} />
     </div>
   );
 }
