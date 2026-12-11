@@ -3,8 +3,7 @@
 // checkout_completed) are refused from the client — only the Worker writes
 // those, at the webhook.
 
-import { json, errJson, hex, nowIso, dayKey, readJson, visitorHash } from "./util.mjs";
-import { usageForCount, bump } from "./storage.mjs";
+import { json, errJson, hex, nowIso, dayKey, readJson, visitorHash, usageFor, bumpUsage } from "./util.mjs";
 
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
 const RESERVED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
@@ -36,11 +35,12 @@ export async function handleContact(request, env, db) {
 
   const visitor = await visitorHash(env, request, db);
   const rateSubject = `${visitor}:contact`;
-  const { jobs_started } = await usageForCount(db, rateSubject, `${dayKey()}T${String(new Date().getUTCHours()).padStart(2, "0")}`);
+  const ratePeriod = `${dayKey()}T${String(new Date().getUTCHours()).padStart(2, "0")}`;
+  const { jobs_started } = await usageFor(db, rateSubject, ratePeriod);
   if (jobs_started >= 5) {
     return errJson("rate_limited", "Too many messages this hour — try again shortly.", 429);
   }
-  await bump(db, rateSubject, `${dayKey()}T${String(new Date().getUTCHours()).padStart(2, "0")}`, 0, 1);
+  await bumpUsage(db, rateSubject, ratePeriod, 0, 1);
 
   const id = "msg_" + hex(8);
   const path = String(body.path ?? new URL(request.url).pathname).slice(0, 300);

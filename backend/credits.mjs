@@ -27,17 +27,20 @@ export async function ledgerEntry(db, { userId = null, visitorHash = null, delta
     .run();
 }
 
-// The signup bonus lands once (5 credits). The monthly grant (30 on Free, the
-// tier's amount on paid plans) is lazy: whenever the user's period_start is
-// not the current month, the current tier's monthly credits are granted and
-// period_start moves to this month. New users have period_start NULL, so
-// their first month's 30 credits land on first use together with the bonus.
+// The contract sells no trial and no bonus credit: Free runs on the visitor's
+// own device and spends nothing, and a new account starts with a zero balance.
+// The monthly grant (the tier's amount on paid plans) is lazy: whenever the
+// user's period_start is not the current month, the current tier's monthly
+// credits are granted and period_start moves to this month. The one-time pack
+// credits land from the purchase itself and never expire.
 export async function ensureGrants(db, user) {
   const month = monthKey();
   let delta = 0;
   if (!user.signup_granted) {
-    await ledgerEntry(db, { userId: user.id, delta: 5, reason: "signup_bonus" });
-    delta += 5;
+    await db
+      .prepare("UPDATE users SET signup_granted = 1, updated_at = ? WHERE id = ?")
+      .bind(nowIso(), user.id)
+      .run();
   }
   const tier = PLANS[user.plan] ?? PLANS.free;
   const monthly = tier.credits_per_month ?? 0;

@@ -6,7 +6,7 @@
 // coming soon instead of offering a buy that stops on a missing account.
 
 import { json, errJson, nowIso, monthKey, hmacHex, visitorHash, usageFor, dayKey } from "./util.mjs";
-import { JOB_COSTS, PLANS, PAID_JOB_ENTITLEMENTS, PASS_ENTITLEMENTS, checkoutIdOf, ENTITLEMENT_CREDITS } from "./tiers.mjs";
+import { JOB_COSTS, PLANS, PAID_JOB_ENTITLEMENTS, PACK_ENTITLEMENTS, checkoutIdOf, ENTITLEMENT_CREDITS } from "./tiers.mjs";
 import { userFromRequest, googleConfigured, paymentsConfigured, redirect } from "./auth.mjs";
 import { balanceFor, ledgerEntry, ensureGrants } from "./credits.mjs";
 import { writeEvent } from "./contact_events.mjs";
@@ -48,7 +48,7 @@ function plansCatalog() {
   for (const [id, tier] of Object.entries(PLANS)) {
     const cid = checkoutIdOf(id);
     const entitled =
-      id === "pass_500" ? PASS_ENTITLEMENTS : id === "free" ? {} : PAID_JOB_ENTITLEMENTS;
+      id === "pack" ? PACK_ENTITLEMENTS : id === "free" ? {} : PAID_JOB_ENTITLEMENTS;
     out[cid] = {
       label: tier.label,
       price_usd: tier.price_usd,
@@ -333,11 +333,12 @@ async function activatePurchase(db, user, plan, checkoutSession) {
   const tier = PLANS[plan];
   const now = nowIso();
   const customerId = typeof checkoutSession.customer === "string" ? checkoutSession.customer : null;
-  if (plan === "pass_500") {
-    const expiresAt = new Date(Date.now() + (tier.valid_days ?? 31) * 24 * 3600 * 1000).toISOString();
-    await ledgerEntry(db, { userId: user.id, delta: tier.credits, reason: "purchase", meta: csId ? { plan, expires_at: expiresAt, session_id: csId } : { plan, expires_at: expiresAt } });
-    await db.prepare("UPDATE users SET pass_until = ?, customer_id = ?, updated_at = ? WHERE id = ?")
-      .bind(expiresAt, customerId, now, user.id).run();
+  if (plan === "pack") {
+    // The pack's 4 cloud uses never expire: no expiry rides on the ledger row,
+    // so balanceFor counts them for as long as the account exists.
+    await ledgerEntry(db, { userId: user.id, delta: tier.credits, reason: "purchase", meta: csId ? { plan, session_id: csId } : { plan } });
+    await db.prepare("UPDATE users SET customer_id = ?, updated_at = ? WHERE id = ?")
+      .bind(customerId, now, user.id).run();
     return;
   }
   await ledgerEntry(db, { userId: user.id, delta: tier.credits_per_month, reason: "monthly_renewal", meta: csId ? { session_id: csId } : null });

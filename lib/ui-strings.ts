@@ -4,32 +4,112 @@
 // from here: a tool's labels, buttons, placeholders, progress and result
 // states, error messages and their fixes, aria-labels, the header's and the
 // footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+  // chrome
+  skipToContent: "Skip to content",
+  menuLabel: "Menu",
+  navLabel: "Main",
+  footerPages: "Pages",
+  footerTools: "Tools",
+  footerLegal: "Legal",
+  brandHome: "AlphaCut home",
+  footerRights: "AlphaCut cuts photos in your browser.",
+  // tool: choosing an input
+  toolSectionLabel: "Background remover tool",
+  toolDropTitle: "Drop a photo here",
+  toolDropOr: "or paste one with Ctrl+V",
+  toolChoose: "Choose a photo",
+  toolChooseAnother: "Choose another photo",
+  toolFormats: "JPG, PNG or WebP · the photo stays on your device",
+  toolInputLabel: "Choose a photo to cut out",
+  toolStart: "Remove the background",
+  toolStartMissing: "Add a photo first",
+  toolStartAgain: "Remove the background again",
+  toolWorking: "Cutting the subject out",
+  toolCancel: "Cancel",
+  // tool: stages
+  toolStageDecode: "Reading your photo",
+  toolStageModel: "Loading the cutout model — first cut only",
+  toolStageInfer: "Finding the subject",
+  toolStageEdges: "Cutting the edges",
+  toolStageEncode: "Writing the PNG",
+  toolStagePercent: "{percent}%",
+  toolStageBytes: "{loaded} of {total} MB",
+  toolStageEstimate: "about {seconds}s left",
+  toolWaitNote: "You can keep using the page; the cut carries on in this tab.",
+  // tool: result
+  toolResultHeading: "Your cutout",
+  toolResultTransparent: "Transparent PNG",
+  toolResultSize: "{width} × {height} px",
+  toolResultDimensions: "{width} × {height} px, transparent background",
+  toolResultBytes: "{size} MB PNG",
+  toolDownload: "Download PNG",
+  toolDownloading: "Writing the PNG…",
+  toolCompareLabel: "Compare the cutout with the original",
+  toolCompareHint: "Drag the handle to see the original",
+  toolBackdrop: "Backdrop",
+  toolBackdropTransparent: "Transparent",
+  toolBackdropWhite: "White",
+  toolBackdropBlack: "Black",
+  toolBackdropCustom: "Custom colour",
+  toolBrush: "Fix the edges",
+  toolBrushOff: "Off",
+  toolBrushErase: "Erase",
+  toolBrushRestore: "Restore",
+  toolBrushSize: "Brush size",
+  toolUndo: "Undo",
+  toolStartOver: "Start over",
+  toolMoreOptions: "More options",
+  // tool: errors
+  toolErrorHeading: "The cut did not finish",
+  toolErrorDecode: "That file could not be read. Try a JPG, PNG or WebP under 24 megapixels.",
+  toolErrorModel: "The cutout model could not be downloaded. Check your connection and try again.",
+  toolErrorInfer: "The cutout model stopped while reading this photo. Try again, or use a smaller version of the photo.",
+  toolErrorMemory: "This photo is too large for this device to hold in memory. Try a smaller version.",
+  toolErrorNoSubject: "No clear subject was found. Try a photo with one person or object in focus.",
+  toolRetry: "Try again",
+  toolErrorTooLarge: "This photo is {size} megapixels; the free cut handles up to {limit}. Resize it and try again.",
+  toolChosen: "Photo ready. Press the button to cut it out.",
+  toolStartHint: "The free cut runs on your device; the photo is not uploaded.",
+  toolSampleLead: "No photo to hand? Try one of these:",
+  toolCompareOriginal: "Original",
+  toolResultAnnounce: "Cutout ready: {width} × {height} pixels on a transparent background.",
+  toolQuoteFree: "Free cut: 0 credits, on this device · Cloud refine: 1 credit per photo, refunded if a job fails",
+  toolQuoteVideo: "Cloud video: 4 credits per video, refunded if a job fails",
+  toolQuoteObject: "Cloud object removal: 1 credit per photo, refunded if a job fails",
+  // tool: cloud refine offer
+  cloudCardTitle: "Cleaner edges in the cloud",
+  cloudCardBody: "The free cut runs on your device. Cloud refine runs the same photo through a stronger model for hair, fur and glass — one credit per photo, and the free download above stays free.",
+  cloudCardCta: "See plans and credits",
+  cloudCardTerms: "Paid plans start at $6 a month.",
+  // contact page
+  contactEmailLabel: "Your email — where we reply",
+  contactEmailHint: "you@example.com",
+  contactNameLabel: "Your name (optional)",
+  contactMessageLabel: "What you need",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Message stored. We reply to the address you gave, usually within two working days.",
+  contactErrorEmail: "That email address does not look right. Check it and send again.",
+  contactErrorRate: "Too many messages just now. Wait a minute and send again.",
+  contactErrorGeneric: "The message could not be stored. Try again in a moment.",
+  contactSideTitle: "A useful message carries",
+  contactSideFiles: "The photo you tried, and what you expected to come back instead.",
+  contactSideReply: "The address we should answer at, so the reply reaches you.",
+  contactSideDelete: "For deletion, the address you processed files with, so we can find them.",
+  // errors shared with forms
+  formSending: "Sending…",
+  formRequired: "Add your email and a message first.",
+  formError: "The message could not be sent. Please try again.",
+};
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+/** Each secondary language, keyed by its locale code ("es", "pt"). */
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
