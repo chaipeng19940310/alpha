@@ -22,6 +22,30 @@
       "body": "This is the whole tool: drop a photo, watch the subject separate from the background, fix the edges with the brush, then download. Nothing to install and no sign-in before your first cut."
     },
     {
+      "id": "upload-and-quote",
+      "title": "Upload and use it, quote before it runs",
+      "body": "The box at the top of this page is the whole first step: drop a photo or a video, and the file type decides what runs next — a photo is cut on your device for free, a video goes to the cloud at one credit per clip. The quote sits on the button before anything starts: 0 credits for the free cut, 1 credit for a cloud job, and a failed job returns its credit automatically. So you remove background knowing the cost before it runs, not after."
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps: upload, process, export",
+      "body": "Whatever you bring, the job is the same three moves, and each one happens on this page.",
+      "steps": [
+        {
+          "title": "Upload the file",
+          "body": "Drop a photo or a video in the box at the top, paste it, or pick it from your files. No account is needed to upload and there is no task to choose first: a still image takes the on-device cut, a clip opens the video route."
+        },
+        {
+          "title": "Process it",
+          "body": "The free cut runs the background removal model inside your browser, and that is all it takes to remove background from an image: the subject separates while you watch. When hair, fur or glass edges need more than that, the cloud route runs the same file through a stronger model for one credit."
+        },
+        {
+          "title": "Export the file",
+          "body": "A photo downloads as a transparent PNG at the exact pixel size you uploaded; a video comes back as a transparent WebM. Watermark-free either way, with the pixel count printed beside the button."
+        }
+      ]
+    },
+    {
       "id": "answer-first",
       "title": "What you get back",
       "body": "A background remover should hand you a file you can use, not a preview. AlphaCut returns a transparent PNG at the photo's own pixel size, with a real alpha channel instead of a white box faked onto the image. If you want the details first, [how background removal works](/transparent-png/) explains the format."
@@ -46,6 +70,43 @@
         {
           "title": "Download the PNG",
           "body": "The pixel count is printed beside the button, so you can check the download matches your original before you use it."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Real before/after examples",
+      "body": "These are the site's own sample photos, credited to the photographers who made them. Press one and the cut runs on that exact file in the tool at the top of this page, so the before and the after are the same photo — nothing here is a result borrowed from a stock library.",
+      "component": "examples",
+      "examples": [
+        { "src": "/images/home-hands-crop.png", "alt": "Hands holding a product against a plain background", "caption": "Hands and a product · Pexels" },
+        { "src": "/images/home-marketplace-listing.png", "alt": "A product photographed for a marketplace listing", "caption": "Marketplace listing · Pexels" },
+        { "src": "/images/studio-product-shoot.png", "alt": "A studio product shot on a seamless background", "caption": "Studio product shot · Pexels" }
+      ]
+    },
+    {
+      "id": "free-credits-and-price",
+      "title": "Free credits and per-task price",
+      "body": "The free cut is a background remover free in the plain sense: it spends no credits, needs no account and has no daily count, because the work happens on your own device. A cloud job is what costs — one credit per job, photo or video, background removal or object removal — and the quote is on the button before it runs. Paying starts where the free cut stops being enough: Pro or a small pack, both listed below.",
+      "component": "credit-prices",
+      "closing": "Prices and allowances are read from the same plan table the checkout charges with, so nothing on this page can drift from what you pay."
+    },
+    {
+      "id": "export-formats",
+      "title": "Export transparent PNG and transparent WebM",
+      "body": "What comes back is the point of a background remover, so here is exactly what you get.",
+      "items": [
+        {
+          "title": "Transparent PNG for a photo",
+          "body": "A real alpha channel at the photo's own pixel size, not a white box painted behind the subject. The download is watermark-free and the pixel count is printed beside the button so you can check it against your original."
+        },
+        {
+          "title": "Transparent WebM for a video",
+          "body": "A video job is matted frame by frame and comes back as a WebM with an alpha channel, ready to drop onto a slide, a listing or a timeline with the background gone. The [video background remover](/video-background-remover/) page runs the same job on a whole clip."
+        },
+        {
+          "title": "The file you exported is the file you dropped",
+          "body": "There is no second upload and no separate export step: the cut-out comes from the same file, so the edges and the pixel size are the ones you saw in the result."
         }
       ]
     },
@@ -98,6 +159,22 @@
     {
       "question": "What happens if my photo has no clear subject?",
       "answer": "A busy background with no obvious person or object leaves the model unsure, and the cut may take in background you did not want. Erase it with the brush, or use the cloud route on a [paid plan](/pricing/) where the model handles harder edges."
+    },
+    {
+      "question": "Is the background remover free?",
+      "answer": "Yes for photos. The cut, the transparent PNG and the download cost 0 credits and need no account, so you can remove background free as often as you like on your own device. A cloud job is the only thing that costs — one credit for a job, photo or video — and you reach it from the result when the free cut is not enough."
+    },
+    {
+      "question": "What formats can I upload?",
+      "answer": "Photos as JPG, PNG or WebP; videos as MP4, MOV or WebM. A photo takes the free on-device cut and a video opens the cloud route. If a file is in another format, convert it and drop it again: the page names the reason a file was refused, tells you what to convert it to, and no credit is spent on a refused file."
+    },
+    {
+      "question": "How are credits charged?",
+      "answer": "One cloud job spends one credit, whether it is a photo or a video, a background removal or an object removal. The quote is on the button before the job starts, an upload is never charged, and a job that fails returns its credit automatically. Pro credits refresh each month; the credit pack never expires."
+    },
+    {
+      "question": "Does it work on video?",
+      "answer": "Yes. The same box takes a video, and the file type decides the route: a clip goes to the cloud at one credit, is matted frame by frame and comes back as a transparent WebM. The [video background remover](/video-background-remover/) page runs the same job on a whole clip."
     }
   ],
   "schema": {
@@ -181,6 +258,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "A busy background with no obvious person or object leaves the model unsure, and the cut may take in background you did not want. Erase it with the brush, or use the cloud route on a paid plan where the model handles harder edges."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the background remover free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes for photos. The cut, the transparent PNG and the download cost 0 credits and need no account, so you can remove background free as often as you like on your own device. A cloud job is the only thing that costs, one credit for a job, photo or video, and you reach it from the result when the free cut is not enough."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What formats can I upload?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Photos as JPG, PNG or WebP; videos as MP4, MOV or WebM. A photo takes the free on-device cut and a video opens the cloud route. If a file is in another format, convert it and drop it again: the page names the reason a file was refused, tells you what to convert it to, and no credit is spent on a refused file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are credits charged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One cloud job spends one credit, whether it is a photo or a video, a background removal or an object removal. The quote is on the button before the job starts, an upload is never charged, and a job that fails returns its credit automatically. Pro credits refresh each month; the credit pack never expires."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The same box takes a video, and the file type decides the route: a clip goes to the cloud at one credit, is matted frame by frame and comes back as a transparent WebM. The video background remover page runs the same job on a whole clip."
             }
           }
         ]

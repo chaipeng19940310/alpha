@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { inline, P } from "./inline";
+import ExampleStrip, { type ExampleImage } from "./ExampleStrip";
+import CreditPrices from "./CreditPrices";
 
 // The blocks every page composes with. Each page picks the blocks it needs and
 // orders them for its own job; the look comes from app/globals.css.
@@ -22,6 +24,10 @@ export type Section = {
   steps?: SectionItem[];
   table?: SectionTable;
   image?: string | { src?: string; alt?: string; caption?: string };
+  /** A block the page needs that a paragraph cannot draw: the site's own
+   *  examples, or the per-task price read from the plan table. */
+  component?: "examples" | "credit-prices";
+  examples?: ExampleImage[];
   closing?: string;
 };
 
@@ -161,6 +167,8 @@ export function SectionBlock({ section, tone }: { section: Section; tone?: "band
             </ol>
           ) : null}
           {section.items ? <ItemList items={section.items} /> : null}
+          {section.component === "examples" && section.examples?.length ? <ExampleStrip examples={section.examples} /> : null}
+          {section.component === "credit-prices" ? <CreditPrices /> : null}
           {section.table ? <DataTable table={section.table} /> : null}
           {figure?.src ? (
             <figure className="ac-picture pg-figure">
