@@ -19,7 +19,7 @@
     {
       "id": "cancelling-a-plan",
       "title": "Cancelling a plan",
-      "body": "Cancelling stops a renewal rather than a period you have already paid for. The plan stays active to its end date and then ends.",
+      "body": "Cancelling stops a renewal rather than a period you have already paid for. The plan stays active to its end date and then ends. Cancel or change a subscription with the [Manage or cancel a subscription](/api/pay/portal) link on the pricing page, or with the \"Manage subscription\" entry in the account menu at the top right; both lead to the billing portal.",
       "items": [
         {
           "title": "Cancelling a one-time pack",

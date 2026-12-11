@@ -6,1346 +6,490 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Background Remover — Free, Full Resolution, No Upload | AlphaCut",
-    "description": "Free background remover that runs in your browser: keep the full pixel size, get a transparent PNG, no sign-up. Cloud refine when hair and edges need more.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Background remover",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "5d24db788db4e3e31063ee1cc8de2d53f1d2b307a90bdbeae7cf8b31177c9358",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:42bc50be778646e30b9d0afc551bdbe1b1633cd2b6aabcaa0ba9af936572da40",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "AlphaCut Pricing: Free On-Device Cuts, Paid Cloud Refine",
-    "description": "Free cuts run in your browser at no cost. Pro is $6 a month or $60 a year, and a $2.99 credit pack covers occasional cloud cuts. What each one includes is listed here.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "9a35671648198accca21c45b3ea472fd7fa4a16d7604a05d369d82d1b789e6a5",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:ca18ed84eada74cfa058aa001e46d956e4b432fd4bd61a0683858d6ccf3fd3fc",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact AlphaCut — Results, Plans, Privacy, Deletion",
-    "description": "Write to AlphaCut about a cut that looks wrong, a paid plan or billing, a missing feature, or deleting your data. A real person reads every message.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ffff078f74d6c712dc527dd1af838169384e46ed139162fda1914e63b6fd6cf7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:09939dce76bf5f362ed076d0aed02a89ac410efa7e33a92fc8a04a991400225e",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy — Where Your Photos Are Processed | AlphaCut",
-    "description": "The free cut runs on your device and the photo is never uploaded. A cloud job sends the photo to AlphaCut's server to be cut. What we hold, and how to delete it.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b628859a16a862029bd22f33e6a80161e8863915d0e99c2772ab53d1f18c9768",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:10b4ecb84b23f4a8ab60fe350efa350ad3ec10faab7dcfd627e3a5be2cf4e2b1",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service | AlphaCut",
-    "description": "The rules for using AlphaCut: what a cloud job buys, what stays yours, what we ask of you, and why the service is independent of the brands whose photos it cuts.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "27c034567e8c58ed2a580ca90a7628671fe6b1188eb506e107a2198d97bbd67a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a32c9b8000068e2c0cc8aac51257700471c86c8f74bea7e0411858011263f6d2",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/refunds/",
-    "contentKey": "refunds",
-    "title": "Refunds and Cancellation | AlphaCut",
-    "description": "Cancel a plan in your account, keep it to the end of the paid period, and ask for a refund within 14 days of a charge when the plan has barely been used.",
-    "index": true,
-    "canonical": "/refunds/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refunds/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d3804782f2d701b5894212011a6335c83fc978ce0c40e694898bbdc9087ff5a9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:8cfe289b32dbc90fc8976ce8f65052cb5a3e31b87c6ef51b2d39fdb36778fa37",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies | AlphaCut",
-    "description": "AlphaCut sets three necessary cookies: one to keep you signed in, one to protect forms, and one that remembers a closed notice. No advertising or tracking cookie.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c59b4e610263a8b9ad4215d328b5de293fe88c8ed3f75e6ccbbc7058e8028372",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ee773bd6682f705013cb7fc6cee5a547d3a2ab32df9b5cf79e99f13c5827ca78",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/account/",
-    "contentKey": "account",
-    "title": "Your Account | AlphaCut",
-    "description": "Sign in to AlphaCut to see your plan, this month's cloud cuts and your credit balance, and to cancel, change or delete your account.",
-    "index": false,
-    "canonical": "/account/",
-    "navLabel": "Account",
-    "role": "detail",
-    "routeArchetype": "account",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/account/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "7da52b0c76b1b5afd5731f8915ce2358046ef6f9247bf8a146af3d2a8bc766c8",
-    "requiredStates": [
-      "unauthenticated_redirect",
-      "loading",
-      "ready",
-      "error",
-      "session_expired"
-    ],
-    "requiredActions": [
-      "load_session_identity",
-      "navigate_account_sections",
-      "logout"
-    ],
-    "copyContractRef": "copy:f75477bc85e56f44344745779a15d5b93935cac2c1752e21ca71fd09646446a5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/transparent-png/",
-    "contentKey": "transparent-png",
-    "title": "Transparent PNG — Free, Full Size, No Sign-Up | AlphaCut",
-    "description": "A transparent PNG is what the blank background becomes. AlphaCut returns your photo at its original size with a real alpha channel. This address now opens the tool.",
-    "index": false,
-    "canonical": "/",
-    "navLabel": "Transparent PNG",
-    "role": "landing_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/transparent-png/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1a815f7ad8f99759065944e4456f965d7fbb27802ca46b862d77616029faa530",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:0609a3234f41534a5cb9425d84d1f99f4bb5341fe918a56ce43167771958a9f7",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/remove-object-from-photo/",
-    "contentKey": "remove-object-from-photo",
-    "title": "Remove an Object From a Photo | AlphaCut",
-    "description": "Erasing an object and filling the gap is not something AlphaCut does yet. This address now opens the background remover, which cuts the subject out at full size.",
-    "index": false,
-    "canonical": "/",
-    "navLabel": "Remove an object",
-    "role": "landing_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/remove-object-from-photo/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ae94fc8055fb6fd6aa13c1ed892e120e758f4b31d17cdfb278975ff64938a163",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:203fea0c1c6b8a70ef422f53859405a9ed5b6cf625896457c1f1a3fa3f642155",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/video-background-remover/",
-    "contentKey": "video-background-remover",
-    "title": "Video Background Remover | AlphaCut",
-    "description": "Video background removal is not offered yet. This address now opens the still-photo background remover, which runs in your browser at original resolution.",
-    "index": false,
-    "canonical": "/",
-    "navLabel": "Video",
-    "role": "landing_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/video-background-remover/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9112cfd5040c6bcfc885bcfd5bca617b609ff3e377f4256e70dbd963036a27b6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:f151e5638ee6d70a2f51c01fc3c44e9aeebd39a307c926d77d141139b37b8510",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/remove-object-from-video/",
-    "contentKey": "remove-object-from-video",
-    "title": "Remove an Object From a Video | AlphaCut",
-    "description": "Removing something from a clip is not offered yet. This address now opens the photo background remover, free and on your device at original size.",
-    "index": false,
-    "canonical": "/",
-    "navLabel": "Video objects",
-    "role": "landing_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/remove-object-from-video/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "3d0d5bf0ffa6030fc8ae767854b90586ad86682f64666a774811be29a198cbec",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:641d072de2479dada315296cf5baebffe65e7701366abf54618216e739dca9cd",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refunds and Cancellation | AlphaCut",
-    "description": "How AlphaCut refunds a paid cloud job or plan within 14 days, how to cancel, and what to include in the request so it can be acted on the same day.",
-    "index": true,
-    "canonical": "/refund/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "representativeScreenId": null,
-    "designIrHash": "b0063ff5fc8e63f2f2807afcb286c1409ee4402da6d5e3409b63707dee1b2d67",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e29b22643a8603a48dec46f542ec52d2484b9ac2f005889abb346c7da7c785a6",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-11"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Background Remover — Free, Full Resolution, No Upload | AlphaCut",
+      "description": "Free background remover that runs in your browser: keep the full pixel size, get a transparent PNG, no sign-up. Cloud refine when hair and edges need more.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Background remover",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "5d24db788db4e3e31063ee1cc8de2d53f1d2b307a90bdbeae7cf8b31177c9358",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:42bc50be778646e30b9d0afc551bdbe1b1633cd2b6aabcaa0ba9af936572da40",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AlphaCut Pricing: Free On-Device Cuts, Paid Cloud Refine",
+      "description": "Free cuts run in your browser at no cost. Pro is $6 a month or $60 a year, and a $2.99 credit pack covers occasional cloud cuts. What each one includes is listed here.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9a35671648198accca21c45b3ea472fd7fa4a16d7604a05d369d82d1b789e6a5",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:ca18ed84eada74cfa058aa001e46d956e4b432fd4bd61a0683858d6ccf3fd3fc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact AlphaCut — Results, Plans, Privacy, Deletion",
+      "description": "Write to AlphaCut about a cut that looks wrong, a paid plan or billing, a missing feature, or deleting your data. A real person reads every message.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ffff078f74d6c712dc527dd1af838169384e46ed139162fda1914e63b6fd6cf7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:09939dce76bf5f362ed076d0aed02a89ac410efa7e33a92fc8a04a991400225e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy — Where Your Photos Are Processed | AlphaCut",
+      "description": "The free cut runs on your device and the photo is never uploaded. A cloud job sends the photo to AlphaCut's server to be cut. What we hold, and how to delete it.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b628859a16a862029bd22f33e6a80161e8863915d0e99c2772ab53d1f18c9768",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:10b4ecb84b23f4a8ab60fe350efa350ad3ec10faab7dcfd627e3a5be2cf4e2b1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service | AlphaCut",
+      "description": "The rules for using AlphaCut: what a cloud job buys, what stays yours, what we ask of you, and why the service is independent of the brands whose photos it cuts.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "27c034567e8c58ed2a580ca90a7628671fe6b1188eb506e107a2198d97bbd67a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a32c9b8000068e2c0cc8aac51257700471c86c8f74bea7e0411858011263f6d2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "Refunds and Cancellation | AlphaCut",
+      "description": "Cancel a plan in your account, keep it to the end of the paid period, and ask for a refund within 14 days of a charge when the plan has barely been used.",
+      "index": true,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d3804782f2d701b5894212011a6335c83fc978ce0c40e694898bbdc9087ff5a9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8cfe289b32dbc90fc8976ce8f65052cb5a3e31b87c6ef51b2d39fdb36778fa37",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies | AlphaCut",
+      "description": "AlphaCut sets three necessary cookies: one to keep you signed in, one to protect forms, and one that remembers a closed notice. No advertising or tracking cookie.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c59b4e610263a8b9ad4215d328b5de293fe88c8ed3f75e6ccbbc7058e8028372",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ee773bd6682f705013cb7fc6cee5a547d3a2ab32df9b5cf79e99f13c5827ca78",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/account/",
+      "contentKey": "account",
+      "title": "Your Account | AlphaCut",
+      "description": "Sign in to AlphaCut to see your plan, this month's cloud cuts and your credit balance, and to cancel, change or delete your account.",
+      "index": false,
+      "canonical": "/account/",
+      "navLabel": "Account",
+      "role": "detail",
+      "routeArchetype": "account",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/account/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "7da52b0c76b1b5afd5731f8915ce2358046ef6f9247bf8a146af3d2a8bc766c8",
+      "requiredStates": [
+        "unauthenticated_redirect",
+        "loading",
+        "ready",
+        "error",
+        "session_expired"
+      ],
+      "requiredActions": [
+        "load_session_identity",
+        "navigate_account_sections",
+        "logout"
+      ],
+      "copyContractRef": "copy:f75477bc85e56f44344745779a15d5b93935cac2c1752e21ca71fd09646446a5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/transparent-png/",
+      "contentKey": "transparent-png",
+      "title": "Transparent PNG — Free, Full Size, No Sign-Up | AlphaCut",
+      "description": "A transparent PNG is what the blank background becomes. AlphaCut returns your photo at its original size with a real alpha channel. This address now opens the tool.",
+      "index": false,
+      "canonical": "/",
+      "navLabel": "Transparent PNG",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/transparent-png/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1a815f7ad8f99759065944e4456f965d7fbb27802ca46b862d77616029faa530",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:0609a3234f41534a5cb9425d84d1f99f4bb5341fe918a56ce43167771958a9f7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/remove-object-from-photo/",
+      "contentKey": "remove-object-from-photo",
+      "title": "Remove an Object From a Photo | AlphaCut",
+      "description": "Erasing an object and filling the gap is not something AlphaCut does yet. This address now opens the background remover, which cuts the subject out at full size.",
+      "index": false,
+      "canonical": "/",
+      "navLabel": "Remove an object",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/remove-object-from-photo/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ae94fc8055fb6fd6aa13c1ed892e120e758f4b31d17cdfb278975ff64938a163",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:203fea0c1c6b8a70ef422f53859405a9ed5b6cf625896457c1f1a3fa3f642155",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/video-background-remover/",
+      "contentKey": "video-background-remover",
+      "title": "Video Background Remover | AlphaCut",
+      "description": "Video background removal is not offered yet. This address now opens the still-photo background remover, which runs in your browser at original resolution.",
+      "index": false,
+      "canonical": "/",
+      "navLabel": "Video",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/video-background-remover/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9112cfd5040c6bcfc885bcfd5bca617b609ff3e377f4256e70dbd963036a27b6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f151e5638ee6d70a2f51c01fc3c44e9aeebd39a307c926d77d141139b37b8510",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/remove-object-from-video/",
+      "contentKey": "remove-object-from-video",
+      "title": "Remove an Object From a Video | AlphaCut",
+      "description": "Removing something from a clip is not offered yet. This address now opens the photo background remover, free and on your device at original size.",
+      "index": false,
+      "canonical": "/",
+      "navLabel": "Video objects",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/remove-object-from-video/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3d0d5bf0ffa6030fc8ae767854b90586ad86682f64666a774811be29a198cbec",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:641d072de2479dada315296cf5baebffe65e7701366abf54618216e739dca9cd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refunds and Cancellation | AlphaCut",
+      "description": "How AlphaCut refunds a paid cloud job or plan within 14 days, how to cancel, and what to include in the request so it can be acted on the same day.",
+      "index": true,
+      "canonical": "/refund/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "representativeScreenId": null,
+      "designIrHash": "b0063ff5fc8e63f2f2807afcb286c1409ee4402da6d5e3409b63707dee1b2d67",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e29b22643a8603a48dec46f542ec52d2484b9ac2f005889abb346c7da7c785a6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-11"
+    }
+  ],
   "nav": [
-  {
-    "label": "Background remover",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Transparent PNG",
-    "href": "/transparent-png/"
-  }
-],
+    {
+      "label": "Background remover",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Transparent PNG",
+      "href": "/transparent-png/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f3f4f2",
-  "surface": "#ffffff",
-  "text": "#14171a",
-  "accent": "#cc2a1c",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "tool",
-    "answer-first",
-    "how-it-works-short",
-    "limits-and-privacy",
-    "result-moment-offer",
-    "faq",
-    "closing"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.3,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#f3f4f2",
     "surface": "#ffffff",
     "text": "#14171a",
     "accent": "#cc2a1c",
-    "secondary": "#2f3733",
-    "gradient": {
-      "angle": 195,
-      "from": "#eedcd8",
-      "to": "#e7b7b2"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "answer-first",
+      "how-it-works-short",
+      "limits-and-privacy",
+      "result-moment-offer",
+      "faq",
+      "closing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.3,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f3f4f2",
+      "surface": "#ffffff",
+      "text": "#14171a",
+      "accent": "#cc2a1c",
+      "secondary": "#2f3733",
+      "gradient": {
+        "angle": 195,
+        "from": "#eedcd8",
+        "to": "#e7b7b2"
+      },
+      "font": "\"IBM Plex Sans\", \"Segoe UI\", Helvetica, Arial, sans-serif",
+      "headingFont": "\"Instrument Sans\", \"Helvetica Neue\", Arial, sans-serif"
     },
-    "font": "\"IBM Plex Sans\", \"Segoe UI\", Helvetica, Arial, sans-serif",
-    "headingFont": "\"Instrument Sans\", \"Helvetica Neue\", Arial, sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "cards": "",
-    "faq": "",
-    "steps": "",
-    "input": "",
-    "select": "",
-    "slider": "",
-    "chip": "",
-    "progress": "",
-    "dropzone": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "cards": "",
+      "faq": "",
+      "steps": "",
+      "input": "",
+      "select": "",
+      "slider": "",
+      "chip": "",
+      "progress": "",
+      "dropzone": ""
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 1,
-      "ease": "cubic-bezier(0.2,0,0,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Cut on your device, not on someone's server.",
-    "lede": "Drop a photo and get a transparent PNG at the exact pixel size you shot, without an upload or an account."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "一行页眉：左边标记＋四个同组链接，右边账号入口；链接成组靠左，不拉满整条页眉"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.15
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "h1『Free background remover』两行以内压在内容线左端，一句话紧跟其下，工具框立刻接上；没有眉标、",
-                "source": "tool",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "一个 2px 墨线框住的白面板：未给照片时是整块红色投放场（内圈白色 2px 裁切线）＋主动作＋一行小字；给出照片后原地",
-                "source": "tool",
-                "capability": "cutout-photo",
-                "motion": "裁切线只在计算蒙版时缓慢位移，结果出现即停"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "主栏 68 字符宽，标题即结论，下面一段，末尾接一条用代码画的 alpha 通道示意条（从全不透明到全透明六个色块）",
-                "source": "answer-first"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "三个事实写成定义列表：格式 PNG、通道 alpha、尺寸 equals 你拍的那张、水印无；不用图标",
-                "source": "answer-first",
-                "emphasis": "quiet"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "四步，序号是与裁切线同白的实心小块，按真实顺序；每步一句，不放图",
-                "source": "how-it-works-short"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "prose",
-                "source": "limits-and-privacy"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "三条边界各一个同档底色面板，标题即结论，正文一句",
-                "source": "limits-and-privacy"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "结果之后才出现的云端报价：一句感受得到的好处在上，每张多少、按月多少以小字在下，一个次按钮",
-                "source": "result-moment-offer"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "六问，问题用标题体、答案 66 字符宽，只有一个折叠样式"
-      },
-      {
-        "type": "actions",
-        "variant": "结尾一条：页内跳到本页工具 #tool，动词就是工具自己的动词"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0,0,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "h1 与一句话在左，月付/年付切换在右，同一条基线上；不放图",
-          "source": "plans",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "Free 一栏：$0，写清免费的是设备上的无限次抠图，一个更安静的描边按钮",
-                  "source": "plans"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "priority"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "credit-cost"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "refund"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Cut on your device, not on someone's server.",
+      "lede": "Drop a photo and get a transparent PNG at the exact pixel size you shot, without an upload or an account."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "hero",
-                  "source": "what-to-write-about",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "variant": "回信时间与谁在读，小字，紧贴表单",
-                  "source": "how-we-reply"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "form",
-                  "variant": "一个描边面板：邮箱、正文、Send message，状态行就在按钮下面",
-                  "label": "Send a message",
-                  "capability": "contact-message",
-                  "children": [
-                    {
-                      "type": "input",
-                      "label": "Your email",
-                      "name": "email",
-                      "placeholder": "you@example.com",
-                      "required": true,
-                      "inputType": "email"
-                    },
-                    {
-                      "type": "textarea",
-                      "label": "What happened",
-                      "name": "message",
-                      "placeholder": "The plan, the date, and what you expected",
-                      "required": true
-                    }
-                  ]
-                },
-                {
-                  "type": "alert",
-                  "variant": "info",
-                  "label": "A message reaches the owner of AlphaCut directly at hello@alphacutonline.com; re"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-a-useful-message-includes"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "source": "what-we-cannot-help-with"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/account/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "plan-and-jobs-this-month",
-          "emphasis": "lead"
-        },
-        {
-          "type": "statusStrip",
-          "variant": "三格数据条：套餐名、本月已用云端张数、剩余额度；数字用等宽数字",
-          "source": "plan-and-jobs-this-month"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "cancel-change-or-delete"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "devices-and-sign-in"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "account-data-and-privacy"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/transparent-png/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "h1 与一句话，工具框直接接上",
-          "source": "what-the-file-contains",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "与首页同一个工具框，这一页只做照片单张",
-          "capability": "cutout-photo"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-transparent-looks-like"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "how-the-cut-runs"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "hard-cases-hair-fur-products"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "where-you-can-use-it"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "竖幅 4:5 实拍，贴在右栏，四周留白，下面一行小字署名",
-                  "source": "where-you-can-use-it"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "结尾一条：页内跳回本页 #tool，动词就是工具自己的动词"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/remove-object-from-photo/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "alert",
-          "variant": "info",
-          "label": "AlphaCut does not erase objects and fill the gap yet. What runs below is the bac"
-        },
-        {
-          "type": "hero",
-          "source": "what-you-get",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "capability": "cutout-photo"
-        },
-        {
-          "type": "prose",
-          "source": "how-the-erase-works"
-        },
-        {
-          "type": "prose",
-          "source": "where-it-holds"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "on-your-device"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "when-it-is-the-wrong-tool"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "结尾一条：页内跳回本页 #tool"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/video-background-remover/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "alert",
-          "variant": "info",
-          "label": "Video background removal is not offered yet. The tool below cuts still photos, a"
-        },
-        {
-          "type": "hero",
-          "source": "what-the-video-result-is",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "同一个工具框，投放区标签写明这一版只接受照片",
-          "capability": "cutout-photo"
-        },
-        {
-          "type": "prose",
-          "source": "photo-page-or-video-page"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-one-video-costs"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-competitors-charge"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "结尾一条：回到本页工具，动词是照片的动词"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/remove-object-from-video/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "alert",
-          "variant": "info",
-          "label": "Removing an object from a clip is not offered yet. The tool below is the still-p"
-        },
-        {
-          "type": "hero",
-          "source": "what-you-get",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "capability": "cutout-photo"
-        },
-        {
-          "type": "prose",
-          "source": "what-it-is-good-at"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "how-a-job-runs"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-it-costs"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "结尾一条：回到本页工具"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "the-free-cut-stays-on-your-device",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "the-free-cut-stays-on-your-device"
-                },
-                {
-                  "type": "prose",
-                  "source": "the-cloud-job"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-we-hold-about-your-account"
-                },
-                {
-                  "type": "prose",
-                  "source": "your-rights"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "the-service",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "the-service"
-                },
-                {
-                  "type": "prose",
-                  "source": "yours-stays-yours"
-                },
-                {
-                  "type": "prose",
-                  "source": "account-plans-and-renewal"
-                },
-                {
-                  "type": "prose",
-                  "source": "independence-and-brand-names"
-                },
-                {
-                  "type": "prose",
-                  "source": "liability-and-changes"
-                },
-                {
-                  "type": "prose",
-                  "source": "law-and-contact"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refunds/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "cancelling-a-plan",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "cancelling-a-plan"
-                },
-                {
-                  "type": "prose",
-                  "source": "when-a-refund-is-given"
-                },
-                {
-                  "type": "prose",
-                  "source": "how-a-refund-is-paid"
-                },
-                {
-                  "type": "prose",
-                  "source": "fees-and-terms"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "the-cookies-we-set",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "the-cookies-we-set"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-is-not-used"
-                },
-                {
-                  "type": "prose",
-                  "source": "choosing-cookies"
-                },
-                {
-                  "type": "prose",
-                  "source": "more-on-your-data"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "the-window",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "the-window"
-                },
-                {
-                  "type": "prose",
-                  "source": "when-a-refund-is-given"
-                },
-                {
-                  "type": "prose",
-                  "source": "how-to-cancel"
-                },
-                {
-                  "type": "prose",
-                  "source": "unused-jobs"
-                },
-                {
-                  "type": "prose",
-                  "source": "how-to-ask"
-                },
-                {
-                  "type": "prose",
-                  "source": "scope"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -1476,697 +620,1575 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Message to AlphaCut",
-    "summary": "整理好访客写下的正文（去首尾空白、合并多余空行）后交给站点的留言表单发出。",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
-      ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "留言与邮箱只用于回信，不做营销。",
-    "inputs": [
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "placeholder": "you@example.com",
-        "required": true
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "What happened",
-        "placeholder": "The plan, the date, and what you expected",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Message sent"
-      }
-    ],
-    "states": {
-      "idle": "表单空着，Send message 未就绪。",
-      "working": "Send message 显示正在发出。",
-      "success": "状态行写：Message sent. A reply comes from hello@alphacutonline.com within two busine",
-      "error": "状态行写：The message did not send. Check your connection and press Send again, or write to hello@alphacutonline.com directly",
-      "empty": "还没有写正文时按钮不可用，并提示先写一句发生了什么。"
-    },
-    "validation": [
-      {
-        "id": "email-shape",
-        "rule": "email contains @ and a dot",
-        "message": "Enter an email address we can reply to."
-      },
-      {
-        "id": "message-length",
-        "rule": "message is at least 10 characters",
-        "message": "Add a sentence about what you need help with."
-      }
-    ],
-    "limits": {
-      "notes": "文字长度不限，按一次留言处理。"
-    },
-    "telemetry": [
-      "contact-submit",
-      "contact-error"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "cutout-photo",
-    "title": "Remove the background from a photo, on this device",
-    "jtbd": "Remove the background from an uploaded image and export a watermark-free transparent PNG with a real alpha channel; subject pixels stay unchanged and the background becomes fully transparent.",
-    "inputs": [
-      {
-        "id": "photo",
-        "kind": "file",
-        "label": "Your photo",
-        "placeholder": "Drop a photo here, paste it, or choose a file",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "一张 1200 万像素的手机 JPEG，3–6 MB，一件商品或一个人"
-        }
-      }
-    ],
-    "output": {
-      "label": "Transparent PNG at the photo's own pixel size",
-      "description": "抠好的图落在棋盘格视窗里，下载按钮旁印着这次输出的真实像素尺寸（例如 3024 × 4032 px），可切原图对比、用擦除/还原笔刷修边并可撤销。第一次抠图会下载一次分割模型（数 MB），之后即时开始；手机上可能需要几十秒，期间显示现在在做什么和一条真实进度条。"
-    },
-    "acceptance": [
-      {
-        "id": "cut-a-photo",
-        "given": {},
-        "expect": [
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "64 × 48"
+            "type": "nav"
           },
           {
-            "kind": "contains",
-            "value": "transparent"
-          }
-        ],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "photo",
-            "fixture": "image-png"
+            "type": "hero",
+            "variant": "h1 与一句话在左，月付/年付切换在右，同一条基线上；不放图",
+            "source": "plans",
+            "emphasis": "lead"
           },
           {
-            "do": "click",
-            "target": "@primary"
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Free 一栏：$0，写清免费的是设备上的无限次抠图，一个更安静的描边按钮",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
           },
           {
-            "do": "wait-for",
-            "target": "[data-tool-result]",
-            "attr": "data-state",
-            "value": "ready",
-            "timeoutMs": 8000
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "priority"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "credit-cost"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "refund"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
           }
         ]
       }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "source": "what-to-write-about",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "回信时间与谁在读，小字，紧贴表单",
+                    "source": "how-we-reply"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "form",
+                    "variant": "一个描边面板：邮箱、正文、Send message，状态行就在按钮下面",
+                    "label": "Send a message",
+                    "capability": "contact-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your email",
+                        "name": "email",
+                        "placeholder": "you@example.com",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "What happened",
+                        "name": "message",
+                        "placeholder": "The plan, the date, and what you expected",
+                        "required": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "alert",
+                    "variant": "info",
+                    "label": "A message reaches the owner of AlphaCut directly at hello@alphacutonline.com; re"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-a-useful-message-includes"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "what-we-cannot-help-with"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/account/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "plan-and-jobs-this-month",
+            "emphasis": "lead"
+          },
+          {
+            "type": "statusStrip",
+            "variant": "三格数据条：套餐名、本月已用云端张数、剩余额度；数字用等宽数字",
+            "source": "plan-and-jobs-this-month"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "cancel-change-or-delete"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "devices-and-sign-in"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "account-data-and-privacy"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/transparent-png/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "h1 与一句话，工具框直接接上",
+            "source": "what-the-file-contains",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "与首页同一个工具框，这一页只做照片单张",
+            "capability": "cutout-photo"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-transparent-looks-like"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-the-cut-runs"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "hard-cases-hair-fur-products"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "where-you-can-use-it"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "竖幅 4:5 实拍，贴在右栏，四周留白，下面一行小字署名",
+                    "source": "where-you-can-use-it"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "结尾一条：页内跳回本页 #tool，动词就是工具自己的动词"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/remove-object-from-photo/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "alert",
+            "variant": "info",
+            "label": "AlphaCut does not erase objects and fill the gap yet. What runs below is the bac"
+          },
+          {
+            "type": "hero",
+            "source": "what-you-get",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "capability": "cutout-photo"
+          },
+          {
+            "type": "prose",
+            "source": "how-the-erase-works"
+          },
+          {
+            "type": "prose",
+            "source": "where-it-holds"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "on-your-device"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "when-it-is-the-wrong-tool"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "结尾一条：页内跳回本页 #tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/video-background-remover/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "alert",
+            "variant": "info",
+            "label": "Video background removal is not offered yet. The tool below cuts still photos, a"
+          },
+          {
+            "type": "hero",
+            "source": "what-the-video-result-is",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "同一个工具框，投放区标签写明这一版只接受照片",
+            "capability": "cutout-photo"
+          },
+          {
+            "type": "prose",
+            "source": "photo-page-or-video-page"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-one-video-costs"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-competitors-charge"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "结尾一条：回到本页工具，动词是照片的动词"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/remove-object-from-video/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "alert",
+            "variant": "info",
+            "label": "Removing an object from a clip is not offered yet. The tool below is the still-p"
+          },
+          {
+            "type": "hero",
+            "source": "what-you-get",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "capability": "cutout-photo"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-is-good-at"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-a-job-runs"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-it-costs"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "结尾一条：回到本页工具"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "the-free-cut-stays-on-your-device",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "the-free-cut-stays-on-your-device"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "the-cloud-job"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-hold-about-your-account"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "your-rights"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "the-service",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "the-service"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "yours-stays-yours"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "account-plans-and-renewal"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "independence-and-brand-names"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "liability-and-changes"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "law-and-contact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "cancelling-a-plan",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "cancelling-a-plan"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "when-a-refund-is-given"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "how-a-refund-is-paid"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "fees-and-terms"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "the-cookies-we-set",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "the-cookies-we-set"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-is-not-used"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "choosing-cookies"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "more-on-your-data"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "the-window",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "the-window"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "when-a-refund-is-given"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "how-to-cancel"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "unused-jobs"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "how-to-ask"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "scope"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "一行页眉：左边标记＋四个同组链接，右边账号入口；链接成组靠左，不拉满整条页眉"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1『Free background remover』两行以内压在内容线左端，一句话紧跟其下，工具框立刻接上；没有眉标、",
+                    "source": "tool",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "一个 2px 墨线框住的白面板：未给照片时是整块红色投放场（内圈白色 2px 裁切线）＋主动作＋一行小字；给出照片后原地",
+                    "source": "tool",
+                    "capability": "cutout-photo",
+                    "motion": "裁切线只在计算蒙版时缓慢位移，结果出现即停"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "主栏 68 字符宽，标题即结论，下面一段，末尾接一条用代码画的 alpha 通道示意条（从全不透明到全透明六个色块）",
+                    "source": "answer-first"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三个事实写成定义列表：格式 PNG、通道 alpha、尺寸 equals 你拍的那张、水印无；不用图标",
+                    "source": "answer-first",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "四步，序号是与裁切线同白的实心小块，按真实顺序；每步一句，不放图",
+                    "source": "how-it-works-short"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limits-and-privacy"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三条边界各一个同档底色面板，标题即结论，正文一句",
+                    "source": "limits-and-privacy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "结果之后才出现的云端报价：一句感受得到的好处在上，每张多少、按月多少以小字在下，一个次按钮",
+                    "source": "result-moment-offer"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "六问，问题用标题体、答案 66 字符宽，只有一个折叠样式"
+          },
+          {
+            "type": "actions",
+            "variant": "结尾一条：页内跳到本页工具 #tool，动词就是工具自己的动词"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Message to AlphaCut",
+      "summary": "整理好访客写下的正文（去首尾空白、合并多余空行）后交给站点的留言表单发出。",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "留言与邮箱只用于回信，不做营销。",
+      "inputs": [
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "placeholder": "you@example.com",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "What happened",
+          "placeholder": "The plan, the date, and what you expected",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Message sent"
+        }
+      ],
+      "states": {
+        "idle": "表单空着，Send message 未就绪。",
+        "working": "Send message 显示正在发出。",
+        "success": "状态行写：Message sent. A reply comes from hello@alphacutonline.com within two busine",
+        "error": "状态行写：The message did not send. Check your connection and press Send again, or write to hello@alphacutonline.com directly",
+        "empty": "还没有写正文时按钮不可用，并提示先写一句发生了什么。"
+      },
+      "validation": [
+        {
+          "id": "email-shape",
+          "rule": "email contains @ and a dot",
+          "message": "Enter an email address we can reply to."
+        },
+        {
+          "id": "message-length",
+          "rule": "message is at least 10 characters",
+          "message": "Add a sentence about what you need help with."
+        }
+      ],
+      "limits": {
+        "notes": "文字长度不限，按一次留言处理。"
+      },
+      "telemetry": [
+        "contact-submit",
+        "contact-error"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "cutout-photo",
+      "title": "Remove the background from a photo, on this device",
+      "jtbd": "Remove the background from an uploaded image and export a watermark-free transparent PNG with a real alpha channel; subject pixels stay unchanged and the background becomes fully transparent.",
+      "inputs": [
+        {
+          "id": "photo",
+          "kind": "file",
+          "label": "Your photo",
+          "placeholder": "Drop a photo here, paste it, or choose a file",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "一张 1200 万像素的手机 JPEG，3–6 MB，一件商品或一个人"
+          }
+        }
+      ],
+      "output": {
+        "label": "Transparent PNG at the photo's own pixel size",
+        "description": "抠好的图落在棋盘格视窗里，下载按钮旁印着这次输出的真实像素尺寸（例如 3024 × 4032 px），可切原图对比、用擦除/还原笔刷修边并可撤销。第一次抠图会下载一次分割模型（数 MB），之后即时开始；手机上可能需要几十秒，期间显示现在在做什么和一条真实进度条。"
+      },
+      "acceptance": [
+        {
+          "id": "cut-a-photo",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "64 × 48"
+            },
+            {
+              "kind": "contains",
+              "value": "transparent"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "photo",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-result]",
+              "attr": "data-state",
+              "value": "ready",
+              "timeoutMs": 8000
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "抠图完全在访客的浏览器里跑，照片不上传；只有访客自己在结果之后选择云端精修时，那个文件才会发到服务器。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Remove the background from an uploaded image and export a watermark-free transparent PNG with a real alpha channel; subject pixels stay unchanged and the background becomes fully transparent."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "抠图完全在访客的浏览器里跑，照片不上传；只有访客自己在结果之后选择云端精修时，那个文件才会发到服务器。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Remove the background from an uploaded image and export a watermark-free transparent PNG with a real alpha channel; subject pixels stay unchanged and the background becomes fully transparent."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "fa9b94ce31835a4396747a31cd3ee3aa66159edf5bcb48d0d29053c2b2070438",
   "assetPlan": [
-  {
-    "path": "/images/studio-product-shoot.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "A small product arrangement on white paper in a studio, shot in black and white.",
-    "source": "https://images.pexels.com/photos/9900796/pexels-photo-9900796.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/monochrome-photo-of-a-studio-9900796/",
-    "license": "pexels-license",
-    "attribution": "Alexey Demidov via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "tool",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "",
-    "shape": ""
-  },
-  {
-    "path": "/images/home-hands-crop.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "Two hands holding a small printed photograph against a dark background.",
-    "source": "https://images.pexels.com/photos/10472995/pexels-photo-10472995.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/person-holding-black-and-white-photo-10472995/",
-    "license": "pexels-license",
-    "attribution": "Ron Lach via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/transparent-png/",
-    "sectionId": "where-you-can-use-it",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "",
-    "shape": "",
-    "caption": "A cut-out usually ends up in the hand, on a listing or on a shelf — printed, not on a screen."
-  },
-  {
-    "path": "/images/entities/cloud-uses.svg",
-    "subject": "Cloud uses",
-    "purpose": "",
-    "alt": "Cloud uses",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cloud uses",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/renews.svg",
-    "subject": "Renews",
-    "purpose": "",
-    "alt": "Renews",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Renews",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/unused-cloud-uses.svg",
-    "subject": "Unused cloud uses",
-    "purpose": "",
-    "alt": "Unused cloud uses",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Unused cloud uses",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/trial.svg",
-    "subject": "Trial",
-    "purpose": "",
-    "alt": "Trial",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Trial",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sign-in.svg",
-    "subject": "Sign-in",
-    "purpose": "",
-    "alt": "Sign-in",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Sign-in",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cost-per-cloud-use.svg",
-    "subject": "Cost per cloud use",
-    "purpose": "",
-    "alt": "Cost per cloud use",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cost per cloud use",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/erase-an-unwanted-object-in-a-still-photo.svg",
-    "subject": "Erase an unwanted object in a still photo",
-    "purpose": "",
-    "alt": "Erase an unwanted object in a still photo",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Erase an unwanted object in a still photo",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cut-the-whole-background-out-of-a-photo.svg",
-    "subject": "Cut the whole background out of a photo",
-    "purpose": "",
-    "alt": "Cut the whole background out of a photo",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cut the whole background out of a photo",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/replace-a-moving-subject-with-transparency-across-a-video.svg",
-    "subject": "Replace a moving subject with transparency across a video",
-    "purpose": "",
-    "alt": "Replace a moving subject with transparency across a video",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Replace a moving subject with transparency across a video",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/erase-something-that-moves-through-several-frames.svg",
-    "subject": "Erase something that moves through several frames",
-    "purpose": "",
-    "alt": "Erase something that moves through several frames",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Erase something that moves through several frames",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/runs-on-your-device-in-the-browser-tab.svg",
-    "subject": "Runs on your device, in the browser tab",
-    "purpose": "",
-    "alt": "Runs on your device, in the browser tab",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Runs on your device, in the browser tab",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/no-account-no-payment.svg",
-    "subject": "No account, no payment",
-    "purpose": "",
-    "alt": "No account, no payment",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "No account, no payment",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/keeps-the-photo-s-original-resolution.svg",
-    "subject": "Keeps the photo's original resolution",
-    "purpose": "",
-    "alt": "Keeps the photo's original resolution",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Keeps the photo's original resolution",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/free.svg",
-    "subject": "Free",
-    "purpose": "",
-    "alt": "Free",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Free",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pixelcut.svg",
-    "subject": "Pixelcut",
-    "purpose": "",
-    "alt": "Pixelcut",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Pixelcut",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/removal-ai.svg",
-    "subject": "Removal.AI",
-    "purpose": "",
-    "alt": "Removal.AI",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Removal.AI",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/clipping-magic.svg",
-    "subject": "Clipping Magic",
-    "purpose": "",
-    "alt": "Clipping Magic",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Clipping Magic",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/locked-off-camera-plain-wall-behind.svg",
-    "subject": "Locked-off camera, plain wall behind",
-    "purpose": "",
-    "alt": "Locked-off camera, plain wall behind",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Locked-off camera, plain wall behind",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sign-or-logo-on-a-fixed-surface.svg",
-    "subject": "Sign or logo on a fixed surface",
-    "purpose": "",
-    "alt": "Sign or logo on a fixed surface",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Sign or logo on a fixed surface",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/object-crossing-a-busy-street-or-a-crowd.svg",
-    "subject": "Object crossing a busy street or a crowd",
-    "purpose": "",
-    "alt": "Object crossing a busy street or a crowd",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Object crossing a busy street or a crowd",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/hair-thin-branches-or-text-over-the-object.svg",
-    "subject": "Hair, thin branches or text over the object",
-    "purpose": "",
-    "alt": "Hair, thin branches or text over the object",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Hair, thin branches or text over the object",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pro-or-pro-yearly.svg",
-    "subject": "Pro or Pro yearly",
-    "purpose": "",
-    "alt": "Pro or Pro yearly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Pro or Pro yearly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/4-video-pack.svg",
-    "subject": "4-video pack",
-    "purpose": "",
-    "alt": "4-video pack",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "4-video pack",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/refunded-plan.svg",
-    "subject": "Refunded plan",
-    "purpose": "",
-    "alt": "Refunded plan",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Refunded plan",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/studio-product-shoot.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A small product arrangement on white paper in a studio, shot in black and white.",
+      "source": "https://images.pexels.com/photos/9900796/pexels-photo-9900796.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/monochrome-photo-of-a-studio-9900796/",
+      "license": "pexels-license",
+      "attribution": "Alexey Demidov via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "tool",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": ""
+    },
+    {
+      "path": "/images/home-hands-crop.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Two hands holding a small printed photograph against a dark background.",
+      "source": "https://images.pexels.com/photos/10472995/pexels-photo-10472995.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-holding-black-and-white-photo-10472995/",
+      "license": "pexels-license",
+      "attribution": "Ron Lach via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/transparent-png/",
+      "sectionId": "where-you-can-use-it",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "A cut-out usually ends up in the hand, on a listing or on a shelf — printed, not on a screen."
+    },
+    {
+      "path": "/images/entities/cloud-uses.svg",
+      "subject": "Cloud uses",
+      "purpose": "",
+      "alt": "Cloud uses",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cloud uses",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/renews.svg",
+      "subject": "Renews",
+      "purpose": "",
+      "alt": "Renews",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Renews",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/unused-cloud-uses.svg",
+      "subject": "Unused cloud uses",
+      "purpose": "",
+      "alt": "Unused cloud uses",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Unused cloud uses",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/trial.svg",
+      "subject": "Trial",
+      "purpose": "",
+      "alt": "Trial",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Trial",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sign-in.svg",
+      "subject": "Sign-in",
+      "purpose": "",
+      "alt": "Sign-in",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sign-in",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cost-per-cloud-use.svg",
+      "subject": "Cost per cloud use",
+      "purpose": "",
+      "alt": "Cost per cloud use",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cost per cloud use",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/erase-an-unwanted-object-in-a-still-photo.svg",
+      "subject": "Erase an unwanted object in a still photo",
+      "purpose": "",
+      "alt": "Erase an unwanted object in a still photo",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Erase an unwanted object in a still photo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cut-the-whole-background-out-of-a-photo.svg",
+      "subject": "Cut the whole background out of a photo",
+      "purpose": "",
+      "alt": "Cut the whole background out of a photo",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cut the whole background out of a photo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/replace-a-moving-subject-with-transparency-across-a-video.svg",
+      "subject": "Replace a moving subject with transparency across a video",
+      "purpose": "",
+      "alt": "Replace a moving subject with transparency across a video",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Replace a moving subject with transparency across a video",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/erase-something-that-moves-through-several-frames.svg",
+      "subject": "Erase something that moves through several frames",
+      "purpose": "",
+      "alt": "Erase something that moves through several frames",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Erase something that moves through several frames",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/runs-on-your-device-in-the-browser-tab.svg",
+      "subject": "Runs on your device, in the browser tab",
+      "purpose": "",
+      "alt": "Runs on your device, in the browser tab",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Runs on your device, in the browser tab",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/no-account-no-payment.svg",
+      "subject": "No account, no payment",
+      "purpose": "",
+      "alt": "No account, no payment",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "No account, no payment",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/keeps-the-photo-s-original-resolution.svg",
+      "subject": "Keeps the photo's original resolution",
+      "purpose": "",
+      "alt": "Keeps the photo's original resolution",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Keeps the photo's original resolution",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pixelcut.svg",
+      "subject": "Pixelcut",
+      "purpose": "",
+      "alt": "Pixelcut",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pixelcut",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/removal-ai.svg",
+      "subject": "Removal.AI",
+      "purpose": "",
+      "alt": "Removal.AI",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Removal.AI",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/clipping-magic.svg",
+      "subject": "Clipping Magic",
+      "purpose": "",
+      "alt": "Clipping Magic",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Clipping Magic",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/locked-off-camera-plain-wall-behind.svg",
+      "subject": "Locked-off camera, plain wall behind",
+      "purpose": "",
+      "alt": "Locked-off camera, plain wall behind",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Locked-off camera, plain wall behind",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sign-or-logo-on-a-fixed-surface.svg",
+      "subject": "Sign or logo on a fixed surface",
+      "purpose": "",
+      "alt": "Sign or logo on a fixed surface",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sign or logo on a fixed surface",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/object-crossing-a-busy-street-or-a-crowd.svg",
+      "subject": "Object crossing a busy street or a crowd",
+      "purpose": "",
+      "alt": "Object crossing a busy street or a crowd",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Object crossing a busy street or a crowd",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/hair-thin-branches-or-text-over-the-object.svg",
+      "subject": "Hair, thin branches or text over the object",
+      "purpose": "",
+      "alt": "Hair, thin branches or text over the object",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Hair, thin branches or text over the object",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro-or-pro-yearly.svg",
+      "subject": "Pro or Pro yearly",
+      "purpose": "",
+      "alt": "Pro or Pro yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pro or Pro yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/4-video-pack.svg",
+      "subject": "4-video pack",
+      "purpose": "",
+      "alt": "4-video pack",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "4-video pack",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refunded-plan.svg",
+      "subject": "Refunded plan",
+      "purpose": "",
+      "alt": "Refunded plan",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Refunded plan",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{\n  --background:#f3f4f2;\n  --surface:#ffffff;\n  --surface-alt:#e7e9e5;\n  --text:#14171a;\n  --muted:#565d59;\n  --line:#c9cec8;\n  --line-strong:#8f968f;\n  --accent:#cc2a1c;\n  --on-accent:#ffffff;\n  --accent-deep:#a82217;\n  --accent-press:#8f1c13;\n  --radius:14px;\n  --radius-frame:18px;\n  --radius-control:10px;\n}\nhtml{background:var(--background);color:var(--text);}\nbody{font-family:\"IBM Plex Sans\",\"Segoe UI\",Helvetica,Arial,sans-serif;font-size:16px;font-variant-numeric:tabular-nums;line-height:1.6;}\nh1,h2,h3,h4{font-family:\"Instrument Sans\",\"Helvetica Neue\",Arial,sans-serif;font-weight:600;letter-spacing:-0.015em;line-height:1.1;text-wrap:balance;}\np{text-wrap:pretty;}\nsmall,.ss-small{font-size:14px;}\na{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:0.18em;}\na:hover{text-decoration-color:var(--text);}\n:focus-visible{outline:3px solid var(--text);outline-offset:3px;}\n.ss-tool{border:2px solid var(--text);border-radius:var(--radius-frame);background:var(--surface);}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-control);font-weight:600;font-size:16px;min-height:52px;transition:background-color 160ms cubic-bezier(0.2,0,0,1),transform 160ms cubic-bezier(0.2,0,0,1),opacity 160ms ease;}\n.ss-primary:hover{background:var(--accent-deep);}\n.ss-primary:active{background:var(--accent-press);transform:translateY(1px);}\n.ss-primary[aria-disabled=\"true\"],.ss-primary:disabled{background:var(--accent);color:var(--on-accent);opacity:0.45;cursor:not-allowed;transform:none;}\n.ss-primary[aria-disabled=\"true\"]:hover{background:var(--accent);}\n.ss-secondary{background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-control);font-size:14px;min-height:44px;transition:background-color 160ms ease,border-color 160ms ease;}\n.ss-secondary:hover{background:var(--surface-alt);border-color:var(--text);}\n.ss-secondary:active{background:#d2d6cf;border-color:var(--text);}\n.ss-quiet{background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;transition:color 160ms ease,background-color 160ms ease;}\n.ss-quiet:hover{color:var(--accent-press);text-decoration-color:var(--accent-press);}\n.ss-quiet:active{background:var(--surface-alt);}\n.ss-quiet:focus-visible{outline:3px solid var(--text);outline-offset:3px;}\n.ss-drop{background:var(--accent);color:var(--on-accent);border:2px dashed rgba(255,255,255,0.92);border-radius:var(--radius);min-height:240px;transition:background-color 180ms cubic-bezier(0.2,0,0,1),border-color 180ms ease;}\n.ss-drop:hover{background:var(--accent-deep);}\n.ss-drop:active{background:var(--accent-press);}\n.ss-drop:focus-within{outline:3px solid var(--text);outline-offset:3px;}\n.ss-drop.is-over{background:var(--accent-press);border-style:solid;}\n.ss-field-control,.ss-input,.ss-select{background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-control);font-size:16px;min-height:48px;transition:border-color 160ms ease,box-shadow 160ms ease;}\n.ss-field-control:hover,.ss-input:hover,.ss-select:hover{border-color:var(--line-strong);}\n.ss-field-control:focus,.ss-input:focus,.ss-select:focus{border-color:var(--text);box-shadow:0 0 0 3px var(--text);}\n.ss-select{appearance:none;background-image:none;padding-right:40px;}\n.ss-range{appearance:none;width:100%;height:6px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--line);}\n.ss-range::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--text);border:0;}\n.ss-range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--text);border:0;}\n.ss-range:focus-visible{outline:3px solid var(--text);outline-offset:4px;}\n.ss-alpha{background-color:var(--surface-alt);border-radius:var(--radius);}\n.ss-alpha img{display:block;max-width:100%;max-height:100%;height:auto;object-fit:contain;}\n.ss-chip{border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);min-height:44px;transition:border-color 160ms ease,background-color 160ms ease;}\n.ss-chip:hover{border-color:var(--text);}\n.ss-chip[aria-pressed=\"true\"]{border-color:var(--text);background:var(--surface-alt);}\n.ss-progress{background:var(--surface-alt);border-radius:999px;}\n.ss-progress > span{background:var(--accent);border-radius:999px;transition:width 260ms linear;}\n.ss-tape{display:inline-block;background:var(--surface);color:var(--text);border-radius:6px;padding:5px 10px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;transform:rotate(-1.2deg);}\n@keyframes result-in{from{opacity:0;transform:scale(0.985);}to{opacity:1;transform:scale(1);}}\n[data-state=\"result\"] .ss-alpha,[data-state=\"result\"] .ss-tape,[data-state=\"result\"] [data-tool-result]{animation:result-in 200ms cubic-bezier(0.2,0,0,1) both;}\n@keyframes cutline-march{to{background-position:24px 0;}}\n@media (prefers-reduced-motion: reduce){\n  *,*::before,*::after{animation:none !important;transition-duration:0.01ms !important;}\n}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "cutout-photo"
+    "executableCapabilityIds": [
+      "contact-message",
+      "cutout-photo"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap"],
   "ogImage": "/images/contact-note-desk.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "The tool",
-    "links": [
-      {
-        "label": "Background remover",
-        "href": "/"
-      },
-      {
-        "label": "Transparent PNG",
-        "href": "/transparent-png/"
-      },
-      {
-        "label": "Remove an object from a photo",
-        "href": "/remove-object-from-photo/"
-      },
-      {
-        "label": "Video background remover",
-        "href": "/video-background-remover/"
-      },
-      {
-        "label": "Remove an object from a video",
-        "href": "/remove-object-from-video/"
-      }
-    ]
-  },
-  {
-    "title": "Plans and account",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Your account",
-        "href": "/account/"
-      },
-      {
-        "label": "Refunds and cancellation",
-        "href": "/refunds/"
-      },
-      {
-        "label": "Refund policy",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "Site",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "The tool",
+      "links": [
+        {
+          "label": "Background remover",
+          "href": "/"
+        },
+        {
+          "label": "Transparent PNG",
+          "href": "/transparent-png/"
+        },
+        {
+          "label": "Remove an object from a photo",
+          "href": "/remove-object-from-photo/"
+        },
+        {
+          "label": "Video background remover",
+          "href": "/video-background-remover/"
+        },
+        {
+          "label": "Remove an object from a video",
+          "href": "/remove-object-from-video/"
+        }
+      ]
+    },
+    {
+      "title": "Plans and account",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Your account",
+          "href": "/account/"
+        },
+        {
+          "label": "Refunds and cancellation",
+          "href": "/refunds/"
+        },
+        {
+          "label": "Refund policy",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AlphaCut is an independent background remover. It is not affiliated with remove.bg, Canva, Adobe or any marketplace its photos are prepared for. A cut is an edit — it does not guarantee that a photo passes a marketplace's own image rules.",
+  "analyticsTags": {
+    "ga4": "G-B5TRN5ZTHL",
+    "clarity": "zp4mraaxf7",
+    "cloudflare": "2a4333922d534107b71d44e4f84452ef",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "alphacutonline.com"
+    }
   }
-],
-  "footerNote": "AlphaCut is an independent background remover. It is not affiliated with remove.bg, Canva, Adobe or any marketplace its photos are prepared for. A cut is an edit — it does not guarantee that a photo passes a marketplace's own image rules."
 }

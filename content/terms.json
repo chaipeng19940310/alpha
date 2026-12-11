@@ -61,7 +61,7 @@
     {
       "id": "account-plans-and-renewal",
       "title": "Account, plans and renewal",
-      "body": "A plan is bought through checkout and is tied to the email you buy with. A subscription renews until it is cancelled, and a one-time pack does not renew.",
+      "body": "A plan is bought through checkout and is tied to the email you buy with. A subscription renews until it is cancelled, and a one-time pack does not renew. Cancel or change a subscription with the [Manage or cancel a subscription](/api/pay/portal) link on the pricing page, or with the \"Manage subscription\" entry in the account menu at the top right; both lead to the billing portal.",
       "items": [
         {
           "title": "You keep it accurate",

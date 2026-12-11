@@ -466,6 +466,9 @@ img { max-width: 100%; }
 .ac-plan-cta .ac-buy:active { background: var(--accent-press); }
 .ac-plan-cta .ac-quiet-cta { background: var(--surface); color: var(--text); border: 1.5px solid var(--line); transition: border-color 140ms ease, background-color 140ms ease; }
 .ac-plan-cta .ac-quiet-cta:hover { border-color: var(--text); background: var(--surface-alt); }
+.ac-manage-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 18px 0 0; font-size: 15px; color: var(--ac-ink-soft); }
+.ac-manage-line a.ac-plan-cta { margin-top: 0; color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ac-manage-line a.ac-plan-cta:hover { color: var(--accent-deep); }
 .ac-toggle { display: inline-flex; padding: 4px; background: var(--surface-alt); border-radius: 999px; gap: 4px; margin: 0 0 20px; }
 .ac-toggle button { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; transition: background-color 140ms ease; }
 .ac-toggle button[aria-pressed="true"] { background: var(--surface); }

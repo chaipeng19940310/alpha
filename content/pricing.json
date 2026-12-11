@@ -153,7 +153,7 @@
     },
     {
       "question": "Can I cancel and keep what I paid for?",
-      "answer": "Yes. Cancelling stops the next charge, the cloud uses in the period you paid for stay usable to its end, and pack uses never expire. [Where to cancel](/refunds/)."
+      "answer": "Yes. Cancelling stops the next charge, the cloud uses in the period you paid for stay usable to its end, and pack uses never expire. Cancel or change a subscription with the [Manage or cancel a subscription](/api/pay/portal) link on the pricing page, or with the \"Manage subscription\" entry in the account menu at the top right; both lead to the billing portal. [Where to cancel](/refunds/)."
     },
     {
       "question": "How do refunds work?",
@@ -250,7 +250,7 @@
             "name": "Can I cancel and keep what I paid for?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Cancelling stops the next charge, the cloud uses in the period you paid for stay usable to its end, and pack uses never expire."
+              "text": "Yes. Cancelling stops the next charge, the cloud uses in the period you paid for stay usable to its end, and pack uses never expire. Cancel or change a subscription with the Manage or cancel a subscription link on the pricing page, or with the Manage subscription entry in the account menu at the top right; both lead to the billing portal."
             }
           },
           {

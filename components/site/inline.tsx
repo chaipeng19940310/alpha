@@ -6,6 +6,12 @@ import Link from "next/link";
 const TOKEN = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
 
 function LinkOrAnchor({ href, children }: { href: string; children: ReactNode }) {
+  // The site's API endpoints are not page routes: send them as a plain full-page
+  // anchor, exactly as written (next/link would rewrite /api/pay/portal to the
+  // page form /api/pay/portal/ and route it through the page router).
+  if (href.startsWith("/api/")) {
+    return <a href={href}>{children}</a>;
+  }
   if (href.startsWith("/") || href.startsWith("#")) {
     return <Link href={href}>{children}</Link>;
   }
