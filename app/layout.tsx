@@ -8,6 +8,7 @@
 import "./frame.css";
 import "./globals.css";
 import { SiteAnalytics } from "@/components/site/SiteAnalytics";
+import { SiteMeasurement } from "@/components/site/SiteMeasurement";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <SiteAnalytics />
+      <SiteMeasurement />
       {children}
     </>
   );

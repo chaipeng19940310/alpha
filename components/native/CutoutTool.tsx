@@ -1,5 +1,7 @@
 "use client";
 
+import { recordEvent } from "@/lib/site-events";
+
 // The photo cutout tool: pick a photo, press once, the subject arrives on a
 // checkerboard with a real alpha channel — all on this device. The model and
 // the runtime are downloaded after the photo is picked (scripts/fetch-models.mjs
@@ -351,6 +353,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     setStrokes([]);
     setProgress({ stage: "decode", value: 0.04 });
     setPhase("working");
+    recordEvent("task_start", { tool: "cutout_photo" });
     try {
       const image = await decodeFile(photo.file);
       if (image.width * image.height > MAX_PIXELS) {
@@ -396,6 +399,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       setCompare(0);
       await paint(result, "transparent", work);
       setPhase("result");
+      recordEvent("task_complete", { width: result.width, height: result.height });
       setAnnounce(
         formatMessage(t.toolResultAnnounce, { width: result.width, height: result.height }),
       );
@@ -406,6 +410,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         return;
       }
       const code = caught instanceof Error ? caught.message : "infer";
+      recordEvent("task_error", { code });
       fail(code);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -549,6 +554,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   };
 
   const download = () => {
+    recordEvent("export", { format: "png" });
     if (!png || !cut || !photo) return;
     const link = document.createElement("a");
     const base = photo.name.replace(/\.[^.]+$/, "").replace(/[^a-z0-9-_]+/gi, "-").slice(0, 40) || "cutout";
