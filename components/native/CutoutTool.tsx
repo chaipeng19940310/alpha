@@ -40,6 +40,8 @@ type Props = {
   resultOffer?: ReactNode;
   /** An id for the tool section so the page can link back to it. */
   id?: string;
+  /** A combined arrival hint in place of the formats, quote and privacy notes. */
+  emptyHint?: string;
 };
 
 type Phase = "idle" | "ready" | "working" | "result" | "error";
@@ -130,7 +132,7 @@ function frameFromVideo(file: File): Promise<File> {
   });
 }
 
-export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer, id = "tool" }: Props) {
+export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer, emptyHint, id = "tool" }: Props) {
   const ids = useId();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const stageRef = useRef<HTMLCanvasElement | null>(null);
@@ -625,7 +627,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
             <span className="ac-drop-title">{photo ? t.toolChooseAnother : t.toolDropTitle}</span>
             <span className="ac-drop-sub">{t.toolDropOr}</span>
             <span className="ac-choose">{t.toolChoose}</span>
-            <span className="ac-drop-formats">{t.toolFormats}</span>
+            {!emptyHint && <span className="ac-drop-formats">{t.toolFormats}</span>}
           </div>
         </div>
 
@@ -643,8 +645,8 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
             </div>
           )}
 
-          <p className="ac-quote" data-quote>
-            {clip ? (quoteVideo ?? t.toolQuoteVideo) : quote}
+          <p className="ac-quote" data-quote={emptyHint && !photo && !clip ? undefined : true}>
+            {clip ? (quoteVideo ?? t.toolQuoteVideo) : photo || !emptyHint ? quote : emptyHint}
           </p>
 
           {clip ? (
@@ -701,6 +703,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
                 data-tool-primary
                 data-tool-start
                 data-jtbd-action
+                data-needs-input={!photo && !clip ? "" : undefined}
                 aria-disabled={ready ? undefined : "true"}
                 onClick={() => {
                   if (!ready) {
@@ -712,7 +715,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
               >
                 {primaryLabel}
               </button>
-              {!photo && <p className="ac-tool-hint">{t.toolStartHint}</p>}
+              {!photo && !emptyHint && <p className="ac-tool-hint">{t.toolStartHint}</p>}
             </div>
           )}
 

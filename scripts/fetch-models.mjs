@@ -34,9 +34,10 @@ async function fetchModel() {
   }
   await mkdir(path.dirname(dest), { recursive: true });
   let lastError;
-  for (const url of [MODEL_URL, MODEL_URL.replace("github.com", "raw.githubusercontent.com")]) {
+  // The live site serves the same pinned model if the upstream release is unavailable.
+  for (const url of [MODEL_URL, "https://alphacutonline.com/models/u2netp.onnx"]) {
     try {
-      const res = await fetch(url, { redirect: "follow" });
+      const res = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(20_000) });
       if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
       const bytes = Buffer.from(await res.arrayBuffer());
       const digest = createHash("sha256").update(bytes).digest("hex");

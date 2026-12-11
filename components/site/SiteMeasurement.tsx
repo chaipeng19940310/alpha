@@ -6,20 +6,29 @@
 // components/native/CutoutTool.tsx, through the same lib/site-events helper.
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { recordEvent } from "@/lib/site-events";
 
 export function SiteMeasurement() {
   const path = usePathname() || "/";
+  const lastPath = useRef<string | null>(null);
 
   useEffect(() => {
+    if (lastPath.current === path) return;
+    let entrance = lastPath.current === null;
+    lastPath.current = path;
+    try {
+      entrance = !window.sessionStorage.getItem("ac_page_view");
+      window.sessionStorage.setItem("ac_page_view", "1");
+    } catch { /* report the first view of this document if storage is unavailable */ }
+
     let host = "";
     try {
       host = document.referrer ? new URL(document.referrer).hostname : "";
     } catch {
       host = "";
     }
-    recordEvent("page_view", host ? { referrer: host } : {});
+    recordEvent("page_view", { ...(entrance ? { entrance: true } : {}), ...(host ? { referrer: host } : {}) });
   }, [path]);
 
   useEffect(() => {

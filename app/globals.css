@@ -240,6 +240,7 @@ img { max-width: 100%; }
 
 .ac-tool-actions { display: flex; flex-direction: column; gap: 10px; }
 .ac-tool-actions .ss-primary { width: 100%; }
+.ac-tool-actions .ss-primary[data-needs-input][aria-disabled="true"] { background: var(--accent); color: var(--on-accent); opacity: 1; box-shadow: none; }
 .ac-tool-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* the working state */
@@ -466,7 +467,7 @@ img { max-width: 100%; }
 .ac-plan-cta .ac-buy:active { background: var(--accent-press); }
 .ac-plan-cta .ac-quiet-cta { background: var(--surface); color: var(--text); border: 1.5px solid var(--line); transition: border-color 140ms ease, background-color 140ms ease; }
 .ac-plan-cta .ac-quiet-cta:hover { border-color: var(--text); background: var(--surface-alt); }
-.ac-manage-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 18px 0 0; font-size: 15px; color: var(--ac-ink-soft); }
+.ac-manage-line { margin: 18px 0 0; font-size: 15px; line-height: 1.65; color: var(--ac-ink-soft); }
 .ac-manage-line a.ac-plan-cta { margin-top: 0; color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .ac-manage-line a.ac-plan-cta:hover { color: var(--accent-deep); }
 .ac-toggle { display: inline-flex; padding: 4px; background: var(--surface-alt); border-radius: 999px; gap: 4px; margin: 0 0 20px; }

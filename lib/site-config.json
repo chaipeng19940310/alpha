@@ -47,7 +47,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "AlphaCut Pricing: Free On-Device Cuts, Paid Cloud Refine",
+      "title": "AlphaCut Background Remover Pricing: Free On-Device Cuts, Paid Cloud Refine",
       "description": "Free cuts run in your browser at no cost. Pro is $6 a month or $60 a year, and a $2.99 credit pack covers occasional cloud cuts. What each one includes is listed here.",
       "index": true,
       "canonical": "/pricing/",

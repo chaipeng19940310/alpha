@@ -53,14 +53,17 @@ export default function HomePage({ config }: { route: Route; content: PageConten
             <h1 className="ac-h1 pg-h1" id="home-h1">
               {content.h1}
             </h1>
-            {content.heroText ? <p className="ac-lead pg-lead">{inline(content.heroText)}</p> : null}
           </div>
-          <CutoutTool t={t} quote={t.toolQuoteFree} samples={samples} resultOffer={resultOffer} id="tool" />
-          <p className="pg-hero-note">
-            {inline(
-              "Full-size, watermark-free PNG, on your device. Need a cleaner edge on hair or glass? [Cloud refine](/pricing/) runs the same photo through a stronger model.",
-            )}
-          </p>
+          <CutoutTool
+            t={t}
+            quote={t.toolQuoteFree}
+            emptyHint="Free on-device photo cuts · Paid cloud processing for finer edges and video."
+            samples={samples}
+            resultOffer={resultOffer}
+            id="tool"
+          />
+          {content.heroText ? <p className="pg-hero-note">{inline(content.heroText)}</p> : null}
+          <p className="pg-hero-note">JPG, PNG or WebP for a photo · MP4, MOV or WebM for a video.</p>
         </div>
       </section>
 
