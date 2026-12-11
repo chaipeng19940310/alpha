@@ -1,0 +1,136 @@
+{
+  "title": "Refunds and Cancellation | AlphaCut",
+  "description": "How AlphaCut refunds a paid cloud job or plan within 14 days, how to cancel, and what to include in the request so it can be acted on the same day.",
+  "h1": "Refunds and cancellation",
+  "heroText": "If a paid cloud job or a plan does not do what you bought it for, ask for your money back within 14 days of the charge and tell us what went wrong. Cancelling is one action in your account, and it stops the next renewal, not the jobs you already had.",
+  "ctas": [
+    {
+      "label": "Write to us about a payment",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-window",
+      "title": "14 days, first charge included",
+      "body": "Every paid plan and every credit pack can be refunded in full within 14 days of the charge. The window covers renewals too, so a yearly plan can be refunded in its first fortnight like the monthly one."
+    },
+    {
+      "id": "when-a-refund-is-given",
+      "title": "When a refund is given",
+      "body": "Two reasons always qualify: the job produced a result that was wrong or unusable, or the charge came as a surprise you did not intend. Both are handled from the message you send, not from a form you fill in on this page.",
+      "items": [
+        {
+          "title": "A result that was wrong",
+          "body": "Send the input and the frame or clip where the result failed, and we can either fix the job or refund the purchase."
+        },
+        {
+          "title": "A charge you did not intend",
+          "body": "A renewal you meant to stop before it ran is refunded inside the 14-day window without argument."
+        },
+        {
+          "title": "What a refund cannot cover",
+          "body": "Jobs that were run and used as intended, then changed your mind about, are not refunded; the free photo tool exists to check quality before you buy."
+        }
+      ]
+    },
+    {
+      "id": "how-to-cancel",
+      "title": "How to cancel",
+      "body": "Cancelling is a single action in your account, and it can be done the day you subscribe.",
+      "items": [
+        {
+          "title": "Where",
+          "body": "Open the account page from the header and use the control beside your plan; it opens the payment provider's own cancellation screen."
+        },
+        {
+          "title": "What stops",
+          "body": "Your next renewal stops. The plan runs to the end of the period you already paid for."
+        },
+        {
+          "title": "What you keep",
+          "body": "Nothing is clawed back mid-period: the video jobs left in that paid period can still be used until it ends."
+        }
+      ]
+    },
+    {
+      "id": "unused-jobs",
+      "title": "What happens to jobs you have not used",
+      "body": "The two paid routes treat the rest of your allowance differently, and the difference is the point of the pack.",
+      "table": {
+        "caption": "Unused allowance, by plan type",
+        "columns": [
+          "Plan type",
+          "After the period ends",
+          "After cancelling"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro or Pro yearly",
+              "The 18-job allowance resets each month",
+              "Ends with the paid period you already paid for"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "4-video pack",
+              "Never expires",
+              "Never expires; the pack stays in your account"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Refunded plan",
+              "Jobs bought are removed with the refund",
+              "A refund ends access to the refunded jobs"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "One message with the paid account's email, the date of the charge and the amount is enough to start.",
+      "items": [
+        {
+          "title": "Where to write",
+          "body": "Use the [contact form](/contact/). It is kept by AlphaCut, so nothing is lost in a mail app."
+        },
+        {
+          "title": "What to include",
+          "body": "The email on the account, the charge date and amount, and either the clip that failed or a line on what you expected. A refusal is answered with the reason and the option to fix the job instead."
+        },
+        {
+          "title": "What happens next",
+          "body": "We reply from that form, and a refund goes back to the payment method that paid, so it arrives in your provider's usual time."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What this policy does not cover",
+      "body": "The free photo background remover involves no charge, so there is nothing to refund there, and AlphaCut is independent: it is not affiliated with any other background-removal brand and cannot refund a purchase made on another tool."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and cancellation",
+    "url": "https://alphacutonline.com/refund/",
+    "isPartOf": {
+      "@id": "https://alphacutonline.com/#website"
+    }
+  }
+}

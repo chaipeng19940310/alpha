@@ -1,168 +1,203 @@
 {
-  "title": "Video Background Remover — Transparent WebM Export | AlphaCut",
-  "description": "Remove the background from a video and export a transparent WebM with a real alpha channel. Frame-accurate cutouts, watermark-free, priced in credits before processing.",
-  "h1": "Video cutout — remove your video's background",
-  "heroText": "Upload a clip and AlphaCut's video background remover separates the subject from everything behind it, then hands you back a transparent WebM with a real alpha channel, watermark-free and ready for your timeline.",
+  "title": "Video Background Remover — Free on Photos, Video on Paid Plans | AlphaCut",
+  "description": "Cut the background from a clip on the paid plans, $6 a month for 18 videos, and cut photos free in your browser with no sign-in.",
+  "h1": "Video background remover",
+  "heroText": "Cut the background out of a clip: the subject stays on every frame, and the result comes back as a video with transparency rather than a flat green fill. The clip is processed on AlphaCut's server and is sold on the paid plans.",
   "ctas": [
     {
-      "label": "Remove my video's background",
-      "href": "/video-background-remover/",
+      "label": "Try the free backgrounds",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Remove an object from a video",
-      "href": "/remove-object-from-video/",
+      "label": "See the video price",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How video cutout works",
-      "body": "The same three steps as an image job, with the credit price quoted before anything runs.",
+      "id": "what-the-video-result-is",
+      "title": "What the video result is",
+      "body": "The tool steps through the clip and decides, frame by frame, which pixels belong to the subject and which to the background.",
       "steps": [
         {
-          "title": "Upload your clip",
-          "body": "Any common video file. Uploading needs no account."
+          "title": "Pick the clip",
+          "body": "Upload the video you want cut out. A short clip trimmed to the take you need finishes sooner than a full-length file."
         },
         {
-          "title": "Review the quote",
-          "body": "You see the exact credit cost for your clip and confirm before processing starts."
+          "title": "Confirm the spending",
+          "body": "One video is one job from your plan's allowance, so the plan or pack is in place before it starts."
         },
         {
-          "title": "Download the WebM",
-          "body": "A transparent WebM with a real alpha channel, saved from the results page."
+          "title": "Check the edges",
+          "body": "Review the frames where the subject moves fastest; thin hair, motion blur and a shaky camera are where a frame-by-frame cut shows wear."
+        },
+        {
+          "title": "Download the cut",
+          "body": "Save the transparent result and drop it onto a new backdrop in your editor, so the lighting and motion match what you planned."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/video-cleanup-hands.png",
+        "alt": "A designer working on a tablet with a stylus at a bright desk",
+        "caption": "Most of the work is reviewing frames, not uploading",
+        "credit": "Jakub Zerdzicki via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/digital-artist-using-tablet-and-stylus-pen-29645160/"
+      }
     },
     {
-      "id": "formats",
-      "title": "Formats and editing",
-      "body": "The export is built for editing timelines, not just viewing.",
+      "id": "photo-page-or-video-page",
+      "title": "Photo page or video page",
+      "body": "The two pages ask different questions, so know which one you need before you spend a job.",
+      "table": {
+        "caption": "Cut-outs compared",
+        "columns": [
+          "Photo cut-out",
+          "Video cut-out"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Runs on your device, in the browser tab",
+              "Runs on AlphaCut's server"
+            ]
+          },
+          {
+            "cells": [
+              "No account, no payment",
+              "Paid plan or credit pack, sign-in with the purchase"
+            ]
+          },
+          {
+            "cells": [
+              "Keeps the photo's original resolution",
+              "Keeps the clip's frame size"
+            ]
+          },
+          {
+            "cells": [
+              "Free",
+              "$6 a month for 18 videos, or $2.99 for 4 that never expire"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
+    },
+    {
+      "id": "what-one-video-costs",
+      "title": "What the video job costs",
+      "body": "Video is not a free extra: the paid plan is what buys it, and the price is the same whether the clip is ten seconds or two minutes.",
       "items": [
         {
-          "title": "Transparent WebM",
-          "body": "A real alpha channel, frame by frame, and no watermark anywhere in the file."
+          "title": "Pro, $6 a month",
+          "body": "18 video jobs a month, with sign-in created when you buy. Photo cut-outs stay free on your device either way."
         },
         {
-          "title": "Your clip's settings kept",
-          "body": "Resolution, frame rate and duration match the source, so the result drops straight onto your timeline."
+          "title": "Pro yearly, $60 a year",
+          "body": "The same 18 videos a month, paid once for twelve months. Suits a shop with a steady listing schedule."
         },
         {
-          "title": "Works in your editor",
-          "body": "Imports into Premiere Pro, After Effects and DaVinci Resolve, and sits alongside Final Cut Pro's ProRes export workflows."
+          "title": "4 videos for $2.99",
+          "body": "A one-time pack that never expires, for someone who cuts a clip now and again."
+        },
+        {
+          "title": "What the plans do not include",
+          "body": "There is no cloud video to try for free and no per-second pricing; both are visible on the [pricing page](/pricing/)."
         }
       ]
     },
     {
-      "id": "worked-example",
-      "title": "A worked example",
-      "body": "A 12-second product clip, filmed on a table in a plain room.",
-      "steps": [
-        {
-          "title": "In",
-          "body": "A video of a sneaker on a table, shot handheld, with a lamp and a window in the background."
-        },
-        {
-          "title": "The job",
-          "body": "The sneaker is cut away from the table and room behind it, frame by frame, from the first frame to the last."
-        },
-        {
-          "title": "Out",
-          "body": "A transparent WebM of the sneaker alone, with a real alpha channel and no watermark, ready to drop onto any background in your edit."
-        }
-      ]
+      "id": "what-competitors-charge",
+      "title": "What other tools charge for a cut-out",
+      "body": "Prices below are each page's own, read on 28 Nov 2026; they show the range you are comparing rather than our plans.",
+      "table": {
+        "caption": "Published pricing at other background tools (as of 28 Nov 2026)",
+        "columns": [
+          "Tool",
+          "Published plan",
+          "Price"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pixelcut",
+              "Pro, billed yearly",
+              "$8 a month, $10 monthly, 600 credits"
+            ],
+            "sourceUrl": "https://www.pixelcut.ai/pricing"
+          },
+          {
+            "cells": [
+              "Removal.AI",
+              "Monthly credits",
+              "From $5.99 for 100 credits"
+            ],
+            "sourceUrl": "https://removal.ai/pricing/"
+          },
+          {
+            "cells": [
+              "Clipping Magic",
+              "Light, monthly",
+              "$3.99 a month, 15 credits"
+            ],
+            "sourceUrl": "https://clippingmagic.com/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
     },
     {
-      "id": "limitations",
-      "title": "What to expect",
-      "body": "The honest limits, so nothing surprises you mid-job.",
-      "items": [
-        {
-          "title": "Sign-in at processing",
-          "body": "You can upload without an account; processing asks you to sign in, and new accounts start with free credits."
-        },
-        {
-          "title": "Video jobs cost more than images",
-          "body": "Every frame is heavier work than a single photo, so the credit cost is higher and is quoted before you confirm."
-        },
-        {
-          "title": "Longer clips take longer",
-          "body": "Processing time scales with the length of the clip."
-        }
-      ]
-    },
-    {
-      "id": "closing-cta",
-      "title": "Try it on your own clip",
-      "body": "Scroll up, drop in your clip, and see the quote for yourself."
+      "id": "closing",
+      "title": "Cut a photo while you decide",
+      "body": "The [free background remover](/) works on this device and needs no sign-in."
     }
   ],
   "faq": [
     {
-      "question": "How much does a video job cost in credits?",
-      "answer": "Video jobs cost more credits than image jobs because every frame is processed separately. The tool on this page states its per-second price, and your clip's own figure shows up before you confirm."
+      "question": "Can I remove the background from a photo instead?",
+      "answer": "Yes, and that step is free: the [background remover](/transparent-png/) runs in your browser, keeps the photo's original resolution and uploads nothing. Video is the paid job, so start with the photo tool if your file is an image."
     },
     {
-      "question": "Do I need to shoot on a special background?",
-      "answer": "No. The cutout is made from the content of the frames themselves, so footage shot anywhere, a desk, a street or a plain room, works as-is."
+      "question": "Which video formats work?",
+      "answer": "Common editing formats — MP4 and MOV are the ones to expect — upload fine. A very long or high-bitrate file takes longer to send and to process, so trim the clip to the part you need first."
     },
     {
-      "question": "What can I use the transparent clip for?",
-      "answer": "Anything a green-screen shot would do: place your subject over new footage, graphics or colour backgrounds in your edit, with no keying work. Common uses are product loops, demos and social videos."
+      "question": "Does the video need a green screen?",
+      "answer": "No. The cut is made by recognising the subject, not by a colour key, so ordinary footage against a wall or a room works. A plain, evenly lit background still gives the cleanest edges around hair and shoulders."
     },
     {
-      "question": "What if I need an object removed instead of the whole background?",
-      "answer": "That is a separate task: mark the object once and it is filled with matching background in every frame. It runs on the [video object removal page](/remove-object-from-video/)."
+      "question": "Can I remove the background from several videos at once?",
+      "answer": "No. One upload is one video, and each one is billed as one job from your plan's allowance. For a batch, plan the allowance first: $6 a month covers 18 videos, and the [pricing page](/pricing/) lays out the yearly plan and the 4-video pack of $2.99."
+    },
+    {
+      "question": "What if the cut comes out wrong?",
+      "answer": "Write to us through the form on the [contact page](/contact/) with the clip and the frame that failed, and we will fix it or refund the purchase; the terms are on the [refunds page](/refund/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "AlphaCut",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "url": "https://alphacutonline.com/video-background-remover/"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How much does a video job cost in credits?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The exact cost for your clip appears before processing starts. Video jobs cost more credits than image jobs because every frame is processed."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need to shoot on a special background?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No green screen needed. The cutout is made from the content of the frames themselves, so ordinary footage works."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What can I use the transparent clip for?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Anything a green-screen shot would do: place your subject over new footage, graphics or colour backgrounds in your edit, with no keying work."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if I need an object removed instead of the whole background?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "That is a separate task: mark the object once and it is filled with matching background in every frame, on the video object removal page."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "AlphaCut — video background remover",
+    "url": "https://alphacutonline.com/video-background-remover/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "isAccessibleForFree": false,
+    "offers": {
+      "@type": "Offer",
+      "price": "6",
+      "priceCurrency": "USD"
+    },
+    "isPartOf": {
+      "@id": "https://alphacutonline.com/#website"
+    }
+  },
+  "hero": {
+    "src": "/images/home-video-timeline.png",
+    "alt": "Close-up of a video editing timeline on a monitor",
+    "caption": "A clip on the timeline, waiting for a cut-out",
+    "credit": "Abdulkadir Emiroğlu via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/video-editing-software-interface-close-up-29505140/"
   }
 }

@@ -1,204 +1,167 @@
 {
-  "title": "Background Remover Pricing — Plans & Credits | AlphaCut",
-  "description": "AlphaCut pricing: get a quote without signing in, sign in for 30 free credits a month, or buy Starter, Pro or a 31-day credit pass.",
-  "h1": "AlphaCut pricing — plans and credit costs",
-  "heroText": "AlphaCut removes image and video backgrounds and erases unwanted objects with AI background fill. Plans are for people who need more than the free account’s monthly allowance: pick a monthly allowance, a yearly rate or a one-off pass.",
+  "title": "AlphaCut Pricing: Free On-Device Cuts, Paid Cloud Refine",
+  "description": "Free cuts run in your browser at no cost. Pro is $6 a month for 18 cloud uses, $60 a year, or $2.99 for 4 cloud uses that never expire. Secure Stripe checkout.",
+  "h1": "Background remover pricing",
+  "heroText": "AlphaCut is for shop owners and makers who cut several photos a month and want the harder ones done in the cloud. The cards below carry the prices and the cloud uses you get; the free cut needs neither.",
   "ctas": [
     {
-      "label": "See the plans",
+      "label": "Get Pro monthly",
       "href": "/pricing/",
-      "primary": true
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy 4 cloud uses",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack",
+      "provider": "stripe"
+    },
+    {
+      "label": "Try the free browser cut first",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans and passes",
-      "body": "Every plan is billed in credits: one credit runs one processing job. The bigger the job, the more credits it quotes.",
+      "title": "Plans",
+      "body": "Every plan is sold for the cloud route; the browser cut stays free whichever card you pick.",
       "items": [
         {
-          "title": "Free — visitors and signed-in users",
-          "body": "Upload for a quote without an account. Sign in with Google to process files with 30 free credits a month. New accounts also get a small starting grant."
-        },
-        {
-          "title": "Starter",
-          "body": "Nothing runs or waits on your own machine — every job is processed on the backend and comes back watermark-free. 200 credits a month."
-        },
-        {
-          "title": "Starter yearly",
-          "body": "Two months free against paying monthly, on the same 200 credits a month."
+          "title": "Free",
+          "body": "$0 · Use the whole tool on your own device, no sign-in, no credits. The cut runs at your photo's size in the browser and never touches our server."
         },
         {
           "title": "Pro",
-          "body": "Your jobs are submitted to the model API ahead of the standard queue, so they come back sooner at busy times. 600 credits a month for heavier image and video work."
+          "body": "$6 a month · 18 cloud uses a month, billed monthly. Each use runs one photo through the stronger cloud model for hair and glass edges. Recommended."
         },
         {
           "title": "Pro yearly",
-          "body": "The priority lane and 600 monthly credits for a full year, at the cheaper yearly rate."
+          "body": "$60 a year, which works out to $5 a month, and the same 18 cloud uses a month billed yearly. Pick it if you already cut photos every week; you pay for ten months and get twelve."
         },
         {
-          "title": "500-Credit 31-Day Pass",
-          "body": "A burst of processing without a subscription: 500 credits that run any of the four job types, live for 31 days."
+          "title": "Credit pack",
+          "body": "$2.99 once · 4 cloud uses that never expire and nothing to renew. It suits a single awkward photo or a quiet month, though each use costs more than Pro's."
         }
-      ],
-      "table": {
-        "caption": "Plan snapshot",
-        "columns": [
-          "Plan",
-          "Price",
-          "Credits",
-          "Period"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Free",
-              "$0",
-              "1/day, or 30/month signed in",
-              "ongoing"
-            ],
-            "status": "working",
-            "recordKey": "plan-free",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          },
-          {
-            "cells": [
-              "Starter",
-              "$9/mo ($1.49 first month)",
-              "200/month",
-              "monthly"
-            ],
-            "status": "working",
-            "recordKey": "plan-starter",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          },
-          {
-            "cells": [
-              "Pro",
-              "$24/mo",
-              "600/month",
-              "monthly"
-            ],
-            "status": "working",
-            "recordKey": "plan-pro",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          },
-          {
-            "cells": [
-              "31-Day Pass",
-              "$19",
-              "500",
-              "31 days"
-            ],
-            "status": "working",
-            "recordKey": "plan-pass",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          }
-        ],
-        "lastCheckedAt": null
-      }
+      ]
     },
     {
       "id": "comparison",
-      "title": "Which plan fits",
-      "body": "The rows below are the only differences that matter when you choose.",
+      "title": "What separates the plans",
+      "body": "Prices and quantities of cloud uses are on the cards; this table is the rest.",
       "table": {
-        "caption": "What separates the plans",
+        "caption": "Cloud uses on each AlphaCut plan",
         "columns": [
-          "",
           "Free",
-          "Starter",
-          "Pro",
-          "31-Day Pass"
+          "Pro monthly",
+          "Pro yearly",
+          "Credit pack"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0",
-              "$9/mo, $90/yr",
-              "$24/mo, $240/yr",
-              "$19 once"
-            ],
-            "status": "working",
-            "recordKey": "cmp-price",
-            "observedAt": "2026-11-28T14:19:41.949Z"
+              "Cloud uses",
+              "0",
+              "18 a month",
+              "18 a month"
+            ]
           },
           {
             "cells": [
-              "Credits",
-              "30 monthly",
-              "200 monthly",
-              "600 monthly",
-              "500 credits, 31 days"
-            ],
-            "status": "working",
-            "recordKey": "cmp-credits",
-            "observedAt": "2026-11-28T14:19:41.949Z"
+              "Renews",
+              "nothing to renew",
+              "monthly",
+              "yearly"
+            ]
+          },
+          {
+            "cells": [
+              "Unused cloud uses",
+              "not counted",
+              "reset each month",
+              "reset each month"
+            ]
+          },
+          {
+            "cells": [
+              "Trial",
+              "no trial needed",
+              "no trial",
+              "no trial"
+            ]
           },
           {
             "cells": [
               "Sign-in",
-              "Google sign-in",
-              "Google sign-in",
-              "Google sign-in",
-              "Google sign-in"
-            ],
-            "status": "working",
-            "recordKey": "cmp-signin",
-            "observedAt": "2026-11-28T14:19:41.949Z"
+              "none",
+              "with the purchase",
+              "with the purchase"
+            ]
           },
           {
             "cells": [
-              "Best for",
-              "a quick try",
-              "steady light use",
-              "heavier image and video work",
-              "a burst of heavy work"
-            ],
-            "status": "working",
-            "recordKey": "cmp-fit",
-            "observedAt": "2026-11-28T14:19:41.949Z"
-          },
-          {
-            "cells": [
-              "Priority processing lane",
-              "—",
-              "—",
-              "Included",
-              "—"
+              "Cost per cloud use",
+              "$0",
+              "$0.33",
+              "$0.28"
             ]
           }
-        ],
-        "lastCheckedAt": null
+        ]
       }
     },
     {
+      "id": "credit-cost",
+      "title": "How credits are counted",
+      "body": "One cloud use spends one credit, and a credit is only spent when the cloud route actually returns a result. A failed run gives the credit back, so you never pay for an error. If Pro runs dry, the [contact form](/contact/) is also where you ask us to check a balance you think is wrong."
+    },
+    {
+      "id": "refund",
+      "title": "Refunds and cancellation",
+      "body": "If a cloud use gives you a result you cannot use, write to us through the [contact form](/contact/) within 14 days and we refund that period of Pro or that pack. Paid through Stripe, the money goes back to the same card that paid it. [Cancelling](/refunds/) stops the next charge and leaves the cloud uses you already paid for with you until the period ends."
+    },
+    {
       "id": "faq",
-      "title": "Billing questions",
-      "body": "Payments run through Stripe checkout. Cancelling stops the next renewal; refund terms live on the Refund Policy page."
+      "title": "The questions buyers ask first",
+      "body": "Cloud uses, the free cut, renewals and refunds decide most purchases. Each card and the table carry the numbers, and this list answers the rest."
     }
   ],
   "faq": [
     {
-      "question": "Is there a free way to try it?",
-      "answer": "Yes. Viewing prepared examples is free, and uploading your own file costs nothing — the tool shows the credit quote before any job runs. Sign in when you want to process it, using your free monthly credits."
+      "question": "What exactly am I paying for?",
+      "answer": "Only the cloud route. Your free browser cut keeps running whatever you buy, and a plan buys a set number of cloud uses of the stronger cloud model."
     },
     {
-      "question": "How does the first-month price work?",
-      "answer": "New customers pay $1.49 for the first month of Starter. The second month onward charges the regular $9 rate to the same payment method until you cancel."
+      "question": "Is there a free trial of the cloud route?",
+      "answer": "No. Cloud uses are sold on the cards with no trial, taste or bonus credit; the free browser cut is how you try the tool first. [See where the free cut runs](/)."
     },
     {
-      "question": "What happens when my credits run out?",
-      "answer": "The tool tells you before a job starts that the allowance is used. You can wait for your monthly credits to renew, or buy Starter, Pro or the 31-day pass."
+      "question": "What happens when my cloud uses run out?",
+      "answer": "Your account shows none left and the free cut still works. Wait for the next renewal, buy a pack, or move to Pro or Pro yearly."
     },
     {
-      "question": "Do unused credits roll over?",
-      "answer": "No. Monthly allowances reset each month and the pass's credits expire when the pass ends. Yearly plans still grant credits every month of the year."
+      "question": "Can I cancel and keep what I paid for?",
+      "answer": "Yes. Cancelling stops the next charge, the cloud uses in the period you paid for stay usable to its end, and pack uses never expire. [Where to cancel](/refunds/)."
     },
     {
-      "question": "Can I cancel?",
-      "answer": "Yes — open the billing portal on this page (the Billing portal button, at /api/pay/portal) any time. Cancelling stops the next charge; see the [refund policy](/refunds/) for what happens to a payment already made."
+      "question": "How do refunds work?",
+      "answer": "Write through the [contact form](/contact/) within 14 days of a charge when a cloud use gave you a result you cannot use. The money goes back to the same card, and that page explains the timing."
+    },
+    {
+      "question": "Do prices change for a yearly buyer?",
+      "answer": "The yearly price is fixed for the year you pay at checkout. A renewal is charged at the price shown on this page when it falls due."
     }
   ],
   "schema": {
@@ -206,16 +169,111 @@
     "@graph": [
       {
         "@type": "Product",
-        "name": "AlphaCut Starter",
-        "description": "Monthly credit plan for the AlphaCut background remover and object removal tools.",
-        "offers": {
-          "@type": "Offer",
-          "price": "9.00",
-          "priceCurrency": "USD"
-        }
+        "@id": "https://alphacutonline.com/pricing/#pro",
+        "name": "AlphaCut Pro",
+        "description": "18 cloud uses a month for the background remover's cloud route, billed monthly or yearly. The browser cut stays free on every plan.",
+        "brand": {
+          "@type": "Brand",
+          "name": "AlphaCut"
+        },
+        "url": "https://alphacutonline.com/pricing/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro monthly",
+            "price": "6.00",
+            "priceCurrency": "USD",
+            "url": "https://alphacutonline.com/pricing/",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "60.00",
+            "priceCurrency": "USD",
+            "url": "https://alphacutonline.com/pricing/",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      },
+      {
+        "@type": "Product",
+        "@id": "https://alphacutonline.com/pricing/#pack",
+        "name": "AlphaCut Credit pack",
+        "description": "4 cloud uses of the background remover's cloud route, bought once, that never expire.",
+        "brand": {
+          "@type": "Brand",
+          "name": "AlphaCut"
+        },
+        "url": "https://alphacutonline.com/pricing/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Credit pack",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "url": "https://alphacutonline.com/pricing/",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alphacutonline.com/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What exactly am I paying for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only the cloud route. Your free browser cut keeps running whatever you buy, and a plan buys a set number of cloud uses of the stronger cloud model."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a free trial of the cloud route?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Cloud uses are sold on the cards with no trial, taste or bonus credit; the free browser cut is how you try the tool first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when my cloud uses run out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your account shows none left and the free cut still works. Wait for the next renewal, buy a pack, or move to Pro or Pro yearly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel and keep what I paid for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancelling stops the next charge, the cloud uses in the period you paid for stay usable to its end, and pack uses never expire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do refunds work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the contact form within 14 days of a charge when a cloud use gave you a result you cannot use. The money goes back to the same card."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do prices change for a yearly buyer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The yearly price is fixed for the year you pay at checkout. A renewal is charged at the price shown on this page when it falls due."
+            }
+          }
+        ]
       },
       {
         "@type": "BreadcrumbList",
+        "@id": "https://alphacutonline.com/pricing/#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",

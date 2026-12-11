@@ -1,65 +1,127 @@
 {
-  "title": "Contact AlphaCut",
-  "description": "Write to AlphaCut through the message form: report a wrong result, ask about credits or billing, or request deletion of your data.",
+  "title": "Contact AlphaCut — Results, Plans, Privacy, Deletion",
+  "description": "Write to AlphaCut through the form on this page about a cut that looks wrong, a paid plan or billing, a missing feature, or deleting your data.",
   "h1": "Contact AlphaCut",
-  "heroText": "The message form below reaches the owner of AlphaCut directly. Tell us what you need and include the details listed for your kind of message, so we can act on it in one reply.",
+  "heroText": "Every message sent through the form below reaches the person who runs AlphaCut. Say what happened and what you expected, and you get a straight answer: whether it is a cut that came out wrong, a charge you did not expect, a feature you want, or a deletion request.",
   "ctas": [
     {
-      "label": "Back to the tools",
-      "href": "/",
+      "label": "Open the message form",
+      "href": "/contact/",
       "primary": true
+    },
+    {
+      "label": "Read the refund and cancellation terms",
+      "href": "/refunds/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to include in your message",
-      "body": "One line about the topic, then the details for that topic.",
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "The form takes every kind of message about AlphaCut. One place per subject below, so your message lands on the right desk.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "Attach or describe the input you used, the output you got, and what you expected instead. With those three things we can rerun the job and see the same failure."
+          "title": "A cut that came out wrong",
+          "body": "Write which part was misjudged: a stray background patch, a missing piece of the subject, or a jagged edge. Tell us whether the cut ran on your own device or as a cloud job."
         },
         {
-          "title": "Credits, plans or billing",
-          "body": "Tell us the email on the account and roughly when the charge or credit change happened. Questions about what each plan includes are answered on the [pricing page](/pricing/)."
+          "title": "A paid plan or a charge",
+          "body": "Name the plan on the invoice (Pro monthly, Pro yearly or the one-time credit pack) and the date it was charged. Billing questions and refunds are answered by the same people."
         },
         {
-          "title": "Privacy or deletion requests",
-          "body": "Name the account or files in question and what you want removed. We confirm in a reply once it is done, as described in the [privacy policy](/privacy/)."
+          "title": "A feature you need",
+          "body": "Say what the photo is for and what the free tool cannot do with it, in plain terms. That tells us more than a list of tools you have seen elsewhere."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what you tried to do and where the tool fell short. Requests go straight into the work list."
+          "title": "Privacy or deletion",
+          "body": "Ask about a photo you sent for a cloud job, your account details, or a copy of the record we hold. Deletion requests are handled the same way."
         }
       ]
     },
     {
-      "id": "not-handled",
-      "title": "What we cannot help with",
-      "body": "Said once, so you know before you write.",
+      "id": "what-a-useful-message-includes",
+      "title": "What a useful message includes",
+      "body": "Most threads stretch over several replies for one reason: the first message cannot reproduce the problem. Send these four things and the reply usually settles it.",
       "items": [
         {
-          "title": "Rights disputes",
-          "body": "AlphaCut processes the files you give it. We cannot judge who owns a photo or clip, or settle a copyright claim between you and someone else — use only material you have the rights to."
+          "title": "The input",
+          "body": "The photo itself, or a cropped part of it that shows the trouble. Say how many pixels wide it is if the cut went wrong in the free tool."
         },
         {
-          "title": "Manual edits",
-          "body": "We cannot hand-fix an individual file for you. If a result is wrong, report it as above and we fix the tool, which fixes every job after yours."
+          "title": "The result you expected",
+          "body": "Say what should have been kept and what should have gone. \"The dog's whiskers vanish\" is a better report than \"edges are bad\"."
+        },
+        {
+          "title": "What you got instead",
+          "body": "Describe or attach the output: a hole in the subject, a ring of the old background, a file that would not download."
+        },
+        {
+          "title": "When and how it ran",
+          "body": "The date, the device (a phone or a computer), the browser if a download failed, and your account's email if a cloud job or a charge is involved."
+        }
+      ]
+    },
+    {
+      "id": "how-we-reply",
+      "title": "How we reply",
+      "body": "Messages are read by the owner of AlphaCut, not routed to a queue of agents. Expect an answer within two business days; a deletion request or a charge dispute is confirmed within one.",
+      "items": [
+        {
+          "title": "Wrong results",
+          "body": "We reply with what happened to your photo and, where the fault is ours, what we changed. A cut we cannot reproduce is worth a screenshot by return."
+        },
+        {
+          "title": "Billing and refunds",
+          "body": "A charge is looked up by invoice date and plan name. Refund decisions follow the written terms, so you always know the answer before you ask."
+        },
+        {
+          "title": "Privacy requests",
+          "body": "Delete your account yourself in [Your Account](/account/). For a copy of your record, or a question about a cloud job's photo, write through the form and say which email the account uses."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "A few requests fall outside what a background remover can do, and we would rather say so now than after a reply.",
+      "items": [
+        {
+          "title": "Editing, design or photography work",
+          "body": "AlphaCut cuts the background from a photo you supply. We do not edit a customer's design, retouch a portrait or advise on a print job."
+        },
+        {
+          "title": "Lost files and closed accounts",
+          "body": "The free tool never receives your photo, so we cannot recover a file from it. A paid account's credits and history are handled through the account page."
+        },
+        {
+          "title": "Unpaid results and guaranteed outcomes",
+          "body": "We cannot promise that a given cut will pass a marketplace's image rules, or refund a period in which a cloud job produced an imperfect result. The refund terms say what is covered."
         }
       ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "ContactPage",
     "name": "Contact AlphaCut",
-    "url": "https://alphacutonline.com/contact/"
+    "url": "https://alphacutonline.com/contact/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AlphaCut",
+      "url": "https://alphacutonline.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AlphaCut",
+      "url": "https://alphacutonline.com/"
+    }
   },
   "hero": {
     "src": "/images/contact-note-desk.png",
-    "alt": "Desk with notes, symbolizing a message left for AlphaCut",
+    "alt": "A desk organizer holding sticky notes and a pen",
+    "caption": "Tell us what you expected and what you got.",
     "credit": "Petra Ryan via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/desk-organizer-with-sticky-notes-and-pen-33344612/"
+    "sourceUrl": "https://images.pexels.com/photos/33344612/pexels-photo-33344612.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
   }
 }
