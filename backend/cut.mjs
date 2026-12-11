@@ -86,6 +86,34 @@ export async function handleCutCloud(request, env, db) {
   // 4. Charge first — one ledger row — then run the model; a failed run is
   // refunded, so a model that never answered never costs the buyer anything.
   const jobId = `j_${hex(8)}`;
+  const startedAt = nowIso();
+  // One row per job, written on success and on failure alike: the jobs table is
+  // where a run's failure_reason is kept, so the next report can say what broke
+  // instead of counting reasonless errors. Hashes only, never the picture.
+  const writeJob = async ({ status, reason = null }) => {
+    try {
+      await db
+        .prepare(
+          "INSERT INTO jobs (id, user_id, job_type, units, credits, status, file_key, failure_reason, created_at, updated_at, completed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        )
+        .bind(
+          jobId,
+          user.id,
+          "image_background_removal",
+          1,
+          CLOUD_COST,
+          status,
+          `sha256:${(await sha256Hex(image.shaSeed)).slice(0, 16)}`,
+          reason,
+          startedAt,
+          nowIso(),
+          status === "success" ? nowIso() : null
+        )
+        .run();
+    } catch (error) {
+      console.error("job_row_write", String(error?.message ?? error));
+    }
+  };
   const period = periodKey();
   await ledgerEntry(db, {
     userId: user.id,
@@ -98,6 +126,7 @@ export async function handleCutCloud(request, env, db) {
 
   const refund = async (reason) => {
     await ledgerEntry(db, { userId: user.id, delta: CLOUD_COST, reason: "refund", jobId, meta: { reason } });
+    await writeJob({ status: "failed", reason });
     return errJson(reason, "The cloud run failed, so it was not charged. Your free cut is untouched.", 502, {
       refunded: true,
       cost: CLOUD_COST,
@@ -153,26 +182,7 @@ export async function handleCutCloud(request, env, db) {
     return await refund("model_failed");
   }
 
-  // The log keeps hashes only, never the picture itself.
-  try {
-    await db
-      .prepare(
-        "INSERT INTO jobs (id, user_id, task, status, credits_cost, file_key, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-      )
-      .bind(
-        jobId,
-        user.id,
-        "cut_cloud",
-        "done",
-        CLOUD_COST,
-        `sha256:${(await sha256Hex(image.shaSeed)).slice(0, 16)}`,
-        nowIso(),
-        nowIso()
-      )
-      .run();
-  } catch (error) {
-    console.error("job_row_write", String(error?.message ?? error));
-  }
+  await writeJob({ status: "success" });
 
   let base64 = "";
   const chunk = 0x8000;

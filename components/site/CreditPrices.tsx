@@ -32,6 +32,9 @@ function jobsOf(planId: string): number {
 
 export function CreditPrices() {
   const jobRows = Object.entries(JOB_COSTS);
+  // The plan contract's sign-up grant: read from the same table the checkout
+  // charges with, so the sentence cannot promise credits the site never gives.
+  const signupCredits = PLANS.free.signup_credits ?? 0;
   return (
     <div className="ac-credit-prices">
       <div className="ac-table-wrap pg-table">
@@ -89,6 +92,9 @@ export function CreditPrices() {
       </div>
 
       <p className="ac-credit-note">
+        {signupCredits > 0
+          ? `A new account starts with ${signupCredits} free sign-up ${signupCredits === 1 ? "credit" : "credits"}, spendable on cloud jobs.`
+          : "A new account starts with no sign-up credits: the free cut itself costs nothing and runs on your device, and a plan or a pack is what pays for cloud jobs."}{" "}
         A failed job returns its credit automatically, and the quote is on the button before the job starts.{" "}
         <Link href="/pricing/">See the plans and what each one includes</Link>.
       </p>

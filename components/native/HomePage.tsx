@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { PageContent, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteChrome } from "@/components/site/SiteChrome";
@@ -5,6 +6,7 @@ import { Faq, Sections, ToolReturn, type Section } from "@/components/site/PageP
 import { inline } from "@/components/site/inline";
 import { uiStringsFor } from "@/lib/ui-strings";
 import CutoutTool, { type SamplePhoto } from "./CutoutTool";
+import { JOB_COSTS, PLANS, priceLineOf } from "../../backend/tiers.mjs";
 import homeJson from "../../content/home.json";
 
 // The home page: the ground truth of the product on the first screen — one
@@ -17,6 +19,27 @@ const samples: SamplePhoto[] = [
   { src: "/images/home-marketplace-listing.png", label: "Marketplace listing", credit: "Pexels" },
   { src: "/images/studio-product-shoot.png", label: "Studio product shot", credit: "Pexels" },
 ];
+
+// The result moment's one offer: the free cut has already given the visitor the
+// file, so the only thing worth saying here is what the cloud route costs and
+// where the plans are. Every number comes from the plan table the checkout
+// charges with (backend/tiers.mjs) — none is typed on this page.
+const cloudCost = JOB_COSTS.image_background_removal ?? 1;
+
+const resultOffer = (
+  <aside className="ac-result-offer" aria-label="Cloud refine and plans">
+    <p className="ac-result-offer-lead">
+      <strong>Hair, fur or glass edges not clean enough?</strong> The cloud refine runs this same photo
+      through a stronger model for {cloudCost} {cloudCost === 1 ? "credit" : "credits"}. Pro is{" "}
+      {priceLineOf("pro")} for {PLANS.pro.credits_per_month} cloud uses, Pro yearly is{" "}
+      {priceLineOf("pro_annual")}, and a pack is {priceLineOf("pack")} for {PLANS.pack.credits} that never
+      expire.
+    </p>
+    <Link className="ss-secondary" href="/pricing/">
+      See plans and cloud uses
+    </Link>
+  </aside>
+);
 
 export default function HomePage({ config }: { route: Route; content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language || "en");
@@ -32,7 +55,7 @@ export default function HomePage({ config }: { route: Route; content: PageConten
             </h1>
             {content.heroText ? <p className="ac-lead pg-lead">{inline(content.heroText)}</p> : null}
           </div>
-          <CutoutTool t={t} quote={t.toolQuoteFree} samples={samples} id="tool" />
+          <CutoutTool t={t} quote={t.toolQuoteFree} samples={samples} resultOffer={resultOffer} id="tool" />
           <p className="pg-hero-note">
             {inline(
               "Full-size, watermark-free PNG, on your device. Need a cleaner edge on hair or glass? [Cloud refine](/pricing/) runs the same photo through a stronger model.",

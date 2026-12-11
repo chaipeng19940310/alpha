@@ -66,8 +66,8 @@ const primary = {
   // credits went
   toolErrorHeading: "The cut did not finish",
   toolErrorNextLabel: "What to do next",
-  toolErrorCreditsReturned: "Credits for the failed task were returned automatically — a failed job is never charged.",
-  toolErrorCreditsNone: "Credits for the failed task were returned automatically — a failed job is never charged, and this free cut spends none.",
+  toolErrorCreditsReturned: "The credit this task reserved was returned to your balance automatically — a failed job is never charged.",
+  toolErrorCreditsNone: "No credits were reserved for this free cut, so your balance is untouched — and a cloud job that fails returns its reserved credit to your balance automatically.",
   toolErrorFormatTitle: "That file is not a format AlphaCut can read",
   toolErrorDecode: "The file could not be opened as an image; it is not a JPG, PNG or WebP.",
   toolErrorFormatNext: "Convert it to JPG, PNG or WebP (a photo) or MP4, MOV or WebM (a video) and drop it again — a converted file goes straight through.",

@@ -149,7 +149,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   const [brushSize, setBrushSize] = useState(48);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const [isOver, setIsOver] = useState(false);
-  const [error, setError] = useState<{ title: string; body: string; next: string; credits: string } | null>(null);
+  const [error, setError] = useState<{ title: string; body: string; next: string; credits: string; reason: string } | null>(null);
   const [announce, setAnnounce] = useState("");
   const [pendingStart, setPendingStart] = useState(false);
 
@@ -186,23 +186,28 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
 
   const fail = useCallback(
     (code: string, detail?: string) => {
-      type Failure = { title: string; body: string; next: string };
+      // `reason` is the code reported with task_error (lib/shipsite-steps.ts): snake_case,
+      // so the next report names the cause instead of reading "unknown".
+      type Failure = { title: string; body: string; next: string; reason: string };
       const limit = "40 megapixels";
       const busy: Failure = {
         title: t.toolErrorBusyTitle,
         body: t.toolErrorBusyBody,
         next: t.toolErrorBusyNext,
+        reason: "service_busy",
       };
       const unreadable: Failure = {
         title: t.toolErrorFormatTitle,
         body: t.toolErrorDecode,
         next: t.toolErrorFormatNext,
+        reason: "unsupported_format",
       };
       const map: Record<string, Failure> = {
         fileSize: {
           title: t.toolErrorSizeTitle,
           body: formatMessage(t.toolErrorFileSize, { size: detail ?? "", limit: SIZE_LIMIT_LABEL }),
           next: formatMessage(t.toolErrorSizeNext, { limit: SIZE_LIMIT_LABEL }),
+          reason: "file_too_large",
         },
         format: unreadable,
         decode: unreadable,
@@ -211,20 +216,22 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         model: busy,
         model_failed: busy,
         service_busy: busy,
-        infer: { title: t.toolErrorHeading, body: t.toolErrorInfer, next: t.toolErrorBusyNext },
-        out_of_memory: { title: t.toolErrorHeading, body: t.toolErrorMemory, next: t.toolErrorMemoryNext },
-        encode_failed: { title: t.toolErrorHeading, body: t.toolErrorMemory, next: t.toolErrorMemoryNext },
-        no_subject: { title: t.toolErrorHeading, body: t.toolErrorNoSubject, next: t.toolErrorNoSubjectNext },
+        infer: { title: t.toolErrorHeading, body: t.toolErrorInfer, next: t.toolErrorBusyNext, reason: "processing_failed" },
+        out_of_memory: { title: t.toolErrorHeading, body: t.toolErrorMemory, next: t.toolErrorMemoryNext, reason: "out_of_memory" },
+        encode_failed: { title: t.toolErrorHeading, body: t.toolErrorMemory, next: t.toolErrorMemoryNext, reason: "encode_failed" },
+        no_subject: { title: t.toolErrorHeading, body: t.toolErrorNoSubject, next: t.toolErrorNoSubjectNext, reason: "no_subject" },
         tooLarge: {
           title: t.toolErrorSizeTitle,
           body: formatMessage(t.toolErrorTooLarge, { size: detail ?? "", limit }),
           next: formatMessage(t.toolErrorSizeNext, { limit }),
+          reason: "image_too_large",
         },
       };
       const failure = map[code] ?? {
         title: t.toolErrorHeading,
         body: t.toolErrorInfer,
         next: t.toolErrorBusyNext,
+        reason: "processing_failed",
       };
       setError({ ...failure, credits: t.toolErrorCreditsNone });
       setPhase("error");
@@ -571,7 +578,14 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   ];
 
   return (
-    <div className="ac-tool-frame ss-tool" id={id} data-capability="cutout-photo" data-operation="cutout">
+    <div
+      className="ac-tool-frame ss-tool"
+      id={id}
+      data-capability="cutout-photo"
+      data-operation="cutout"
+      data-state={phase}
+      data-error={error ? error.reason : undefined}
+    >
       <div className="ac-tool-grid">
         <div
           className={`ss-drop ac-drop${isOver ? " is-over" : ""}`}
