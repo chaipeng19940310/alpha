@@ -222,7 +222,9 @@ export async function handleCheckout(request, env, db) {
   const params = new URLSearchParams();
   params.set("mode", mode);
   params.set("success_url", `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`);
-  params.set("cancel_url", `${url.origin}/pricing/?checkout=cancelled`);
+  // The plan rides on the cancel hop so the pricing page can say what stopped
+  // and offer the same plan's checkout again.
+  params.set("cancel_url", `${url.origin}/pricing/?checkout=cancelled&plan=${plan}`);
   params.set("client_reference_id", user.id);
   if (session.user_email) params.set("customer_email", session.user_email);
   params.set("line_items[0][quantity]", "1");

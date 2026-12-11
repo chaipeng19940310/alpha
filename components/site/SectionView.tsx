@@ -97,11 +97,13 @@ export function SectionView({
   s,
   backLabel,
   backHref,
+  onBack,
   aside,
 }: {
   s: Section;
   backLabel?: string;
   backHref?: string;
+  onBack?: () => void;
   aside?: boolean;
 }): ReactElement {
   const plain = !s.steps && !s.table && !s.items && !s.examples && !s.faq;
@@ -179,7 +181,7 @@ export function SectionView({
         <div className="close">
           <p className="sub">{inline(s.body ?? "")}</p>
           {backLabel ? (
-            <a className="big" href={backHref ?? "#tool"}>
+            <a className="big" href={backHref ?? "#tool"} onClick={onBack}>
               {backLabel}
             </a>
           ) : null}

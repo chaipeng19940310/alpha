@@ -1,6 +1,7 @@
 "use client";
 
 import CutBench, { type Sample } from "./CutBench";
+import { openLanePicker } from "./bench-shared";
 import { BeforeAfter } from "../site/BeforeAfter";
 import { FaqBlock, SectionView } from "../site/SectionView";
 import { inline } from "../site/inline";
@@ -80,6 +81,11 @@ export default function HomePage() {
   const note = sentences.slice(1, -1).join(" ");
   const backLabel = "Drop in a photo and remove its background now";
   const panelHref = "#panel-image_background_removal";
+  // "Drop in a photo" and the hero proof open the background remover's own
+  // file chooser in the bench beside them; they used to jump to an anchor, and
+  // the proof's comparison slider swallowed the tap, so both read as dead
+  // controls.
+  const openImagePicker = () => openLanePicker("image_background_removal");
   return (
     <>
       <SiteHeader config={siteConfig} currentPath="/" />
@@ -89,14 +95,13 @@ export default function HomePage() {
             <h1>{C.h1}</h1>
             <p className="lede">{lede}</p>
             <div className="print-frame">
-              <a href={panelHref} className="print-frame-link" aria-label="Open the background remover tool and drop in a photo">
               <BeforeAfter
                 before="/samples/sample-portrait.jpg"
                 after="/examples/demos/portrait-cut.png"
                 checker
+                onActivate={openImagePicker}
                 alt="Drag the handle to compare a portrait photo with its cut-out, the background replaced by a transparency checkerboard"
               />
-              </a>
             </div>
             <SignedInLede mode="home" signedOut={factline} className="factline" />
             <div className="stage-ctas">
@@ -182,6 +187,7 @@ export default function HomePage() {
                 s={s}
                 backLabel={backLabel}
                 backHref={panelHref}
+                onBack={openImagePicker}
               />
             );
           }
@@ -189,7 +195,7 @@ export default function HomePage() {
         })}
         <FaqBlock faq={C.faq} />
         <p className="faq-close wrap">
-          <a className="link-quiet" href={panelHref}>
+          <a className="link-quiet" href={panelHref} onClick={openImagePicker}>
             {backLabel}
           </a>
         </p>

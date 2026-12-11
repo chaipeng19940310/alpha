@@ -11,7 +11,7 @@ import { useEffect, useMemo, useState } from "react";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { track } from "../site/telemetry";
 import JobLane from "./JobLane";
-import { ANON_JOB, JOB_TYPES, type Sample } from "./bench-shared";
+import { ANON_JOB, JOB_TYPES, OPEN_LANE_EVENT, SPEC_INPUT_IDS, type Sample } from "./bench-shared";
 
 export type { Sample } from "./bench-shared";
 
@@ -59,6 +59,36 @@ export default function CutBench({
       live = false;
     };
   }, []);
+
+  // A promise elsewhere on the page ("drop in a photo") opens a lane's own
+  // uploader here. The file control is mounted whether or not its tab is
+  // showing, and iOS only opens the chooser inside the tap's gesture, so the
+  // click happens synchronously; the scroll follows once the lane is shown.
+  useEffect(() => {
+    const allowed = pin ? [pin] : JOB_TYPES;
+    const onOpen = (event: Event) => {
+      const wanted = (event as CustomEvent<{ jobType?: string }>).detail?.jobType;
+      if (!wanted || !(allowed as string[]).includes(wanted)) return;
+      const jt = wanted as (typeof JOB_TYPES)[number];
+      const fire = () => {
+        const input = document.getElementById(SPEC_INPUT_IDS[jt]) as HTMLInputElement | null;
+        input?.click();
+      };
+      // The chosen lane may be behind a hidden tab panel, and a hidden file
+      // control does not open the chooser on every browser: open the tab first
+      // and let the picker follow on the next frame. When the lane is already
+      // showing, the click stays inside the tap's own gesture.
+      const shown = document.getElementById(`panel-${jt}`)?.hasAttribute("hidden") === false;
+      setJobType(jt);
+      if (shown) fire();
+      else requestAnimationFrame(fire);
+      requestAnimationFrame(() => {
+        document.getElementById(`panel-${jt}`)?.scrollIntoView({ block: "center" });
+      });
+    };
+    window.addEventListener(OPEN_LANE_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_LANE_EVENT, onOpen);
+  }, [pin]);
 
   return (
     <div className="bench tool-card" role="group" aria-label={t.benchLabel}>
