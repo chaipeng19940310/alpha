@@ -129,20 +129,9 @@ export default {
       if (apiPreview) apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(apiResponse.body, { status: apiResponse.status, headers: apiHeaders });
     }
-    // strat-2026-12-11-1df0a88c: /refund and /refunds carried the same title and
-    // the same content, so /refund is merged into /refunds and answers one
-    // permanent redirect here (both slash forms, query kept). /refunds is the
-    // single canonical page; nothing links to /refund any more.
-    if (
-      (request.method === "GET" || request.method === "HEAD") &&
-      (requestUrl.pathname === "/refund" || requestUrl.pathname === "/refund/")
-    ) {
-      const target = new URL(requestUrl);
-      target.pathname = "/refunds/";
-      const refundHeaders = { Location: target.toString(), "Cache-Control": "public, max-age=3600" };
-      if (env.SHIPSITE_ENVIRONMENT === "preview") refundHeaders["X-Robots-Tag"] = "noindex, nofollow";
-      return new Response(null, { status: 301, headers: refundHeaders });
-    }
+    // /refund/ and /refunds/ both answer their own page (200): the refund
+    // policy is a required legal route, and a redirect is not a route. Both
+    // render the same approved refunds document; each keeps its own URL.
     // Transport rule slash_redirect: a page asked without its trailing slash
     // answers 308 to the slash form (GET/HEAD, same origin and query). API
     // routes never reach this line, and asset paths carry an extension.
