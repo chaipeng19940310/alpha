@@ -1,206 +1,54 @@
-"use client";
+import type { PageContent, Route } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
+import { SiteChrome } from "@/components/site/SiteChrome";
+import { Faq, Sections, ToolReturn, type Section } from "@/components/site/PageParts";
+import { inline } from "@/components/site/inline";
+import { uiStringsFor } from "@/lib/ui-strings";
+import CutoutTool, { type SamplePhoto } from "./CutoutTool";
+import homeJson from "../../content/home.json";
 
-import CutBench, { type Sample } from "./CutBench";
-import { openLanePicker } from "./bench-shared";
-import { BeforeAfter } from "../site/BeforeAfter";
-import { FaqBlock, SectionView } from "../site/SectionView";
-import { inline } from "../site/inline";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { SignedInLede } from "../site/SignedInLede";
-import { RelatedTools } from "../site/RelatedTools";
-import { siteConfig } from "../../lib/site-config";
-import type { PageContent } from "../../lib/content";
-import raw from "../../content/home.json";
+// The home page: the ground truth of the product on the first screen — one
+// headline, one sentence, and the tool itself. Everything else waits below.
 
-const HOME_SAMPLES: Sample[] = [
-  {
-    name: "Portrait photo",
-    jobType: "image_background_removal",
-    src: "/samples/sample-portrait.jpg",
-    output: "/examples/demos/portrait-cut.png",
-    credit: "Pexels — free to use",
-  },
-  {
-    name: "Street scene photo",
-    jobType: "image_object_removal",
-    src: "/samples/sample-street.jpg",
-    output: "/examples/demos/street-clean.jpg",
-    credit: "Pexels — free to use",
-  },
-  {
-    name: "Street walk clip",
-    jobType: "video_background_removal",
-    src: "/examples/demos/walk-before.mp4",
-    thumb: "/examples/demos/walk-alpha-poster.jpg",
-    output: "/examples/demos/walk-alpha.webm",
-    credit: "Pexels — free to use",
-  },
-  {
-    name: "Dog in the park clip",
-    jobType: "video_object_removal",
-    src: "/examples/demos/dog-before.mp4",
-    thumb: "/examples/demos/dog-object-poster.jpg",
-    output: "/examples/demos/dog-object-removed.webm",
-    credit: "Pexels — free to use",
-  },
+const content = homeJson as unknown as PageContent & { heroText?: string; summary?: string };
+
+const samples: SamplePhoto[] = [
+  { src: "/images/home-hands-crop.png", label: "Hands and a product", credit: "Pexels" },
+  { src: "/images/home-marketplace-listing.png", label: "Marketplace listing", credit: "Pexels" },
+  { src: "/images/studio-product-shoot.png", label: "Studio product shot", credit: "Pexels" },
 ];
 
-const C = raw as unknown as PageContent;
+export default function HomePage({ config }: { route: Route; content: PageContent; config: SiteConfig }) {
+  const t = uiStringsFor(config.language || "en");
+  const sections = (content.sections ?? []) as unknown as Section[];
 
-// One real output of this tool per job card — the evidence the "One tool,
-// four jobs" cards sit on (everyday-scene photos from Pexels, cut by the
-// site's own lanes). Keyed by the copy's item title; an unknown title falls
-// back to the plain card, so reordering or renaming in the Studio still works.
-const TASK_MEDIA: Record<string, { src: string; alt: string; href: string }> = {
-  "Image background removal": {
-    src: "/examples/demos/portrait-cut.png",
-    alt: "",
-    href: "/transparent-png/",
-  },
-  "Photo object removal": {
-    src: "/examples/demos/street-clean.jpg",
-    alt: "",
-    href: "/remove-object-from-photo/",
-  },
-  "Video background removal": {
-    src: "/examples/demos/walk-alpha-poster.jpg",
-    alt: "",
-    href: "/video-background-remover/",
-  },
-  "Video object removal": {
-    src: "/examples/demos/dog-object-poster.jpg",
-    alt: "",
-    href: "/remove-object-from-video/",
-  },
-};
-
-export default function HomePage() {
-  const sentences = C.heroText.match(/[^.!?]+[.!?]+["']?/g) ?? [C.heroText];
-  const lede = sentences[0] ?? "";
-  const factline = sentences[sentences.length - 1] ?? "";
-  const note = sentences.slice(1, -1).join(" ");
-  const backLabel = "Drop in a photo and remove its background now";
-  const panelHref = "#panel-image_background_removal";
-  // "Drop in a photo" and the hero proof open the background remover's own
-  // file chooser in the bench beside them; they used to jump to an anchor, and
-  // the proof's comparison slider swallowed the tap, so both read as dead
-  // controls.
-  const openImagePicker = () => openLanePicker("image_background_removal");
   return (
-    <>
-      <SiteHeader config={siteConfig} currentPath="/" />
-      <main id="main">
-        <section className="stage wrap" id="tool">
-          <div className="stage-copy">
-            <h1>{C.h1}</h1>
-            <p className="lede">{lede}</p>
-            <div className="print-frame">
-              <BeforeAfter
-                before="/samples/sample-portrait.jpg"
-                after="/examples/demos/portrait-cut.png"
-                checker
-                onActivate={openImagePicker}
-                alt="Drag the handle to compare a portrait photo with its cut-out, the background replaced by a transparency checkerboard"
-              />
-            </div>
-            <SignedInLede mode="home" signedOut={factline} className="factline" />
-            <div className="stage-ctas">
-              {C.ctas.map((cta) => (
-                <a key={cta.href} className="link-quiet" href={cta.href}>
-                  {cta.label}
-                </a>
-              ))}
-            </div>
+    <SiteChrome config={config} path="/">
+      <section className="ac-hero pg-hero" aria-labelledby="home-h1">
+        <div className="ac-wrap">
+          <div className="pg-hero-copy">
+            <h1 className="ac-h1 pg-h1" id="home-h1">
+              {content.h1}
+            </h1>
+            {content.heroText ? <p className="ac-lead pg-lead">{inline(content.heroText)}</p> : null}
           </div>
-          <div className="tool-col">
-            <CutBench language="en" samples={HOME_SAMPLES} />
-          </div>
-        </section>
-        {note ? <p className="stage-note wrap">{note}</p> : null}
-        <RelatedTools />
-        {C.sections.map((s) => {
-          if (s.id === "how-it-works") {
-            return (
-              <div key={s.id} className="how-band wrap">
-                <SectionView s={s} />
-                <figure className="how-figure">
-                  <a href={panelHref} aria-label="Open the background remover tool and drop in a photo">
-                    <img
-                      src="/examples/demos/portrait-cut.png"
-                      alt="A portrait with the background cut away, shown on a transparency checkerboard"
-                      loading="lazy"
-                    />
-                  </a>
-                  <figcaption>Cut with this tool. Image: Pexels, free to use.</figcaption>
-                </figure>
-              </div>
-            );
-          }
-          if (s.id === "who-for") {
-            return (
-              <div key={s.id} className="how-band wrap">
-                <SectionView s={s} />
-                <figure className="how-figure">
-                  <a href={panelHref} aria-label="Open the background remover tool and drop in a photo">
-                    <img
-                      src="/examples/demos/walk-alpha-poster.jpg"
-                      alt="A frame of the sample video with its background cut away, shown on a transparency checkerboard"
-                      loading="lazy"
-                    />
-                  </a>
-                  <figcaption>
-                    A frame of the sample video after the background is removed, on the transparency
-                    checkerboard. Video: Pexels, free to use.
-                  </figcaption>
-                </figure>
-              </div>
-            );
-          }
-          if (s.id === "four-tasks") {
-            return (
-              <section className="block wrap" key={s.id} id={s.id}>
-                <h2>{s.title}</h2>
-                {s.body ? <p className="sub">{inline(s.body)}</p> : null}
-                <div className="cards task-grid">
-                  {(s.items ?? []).map((it) => {
-                    const media = TASK_MEDIA[it.title];
-                    return (
-                      <div className="card task-card" key={it.title}>
-                        {media ? (
-                          <a href={media.href} className="task-thumb" aria-label={`Open the ${it.title} tool`}>
-                            <img src={media.src} alt="" loading="lazy" />
-                          </a>
-                        ) : null}
-                        <h3>{media ? <a href={media.href}>{it.title}</a> : it.title}</h3>
-                        <p>{inline(it.body)}</p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-            );
-          }
-          if (s.id === "closing-cta") {
-            return (
-              <SectionView
-                key={s.id}
-                s={s}
-                backLabel={backLabel}
-                backHref={panelHref}
-                onBack={openImagePicker}
-              />
-            );
-          }
-          return <SectionView key={s.id} s={s} />;
-        })}
-        <FaqBlock faq={C.faq} />
-        <p className="faq-close wrap">
-          <a className="link-quiet" href={panelHref} onClick={openImagePicker}>
-            {backLabel}
-          </a>
-        </p>
-      </main>
-      <SiteFooter config={siteConfig} />
-    </>
+          <CutoutTool t={t} quote={t.toolQuoteFree} samples={samples} id="tool" />
+          <p className="pg-hero-note">
+            {inline(
+              "Full-size, watermark-free PNG, on your device. Need a cleaner edge on hair or glass? [Cloud refine](/pricing/) runs the same photo through a stronger model.",
+            )}
+          </p>
+        </div>
+      </section>
+
+      <Sections sections={sections} />
+
+      <Faq items={content.faq} title="Background removal questions" />
+
+      <ToolReturn
+        label={t.toolStart}
+        hint="Your photo never leaves this device for the free cut."
+      />
+    </SiteChrome>
   );
 }

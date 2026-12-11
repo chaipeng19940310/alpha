@@ -1,11 +1,11 @@
 {
   "name": "AlphaCut",
   "short_name": "AlphaCut",
-  "description": "Remove backgrounds from photos and videos online. Transparent PNG and WebM exports, no watermark, exact credit price shown before every job.",
+  "description": "Remove a photo's background in your browser and download a transparent PNG at its original size — no sign-up, no upload, no daily cap. Cloud refine when edges matter.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0a1418",
-  "theme_color": "#0a1418",
+  "background_color": "#f3f4f2",
+  "theme_color": "#f3f4f2",
   "icons": [
     {
       "src": "/favicon.svg",

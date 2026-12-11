@@ -138,16 +138,6 @@ export type ToolSpec = {
 };
 
 export type SiteConfig = {
-  /** The owner's analytics ids. The platform may store them as a list or as a
-   * keyed map (`{"ga4": "G-…"}`); SiteChrome normalizes both shapes before the
-   * tags reach the client island. */
-  analyticsTags?: string[] | {
-    ga4?: string;
-    clarity?: string;
-    gtm?: string;
-    cloudflare?: string;
-    plausible?: { src?: string; domain?: string };
-  };
   title: string;
   description: string;
   brandName: string;
@@ -209,6 +199,8 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
+  googleSiteVerification?: string | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

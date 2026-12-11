@@ -1,153 +1,183 @@
 {
-  "title": "Remove Object from Photo Online — AI Background Fill | AlphaCut",
-  "description": "Remove an object from a photo and let AI rebuild the background behind it. Mark the area, see the exact credit cost, get the clean full image.",
-  "h1": "Photo object removal — remove an object from a photo online",
-  "heroText": "Brush over anything you want gone — a passer-by, a bin, a power line — and AlphaCut erases it, rebuilding the area to match the scene around it. Upload is free; you see the job's exact credit cost before it runs.",
+  "title": "Remove an Object From a Photo — Free, Original Resolution | AlphaCut",
+  "description": "Remove an object from a photo free in your browser: mark what should go, get the spot filled at the original pixel size. No account, no upload.",
+  "h1": "Remove an object from a photo",
+  "heroText": "Upload your photo, mark the thing you want gone, and download the same picture with that spot filled in. It runs in your browser, at the photo's original resolution, and needs no account.",
   "ctas": [
     {
-      "label": "Remove an object now",
-      "href": "/remove-object-from-photo/",
+      "label": "Remove the object",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "See credit costs",
-      "href": "/pricing/",
+      "label": "See how video differs",
+      "href": "/remove-object-from-video/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Three steps, one photo.",
+      "id": "what-you-get",
+      "title": "What you get back",
+      "body": "The file you upload comes back at the width and height it started with, saved as a PNG with an alpha channel, so where the object was is now see-through. That matches how the PNG format stores transparency: an alpha value near zero is a fully transparent pixel, and it composites cleanly onto a new background later.",
+      "image": {
+        "src": "/images/edit-suite-desk.png",
+        "alt": "A desk with a computer showing open design files",
+        "caption": "The cleaned PNG drops straight into a design file",
+        "credit": "Josh Sorenson via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/design-templates-on-a-flat-screen-computer-monitor-1714202/"
+      }
+    },
+    {
+      "id": "how-the-erase-works",
+      "title": "How the erase works",
+      "body": "Marking an object builds a cut-out mask around it, and the tool fills that patch by rebuilding it from the pixels nearby.",
       "steps": [
         {
           "title": "Upload the photo",
-          "body": "A JPG or PNG. Uploading needs no account."
+          "body": "Add the picture you want to clean up; nothing is sent to a server for this step."
         },
         {
           "title": "Mark the object",
-          "body": "Brush over it, or type what it is if marking is easier by description."
+          "body": "Draw over the thing to remove. Keep the mark tight around it so the fill has clean pixels to work from."
         },
         {
-          "title": "Confirm and run",
-          "body": "The page shows the credit cost for this job first. Confirm, and processing erases the marked area and rebuilds the scene behind it."
+          "title": "Let it fill",
+          "body": "The masked patch is replaced by content that continues the surface around it."
+        },
+        {
+          "title": "Check and download",
+          "body": "Compare the cleaned spot with the rest of the photo, then save the transparent PNG."
         }
       ]
     },
     {
-      "id": "background-fill",
-      "title": "Background fill, not a blank patch",
-      "body": "The area left behind is generated to continue the photo, so the result is a usable picture, not a hole.",
+      "id": "where-it-holds",
+      "title": "Where the fill holds, and where it struggles",
+      "body": "The result depends on what sits behind the object, not on how big the object is.",
       "items": [
         {
-          "title": "Scene-matched result",
-          "body": "The rebuilt area follows the lighting, colour and texture around the object, so the fix does not read as an edit."
+          "title": "Plain surfaces",
+          "body": "A white wall, a wood desk or a product on a clean sheet fills convincingly, because the pixels around the patch match each other."
         },
         {
-          "title": "Worked example",
-          "body": "A street photo with a stranger on the right: brush the stranger, and the pavement and wall continue through where they stood. The output is the full original photo with that person gone."
+          "title": "Simple patterns",
+          "body": "Regular clothing, brick or tiled floors usually pass once the mark stays inside the pattern."
         },
         {
-          "title": "Nothing else changes",
-          "body": "Only the marked region is rewritten. The rest of the photo keeps its original pixels."
+          "title": "Busy or detailed areas",
+          "body": "Hair, fur, text and faces behind the object often leave a soft or smeared patch. Crop tighter or leave it out of the frame."
+        },
+        {
+          "title": "Objects that touch the edge",
+          "body": "An object cut off by the frame border has nothing to sample on that side, so the fill can look stretched."
         }
       ]
     },
     {
-      "id": "limitations",
-      "title": "Where it helps most — and does not",
-      "body": "Object removal is strongest when the area behind the object can be guessed from its surroundings.",
+      "id": "on-your-device",
+      "title": "It runs on your device",
+      "body": "This erase and the free background remover both run inside the browser tab, on your own computer or phone, and the photo is not uploaded for either step. On a recent desktop browser such as Chrome or Edge the work runs on the graphics chip, which keeps a full-size photo quick; on an older machine the same edit is made, only more slowly.",
       "items": [
         {
-          "title": "Works well",
-          "body": "People, signs, litter, cables and cars on pavement, walls, sky or foliage — backgrounds with a clear pattern to continue."
+          "title": "Why original resolution matters",
+          "body": "A shrink-to-fit preview blurs edges and makes the patched spot obvious. Here the output keeps the original pixel size, so you can crop in for a print or a store listing."
         },
         {
-          "title": "Harder cases",
-          "body": "Very large removals, or objects hiding fine repeated detail like faces behind fingers, may need a second, tighter pass."
-        },
-        {
-          "title": "Videos are a different tool",
-          "body": "A moving subject needs frame-by-frame work — use the [video object removal tool](/remove-object-from-video/) instead. If you would rather have the whole video background gone than filled in, the [video background remover](/video-background-remover/) exports transparent WebM clips."
-        },
-        {
-          "title": "This is not a cutout tool",
-          "body": "The result is a full photo, not a transparent image with an alpha channel. To cut a subject out instead, use the [image background removal tool](/transparent-png/)."
+          "title": "What no account means",
+          "body": "There is no sign-in to reach the tool, no daily pass to wait for and no count of uses on this step."
         }
       ]
     },
     {
-      "id": "costs",
-      "title": "What a job costs",
-      "body": "This task is billed in credits and every job shows its credit cost before you commit — never a surprise charge. Sign in to process your photo.",
-      "items": [
-        {
-          "title": "Free use",
-          "body": "Upload for a quote without an account. Get 30 credits a month once you sign in with Google, plus a small grant for new accounts."
-        },
-        {
-          "title": "When you need more",
-          "body": "The [pricing page](/pricing/) lists Starter, Pro and a 31-day pass."
-        }
-      ]
+      "id": "when-it-is-the-wrong-tool",
+      "title": "When to use another tool instead",
+      "body": "This page removes things from still photos. Two neighbours cover the moving cases, and neither promise is free.",
+      "table": {
+        "caption": "Which job belongs on which page",
+        "columns": [
+          "Your job",
+          "Where it belongs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Erase an unwanted object in a still photo",
+              "This page, free on your device"
+            ]
+          },
+          {
+            "cells": [
+              "Cut the whole background out of a photo",
+              "[Free background remover](/), free on your device"
+            ]
+          },
+          {
+            "cells": [
+              "Replace a moving subject with transparency across a video",
+              "[Video background remover](/video-background-remover/), sold on the paid plans"
+            ]
+          },
+          {
+            "cells": [
+              "Erase something that moves through several frames",
+              "[Remove an object from a video](/remove-object-from-video/), sold on the paid plans"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
     },
     {
-      "id": "closing-cta",
-      "title": "Ready to clean up your photo?",
-      "body": "Mark the object and see the fixed photo in one pass."
+      "id": "closing",
+      "title": "Clean the spot up now",
+      "body": "Upload the photo and mark what should go, all on this device."
     }
   ],
   "faq": [
     {
-      "question": "What exactly do I get back?",
-      "answer": "The clean full image at the photo's original resolution, with the object replaced by generated background fill and no watermark. You download it directly."
+      "question": "Can I remove a person from a group photo?",
+      "answer": "Yes, when there is coverage or open space around them, but a person is a large mark and the fill has to continue whatever sits behind. Keep the mark to the body, leave faces and hands that should stay unmarked, and check the result closely before you use it."
     },
     {
-      "question": "What happens if I run out of credits?",
-      "answer": "The job stops before spending anything and tells you if your balance is too low. You can wait for your monthly credits or buy Starter, Pro or the 31-day pass."
+      "question": "Does it work on product photos?",
+      "answer": "It is strongest on product shots, because a plain backdrop gives the fill clean pixels on every side. Marks stay inside the object's outline, and the export keeps the shot's original resolution, which is what marketplaces and print jobs expect."
     },
     {
-      "question": "Do I need to install anything?",
-      "answer": "No. You upload the photo from your device and download the finished image; there is nothing to install and it works on a modern desktop or phone."
+      "question": "What file do I download?",
+      "answer": "A PNG at the same width and height as your upload, with the erased area transparent. Design tools and store listings accept it; if you need an opaque file, flatten it onto a background in your editor afterwards."
     },
     {
-      "question": "Can it handle video too?",
-      "answer": "Yes, on a separate tool built for clips: see the [video object removal page](/remove-object-from-video/)."
+      "question": "Can I use the result commercially?",
+      "answer": "You keep the rights to your own photo and to the edit. The tool does not add a watermark, and nothing in the free step limits commercial use of the result."
+    },
+    {
+      "question": "Does it work on my phone?",
+      "answer": "The tool is built for a browser, so a phone with a current browser works, but large photos take longer there than on a desktop. For a batch of photos, a desktop with Chrome or Edge is the faster place to work."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "AlphaCut Photo Object Removal",
-        "applicationCategory": "PhotoEditingApplication",
-        "operatingSystem": "Web",
-        "description": "Online tool that removes an object from a photo and fills the area with AI-generated background.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://alphacutonline.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Remove Object from Photo",
-            "item": "https://alphacutonline.com/remove-object-from-photo/"
-          }
-        ]
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "AlphaCut — remove an object from a photo",
+    "url": "https://alphacutonline.com/remove-object-from-photo/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "isPartOf": {
+      "@id": "https://alphacutonline.com/#website"
+    }
+  },
+  "hero": {
+    "src": "/images/home-hands-crop.png",
+    "alt": "Two hands holding a printed photo against a plain wall",
+    "caption": "A printed photo ready to be cleaned up on screen",
+    "credit": "Ron Lach via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/person-holding-black-and-white-photo-10472995/"
   }
 }

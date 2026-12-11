@@ -1,180 +1,184 @@
 "use client";
 
+// The site's header and footer: the one shell every page renders.
+//
+// Contract this file keeps (the platform measures it on the rendered page):
+// - exports SiteHeader and SiteFooter;
+// - the navigation comes from config.nav, and the link of the page being read
+//   carries aria-current="page";
+// - the brand is config.brandLogo beside config.brandName;
+// - the footer lists config.footerGroups (every page of the site is reachable
+//   from the header or the footer) and config.footerNote as the smallprint;
+// - on a phone the links fold into one menu the visitor opens, labelled with
+//   its own words from lib/ui-strings.ts.
+//
+// Every word the site's own code writes comes from lib/ui-strings.ts; page copy
+// comes from content/*.json.
+
+import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactElement } from "react";
+import { AccountArea } from "@/components/AccountArea";
+import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
 
-import type { SiteConfig } from "../../lib/site-config";
-import { AuthControls } from "./AuthControls";
-import { AnalyticsTags } from "./AnalyticsTags";
-import { PageTelemetry } from "./telemetry";
+// `currentPath` is optional: the header works out the page being read from the
+// router itself (usePathname), so no page has to pass it; when a page does know
+// its path it can hand it over as `currentPath` (or the older `path`) and that
+// wins.
+export type ChromeProps = { config: SiteConfig; path?: string; currentPath?: string; language?: string };
 
-// The site's shared chrome: the header and footer every page renders. Drawn
-// from the approved first-screen comp (.shipsite/plan/approved-drafts/
-// home.html) and kept in the site's own stylesheet (app/globals.css). Pages
-// pass the site config in as a prop; usePathname() keeps aria-current right
-// on every route even when a page does not pass currentPath.
-
-const CONTACT = { label: "Contact", href: "/contact/" } as const;
-
-// Plain-text links to every tool page, so each page of the site links to all
-// four tools. Rendered in the footer; a link a footer group already carries is
-// not repeated.
-const TOOL_LINKS = [
-  { label: "Transparent PNG", href: "/transparent-png/" },
-  { label: "Remove object from photo", href: "/remove-object-from-photo/" },
-  { label: "Video background remover", href: "/video-background-remover/" },
-  { label: "Remove object from video", href: "/remove-object-from-video/" },
-] as const;
-
-function FooterTools({ config }: { config: SiteConfig }): ReactElement | null {
-  const listed = new Set(
-    (config.footerGroups ?? []).flatMap((group) => group.links.map((link) => link.href)),
-  );
-  const links = TOOL_LINKS.filter((link) => !listed.has(link.href));
-  if (links.length === 0) return null;
-  return (
-    <nav aria-label="Tools">
-      <h4>Tools</h4>
-      <ul>
-        {links.map((link) => (
-          <li key={link.href}>
-            <a href={link.href}>{link.label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+function samePath(a: string, b: string): boolean {
+  const norm = (value: string) => (value === "/" ? "/" : value.replace(/\/+$/, "") + "/");
+  return norm(a || "/") === norm(b || "/");
 }
 
-function BrandMark(): ReactElement {
-  return (
-    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#122229" />
-        <rect x="13" y="13" width="13" height="13" fill="#f2b544" />
-        <rect x="38" y="13" width="13" height="13" fill="#1a2e36" />
-        <rect x="13" y="38" width="13" height="13" fill="#1a2e36" />
-        <rect x="38" y="38" width="13" height="13" fill="#f2b544" />
-        <path d="M31 21 L49 43 L31 43 Z" fill="#e9eef1" />
-      </svg>
-  );
-}
+export function SiteHeader({ config, path, currentPath, language }: ChromeProps) {
+  const t = uiStringsFor(language || config.language || "en");
+  const routerPath = usePathname();
+  // The page being read: an explicit currentPath from the page, else the
+  // router's own pathname, else the older `path` prop, else the home page.
+  const activePath = currentPath || routerPath || path || "/";
+  const [open, setOpen] = useState(false);
 
-export function SiteHeader({
-  config,
-  currentPath,
-}: {
-  config: SiteConfig;
-  currentPath?: string;
-}): ReactElement {
-  const pathname = usePathname();
-  const current = currentPath ?? pathname;
-  const rows = [...config.nav];
-  if (!rows.some((l) => l.href === CONTACT.href)) rows.push(CONTACT);
-  // The platform writes the owner's GA4 id either as a list or as a keyed map
-  return (
-    <>
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <AnalyticsTags tags={config.analyticsTags} />
-      <header className="site-header">
-        <div className="wrap bar">
-          <a className="brand" href="/" aria-label="AlphaCut home">
-            {config.brandLogo ? (
-              <img
-                className="brand-logo"
-                src={config.brandLogo}
-                alt=""
-                width={30}
-                height={30}
-              />
-            ) : (
-              <BrandMark />
-            )}
-            AlphaCut
-          </a>
-          <nav className="nav" aria-label="Primary">
-            {rows.map((row) => (
-              <a
-                key={row.href}
-                href={row.href}
-                aria-current={row.href === current ? "page" : undefined}
-              >
-                {row.label}
-              </a>
-            ))}
-          </nav>
-          <details className="mnav">
-            <summary>Menu</summary>
-            <nav aria-label="Primary menu">
-              {rows.map((row) => (
-                <a
-                  key={row.href}
-                  href={row.href}
-                  aria-current={row.href === current ? "page" : undefined}
-                >
-                  {row.label}
-                </a>
-              ))}
-            </nav>
-          </details>
-          <AuthControls />
-        </div>
-      </header>
-    </>
-  );
-}
+  // A drawer left open while the viewport grows would cover the desktop bar.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
-export function SiteFooter({ config }: { config: SiteConfig }): ReactElement {
+  const nav = (config.nav || []).filter((item) => item && item.href);
+
   return (
-    <footer className="site-footer">
-      <div className="wrap inner">
-        <div className="fgrid">
-          <div>
-            <a
-              className="brand"
-              href="/"
-              style={{ marginBottom: 12, display: "inline-flex" }}
-            >
-              {config.brandLogo ? (
-                <img
-                  className="brand-logo"
-                  src={config.brandLogo}
-                  alt=""
-                  width={30}
-                  height={30}
-                />
-              ) : (
-                <BrandMark />
-              )}
-              AlphaCut
-            </a>
+    <header className="ac-header">
+      <div className="ac-wrap ac-header-row">
+        <Link href="/" className="ac-brand" aria-label={t.brandHome}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={config.brandLogo || "/brand/logo.svg"} alt="" width={28} height={28} className="ac-mark" />
+          <span className="ac-brand-name">{config.brandName || "AlphaCut"}</span>
+        </Link>
+
+        <nav className="ac-nav" aria-label={t.navLabel}>
+          {nav.map((item) => {
+            const here = samePath(activePath, item.href);
+            return (
+              <Link key={item.href} href={item.href} aria-current={here ? "page" : undefined} className="ac-nav-link">
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="ac-header-end">
+          <div className="ac-account">
+            <AccountArea />
           </div>
-          <FooterTools config={config} />
-          {(config.footerGroups ?? []).map((group) => (
-            <nav key={group.title} aria-label={group.title}>
-              <h4>{group.title}</h4>
-              <ul>
-                {group.links.map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href}>{link.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+          <button
+            type="button"
+            className="ac-menu-toggle"
+            aria-expanded={open}
+            aria-controls="ac-menu"
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="ac-menu-bars" aria-hidden="true">
+              <i />
+              <i />
+            </span>
+            {t.menuLabel}
+          </button>
         </div>
-        <p className="fnote">{config.footerNote}</p>
-        <p className="fnote">
-          Last updated <time dateTime="2026-12-03">December 3, 2026</time>
-        </p>
-        <p className="fnote">
-          <a href="https://shipsite.ai" target="_blank" rel="noopener noreferrer">
-            Made with ShipSite.ai
-          </a>
-        </p>
       </div>
-      <PageTelemetry />
+
+      <div id="ac-menu" className="ac-menu" hidden={!open}>
+        <nav className="ac-menu-links" aria-label={t.navLabel}>
+          {nav.map((item) => {
+            const here = samePath(activePath, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={here ? "page" : undefined}
+                className="ac-menu-link"
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="ac-menu-account">
+          <AccountArea layout="list" />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter({ config, path, currentPath, language }: ChromeProps) {
+  const t = uiStringsFor(language || config.language || "en");
+  const routerPath = usePathname();
+  // Same rule as the header: the router knows the page being read.
+  const activePath = currentPath || routerPath || path || "/";
+  const groups = config.footerGroups || [];
+
+  return (
+    <footer className="ac-footer">
+      <div className="ac-wrap ac-footer-grid">
+        <div className="ac-footer-brand">
+          <Link href="/" className="ac-brand" aria-label={t.brandHome}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={config.brandLogo || "/brand/logo.svg"} alt="" width={26} height={26} className="ac-mark" />
+            <span className="ac-brand-name">{config.brandName || "AlphaCut"}</span>
+          </Link>
+          <p className="ac-footer-note">{config.footerNote}</p>
+        </div>
+
+        {groups.map((group) => (
+          <nav key={group.title} className="ac-footer-group" aria-label={group.title}>
+            <h2 className="ac-footer-title">{group.title}</h2>
+            <ul className="ac-footer-links">
+              {(group.links || []).map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} aria-current={samePath(activePath, item.href) ? "page" : undefined}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div className="ac-wrap ac-footer-end">
+        <p className="ac-footer-small">© {new Date().getFullYear()} {config.brandName || "AlphaCut"}</p>
+      </div>
     </footer>
+  );
+}
+
+/** The page shell: skip link, header, one main landmark, the footer. */
+export function SiteChrome({
+  config,
+  path,
+  currentPath,
+  language,
+  children,
+}: ChromeProps & { children: ReactNode }) {
+  const t = uiStringsFor(language || config.language || "en");
+  return (
+    <div className="ac-page">
+      <a className="ac-skip" href="#main">
+        {t.skipToContent}
+      </a>
+      <SiteHeader config={config} path={path} currentPath={currentPath} language={language} />
+      <main id="main" className="ac-main">
+        {children}
+      </main>
+      <SiteFooter config={config} path={path} currentPath={currentPath} language={language} />
+    </div>
   );
 }

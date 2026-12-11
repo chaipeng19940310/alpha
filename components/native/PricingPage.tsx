@@ -1,232 +1,102 @@
-import type { ReactElement } from "react";
+import type { PageContent, Route } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
+import { SiteChrome } from "@/components/site/SiteChrome";
+import { Faq, PageHero, SectionBlock, type Section, type SectionItem } from "@/components/site/PageParts";
+import { inline } from "@/components/site/inline";
+import pricingJson from "../../content/pricing.json";
 
-import type { PageContent } from "../../lib/content";
-import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { RelatedTools } from "../site/RelatedTools";
-import { siteConfig } from "../../lib/site-config";
-import { inline } from "../site/inline";
-import { PlansArea, type PlanCard } from "../site/PlansArea";
-import { uiStringsFor } from "../../lib/ui-strings";
+// Pricing: four cards side by side, the numbers buyers pay today, one button
+// per paid plan straight to that plan's checkout, the comparison table under
+// them and the FAQ last. The copy is content/pricing.json, kept in its order.
 
-const pui = uiStringsFor("en");
+type Cta = { label: string; href: string; primary?: boolean; action?: string; product?: string };
 
-// Sentences of an approved item body become the card's short list, word for
-// word — never paraphrased.
-function sentences(body?: string): string[] {
-  return (body ?? "")
-    .split(/(?<=\.)\s+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
+const raw = pricingJson as unknown as PageContent & { h1?: string; heroText?: string; ctas?: Cta[] };
+const sections = (raw.sections ?? []) as unknown as Section[];
+const ctas = raw.ctas ?? [];
+
+const PRODUCT_BY_CARD = ["", "pro", "pro-annual", "pack"];
+
+function ctaFor(product: string): Cta | undefined {
+  return ctas.find((cta) => cta.product === product);
 }
 
-function Table({
-  t,
-}: {
-  t: NonNullable<NonNullable<PageContent["sections"]>[number]["table"]>;
-}) {
+/** "Pro" → "$6" big, "a month · 18 cloud uses…" small: the price leads the card. */
+function splitPrice(body: string): { price: string; rest: string } {
+  const at = body.indexOf(" · ");
+  if (at === -1) return { price: "", rest: body };
+  return { price: body.slice(0, at), rest: body.slice(at + 3) };
+}
+
+function PlanCards({ items }: { items: SectionItem[] }) {
   return (
-    <>
-      <table className="restack" aria-label={t.caption}>
-        {t.caption ? <caption>{t.caption}</caption> : null}
-        <thead>
-          <tr>
-            {t.columns.map((c) => (
-              <th key={c} scope="col">
-                {c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {t.rows.map((r, i) => (
-            <tr key={i} className={r.status ? `st-${r.status}` : undefined}>
-              {r.cells.map((c, j) =>
-                j === 0 ? (
-                  <th key={j} scope="row">
-                    {c}
-                  </th>
-                ) : (
-                  <td key={j} data-label={t.columns[j]}>{inline(c)}</td>
-                ),
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {t.lastCheckedAt ? (
-        <p className="updated">
-          Facts checked{" "}
-          <time dateTime={t.lastCheckedAt}>{t.lastCheckedAt}</time>
-        </p>
-      ) : null}
-    </>
+    <div className="ac-plans">
+      {items.map((item, index) => {
+        if (typeof item === "string") return null;
+        const product = PRODUCT_BY_CARD[index] ?? "";
+        const cta = product ? ctaFor(product) : undefined;
+        const { price, rest } = splitPrice(item.body ?? "");
+        const free = index === 0;
+        return (
+          <article className={`ac-plan${index === 1 ? " ac-plan-lead" : ""}`} key={index}>
+            <h3 className="ac-plan-name">{item.title}</h3>
+            {price ? <p className="ac-plan-price">{price}</p> : null}
+            <p className="ac-plan-body">{inline(rest)}</p>
+            {cta ? (
+              <a
+                className={index === 1 ? "ss-primary ac-plan-cta" : "ac-plan-cta ac-plan-cta-quiet"}
+                href={`/api/pay/checkout?plan=${product}`}
+                data-shipsite-checkout
+                data-product={product}
+              >
+                {cta.label}
+              </a>
+            ) : null}
+            {free ? (
+              <a className="ac-plan-cta ac-plan-cta-quiet" href="/">
+                {ctas.find((c) => !c.product)?.label ?? "Try the free cut"}
+              </a>
+            ) : null}
+          </article>
+        );
+      })}
+    </div>
   );
 }
 
-export default function PricingPage({
-  content,
-}: {
-  content: PageContent;
-}): ReactElement {
-  const sections = content.sections ?? [];
-  const plans = sections.find((s) => s.id === "plans");
-  const comparison = sections.find((s) => s.id === "comparison");
-  const faqSection = sections.find((s) => s.id === "faq");
-  const items = plans?.items ?? [];
-  const pick = (i: number) => {
-    const title = items[i]?.title ?? "";
-    const dash = title.split("–");
-    return {
-      name: (dash[0] ?? title).trim(),
-      forLine: dash.slice(1).join("–").trim(),
-      body: items[i]?.body ?? "",
-    };
-  };
-  const free = pick(0);
-  const starter = pick(1);
-  const starterY = pick(2);
-  const pro = pick(3);
-  const proY = pick(4);
-  const pass = pick(5);
-
-  const monthly: PlanCard[] = [
-    {
-      name: free.name,
-      forLine: free.forLine,
-      price: "$0",
-      features: sentences(free.body),
-      free: true,
-      ctaLabel: "Start free",
-      ctaHref: "/",
-    },
-    {
-      name: starter.name,
-      forLine: starter.forLine,
-      price: "$1.49",
-      was: "$9",
-      per: "for the first month",
-      then: "then $9/month",
-      features: sentences(starter.body),
-      popular: true,
-      product: "starter",
-      ctaLabel: "Get Starter — $1.49 first month",
-      ctaMoment: "pricing",
-      ctaOffer: "starter-intro",
-    },
-    {
-      name: pro.name,
-      forLine: pro.forLine,
-      price: "$24",
-      per: "per month",
-      features: sentences(pro.body),
-      product: "pro",
-      // Comparison only: the entry offer leads, Pro never outshouts it.
-      comparison: true,
-      save: "save $48/yr",
-      ctaLabel: "Get Pro",
-      ctaMoment: "pricing",
-    },
-  ];
-  const yearly: PlanCard[] = [
-    {
-      name: free.name,
-      forLine: free.forLine,
-      price: "$0",
-      features: sentences(free.body),
-      free: true,
-      ctaLabel: "Start free",
-      ctaHref: "/",
-    },
-    {
-      name: starterY.name,
-      forLine: starterY.forLine,
-      price: "$7.50",
-      per: "per month",
-      was: "$9",
-      save: "save 17% — two months free",
-      billed: "billed $90 a year",
-      features: sentences(starterY.body),
-      product: "starter-annual",
-      ctaLabel: "Get Starter yearly",
-      ctaMoment: "pricing",
-    },
-    {
-      name: proY.name,
-      forLine: proY.forLine,
-      price: "$20",
-      per: "per month",
-      was: "$24",
-      save: "save $48 a year vs monthly",
-      billed: "billed $240 a year",
-      features: sentences(proY.body),
-      product: "pro-annual",
-      ctaLabel: "Get Pro yearly",
-      ctaMoment: "pricing",
-    },
-  ];
-
-  const creditPass: PlanCard = {
-    name: pass.name,
-    forLine: pass.forLine,
-    price: "$19",
-    per: "one-time · 500 credits · 31 days",
-    features: sentences(pass.body),
-    product: "pass-500",
-    comparison: true,
-    ctaLabel: pui.passCta,
-    ctaMoment: "pricing",
-  };
-
+export default function PricingPage({ config }: { route: Route; content: PageContent; config: SiteConfig }) {
   return (
-    <>
-      <SiteHeader config={siteConfig} currentPath="/pricing/" />
-      <main id="main">
-        <div className="wrap pagehead">
-          <h1>{content.h1}</h1>
-          <p className="lede">{inline(content.heroText)}</p>
-          <p className="updated">Last updated: <time dateTime="2026-12-01">1 December 2026</time></p>
-        </div>
-        <section className="wrap" id="plans">
-          <h2>{plans?.title}</h2>
-          {plans?.body ? <p className="sub">{inline(plans.body)}</p> : null}
-          <PlansArea monthly={[...monthly, creditPass]} yearly={[...yearly, creditPass]} />
-          <p className="portal-line">
-            <a href="/api/pay/portal" data-shipsite-billing-portal="true">
-              Billing portal
-            </a>{" "}
-            — manage or cancel your plan and payment method any time.
-          </p>
-        </section>
-        <RelatedTools />
-        {comparison?.table ? (
-          <section className="wrap" id="comparison">
-            <h2>{comparison.title}</h2>
-            {comparison.body ? (
-              <p className="sub">{inline(comparison.body)}</p>
-            ) : null}
-            <Table t={comparison.table} />
+    <SiteChrome config={config} path="/pricing/">
+      <PageHero title={raw.h1 ?? raw.title} lead={raw.heroText} wide />
+      {sections.map((section) =>
+        section.id === "plans" ? (
+          <section className="pg-section" id="plans" key="plans" aria-labelledby="plans-h">
+            <div className="ac-wrap pg-section-inner">
+              <div className="pg-section-head">
+                <h2 className="pg-h2" id="plans-h">
+                  {section.title}
+                </h2>
+              </div>
+              <div className="pg-section-body">
+                {section.body ? <p className="ac-p">{inline(section.body)}</p> : null}
+                <PlanCards items={section.items ?? []} />
+                <p className="ac-manage-line">
+                  <a className="ac-plan-cta ac-plan-cta-quiet" href="/api/pay/portal" data-shipsite-billing-portal="true">
+                    Manage or cancel a subscription
+                  </a>
+                  <span>
+                    Signed in with the email you bought with; a monthly or yearly plan can be changed or cancelled
+                    there, and sign-in is asked for if you are not.
+                  </span>
+                </p>
+              </div>
+            </div>
           </section>
-        ) : null}
-        {faqSection ? (
-          <section className="wrap" id="faq">
-            <h2>{faqSection.title}</h2>
-            {faqSection.body ? (
-              <p className="sub">{inline(faqSection.body)}</p>
-            ) : null}
-            <ul className="faq-list">
-              {(content.faq ?? []).map((f) => (
-                <li key={f.question}>
-                  <details>
-                    <summary>{f.question}</summary>
-                    <p>{inline(f.answer)}</p>
-                  </details>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-      </main>
-      <SiteFooter config={siteConfig} />
-    </>
+        ) : (
+          <SectionBlock key={section.id} section={section} />
+        ),
+      )}
+      <Faq items={raw.faq} title="Pricing questions" />
+    </SiteChrome>
   );
 }

@@ -1,39 +1,39 @@
 {
-  "title": "Privacy Policy | AlphaCut",
-  "description": "How AlphaCut handles your uploads, account data and results: what is stored, how processing works, and how to have your data deleted.",
-  "h1": "Privacy policy",
-  "heroText": "This policy explains what AlphaCut collects, what happens to the files you upload, and how to have them deleted. It covers the whole site.",
+  "title": "Privacy — Where Your Photos Are Processed | AlphaCut",
+  "description": "The free cut runs on your device and the photo is never uploaded. A cloud job sends the photo to AlphaCut's server to be cut. What we hold, and how to delete it.",
+  "h1": "Privacy: where your photos go",
+  "heroText": "There are two cuts here and they treat your photo very differently. The free cut never moves the file off your device; a cloud job sends it to AlphaCut's server so a stronger model can process it. This page says what each one does, what we hold about you, and how to have it removed.",
   "ctas": [
     {
-      "label": "Back to the tools",
+      "label": "Cut a photo on your device",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Ask for your data to be deleted",
+      "href": "/contact/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "data-collected",
-      "title": "What we collect",
-      "body": "Only what the tool needs to run and bill.",
+      "id": "the-free-cut-stays-on-your-device",
+      "title": "The free cut stays on your device",
+      "body": "When you choose a photo on the [background remover](/), the file is read by the browser tab and nowhere else. No part of it is sent to AlphaCut, to a partner, or to a stats service.",
       "items": [
         {
-          "title": "Your uploads",
-          "body": "The images and videos you submit, kept only as long as needed to deliver your result and shown in your account history if you are signed in."
+          "title": "Nothing to store",
+          "body": "A file that never leaves your device cannot be held in a database or shown to anyone. There is no upload step and no copy for us to delete."
         },
         {
-          "title": "Account details",
-          "body": "If you sign in with Google, we store your Google account identifier and email so your credits and history stay with you."
+          "title": "What the page does record",
+          "body": "A count of cuts started and finished, with no photo and no identifying detail, so we can see whether the tool works. It is not tied to your name or address."
         },
         {
-          "title": "Usage records",
-          "body": "A record of each job: what kind it was, when it ran and how many credits it used. This is how your balance stays correct."
+          "title": "Working offline",
+          "body": "Because the cut is local, it carries on if your connection drops once the page has loaded."
         }
       ]
-    },
-    {
-      "id": "how-processing-works",
-      "title": "How your files are processed",
-      "body": "Your upload is sent from your browser to the AlphaCut server, which runs the job through paid third-party AI model services. Files are used only to produce your result; they are not sold, not used to train models, and not shared for advertising."
     },
     {
       "id": "your-files",
@@ -41,15 +41,95 @@
       "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     },
     {
-      "id": "your-choices",
-      "title": "Your choices",
-      "body": "You can request deletion of your uploads, history and account at any time through the [contact form](/contact/). Cookies and what they do are described separately in the [cookie policy](/cookies/)."
+      "id": "the-cloud-job",
+      "title": "The cloud job",
+      "body": "Pro sends one photo to AlphaCut's server, which passes it to a stronger cloud model and returns the cut. The server holds the photo only while the job is being processed and deletes it when the job finishes.",
+      "items": [
+        {
+          "title": "Who can see the photo",
+          "body": "The job is processed automatically. Nobody at AlphaCut looks at it unless you write in with a problem and attach it."
+        },
+        {
+          "title": "What is kept afterwards",
+          "body": "The output stops being served once it is downloaded, and the job is recorded as a count against your allowance with no picture attached."
+        },
+        {
+          "title": "If a job is not finished",
+          "body": "A job that errors is closed and its input deleted, and the allowance is not charged for it."
+        }
+      ]
+    },
+    {
+      "id": "what-we-hold-about-your-account",
+      "title": "What we hold about your account",
+      "body": "Only what running a paid plan needs: your email, the plan and the dates it renews or ends, the invoice record, and the count of cloud jobs used this period.",
+      "items": [
+        {
+          "title": "Payment details",
+          "body": "Card numbers are entered on the payment provider's checkout page and never reach AlphaCut. We see the result of a charge, not the card."
+        },
+        {
+          "title": "No tracking of your photos",
+          "body": "We do not build a profile of the images you cut, and we do not use your photos to train anything."
+        },
+        {
+          "title": "Children",
+          "body": "AlphaCut is not for children under 13. An account created by mistake is deleted on request."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights over your data",
+      "body": "You may ask what we hold about you, have it corrected, or have it deleted. Deletion runs from the account page or from one message sent through the [contact form](/contact/).",
+      "items": [
+        {
+          "title": "Deleting your account",
+          "body": "[Your Account](/account/) has the delete action. It removes the email, the plan record and the job history, and a credit balance goes with it."
+        },
+        {
+          "title": "When a record must stay",
+          "body": "An invoice is kept for as long as tax law requires even after an account is deleted, as the [UK regulator's erasure guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure) allows; it is not used for anything else."
+        },
+        {
+          "title": "Complaints",
+          "body": "If our answer does not settle the matter, you may complain to your local data protection authority."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are my photos uploaded when I use the free tool?",
+      "answer": "No. The free cut runs in your browser and the photo stays on your device. Only a cloud job on Pro sends a photo to AlphaCut's server, and it is deleted when the job finishes."
+    },
+    {
+      "question": "Do you sell data or show adverts?",
+      "answer": "No. AlphaCut sells plans, not data. There is no advertising network on the site and no profile of your photos is built or shared."
+    },
+    {
+      "question": "Where are cloud jobs processed?",
+      "answer": "A cloud job runs on AlphaCut's server and is handed to a third-party image model on that server. Both are used only to produce your cut, under contract, and the output is deleted after download."
+    },
+    {
+      "question": "How do I get a copy of what you hold about me?",
+      "answer": "Write through the contact form from the email on your account and ask for a copy of your record. You get a plain list of what we hold, normally within a month, and a deletion can follow the same request."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy",
-    "url": "https://alphacutonline.com/privacy/"
+    "name": "Privacy",
+    "url": "https://alphacutonline.com/privacy/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AlphaCut",
+      "url": "https://alphacutonline.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AlphaCut",
+      "url": "https://alphacutonline.com/"
+    }
   }
 }

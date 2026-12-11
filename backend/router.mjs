@@ -1,11 +1,10 @@
-// The Worker's /api dispatch. Pages call: quote, upload, jobs, file,
-// auth/config, auth/me, pay/plan, pay/checkout, pay/portal, _site/contact,
-// _site/events. Every route answers JSON for scripts and a human redirect or
-// page for a browser hit on a visitor-facing entry point (checkout, portal).
+// The Worker's /api dispatch. Pages call: cut/cloud, cut/usage, auth/config,
+// auth/me, pay/plan, pay/checkout, pay/portal, _site/contact, _site/events.
+// Every route answers JSON for scripts and a human redirect or page for a
+// browser hit on a visitor-facing entry point (checkout, portal).
 
 import { errJson, isVisitorNavigation } from "./util.mjs";
-import { handleQuote, handleCreateJob, handleJobStatus } from "./jobs.mjs";
-import { handleUpload, handleUploadPut, handleFile } from "./storage.mjs";
+import { handleCutCloud, handleCutUsage } from "./cut.mjs";
 import { handleConfig, handleMe, handleGoogleStart, handleGoogleCallback, handleLogout } from "./auth.mjs";
 import { handlePlan, handleStatus, handleCheckout, handlePayReturn, handleWebhook, handlePortal } from "./pay.mjs";
 import { handleContact, handleEvents } from "./contact_events.mjs";
@@ -31,17 +30,9 @@ export async function handleApiRequest(request, env, ctx) {
     // Any fresh database (new environment, local dev) gets its schema on the
     // first API request; on the migrated databases this is a no-op.
     await ensureSchema(db);
-    // ---- tools (upload is anonymous; jobs meter and charge) ----
-    if (path === "/api/quote" && method === "POST") return handleQuote(request, env, db);
-    if (path === "/api/upload" && method === "POST") return handleUpload(request, env, db);
-    if (path === "/api/upload/put" && (method === "PUT" || method === "POST")) return handleUploadPut(request, env, db);
-    if (path === "/api/jobs" && method === "POST") return handleCreateJob(request, env, db, ctx);
-    if (path.startsWith("/api/jobs/") && method === "GET") {
-      return handleJobStatus(request, env, db, decodeURIComponent(path.slice("/api/jobs/".length)));
-    }
-    if (path.startsWith("/api/file/") && method === "GET") {
-      return handleFile(request, env, db, decodeURIComponent(path.slice("/api/file/".length)));
-    }
+    // ---- the one metered route and its read-only counter ----
+    if (path === "/api/cut/cloud" && method === "POST") return handleCutCloud(request, env, db);
+    if (path === "/api/cut/usage" && method === "GET") return handleCutUsage(request, env, db);
     // ---- sign-in ----
     if (path === "/api/auth/me" && method === "GET") return handleMe(request, env, db);
     if (path === "/api/auth/google/callback" && method === "GET") return handleGoogleCallback(request, env, db);

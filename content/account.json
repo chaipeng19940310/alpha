@@ -1,61 +1,77 @@
 {
   "title": "Your Account | AlphaCut",
-  "description": "Your AlphaCut account in one place: credit balance, this month's usage, your current plan, and the history of every background and object removal task.",
+  "description": "Sign in to AlphaCut to see your plan, this month's cloud jobs and your credit balance, and to cancel, change or delete your account.",
   "h1": "Your account",
-  "heroText": "Sign in with Google to see your credit balance, this month's usage, your current plan and every task you have run.",
+  "heroText": "Sign in with the email you bought with to see one screen: the plan on your account, the cloud jobs this month, the credits left in a one-time pack, and the buttons to cancel, switch plans or delete everything.",
   "ctas": [
     {
-      "label": "Manage plan and billing",
-      "href": "/pricing/",
-      "primary": true
+      "label": "Sign in to your account",
+      "href": "/account/",
+      "primary": true,
+      "action": "google_login"
     },
     {
-      "label": "Contact support",
-      "href": "/contact/",
+      "label": "See the plans and what they include",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "balance-and-plan",
-      "title": "Balance and plan",
-      "body": "This page shows the two numbers that decide what you can run today: the credits left in your balance and the plan they come from. Each job quotes its credit cost before it runs, so you always know what a task will take before you commit it.",
+      "id": "plan-and-jobs-this-month",
+      "title": "Plan and jobs this month",
+      "body": "This screen holds the live numbers, so check them here rather than in an invoice.",
       "items": [
         {
-          "title": "Credit balance",
-          "body": "Credits left to spend, refreshed on your billing date. The number beside it is the monthly refill your plan carries."
+          "title": "The plan on the account",
+          "body": "Pro monthly, Pro yearly, a one-time credit pack or no plan at all. A subscription shows the date it renews; a pack shows only its balance, because pack credits do not expire."
         },
         {
-          "title": "Current plan",
-          "body": "The tier you are on: free, Starter at $9 a month, Pro at $24 a month, or a 500-Credit 31-Day Pass. Upgrade or cancel from the pricing page."
+          "title": "Jobs this period",
+          "body": "Cloud jobs used and the number left in the allowance, with the date the allowance resets. Free cuts made on your own device are never counted here."
         },
         {
-          "title": "Monthly usage",
-          "body": "Credits spent this month, task by task, so you can see whether background removal or object removal is using your allowance."
+          "title": "Credits from a pack",
+          "body": "A balance that falls as you use it and does not expire at the end of a month. A pack pays only for cloud jobs."
         }
       ]
     },
     {
-      "id": "task-history",
-      "title": "Task history",
-      "body": "Every job you have run is listed here with its type, its date, the credits it cost and its result. Download a finished file again at any time within the retention period shown beside each entry — for example, a remove object from photo job you ran last week can be re-downloaded without spending credits again."
+      "id": "cancel-change-or-delete",
+      "title": "Cancel, change or delete",
+      "body": "Three actions live on this screen, each one click away, and no reply from support is needed for any of them.",
+      "items": [
+        {
+          "title": "Delete the account",
+          "body": "Removes the email, the plan record and the job history. Deletion is final: credits left in a pack go with it, and the photos you cut are not kept by us in any case."
+        }
+      ]
     },
     {
-      "id": "running-out",
-      "title": "When credits run out",
-      "body": "When your balance reaches zero, the tools tell you plainly and offer the next step: wait for the next monthly refill, or add credits on the pricing page. A task never runs halfway and never charges without showing its cost first."
-    }
-  ],
-  "faq": [
+      "id": "devices-and-sign-in",
+      "title": "Devices and sign-in",
+      "body": "One account works on any phone or computer, and a cut made there does not need the account at all. Only a cloud job or a paid allowance does. If a sign-in email does not arrive, check the spam folder, then write through the [contact form](/contact/)."
+    },
     {
-      "question": "What do new accounts get?",
-      "answer": "New accounts get 5 welcome credits. The free plan includes 30 credits a month. You can upload for a quote without an account, but you need to sign in to spend credits on a job."
+      "id": "account-data-and-privacy",
+      "title": "What the account holds about you",
+      "body": "Your email, your plan, the dates it renews or ends, and a count of cloud jobs. The photos a cloud job sent are not stored for browsing, and the free result never left your device. The [privacy page](/privacy/) says what the cloud job's photo uses and for how long."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Your account",
-    "url": "https://alphacutonline.com/account/"
+    "name": "Your Account",
+    "url": "https://alphacutonline.com/account/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AlphaCut",
+      "url": "https://alphacutonline.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AlphaCut",
+      "url": "https://alphacutonline.com/"
+    }
   }
 }

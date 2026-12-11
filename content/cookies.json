@@ -1,69 +1,104 @@
 {
-  "title": "Cookie Policy | AlphaCut",
-  "description": "How AlphaCut uses cookies: keeping you signed in, remembering tool preferences, and counting anonymous visits. No advertising trackers.",
-  "h1": "AlphaCut cookie policy",
-  "heroText": "AlphaCut uses a small number of cookies: they keep you signed in, remember how you like the tools set up, and count visits anonymously. We do not run advertising trackers or sell browsing data.",
+  "title": "Cookies | AlphaCut",
+  "description": "AlphaCut sets three necessary cookies: one to keep you signed in, one to protect forms, and one that remembers a closed notice. No advertising or tracking cookie.",
+  "h1": "Cookies",
+  "heroText": "AlphaCut uses a small number of cookies, each with one job. None of them carries your photos, and none of them is used for advertising or to follow you to another site.",
   "ctas": [
     {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
+      "label": "Use the background remover",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Contact us about cookies",
-      "href": "/contact/",
+      "label": "Read where photos go",
+      "href": "/privacy/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What we set",
-      "body": "AlphaCut sets only the cookies listed here. Each one does a single job, and none of them follows you to other websites.",
+      "id": "the-cookies-we-set",
+      "title": "The cookies we set",
+      "body": "Three cookies and no more. The first two keep you signed in; the third remembers whether you closed the site's notice.",
       "items": [
         {
-          "title": "Keeping you signed in",
-          "body": "A login cookie remembers your session after you sign in with Google. Without it you would have to sign in again on every page."
+          "title": "Sign-in session",
+          "body": "Tells the site that you are signed in as you move between pages. Removing it signs you out and leaves the free cut working as before."
         },
         {
-          "title": "Tool preferences",
-          "body": "A small preference cookie remembers choices you made on a tool page, so your next visit to remove object from photo starts where you left off."
+          "title": "Security check",
+          "body": "Stops someone making a change through a form in your browser that you did not send. It holds nothing about your photos."
         },
         {
-          "title": "Anonymous visit counts",
-          "body": "A statistics cookie records that a page was visited, with no name attached. It tells us which tasks visitors use most, not who they are."
+          "title": "Notice closed",
+          "body": "Remembers that you dismissed the notice at the foot of the site, which explains these three cookies and links here. It holds no other detail and lasts a year."
         }
       ]
     },
     {
-      "id": "what-we-do-not-do",
-      "title": "What we do not do",
-      "body": "AlphaCut carries no advertising network tags, no cross-site retargeting pixels and no social-media share trackers. We do not build advertising profiles and we do not share cookie data with data brokers."
+      "id": "what-is-not-used",
+      "title": "What is not used",
+      "body": "You will not find an advertising cookie here, a pixel that reports a visit elsewhere, or a third-party script that profiles the photos you cut.",
+      "items": [
+        {
+          "title": "No adverts",
+          "body": "AlphaCut sells plans and shows no advertising. So there is no advertiser to pass a cookie to."
+        },
+        {
+          "title": "Cutting is not watched",
+          "body": "A cut is not linked to a cookie or counted against one. The tool runs in your tab, and the file stays there."
+        },
+        {
+          "title": "The payment page",
+          "body": "Checkout runs on the payment provider's own pages and the provider sets what it needs there, under its own cookie policy. AlphaCut's pages set none for a payment."
+        }
+      ]
     },
     {
-      "id": "controlling-cookies",
-      "title": "Controlling cookies",
-      "body": "You can clear or block cookies in your browser settings at any time. Blocking the login cookie means you stay signed out and can upload and get a quote but cannot process your files; blocking the statistics cookie changes nothing about how the tools work for you."
+      "id": "choosing-cookies",
+      "title": "Choosing your cookies",
+      "body": "All three are there to make the site work, not to learn about you, so none of them asks for a click before a photo can be cut. Your browser gives you the final say: it can block or clear every one of them.",
+      "items": [
+        {
+          "title": "Blocking them",
+          "body": "Blocked cookies still leave the free cut working. Only signing in and keeping a plan need the session cookie."
+        },
+        {
+          "title": "Clearing them",
+          "body": "Clearing cookies signs you out. Sign in again from [your account](/account/) and the plan and its job count come back."
+        },
+        {
+          "title": "Do not track",
+          "body": "A do-not-track signal changes nothing here, because nothing is tracking you in the first place."
+        }
+      ]
+    },
+    {
+      "id": "more-on-your-data",
+      "title": "More on your data",
+      "body": "What each cookie holds, what an account holds and how long it is kept are in [the privacy page](/privacy/). A question about cookies goes through the [contact form](/contact/) and is answered by the owner."
     }
   ],
   "faq": [
     {
-      "question": "Do I need to accept cookies to use AlphaCut?",
-      "answer": "Not for uploading or checking a quote. To process your own files, sign in. The login cookie keeps your session open so your credits and task history stay attached to your account."
-    },
-    {
-      "question": "Do you use Google Analytics or similar?",
-      "answer": "We count page visits with a simple anonymous statistics cookie. It stores no name, no email and no input files, and it is not shared with advertising networks."
-    },
-    {
-      "question": "How long do the cookies last?",
-      "answer": "The login cookie lasts until you sign out or for 30 days, whichever comes first. The preference and statistics cookies last 12 months. Clearing your browser cookies removes them immediately."
+      "question": "Can I use AlphaCut without signing in?",
+      "answer": "Yes. A cloud job or a paid plan needs an account, and the free full-size cut never asks for one: it runs in your browser with cookies blocked and the photo is not uploaded."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "AlphaCut cookie policy",
-    "url": "https://alphacutonline.com/cookies/"
+    "name": "Cookies",
+    "url": "https://alphacutonline.com/cookies/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AlphaCut",
+      "url": "https://alphacutonline.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AlphaCut",
+      "url": "https://alphacutonline.com/"
+    }
   }
 }

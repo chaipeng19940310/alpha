@@ -12,9 +12,11 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-/** The index label in the language this site serves; any other language shows the list without the word. */
+/** "On this page" in the languages a site may serve; another language shows the list without the word. */
 const LABELS: Record<string, string> = {
-  en: "On this page",
+  en: "On this page", zh: "本页内容", ja: "このページの内容", ko: "이 페이지의 내용", es: "En esta página", pt: "Nesta página",
+  fr: "Sur cette page", de: "Auf dieser Seite", it: "In questa pagina", nl: "Op deze pagina", ru: "На этой странице",
+  pl: "Na tej stronie", tr: "Bu sayfada", id: "Di halaman ini", vi: "Trên trang này", th: "ในหน้านี้", ar: "في هذه الصفحة", hi: "इस पृष्ठ पर",
 };
 
 type Entry = { id: string; title: string };

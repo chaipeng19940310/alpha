@@ -1,41 +1,162 @@
 {
   "title": "Terms of Service | AlphaCut",
-  "description": "The terms for using AlphaCut: accounts, credits and billing, acceptable use of uploads, and limits of liability.",
-  "h1": "Terms of service",
-  "heroText": "These terms govern your use of AlphaCut. By using the site you agree to them.",
+  "description": "The rules for using AlphaCut: what a cloud job buys, what stays yours, what we ask of you, and why the service is independent of the brands whose photos it cuts.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover your use of AlphaCut, the background remover at alphacutonline.com. Using the site means accepting them. They are written to be read once, in plain language.",
   "ctas": [
     {
-      "label": "Back to the tools",
-      "href": "/",
+      "label": "Read the refund and cancellation terms",
+      "href": "/refunds/",
       "primary": true
+    },
+    {
+      "label": "Contact the owner",
+      "href": "/contact/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "service-and-accounts",
-      "title": "The service and your account",
-      "body": "AlphaCut removes backgrounds and objects from images and videos, billed in credits per task with the cost quoted before each job. You can upload and get a quote without an account. Processing requires sign-in. Free accounts include a monthly allowance, and paid plans or credit packs add more."
+      "id": "the-service",
+      "title": "The service",
+      "body": "AlphaCut removes the background from a photo you supply and returns a transparent PNG. The free cut runs in your browser on your device, and a cloud job on a paid plan runs on AlphaCut's server.",
+      "items": [
+        {
+          "title": "What a plan buys",
+          "body": "A cloud job, its allowance and the account features on the [pricing page](/pricing/). Nothing else is promised, and a plan does not buy a faster free cut."
+        },
+        {
+          "title": "Results vary",
+          "body": "Hair, fur, glass, mesh and busy backgrounds are harder, and a cut on those can come back imperfect. No cut is guaranteed to look a particular way."
+        },
+        {
+          "title": "Availability",
+          "body": "The site can be offline for maintenance or because a provider is down. A cloud job lost that way is not charged."
+        }
+      ]
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Upload only images and videos you have the rights to process. Do not use AlphaCut to produce material that is illegal, or that violates another person's rights. We may suspend accounts that do."
+      "id": "yours-stays-yours",
+      "title": "Yours stays yours",
+      "body": "You keep the rights in the photos you cut and in the files AlphaCut returns. We claim no ownership of either.",
+      "items": [
+        {
+          "title": "Your permission to process",
+          "body": "You give AlphaCut permission to process a photo only as far as making the cut and returning the file. That permission ends with the job."
+        },
+        {
+          "title": "Your responsibility",
+          "body": "You confirm you may use the photo you cut and the subject in it. If you are cutting someone else's portrait, the permission is yours to arrange."
+        },
+        {
+          "title": "Commercial use",
+          "body": "A file made with AlphaCut may be used commercially, on the same terms as the free cut. What that file contains must still be yours to use."
+        },
+        {
+          "title": "Portraits of people",
+          "body": "A photo of a person may also need that person's consent for the use you put it to, separately from the copyright. Advertising is the usual case where a release is asked for."
+        }
+      ]
     },
     {
-      "id": "billing-and-credits",
-      "title": "Billing and credits",
-      "body": "Credits are purchased through checkout and are consumed per job at the quoted cost. Plan details and allowances are on the [pricing page](/pricing/), and refund terms are set out in the [refund policy](/refunds/). Subscriptions renew until cancelled."
+      "id": "account-plans-and-renewal",
+      "title": "Account, plans and renewal",
+      "body": "A plan is bought through checkout and is tied to the email you buy with. A subscription renews until it is cancelled, and a one-time pack does not renew. Cancel or change a subscription with the [Manage or cancel a subscription](/api/pay/portal) link on the pricing page, or with the \"Manage subscription\" entry in the account menu at the top right; both lead to the billing portal.",
+      "items": [
+        {
+          "title": "You keep it accurate",
+          "body": "Use an email you can reach, and keep your sign-in to yourself. An account is for one person or one business."
+        },
+        {
+          "title": "Renewal and price",
+          "body": "A subscription renews at the listed price for the period chosen: monthly or yearly. The current price is on the pricing page before every purchase."
+        },
+        {
+          "title": "Fair use",
+          "body": "Do not use AlphaCut to cut material you have no right to, to break the site or another person's use of it, or to resell the cut service as your own."
+        }
+      ]
     },
     {
-      "id": "liability",
+      "id": "independence-and-brand-names",
+      "title": "Independence and brand names",
+      "body": "AlphaCut is an independent tool. It is not affiliated with, endorsed by or sponsored by any marketplace, photo editor, stock library, camera or design brand, and no named brand is a partner.",
+      "items": [
+        {
+          "title": "Why brand names appear",
+          "body": "A marketplace or editor is named only to say where a cut-out file can be used, or to compare features. That is ordinary description, not an endorsement in either direction."
+        },
+        {
+          "title": "No help with an account elsewhere",
+          "body": "We cannot act on your account at another company, and can give no advice there that binds them."
+        },
+        {
+          "title": "Trademarks belong to their owners",
+          "body": "No trademark right is claimed in another company's name."
+        }
+      ]
+    },
+    {
+      "id": "liability-and-changes",
       "title": "Liability and changes",
-      "body": "AlphaCut is provided as is. We are not liable for losses arising from your use of the outputs, and we may update these terms as the service changes; the current version always lives on this page. Questions go through the [contact form](/contact/)."
+      "body": "AlphaCut is provided as it is, without a guarantee that a cut fits a particular purpose. Keep your own copy of any photo you cut, because we hold none of the free file.",
+      "items": [
+        {
+          "title": "What we are responsible for",
+          "body": "We answer for our own service up to what you have paid for the affected period. We are not liable for a lost sale or a listing rejected by a marketplace."
+        },
+        {
+          "title": "Changes to these terms",
+          "body": "These terms can change, and the date at the top moves with them. A change that affects a paid plan is shown on the site before it takes effect."
+        },
+        {
+          "title": "Which terms win",
+          "body": "Where these terms disagree with the refund page, the refund page decides a question about a charge, and these terms decide everything else."
+        }
+      ]
+    },
+    {
+      "id": "law-and-contact",
+      "title": "Law and contact",
+      "body": "A question about these terms goes through the [contact form](/contact/) and is answered by the owner. The law of the owner's place of business governs them, without changing your local consumer rights."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you own the files I make with AlphaCut?",
+      "answer": "No. You keep the rights in your photos and in the transparent PNG files returned by the tool. We hold only what running an account needs, and none of the free files."
+    },
+    {
+      "question": "Can I use a cut-out commercially?",
+      "answer": "Yes, on the same terms as any free cut, with no extra licence from AlphaCut. Whether you may use the photo and its subject at all is a matter between you and the rights holder."
+    },
+    {
+      "question": "Can I resell the cuts I make?",
+      "answer": "You may sell the works you make, but you cannot resell AlphaCut's cut service itself or offer it as your own product. The [pricing page](/pricing/) lists exactly what each plan includes."
+    },
+    {
+      "question": "Is AlphaCut part of a marketplace or a photo editor?",
+      "answer": "No. AlphaCut is an independent site run by its owner, with no partnership, sponsorship or endorsement from any brand named here."
+    },
+    {
+      "question": "What if these terms and a charge disagree?",
+      "answer": "A question about a charge, a refund or a cancellation is settled by the [refund page](/refunds/); these terms cover everything else. A live dispute changes nothing until it is resolved."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Service",
-    "url": "https://alphacutonline.com/terms/"
+    "url": "https://alphacutonline.com/terms/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AlphaCut",
+      "url": "https://alphacutonline.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AlphaCut",
+      "url": "https://alphacutonline.com/"
+    }
   }
 }

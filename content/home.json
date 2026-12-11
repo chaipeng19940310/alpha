@@ -1,300 +1,186 @@
 {
-  "title": "Background Remover for Images & Videos | AlphaCut",
-  "description": "Upload a photo or video for a free quote without signing in. Sign in to remove the background and export a watermark-free transparent PNG or WebM.",
-  "h1": "Background remover for images and videos",
-  "heroText": "Upload a photo or a video and AlphaCut cuts the subject away from the background. Images come back as transparent PNG files with a real alpha channel, videos as transparent WebM. Every export is watermark-free. Upload for a quote without an account. Sign in to process your file.",
+  "title": "Background Remover — Free, Full Resolution, No Upload | AlphaCut",
+  "description": "Free background remover that runs in your browser: keep the full pixel size, get a transparent PNG, no sign-up. Cloud refine when hair and edges need more.",
+  "h1": "Free background remover",
+  "heroText": "Drop a photo on AlphaCut and get its subject cut out at the exact pixel size you shot, as a transparent PNG. The free cut runs on your own device, so nothing is uploaded and you can make as many cuts as you want.",
   "ctas": [
     {
-      "label": "Remove a background now",
-      "href": "/transparent-png/",
+      "label": "Choose a photo",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Cut out a video",
-      "href": "/video-background-remover/",
+      "label": "See plans and credits",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Three steps, and the price in credits is shown before any job starts. Whether you want to remove bg from a product shot or clean a clip, the flow is the same.",
+      "id": "tool",
+      "title": "Cut out your photo",
+      "body": "This is the whole tool: drop a photo, watch the subject separate from the background, fix the edges with the brush, then download. Nothing to install and no sign-in before your first cut."
+    },
+    {
+      "id": "answer-first",
+      "title": "What you get back",
+      "body": "A background remover should hand you a file you can use, not a preview. AlphaCut returns a transparent PNG at the photo's own pixel size, with a real alpha channel instead of a white box faked onto the image. If you want the details first, [how background removal works](/transparent-png/) explains the format."
+    },
+    {
+      "id": "how-it-works-short",
+      "title": "Four steps, about a minute",
+      "body": "Most cuts go through in four steps, and each one stays on the page you are on.",
       "steps": [
         {
-          "title": "Upload your file",
-          "body": "Drop in a photo or a video. Uploading needs no account."
+          "title": "Choose the photo",
+          "body": "Drag it in, paste it, or pick it from your files. It is drawn on the page and no request leaves your browser."
         },
         {
-          "title": "Pick the task",
-          "body": "Background cutout or object removal. The exact credit cost appears before you confirm."
+          "title": "Let your device work it out",
+          "body": "A background removal model runs in your browser and marks the subject, keeping partly transparent amounts at hair and fur edges. On a phone expect tens of seconds; a laptop is quicker."
         },
         {
-          "title": "Download the result",
-          "body": "A watermark-free PNG or WebM, saved straight from the results page."
+          "title": "Fix what is left",
+          "body": "Erase a stray patch of background or restore a strand of hair with the brush, then undo if you change your mind."
+        },
+        {
+          "title": "Download the PNG",
+          "body": "The pixel count is printed beside the button, so you can check the download matches your original before you use it."
         }
       ]
     },
     {
-      "id": "four-tasks",
-      "title": "One tool, four jobs",
-      "body": "AlphaCut covers the whole cutout job for both photos and footage.",
+      "id": "limits-and-privacy",
+      "title": "Where your photo goes",
+      "body": "The free cut is made on-device, inside the tab you are looking at, so your file is never uploaded for it. That also sets the honest limits: a slow phone makes you wait, and hard edges may come out rough.",
       "items": [
         {
-          "title": "Image background removal",
-          "body": "Your subject on a fully transparent background, exported as a PNG with true alpha. Try it on the [image cutout page](/transparent-png/)."
+          "title": "Nothing to clean up",
+          "body": "No account, no daily count and no watermark. A viewer of a picture you later publish sees the result, not our name."
         },
         {
-          "title": "Photo object removal",
-          "body": "Brush out a person, a logo or clutter and AI fills the gap with background that matches the scene. See [photo object removal](/remove-object-from-photo/)."
+          "title": "The device has the final say",
+          "body": "A recent phone or laptop copes; a very old browser may not run the model at all, and an extreme photo can take a while."
         },
         {
-          "title": "Video background removal",
-          "body": "A transparent WebM of your subject, frame by frame, on the [video cutout page](/video-background-remover/)."
-        },
-        {
-          "title": "Video object removal",
-          "body": "Mark an object once and it disappears from every frame, with background filled in. That runs on [video object removal](/remove-object-from-video/)."
+          "title": "When you choose the cloud",
+          "body": "Only the paid route sends your input to our server, and only after you pick it. Paid plans and their credits are on the [pricing page](/pricing/)."
         }
       ]
     },
     {
-      "id": "supported-formats",
-      "title": "Formats and exports",
-      "body": "AlphaCut works as an image and video bg remover: upload a photo or a clip, and the background comes out as real transparency.",
-      "items": [
-        {
-          "title": "Transparent PNG",
-          "body": "When you remove background from image files, you get 32-bit PNGs with a real alpha channel, ready for store listings, thumbnails and design files."
-        },
-        {
-          "title": "Transparent WebM",
-          "body": "Video exports with alpha that import into Premiere Pro, After Effects and DaVinci Resolve, and sit alongside ProRes export workflows in Final Cut Pro."
-        },
-        {
-          "title": "Original quality kept",
-          "body": "The AI background remover keeps what matters: video exports keep the source clip's resolution, frame rate and duration, and image exports come back at the original resolution."
-        }
-      ]
-    },
-    {
-      "id": "credit-pricing",
-      "title": "Credit pricing",
-      "body": "Every job costs credits, and the cost of your exact file is quoted before processing starts. New accounts start with a small free grant and 30 credits a month, so AlphaCut works as a free background remover for your first jobs — no watermark and no card. When you need more, the pricing page lists the plans and the credits each carries.",
-      "table": {
-        "caption": "Plans and allowances",
-        "columns": [
-          "Plan",
-          "Price",
-          "Credits",
-          "Notes"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Signed-out visitor",
-              "Free",
-              "No processing credits",
-              "Free quotes and prepared examples"
-            ],
-            "status": "working",
-            "recordKey": "anonymous-try",
-            "observedAt": "2026-11-28"
-          },
-          {
-            "cells": [
-              "Free account",
-              "Free",
-              "30 credits a month",
-              "Sign in with Google"
-            ],
-            "status": "working",
-            "recordKey": "free-account",
-            "observedAt": "2026-11-28"
-          },
-          {
-            "cells": [
-              "Starter",
-              "$9 a month",
-              "200 credits a month",
-              "First month $1.49 for new customers"
-            ],
-            "status": "working",
-            "recordKey": "starter",
-            "observedAt": "2026-11-28"
-          },
-          {
-            "cells": [
-              "Starter yearly",
-              "$90 a year",
-              "200 credits a month",
-              "Two months' price saved"
-            ],
-            "status": "working",
-            "recordKey": "starter-yearly",
-            "observedAt": "2026-11-28"
-          },
-          {
-            "cells": [
-              "Pro",
-              "$24 a month",
-              "600 credits a month",
-              "For heavy weekly use"
-            ],
-            "status": "working",
-            "recordKey": "pro",
-            "observedAt": "2026-11-28"
-          },
-          {
-            "cells": [
-              "Pro yearly",
-              "$240 a year",
-              "600 credits a month",
-              "Same credits, lower rate"
-            ],
-            "status": "working",
-            "recordKey": "pro-yearly",
-            "observedAt": "2026-11-28"
-          },
-          {
-            "cells": [
-              "500-Credit 31-Day Pass",
-              "$19 once",
-              "500 credits over 31 days",
-              "Does not auto-renew"
-            ],
-            "status": "working",
-            "recordKey": "pass-500",
-            "observedAt": "2026-11-28"
-          }
-        ]
-      }
-    },
-    {
-      "id": "who-for",
-      "title": "Who it is for",
-      "body": "People who need the subject only, without a studio or an editor on staff.",
-      "items": [
-        {
-          "title": "Online sellers",
-          "body": "Product shots with clean cutouts for store listings and marketplace thumbnails."
-        },
-        {
-          "title": "Content creators",
-          "body": "Thumbnails, posts and profile graphics that need the subject alone."
-        },
-        {
-          "title": "Video editors",
-          "body": "Subject clips with alpha for overlays and compositing, without green-screen shooting."
-        }
-      ]
-    },
-    {
-      "id": "faq-removal",
-      "title": "Background removal questions",
-      "body": "The questions visitors ask before their first cut, answered in a sentence.",
-      "faq": [
-        {
-          "question": "How do I remove the background from an image?",
-          "answer": "Drop the photo into the tool on the [image cutout page](/transparent-png/) and AlphaCut separates the subject from everything behind it, returning a transparent PNG with a real alpha channel. Uploading and the quote are free; processing asks you to sign in first."
-        },
-        {
-          "question": "Can I remove a background for free?",
-          "answer": "Yes. A free account carries 30 credits a month and every new account starts with a small grant, so the first cutouts cost nothing. Both the [image cutout tool](/transparent-png/) and the [video background remover](/video-background-remover/) run on that allowance, and the exports are never watermarked."
-        },
-        {
-          "question": "What makes an AI background remover different from a color key?",
-          "answer": "It reads the picture rather than its colors, so it tells subject from scenery even where edges are soft, like hair against a wall. That is what lets the [image cutout tool](/transparent-png/) and the [video background remover](/video-background-remover/) work in one pass with no green screen on set."
-        },
-        {
-          "question": "Do image and photo background removers do the same job?",
-          "answer": "They are two names for one job, and both run on the [image cutout page](/transparent-png/), which returns the subject as a transparent PNG. When the thing you want gone is a single object rather than everything behind it, [photo object removal](/remove-object-from-photo/) brushes it out and fills the gap instead."
-        },
-        {
-          "question": "How is removing a background from video different from an image?",
-          "answer": "The cutout has to hold across every frame, so a clip takes longer to process and costs more credits than a still photo. The [video background remover](/video-background-remover/) returns a transparent WebM, while a photo comes back as a PNG from the [image cutout page](/transparent-png/)."
-        }
-      ]
-    },
-    {
-      "id": "closing-cta",
-      "title": "Start with a quote",
-      "body": "Pick the task that matches your file above, and your cutout is a download away."
+      "id": "result-moment-offer",
+      "title": "If the edges are not good enough",
+      "body": "Your free result is yours the moment it appears and nothing asks you to pay for it. For the photos that need more, the paid route runs the same photo through a stronger cloud model and hands back cleaner hair and glass edges. Each cloud use spends one credit, and the [plans page](/pricing/) shows what a credit costs. Buying is one checkout, and the account it creates is how your credits stay with you."
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to remove a background?",
-      "answer": "You can upload and prepare a job without one. Processing asks you to sign in with Google. Viewing prepared examples is free. A free account includes 30 credits a month."
+      "question": "Is the free background remover really free at full size?",
+      "answer": "Yes. The free cut runs in your browser at the photo's original pixel size and downloads as a transparent PNG with no watermark. There is no account and no daily limit, and the file never leaves your device."
     },
     {
-      "question": "Are the exports watermarked?",
-      "answer": "No. Image jobs return watermark-free transparent PNG files and video jobs return watermark-free WebM files, with the subject pixels unchanged."
+      "question": "Do I need to sign up?",
+      "answer": "Not to run a cut. Photos go through the browser without an account; you only sign in when you buy credits, because the account is what carries them between visits and devices."
     },
     {
-      "question": "Where is my file processed?",
-      "answer": "Your upload goes to AlphaCut's server, where each job runs on paid AI models. Processing does not happen on your device, so it works the same on a laptop or a phone."
+      "question": "Why is the first cut slower than the second?",
+      "answer": "The background removal model has to arrive in your browser the first time you use it. Your browser caches it afterwards, so later cuts in the same browser start working straight away."
     },
     {
-      "question": "Can I get a refund on a plan?",
-      "answer": "Refunds follow the policy on the [refund page](/refunds/). If a result looks wrong, write to us through the [contact form](/contact/) with your input file and what you expected."
+      "question": "Can I use a cut-out photo commercially?",
+      "answer": "As the owner of the photo you brought and the result you made, you may use the download for your product photos, listings and print files, including the ones you sell. AlphaCut claims no rights over your photo or the result."
     },
     {
-      "question": "Is there a free background remover?",
-      "answer": "Yes. Every new account gets a small starting grant, and a free account carries 30 credits a month — enough for several image or video jobs at no cost. Free exports are the same watermark-free files paying customers download, and you never hand over a card to use them."
+      "question": "Does it work on a phone?",
+      "answer": "It runs on modern mobile browsers. A phone is slower than a laptop for the free cut, so give it a moment and keep the tab open while it works. The [transparent PNG guide](/transparent-png/) has notes on what a phone can and cannot handle."
     },
     {
-      "question": "How do I remove a background from an image or video online?",
-      "answer": "Drop the file into the tool on this page, and AlphaCut quotes the credit cost before anything runs. Sign in with Google to start the job, then download the finished file: a transparent PNG for images via the [transparent PNG maker](/transparent-png/), or a transparent WebM for footage via the [video background remover](/video-background-remover/)."
-    },
-    {
-      "question": "What does an AI background remover do differently?",
-      "answer": "It reads the picture, not just its colors: the model tells subject from scenery even where edges are soft, like hair against a wall or a moving hand on film. That is why AlphaCut can remove background from image and video files in one pass while leaving the subject pixels untouched."
+      "question": "What happens if my photo has no clear subject?",
+      "answer": "A busy background with no obvious person or object leaves the model unsure, and the cut may take in background you did not want. Erase it with the brush, or use the cloud route on a [paid plan](/pricing/) where the model handles harder edges."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "Organization",
+        "@id": "https://alphacutonline.com/#organization",
         "name": "AlphaCut",
+        "url": "https://alphacutonline.com/",
+        "description": "An independent background remover that cuts photos out in the visitor's browser and sells cloud refinements for harder edges."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://alphacutonline.com/#website",
+        "name": "AlphaCut",
+        "url": "https://alphacutonline.com/",
+        "publisher": {
+          "@id": "https://alphacutonline.com/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://alphacutonline.com/#app",
+        "name": "AlphaCut",
+        "url": "https://alphacutonline.com/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "url": "https://alphacutonline.com/"
+        "operatingSystem": "Any modern browser",
+        "description": "A background remover that runs in the visitor's browser and returns a transparent PNG at the photo's original pixel size.",
+        "publisher": {
+          "@id": "https://alphacutonline.com/#organization"
+        }
       },
       {
         "@type": "FAQPage",
+        "@id": "https://alphacutonline.com/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Do I need an account to remove a background?",
+            "name": "Is the free background remover really free at full size?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can upload and prepare a job without one. Processing asks you to sign in with Google. Viewing prepared examples is free. A free account includes 30 credits a month."
+              "text": "Yes. The free cut runs in your browser at the photo's original pixel size and downloads as a transparent PNG with no watermark. There is no account and no daily limit, and the file never leaves your device."
             }
           },
           {
             "@type": "Question",
-            "name": "Are the exports watermarked?",
+            "name": "Do I need to sign up?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Image jobs return watermark-free transparent PNG files and video jobs return watermark-free WebM files, with the subject pixels unchanged."
+              "text": "Not to run a cut. Photos go through the browser without an account; you only sign in when you buy credits, because the account is what carries them between visits and devices."
             }
           },
           {
             "@type": "Question",
-            "name": "Where is my file processed?",
+            "name": "Why is the first cut slower than the second?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your upload goes to AlphaCut's server, where each job runs on paid AI models. Processing does not happen on your device."
+              "text": "The background removal model has to arrive in your browser the first time you use it. Your browser caches it afterwards, so later cuts in the same browser start working straight away."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I get a refund on a plan?",
+            "name": "Can I use a cut-out photo commercially?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refunds follow the policy on the refund page. If a result looks wrong, write through the contact form with your input file and what you expected."
+              "text": "As the owner of the photo you brought and the result you made, you may use the download for your product photos, listings and print files, including the ones you sell. AlphaCut claims no rights over your photo or the result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It runs on modern mobile browsers. A phone is slower than a laptop for the free cut, so give it a moment and keep the tab open while it works. The transparent PNG guide has notes on what a phone can and cannot handle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if my photo has no clear subject?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A busy background with no obvious person or object leaves the model unsure, and the cut may take in background you did not want. Erase it with the brush, or use the cloud route on a paid plan where the model handles harder edges."
             }
           }
         ]

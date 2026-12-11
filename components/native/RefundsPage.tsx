@@ -1,8 +1,18 @@
-import type { ReactElement } from "react";
+import type { PageContent, Route } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
+import { SiteChrome } from "@/components/site/SiteChrome";
+import { DocBody } from "@/components/site/DocBody";
+import refundsJson from "../../content/refunds.json";
 
-import type { PageContent } from "../../lib/content";
-import { LegalDoc } from "../site/LegalDoc";
+const content = refundsJson as unknown as PageContent & { h1?: string; heroText?: string };
 
-export default function RefundsPage({ content }: { content: PageContent }): ReactElement {
-  return <LegalDoc content={content} current="/refunds/" />;
+export default function RefundsPage({ config }: { route: Route; content: PageContent; config: SiteConfig }) {
+  return (
+    <SiteChrome config={config} path="/refunds/">
+      <DocBody
+        content={content}
+        note="A job that failed never costs a credit. If a charge looks wrong, [send the date and the plan](/contact/) and we look it up against your account."
+      />
+    </SiteChrome>
+  );
 }

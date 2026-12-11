@@ -1,144 +1,32 @@
-import type { ReactElement } from "react";
+import type { PageContent, Route } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
+import { SiteChrome } from "@/components/site/SiteChrome";
+import { Faq, PageHero, Sections, ToolReturn, type Section } from "@/components/site/PageParts";
+import { inline } from "@/components/site/inline";
+import { uiStringsFor } from "@/lib/ui-strings";
+import CutoutTool from "./CutoutTool";
+import { photoSamples } from "./samples";
+import videoBackgroundJson from "../../content/video-background-remover.json";
 
-import type { PageContent } from "../../lib/content";
-import CutBench, { type Sample } from "./CutBench";
-import { CtaRow, FaqBlock, SectionView, type Section } from "../site/SectionView";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { RelatedTools } from "../site/RelatedTools";
-import { siteConfig } from "../../lib/site-config";
-import { inline } from "../site/inline";
+const content = videoBackgroundJson as unknown as PageContent & { h1?: string; heroText?: string };
 
-// /video-background-remover/: its own page around the pinned video cut-out
-// lane: the tool beside a sticky aside with the WebM format facts and one
-// real transparent clip of this tool on the checkerboard, then the page's
-// sections in content order with a playable before/after pair next to the
-// worked example, the FAQ, and one quiet action back to the tool. Every word
-// comes from content/video-background-remover.json.
+export default function VideoBackgroundRemoverPage({ config }: { route: Route; content: PageContent; config: SiteConfig }) {
+  const t = uiStringsFor(config.language || "en");
+  const sections = (content.sections ?? []) as unknown as Section[];
 
-const JOB = "video_background_removal" as const;
-
-const samples: Sample[] = [
-  {
-    name: "Street walk clip",
-    jobType: JOB,
-    src: "/examples/demos/walk-before.mp4",
-    thumb: "/examples/demos/walk-before-poster.jpg",
-    output: "/examples/demos/walk-alpha.webm",
-    credit: "Pexels — free to use",
-  },
-];
-
-// The proof, beside the tool: this tool's own transparent WebM, over the
-// checkerboard (drawn by CSS: the file itself carries real alpha).
-function AsideClip(): ReactElement {
   return (
-    <figure className="asidepic ex-pane ex-checker">
-      <video
-        controls
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/examples/demos/walk-alpha-poster.jpg"
-        aria-label="AlphaCut's transparent WebM of the street walk clip, over a checkerboard"
-      >
-        <source src="/examples/demos/walk-alpha.webm" type="video/webm" />
-      </video>
-      <figcaption>
-        This tool's transparent WebM from the street walk clip: the checkerboard shows where the
-        alpha is.{" "}
-        Source: Pexels (free to use)
-      </figcaption>
-    </figure>
-  );
-}
-
-// The worked example's evidence: the real input and the real output, playable
-// in the page, side by side.
-function WalkPair(): ReactElement {
-  return (
-    <figure className="proofpair wrap">
-      <div className="ex-media">
-        <figure className="ex-pane">
-          <video
-            controls
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/examples/demos/walk-before-poster.jpg"
-            aria-label="Original street walk clip"
-          >
-            <source src="/examples/demos/walk-before.mp4" type="video/mp4" />
-          </video>
-          <figcaption>Before: the original clip</figcaption>
-        </figure>
-        <figure className="ex-pane ex-checker">
-          <video
-            controls
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/examples/demos/walk-alpha-poster.jpg"
-            aria-label="AlphaCut's transparent WebM of the same clip, over a checkerboard"
-          >
-            <source src="/examples/demos/walk-alpha.webm" type="video/webm" />
-          </video>
-          <figcaption>After: this tool's transparent WebM, checkerboard drawn behind</figcaption>
-        </figure>
-      </div>
-      <figcaption className="proofcap">
-        Real input and output from this tool: footage from Pexels (free to use).{" "}
-        <a href="https://www.pexels.com" target="_blank" rel="noreferrer noopener">
-          Source
-        </a>
-      </figcaption>
-    </figure>
-  );
-}
-
-export default function VideoBackgroundRemoverPage({ content }: { content: PageContent }): ReactElement {
-  const sections = content.sections ?? [];
-  const asideSec: Section | undefined = sections.length > 1 ? sections[1] : undefined;
-  const flow = sections.filter((_, i) => i !== 1);
-  return (
-    <>
-      <SiteHeader config={siteConfig} currentPath="/video-background-remover/" />
-      <main id="main">
-        <div className="toolhead wrap">
-          <h1>{content.h1}</h1>
-          <p className="lede">{inline(content.heroText)}</p>
-          <CtaRow ctas={content.ctas} selfHref="/video-background-remover/" />
-        </div>
-        <div className="toolrow wrap" id="tool">
-          <div className="toolmain">
-            <CutBench language="en" samples={samples} pin={JOB} />
-          </div>
-          <aside className="toolaside" aria-label="WebM format facts">
-            <AsideClip />
-            {asideSec ? <SectionView s={asideSec} aside /> : null}
-          </aside>
-        </div>
-        {flow.map((s, i) => (
-          <div key={s.id}>
-            <SectionView
-              s={s}
-              backLabel="Remove my video's background now"
-              backHref="#tool"
-            />
-            {i === 1 ? <WalkPair /> : null}
-          </div>
-        ))}
-        <FaqBlock faq={content.faq} />
-        <RelatedTools exclude="/video-background-remover/" />
-        <div className="wrap endlink-wrap">
-          <p className="endlink">
-            <a href="#tool">Remove a video background: back to the tool above</a>
-          </p>
-        </div>
-      </main>
-      <SiteFooter config={siteConfig} />
-    </>
+    <SiteChrome config={config} path="/video-background-remover/">
+      <PageHero title={content.h1 ?? content.title} lead={content.heroText} wide>
+        <CutoutTool t={t} quote={t.toolQuoteVideo} samples={photoSamples} id="tool" />
+        <p className="pg-hero-note">
+          {inline(
+            "The free cut above tests the matte on a single frame, on your device. A whole video is matted frame by frame in [cloud refine](/pricing/), 4 credits per video.",
+          )}
+        </p>
+      </PageHero>
+      <Sections sections={sections} bandFrom={2} />
+      <Faq items={content.faq} title="Video background: questions" />
+      <ToolReturn label={t.toolStart} hint="Test the matte on a frame above, then send the clip through cloud refine." />
+    </SiteChrome>
   );
 }
