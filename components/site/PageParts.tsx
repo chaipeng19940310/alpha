@@ -177,6 +177,7 @@ export function SectionBlock({ section, tone }: { section: Section; tone?: "band
               {figure.caption ? <figcaption>{inline(figure.caption)}</figcaption> : null}
             </figure>
           ) : null}
+          <P text={section.closing} />
         </div>
       </div>
     </section>
