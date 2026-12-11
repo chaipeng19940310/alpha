@@ -280,6 +280,25 @@ export default function JobLane({
     }
   }
 
+  // The file control can already hold the visitor's file without the lane
+  // having heard about it: it was picked before the lane finished hydrating
+  // (so no React change event reached us), the browser restored it, or the
+  // page's own "drop in a photo" step opened the chooser early. Read the
+  // control back so the press never answers "choose a file" for a file the
+  // visitor did choose.
+  function adoptPickedFile(): boolean {
+    const picked = fileInputRef.current?.files?.[0] ?? null;
+    if (!picked) return false;
+    void chooseFile(picked);
+    return true;
+  }
+
+  useEffect(() => {
+    // Once, when the lane goes live: whatever the control already holds.
+    adoptPickedFile();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function chooseFile(picked: File) {
     setDemo(null);
     runVersion.current++;
@@ -789,6 +808,12 @@ export default function JobLane({
   // Returns the refusal kind, or null when the job may start.
   function startRefusal(): string | null {
     if (!file) {
+      // The control may hold the file while the lane's state does not (see
+      // adoptPickedFile): take it and treat the press as an early start.
+      if (adoptPickedFile()) {
+        setAnnounce(t.needReady);
+        return "pending";
+      }
       fileInputRef.current?.click();
       setAnnounce(t.needFile);
       return "file";
@@ -880,11 +905,14 @@ export default function JobLane({
   // anything reads it. The queued job starts the moment the file and its
   // quote are in, exactly as if the press had come after.
   useEffect(() => {
-    if (phase !== "ready" || !queuedStartRef.current) return;
+    // The press can land while the phase is already "ready" but the upload
+    // (fileKey) is still in flight: watching the phase alone then never
+    // re-fires and the queued start is lost. Watch both.
+    if (phase !== "ready" || !fileKey || !queuedStartRef.current) return;
     queuedStartRef.current = false;
     setAnnounce("");
     void runJob();
-  }, [phase]);
+  }, [phase, fileKey]);
 
   function canvasPoint(e: ReactPointerEvent<HTMLDivElement>): [number, number] {
     const grid = brushSurfaceRef.current;
