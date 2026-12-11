@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 const t = uiStringsFor("en");
@@ -130,15 +130,38 @@ export function PlansArea({
   // Coming back from a checkout that did not complete: say so plainly, never
   // leave the visitor on a silently reloaded pricing page.
   const [checkoutNote, setCheckoutNote] = useState<string | null>(null);
+  const [retry, setRetry] = useState<{ plan: string; label: string } | null>(null);
+  // The page rebuilds these lists on every render, so the note is read once on
+  // mount from the latest lists (a dependency on their identity would re-run
+  // this effect forever).
+  const lists = useRef({ monthly, yearly });
   useEffect(() => {
-    const note = {
+    lists.current = { monthly, yearly };
+  }, [monthly, yearly]);
+  useEffect(() => {
+    const { monthly, yearly } = lists.current;
+    const params = new URLSearchParams(window.location.search);
+    const reason = params.get("checkout") ?? "";
+    const notes: Record<string, string> = {
       cancelled: "Checkout was cancelled — you were not charged. You can start again any time.",
+      sign_in_failed: "Signing in did not finish, so checkout did not open. You were not charged.",
+      google_auth_not_configured: "Sign-in is not connected yet, so checkout cannot open. You were not charged.",
       unknown_plan: "That plan is not available any more. Pick one below.",
       coming_soon: "Checkout is not open yet.",
       unavailable: "Checkout is not available right now. Please try again shortly.",
       error: "Checkout could not be started. Please try again.",
-    }[new URLSearchParams(window.location.search).get("checkout") ?? ""] ?? null;
-    if (note) setCheckoutNote(note);
+    };
+    const note = notes[reason] ?? null;
+    if (!note) return;
+    setCheckoutNote(note);
+    // A checkout that did not complete offers the same plan again, right here:
+    // the visitor has just come back from payment and must not have to hunt
+    // for the button they pressed.
+    if (!["cancelled", "sign_in_failed", "google_auth_not_configured", "unavailable", "error"].includes(reason)) return;
+    const cards = [...monthly, ...yearly].filter((c) => c.product && !c.free);
+    const wanted = params.get("plan");
+    const card = cards.find((c) => c.product === wanted) ?? cards.find((c) => c.product === "starter") ?? cards[0];
+    if (card?.product) setRetry({ plan: card.product, label: card.name });
   }, []);
   useEffect(() => {
     let alive = true;
@@ -157,9 +180,20 @@ export function PlansArea({
   return (
     <>
       {checkoutNote ? (
-        <p className="checkout-note" role="status">
-          {checkoutNote}
-        </p>
+        <div className="checkout-note">
+          <p role="status">{checkoutNote}</p>
+          {retry ? (
+            <a
+              className="btn primary checkout-retry"
+              href={`/api/pay/checkout?plan=${retry.plan}`}
+              data-shipsite-checkout="true"
+              data-shipsite-moment="cancelled-retry"
+              data-product={retry.plan}
+            >
+              {`Try ${retry.label} again`}
+            </a>
+          ) : null}
+        </div>
       ) : null}
       <div className="billing" role="group" aria-label={t.billingLabel}>
         <button

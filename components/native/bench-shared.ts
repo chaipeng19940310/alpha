@@ -57,6 +57,17 @@ export const ANON_JOB: JobType = "image_background_removal";
 
 export const JOB_TYPES = Object.keys(CAPABILITY_IDS) as JobType[];
 
+// The bench owns the lanes. Anything else on a page that promises an upload —
+// the home's hero proof, the "drop in a photo" links — asks the bench to open
+// that lane's file chooser by dispatching this event on window, so the tap
+// lands in an uploader instead of on a dead anchor.
+export const OPEN_LANE_EVENT = "alphacut:open-lane";
+
+export function openLanePicker(jobType: JobType = ANON_JOB): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent(OPEN_LANE_EVENT, { detail: { jobType } }));
+}
+
 export function isImageFile(f: File): boolean {
   return f.type.startsWith("image/") || /\.(png|jpe?g|webp)$/i.test(f.name);
 }

@@ -10,15 +10,36 @@ export function BeforeAfter({
   alt,
   caption,
   checker,
+  onActivate,
 }: {
   before: string;
   after: string;
   alt: string;
   caption?: ReactElement | string;
   checker?: boolean;
+  onActivate?: () => void;
 }): ReactElement {
   const [pos, setPos] = useState(50);
   const stage = useRef<HTMLDivElement>(null);
+  const tap = useRef<{ x: number; y: number } | null>(null);
+
+  // A tap that is not a drag asks for the visitor's own photo, so the proof
+  // reads as the way in and never as a dead picture. It has to run on
+  // pointerup: a touch on the range input does not fire a click at all (iOS
+  // Chrome and Chromium's own touch emulation both stay silent), which is why
+  // tapping the sample picture did nothing for the visitor. Only touch screens
+  // do it — with a mouse the same press drags the split.
+  const activateOnTap = (clientX: number, clientY: number) => {
+    const start = tap.current;
+    tap.current = null;
+    if (!start || !onActivate) return;
+    if (Math.abs(clientX - start.x) >= 10 || Math.abs(clientY - start.y) >= 10) return;
+    const coarse =
+      typeof window !== "undefined" && window.matchMedia
+        ? window.matchMedia("(pointer: coarse)").matches
+        : false;
+    if (coarse) onActivate();
+  };
 
   const drag = (clientX: number) => {
     const r = stage.current?.getBoundingClientRect();
@@ -33,10 +54,15 @@ export function BeforeAfter({
         ref={stage}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
+          tap.current = { x: e.clientX, y: e.clientY };
           drag(e.clientX);
         }}
         onPointerMove={(e) => {
           if (e.buttons === 1) drag(e.clientX);
+        }}
+        onPointerUp={(e) => activateOnTap(e.clientX, e.clientY)}
+        onPointerCancel={() => {
+          tap.current = null;
         }}
       >
         <img className="ba-img" src={before} alt={alt} draggable={false} loading="lazy" />
@@ -57,7 +83,6 @@ export function BeforeAfter({
           max={100}
           value={Math.round(pos)}
           onChange={(e) => setPos(Number(e.target.value))}
-          onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
           aria-label="Drag to compare before and after"
           aria-valuetext={`${Math.round(pos)}% after shown`}

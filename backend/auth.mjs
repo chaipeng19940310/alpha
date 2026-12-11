@@ -91,21 +91,36 @@ export async function handleMe(request, env, db) {
   });
 }
 
+// Where a sign-in that cannot finish sends the visitor: back to pricing with
+// its reason when it started from checkout (the retry lives there), otherwise
+// home with the reason the home page already explains.
+function intentBack(url, returnTo, reason) {
+  if (typeof returnTo === "string" && returnTo.startsWith("/api/pay/checkout")) {
+    const target = new URL("/pricing/", url.origin);
+    target.searchParams.set("checkout", reason);
+    const plan = new URL(returnTo, url.origin).searchParams.get("plan");
+    if (plan) target.searchParams.set("plan", plan.replace(/-/g, "_"));
+    return target.toString();
+  }
+  const target = new URL("/", url.origin);
+  target.searchParams.set("sign_in", reason);
+  return target.toString();
+}
+
 // GET /api/auth/google/start?return=/account/
 export async function handleGoogleStart(request, env) {
   const url = new URL(request.url);
+  const returnTo = sameOriginPath(url.searchParams.get("return"), "/account/");
   if (!googleConfigured(env)) {
-    // Sign-in is not connected yet: a browser visit bounces home with the
-    // reason; a script (no HTML accept) gets the contract's 409 JSON.
+    // Sign-in is not connected yet: a browser visit comes back with the reason
+    // — to pricing when it started from checkout; a script (no HTML accept)
+    // gets the contract's 409 JSON.
     if ((request.headers.get("accept") || "").includes("text/html")) {
-      const target = new URL("/", url.origin);
-      target.searchParams.set("sign_in", "google_auth_not_configured");
-      return redirect(target.toString());
+      return redirect(intentBack(url, returnTo, "google_auth_not_configured"));
     }
     return errJson("google_auth_not_configured", "Google sign-in is not connected on this deployment yet.", 409);
   }
   const state = hex(16);
-  const returnTo = sameOriginPath(url.searchParams.get("return"), "/account/");
   const packed = btoa(JSON.stringify([state, returnTo]));
   const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   authUrl.searchParams.set("response_type", "code");
@@ -129,12 +144,6 @@ export async function handleGoogleCallback(request, env, db) {
   const state = url.searchParams.get("state");
   const packed = getCookie(request, "ac_oauth_state");
   const clearState = { "Set-Cookie": cookieHeader("ac_oauth_state", "", { clear: true }) };
-  const fail = (reason) => {
-    const target = new URL("/", url.origin);
-    target.searchParams.set("sign_in", reason);
-    return redirect(target.toString(), 302, clearState);
-  };
-  if (!googleConfigured(env)) return fail("google_auth_not_configured");
   let packedState = null;
   let returnTo = "/account/";
   try {
@@ -142,8 +151,11 @@ export async function handleGoogleCallback(request, env, db) {
     packedState = pState;
     returnTo = sameOriginPath(pReturn, "/account/");
   } catch {
-    return fail("sign_in_failed");
+    // No state cookie (mobile browsers prune them): the state the provider
+    // echoes back below still carries the return path, so do not fail here.
   }
+  const fail = (reason) => redirect(intentBack(url, returnTo, reason), 302, clearState);
+  if (!googleConfigured(env)) return fail("google_auth_not_configured");
   // Prefer the state the provider echoes back; the cookie is the fallback.
   const stateMatch = /^([0-9a-f]{16})\.(.+)$/.exec(state ?? "");
   if (stateMatch) {
