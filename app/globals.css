@@ -665,6 +665,20 @@ img { max-width: 100%; }
   border-style: solid;
 }
 
+/* the result moment's one offer: what the cloud route costs and the way to the plans */
+.ac-result-offer {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.ac-result-offer-lead { margin: 0; flex: 1 1 320px; font-size: 15px; line-height: 1.55; }
+
 /* item rows: a label column and its explanation, not a grid of equal cards */
 .pg-split { margin: 0; display: flex; flex-direction: column; gap: 22px; }
 .pg-split-row { display: grid; grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.6fr); gap: 22px; align-items: start; }

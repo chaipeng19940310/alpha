@@ -24,7 +24,7 @@
     {
       "id": "upload-and-quote",
       "title": "Upload and use it, quote before it runs",
-      "body": "The box at the top of this page is the whole first step: drop a photo or a video, and the file type decides what runs next — a photo is cut on your device for free, a video goes to the cloud at one credit per clip. The quote sits on the button before anything starts: 0 credits for the free cut, 1 credit for a cloud job, and a failed job returns its credit automatically. So you remove background knowing the cost before it runs, not after."
+      "body": "Uploading is free and nobody has to sign in to remove background from image or video files, and the credit cost of a run is quoted on the button before the job starts. The box at the top of this page is the whole first step: drop a photo or a video, and the file type decides what runs next — a photo is cut on your device for free, a video goes to the cloud at one credit per clip. The quote sits on the button before anything starts: 0 credits for the free cut, 1 credit for a cloud job, and a failed job returns its credit automatically. So you remove background knowing the cost before it runs, not after."
     },
     {
       "id": "three-steps",
@@ -42,6 +42,55 @@
         {
           "title": "Export the file",
           "body": "A photo downloads as a transparent PNG at the exact pixel size you uploaded; a video comes back as a transparent WebM. Watermark-free either way, with the pixel count printed beside the button."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Real before/after examples",
+      "body": "These are the site's own sample photos, credited to the photographers who made them. Press one and the cut runs on that exact file in the tool at the top of this page, so the before and the after are the same photo — nothing here is a result borrowed from a stock library.",
+      "component": "examples",
+      "examples": [
+        {
+          "src": "/images/home-hands-crop.png",
+          "alt": "Hands holding a product against a plain background",
+          "caption": "Hands and a product · Ron Lach via Pexels"
+        },
+        {
+          "src": "/images/home-marketplace-listing.png",
+          "alt": "A product photographed for a marketplace listing",
+          "caption": "Marketplace listing · Alexey Demidov via Pexels"
+        },
+        {
+          "src": "/images/studio-product-shoot.png",
+          "alt": "A studio product shot on a seamless background",
+          "caption": "Studio product shot · Alexey Demidov via Pexels"
+        }
+      ]
+    },
+    {
+      "id": "free-credits-and-price",
+      "title": "Free credits and per-task price",
+      "body": "The free cut is a background remover free in the plain sense: it spends no credits, needs no account and has no daily count, because the work happens on your own device. A cloud job is what costs — one credit per job, photo or video, background removal or object removal — and the quote is on the button before it runs. Paying starts where the free cut stops being enough: Pro or a small pack, both listed below.",
+      "component": "credit-prices",
+      "closing": "Prices and allowances are read from the same plan table the checkout charges with, so nothing on this page can drift from what you pay."
+    },
+    {
+      "id": "export-formats",
+      "title": "Export transparent PNG and transparent WebM",
+      "body": "What comes back is the point of a background remover, so here is exactly what you get.",
+      "items": [
+        {
+          "title": "Transparent PNG for a photo",
+          "body": "A real alpha channel at the photo's own pixel size, not a white box painted behind the subject. The download is watermark-free and the pixel count is printed beside the button so you can check it against your original."
+        },
+        {
+          "title": "Transparent WebM for a video",
+          "body": "A video job is matted frame by frame and comes back as a WebM with an alpha channel, ready to drop onto a slide, a listing or a timeline with the background gone. The [video background remover](/video-background-remover/) page runs the same job on a whole clip."
+        },
+        {
+          "title": "The file you exported is the file you dropped",
+          "body": "There is no second upload and no separate export step: the cut-out comes from the same file, so the edges and the pixel size are the ones you saw in the result."
         }
       ]
     },
@@ -74,43 +123,6 @@
       ]
     },
     {
-      "id": "examples",
-      "title": "Real before/after examples",
-      "body": "These are the site's own sample photos, credited to the photographers who made them. Press one and the cut runs on that exact file in the tool at the top of this page, so the before and the after are the same photo — nothing here is a result borrowed from a stock library.",
-      "component": "examples",
-      "examples": [
-        { "src": "/images/home-hands-crop.png", "alt": "Hands holding a product against a plain background", "caption": "Hands and a product · Pexels" },
-        { "src": "/images/home-marketplace-listing.png", "alt": "A product photographed for a marketplace listing", "caption": "Marketplace listing · Pexels" },
-        { "src": "/images/studio-product-shoot.png", "alt": "A studio product shot on a seamless background", "caption": "Studio product shot · Pexels" }
-      ]
-    },
-    {
-      "id": "free-credits-and-price",
-      "title": "Free credits and per-task price",
-      "body": "The free cut is a background remover free in the plain sense: it spends no credits, needs no account and has no daily count, because the work happens on your own device. A cloud job is what costs — one credit per job, photo or video, background removal or object removal — and the quote is on the button before it runs. Paying starts where the free cut stops being enough: Pro or a small pack, both listed below.",
-      "component": "credit-prices",
-      "closing": "Prices and allowances are read from the same plan table the checkout charges with, so nothing on this page can drift from what you pay."
-    },
-    {
-      "id": "export-formats",
-      "title": "Export transparent PNG and transparent WebM",
-      "body": "What comes back is the point of a background remover, so here is exactly what you get.",
-      "items": [
-        {
-          "title": "Transparent PNG for a photo",
-          "body": "A real alpha channel at the photo's own pixel size, not a white box painted behind the subject. The download is watermark-free and the pixel count is printed beside the button so you can check it against your original."
-        },
-        {
-          "title": "Transparent WebM for a video",
-          "body": "A video job is matted frame by frame and comes back as a WebM with an alpha channel, ready to drop onto a slide, a listing or a timeline with the background gone. The [video background remover](/video-background-remover/) page runs the same job on a whole clip."
-        },
-        {
-          "title": "The file you exported is the file you dropped",
-          "body": "There is no second upload and no separate export step: the cut-out comes from the same file, so the edges and the pixel size are the ones you saw in the result."
-        }
-      ]
-    },
-    {
       "id": "limits-and-privacy",
       "title": "Where your photo goes",
       "body": "The free cut is made on-device, inside the tab you are looking at, so your file is never uploaded for it. That also sets the honest limits: a slow phone makes you wait, and hard edges may come out rough.",
@@ -136,6 +148,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "What is a background remover?",
+      "answer": "A background remover separates the subject of a picture or a clip from everything behind it and hands the subject back on a transparent background, so it can go on any new scene. On AlphaCut a photo is cut on your own device for free; a video is matted in the cloud at one credit per clip."
+    },
     {
       "question": "Is the free background remover really free at full size?",
       "answer": "Yes. The free cut runs in your browser at the photo's original pixel size and downloads as a transparent PNG with no watermark. There is no account and no daily limit, and the file never leaves your device."
@@ -167,6 +183,10 @@
     {
       "question": "What formats can I upload?",
       "answer": "Photos as JPG, PNG or WebP; videos as MP4, MOV or WebM. A photo takes the free on-device cut and a video opens the cloud route. If a file is in another format, convert it and drop it again: the page names the reason a file was refused, tells you what to convert it to, and no credit is spent on a refused file."
+    },
+    {
+      "question": "What formats come out?",
+      "answer": "A photo comes out as a transparent PNG at the exact pixel size you uploaded, with no watermark and no white box. A video comes out as a transparent WebM. Before you download you can also put the cutout back on white, black or a colour of your own."
     },
     {
       "question": "How are credits charged?",
