@@ -48,6 +48,9 @@ function PlanCards({ items }: { items: SectionItem[] }) {
                 href={`/api/pay/checkout?plan=${product}`}
                 data-shipsite-checkout
                 data-product={product}
+                data-shipsite-cta
+                data-shipsite-moment="page"
+                data-shipsite-offer={product}
               >
                 {cta.label}
               </a>

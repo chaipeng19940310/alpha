@@ -199,9 +199,20 @@ export async function handleCheckout(request, env, db) {
   // Contract ids are hyphenated (starter-annual, pass-500); this site's tier
   // ids are the same words with underscores. Accept either spelling.
   const plan = (url.searchParams.get("plan") ?? "").replace(/-/g, "_");
-  if (!PLANS[plan] || plan === "free") {
+  if (!Object.hasOwn(PLANS, plan) || plan === "free") {
     if (wantsHtml) return redirect("/pricing/?checkout=unknown_plan");
     return errJson("unknown_plan", `Unknown plan. Valid plans: ${Object.keys(PLANS).filter((p) => p !== "free").join(", ")}.`, 400);
+  }
+  const attribution = new URLSearchParams();
+  const validators = {
+    offer: /^[a-z0-9][a-z0-9_.-]{0,39}$/,
+    variant: /^[a-z0-9][a-z0-9_.-]{0,39}$/,
+    moment: /^(wait|limit|result|export|return|page)$/,
+    sfr: /^[a-f0-9]{16}$/i,
+  };
+  for (const [key, pattern] of Object.entries(validators)) {
+    const value = url.searchParams.get(key);
+    if (value && pattern.test(value)) attribution.set(key, value);
   }
   const { session, user } = await userFromRequest(request, db);
   if (!session) {
@@ -209,7 +220,9 @@ export async function handleCheckout(request, env, db) {
     if (wantsHtml) {
       // First hop is always the sign-in start route: it decides between the
       // Google hand-off and the not-configured bounce, and returns here.
-      return redirect(`/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?plan=${plan}`)}`);
+      const continuation = new URLSearchParams({ plan });
+      for (const [key, value] of attribution) continuation.set(key, value);
+      return redirect(`/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?${continuation}`)}`);
     }
     return errJson("sign_in_required", "Sign in to buy a plan.", 401);
   }
@@ -259,24 +272,36 @@ export async function handleCheckout(request, env, db) {
       else params.set("discounts[0][coupon]", intro);
     }
   }
-  // The offer the visitor clicked through with (data-shipsite-offer on the CTA,
-  // carried here as ?offer=…) rides on the checkout_started event so the
-  // "Opened checkout" funnel step counts by offer as well as plan.
-  const offerId = (url.searchParams.get("offer") ?? "").slice(0, 64) || undefined;
-  await writeEvent(db, "checkout_started", "/api/pay/checkout", {
-    plan_id: plan,
-    ...(offerId ? { offer_id: offerId } : {}),
-  });
+  const props = { plan_id: plan };
+  params.set("metadata[shipsite_plan]", plan);
+  for (const [query, metadata, prop] of [
+    ["offer", "offer", "offer_id"], ["variant", "variant", "variant"],
+    ["moment", "moment", "moment"], ["sfr", "ref", "ref"],
+  ]) {
+    const value = attribution.get(query);
+    if (!value) continue;
+    params.set(`metadata[shipsite_${metadata}]`, value);
+    props[prop] = value;
+  }
   const response = await fetch(`${STRIPE_API}/checkout/sessions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${stripeSecret(env)}`, "Content-Type": "application/x-www-form-urlencoded" },
     body: params.toString(),
-  });
-  const data = await response.json();
-  if (!response.ok || !data.url) {
-    await writeEvent(db, "task_error", "/api/pay/checkout", { where: "checkout", plan, error: String(data?.error?.code ?? response.status) });
+  }).catch(() => null);
+  const data = await response?.json().catch(() => null);
+  if (!response?.ok || typeof data?.id !== "string" || !/^cs_[a-zA-Z0-9_]+$/.test(data.id) || typeof data.url !== "string" || !URL.canParse(data.url) || new URL(data.url).protocol !== "https:") {
+    await writeEvent(db, "task_error", "/api/pay/checkout", { where: "checkout", plan, error: String(data?.error?.code ?? response?.status ?? "provider_unavailable") });
     if (wantsHtml) return redirect("/pricing/?checkout=unavailable");
     return errJson("checkout_failed", "Checkout could not start — try again.", 502);
+  }
+  // A provider session exists; this does not prove the hosted page was viewed.
+  // Use the existing event primary key for atomic per-session deduplication.
+  try {
+    await db.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING")
+      .bind(`checkout_started:${data.id}`, "checkout_started", "/api/pay/checkout", JSON.stringify(props), new Date().toISOString(), null)
+      .run();
+  } catch (error) {
+    console.error("checkout_started could not be recorded", error);
   }
   return redirect(data.url, 303);
 }
