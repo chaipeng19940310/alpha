@@ -19,6 +19,7 @@ import {
   cutoutPhoto,
   decodeFile,
   fetchModel,
+  warmUp,
   formatBytes,
   toPng,
   type Cutout,
@@ -276,12 +277,12 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   );
 
   const encodePng = useCallback(
-    async (nextCut: Cutout, ground: string, maskCanvas: HTMLCanvasElement) => {
+    async (nextCut: Cutout, ground: string, maskCanvas: HTMLCanvasElement, cancelled?: () => boolean) => {
       const canvas = document.createElement("canvas");
       canvas.width = nextCut.width;
       canvas.height = nextCut.height;
       const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+      if (!ctx) throw new Error("encode");
       if (ground !== "transparent") {
         ctx.fillStyle = ground;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -290,12 +291,13 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       layer.width = nextCut.width;
       layer.height = nextCut.height;
       const layerCtx = layer.getContext("2d");
-      if (!layerCtx) return;
+      if (!layerCtx) throw new Error("encode");
       layerCtx.drawImage(nextCut.source, 0, 0);
       layerCtx.globalCompositeOperation = "destination-in";
       layerCtx.drawImage(maskCanvas, 0, 0);
       ctx.drawImage(layer, 0, 0);
       const blob = await toPng(canvas);
+      if (cancelled?.()) return;
       setPng((old) => {
         if (old) URL.revokeObjectURL(old.url);
         return { blob, url: URL.createObjectURL(blob) };
@@ -363,6 +365,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         return;
       }
       setProgress({ stage: "model", value: 0.05 });
+      warmUp();
       await fetchModel((p: CutProgress) =>
         setProgress({
           stage: "model",
@@ -400,12 +403,13 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       setBackdrop("transparent");
       setCompare(0);
       await paint(result, "transparent", work);
+      await encodePng(result, "transparent", work, () => cancelRef.current);
+      if (cancelRef.current) return;
       setPhase("result");
       recordEvent("task_complete", { width: result.width, height: result.height });
       setAnnounce(
         formatMessage(t.toolResultAnnounce, { width: result.width, height: result.height }),
       );
-      void encodePng(result, "transparent", work);
     } catch (caught) {
       if (cancelRef.current) {
         setPhase(photo ? "ready" : "idle");

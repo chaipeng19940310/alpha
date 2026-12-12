@@ -3,7 +3,7 @@
 // into dist/, where the Worker serves them beside the exported pages.
 //
 //   dist/models/u2netp.onnx         the segmentation model (pinned URL + sha256)
-//   dist/ort/ort.min.js             onnxruntime-web, the WASM build
+//   dist/ort/ort.wasm.min.js             onnxruntime-web, the WASM build
 //   dist/ort/ort-wasm-simd-threaded.wasm
 //   dist/ort/ort-wasm-simd-threaded.mjs
 import { createHash } from "node:crypto";
@@ -54,7 +54,7 @@ async function fetchModel() {
 
 async function copyOrt() {
   const dist = path.join(root, "node_modules", "onnxruntime-web", "dist");
-  const files = ["ort.min.js", "ort-wasm-simd-threaded.wasm", "ort-wasm-simd-threaded.mjs"];
+  const files = ["ort.wasm.min.js", "ort-wasm-simd-threaded.wasm", "ort-wasm-simd-threaded.mjs"];
   const out = path.join(outDir, "ort");
   await mkdir(out, { recursive: true });
   for (const file of files) {

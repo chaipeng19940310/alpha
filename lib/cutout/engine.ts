@@ -27,7 +27,9 @@ export type Cutout = {
 const MODEL_URL = "/models/u2netp.onnx";
 const MODEL_BYTES = 4574861;
 const INPUT = 320;
-const ORT_URL = "/ort/ort.min.js";
+const ORT_URL = "/ort/ort.wasm.min.js";
+const WASM_URL = "/ort/ort-wasm-simd-threaded.wasm";
+const ASSET_TIMEOUT = 45_000;
 
 // A resized copy is what the model sees; the photo itself is never resized for
 // the output. Mask smoothing happens on the way up.
@@ -44,19 +46,22 @@ let sessionPromise: Promise<OrtSession> | null = null;
 
 function loadScript(src: string): Promise<void> {
   return new Promise((resolve, reject) => {
-    const existing = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`);
-    if (existing?.dataset.loaded === "1") return resolve();
-    const script = existing ?? document.createElement("script");
+    const script = document.createElement("script");
+    const fail = () => {
+      clearTimeout(timeout);
+      script.remove();
+      reject(new Error("model_download"));
+    };
+    const timeout = setTimeout(fail, ASSET_TIMEOUT);
     script.addEventListener("load", () => {
-      script.dataset.loaded = "1";
+      clearTimeout(timeout);
+      script.remove();
       resolve();
-    });
-    script.addEventListener("error", () => reject(new Error("model_download")));
-    if (!existing) {
-      script.src = src;
-      script.async = true;
-      document.head.appendChild(script);
-    }
+    }, { once: true });
+    script.addEventListener("error", fail, { once: true });
+    script.src = src;
+    script.async = true;
+    document.head.appendChild(script);
   });
 }
 
@@ -64,11 +69,16 @@ async function loadOrt(): Promise<OrtModule> {
   if (!ortPromise) {
     ortPromise = (async () => {
       const globalOrt = (window as unknown as { ort?: OrtModule }).ort;
-      if (!globalOrt) {
-        await loadScript(ORT_URL);
-      }
+      const [, wasmBinary] = await Promise.all([
+        globalOrt ? Promise.resolve() : loadScript(ORT_URL),
+        fetch(WASM_URL, { cache: "force-cache", signal: AbortSignal.timeout(ASSET_TIMEOUT) }).then((res) => {
+          if (!res.ok) throw new Error("model_download");
+          return res.arrayBuffer();
+        }),
+      ]);
       const ort = (window as unknown as { ort?: OrtModule }).ort;
       if (!ort) throw new Error("model_download");
+      ort.env.wasm.wasmBinary = wasmBinary;
       ort.env.wasm.wasmPaths = "/ort/";
       // One thread keeps the tool working on ordinary hosting and on phones
       // without cross-origin isolation.
@@ -88,9 +98,9 @@ async function loadOrt(): Promise<OrtModule> {
 export function fetchModel(onProgress?: (p: CutProgress) => void): Promise<ArrayBuffer> {
   if (!modelPromise) {
     modelPromise = (async () => {
-      const res = await fetch(MODEL_URL, { cache: "force-cache" });
+      const res = await fetch(MODEL_URL, { cache: "force-cache", signal: AbortSignal.timeout(ASSET_TIMEOUT) });
       if (!res.ok) throw new Error("model_download");
-      const total = Number(res.headers.get("content-length")) || MODEL_BYTES;
+      const total = MODEL_BYTES;
       if (!res.body) {
         const buffer = await res.arrayBuffer();
         onProgress?.({ stage: "model", progress: 1, loadedBytes: buffer.byteLength, totalBytes: total });
@@ -124,16 +134,15 @@ export function fetchModel(onProgress?: (p: CutProgress) => void): Promise<Array
   return modelPromise;
 }
 
-/** Start the model download and runtime early, without blocking anything. */
+/** Start the WASM runtime transfer early, without blocking anything. */
 export function warmUp(): void {
-  void fetchModel().catch(() => undefined);
+  void loadOrt().catch(() => undefined);
 }
 
 async function getSession(): Promise<OrtSession> {
   if (!sessionPromise) {
     sessionPromise = (async () => {
-      const ort = await loadOrt();
-      const bytes = await fetchModel();
+      const [ort, bytes] = await Promise.all([loadOrt(), fetchModel()]);
       return ort.InferenceSession.create(bytes, {
         executionProviders: ["wasm"],
         graphOptimizationLevel: "all",
