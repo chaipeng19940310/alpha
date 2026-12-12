@@ -67,10 +67,22 @@ function PlanCards({ items }: { items: SectionItem[] }) {
   );
 }
 
-export default function PricingPage({ config }: { route: Route; content: PageContent; config: SiteConfig }) {
+export default function PricingPage({ route, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+  const lastModified = route.lastModified;
   return (
     <SiteChrome config={config} path="/pricing/">
-      <PageHero title={raw.h1 ?? raw.title} lead={raw.heroText} wide />
+      <PageHero
+        title={raw.h1 ?? raw.title}
+        lead={raw.heroText}
+        wide
+        note={lastModified ? (
+          <>
+            Last updated <time dateTime={lastModified}>
+              {new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(lastModified))}
+            </time>
+          </>
+        ) : null}
+      />
       {sections.map((section) =>
         section.id === "plans" ? (
           <section className="pg-section" id="plans" key="plans" aria-labelledby="plans-h">
