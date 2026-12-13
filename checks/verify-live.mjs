@@ -25,7 +25,6 @@ const bad = (name, detail) => controls.push({ name, ok: false, detail });
 
 const TOOL_PAGES = [
   "/",
-  "/transparent-png/",
   "/remove-object-from-photo/",
   "/video-background-remover/",
   "/remove-object-from-video/",

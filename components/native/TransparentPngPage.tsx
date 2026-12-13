@@ -1,32 +1,34 @@
 import type { PageContent, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteChrome } from "@/components/site/SiteChrome";
-import { Faq, PageHero, Sections, ToolReturn, type Section } from "@/components/site/PageParts";
-import { inline } from "@/components/site/inline";
-import { uiStringsFor } from "@/lib/ui-strings";
-import CutoutTool from "./CutoutTool";
-import { photoSamples } from "./samples";
+import { Faq, PageHero, Sections, type Section } from "@/components/site/PageParts";
 import transparentPngJson from "../../content/transparent-png.json";
 
-const content = transparentPngJson as unknown as PageContent & { h1?: string; heroText?: string };
+const content = transparentPngJson;
 
 export default function TransparentPngPage({ config }: { route: Route; content: PageContent; config: SiteConfig }) {
-  const t = uiStringsFor(config.language || "en");
-  const sections = (content.sections ?? []) as unknown as Section[];
-
   return (
     <SiteChrome config={config} path="/transparent-png/">
-      <PageHero title={content.h1 ?? content.title} lead={content.heroText} wide>
-        <CutoutTool t={t} quote={t.toolQuoteFree} samples={photoSamples} id="tool" />
-        <p className="pg-hero-note">
-          {inline(
-            "A real PNG with an alpha channel, written at your photo's own pixel size. Glass and fine hair come out clean in [cloud refine](/pricing/); the free cut keeps them rough.",
-          )}
-        </p>
+      <PageHero title={content.h1} lead={content.heroText}>
+        <figure className="png-proof" data-png-proof>
+          <div className="ss-switcher png-proof-pair">
+            {(["light", "dark"] as const).map((surface) => (
+              <div key={surface} className={`png-proof-panel png-proof-${surface}`}>
+                {/* Both panels intentionally load the original exported PNG bytes. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img style={{backgroundColor: surface === "light" ? "#fff" : "#192534",display:"block"}} src="/images/transparent-png-export.png" alt={`The same cutout on a ${surface} background`} />
+                <span>{surface === "light" ? "Light background" : "Dark background"}</span>
+              </div>
+            ))}
+          </div>
+          <figcaption>Look through the handle. The background shows through the opening, while the cup stays the same color.</figcaption>
+        </figure>
       </PageHero>
-      <Sections sections={sections} bandFrom={2} />
+      <Sections sections={content.sections as Section[]} />
       <Faq items={content.faq} title="Transparent PNG questions" />
-      <ToolReturn label={t.toolStart} hint="Drop a photo above and the PNG is yours to download." />
+      <div className="pg-return">
+        <a className="pg-return-cta" href={content.ctas[0].href}>{content.ctas[0].label}</a>
+      </div>
     </SiteChrome>
   );
 }
