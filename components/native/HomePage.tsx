@@ -54,14 +54,16 @@ export default function HomePage({ config, route }: { route: Route; content: Pag
               {content.h1}
             </h1>
           </div>
-          <CutoutTool
-            t={t}
-            quote={t.toolQuoteFree}
-            emptyHint="Free on-device photo cuts · Paid cloud processing for finer edges and video."
-            samples={samples}
-            resultOffer={resultOffer}
-            id="tool"
-          />
+          <div className="ss-hero-tool">
+            <CutoutTool
+              t={t}
+              quote={t.toolQuoteFree}
+              emptyHint="Free on-device photo cuts · Paid cloud processing for finer edges and video."
+              samples={samples}
+              resultOffer={resultOffer}
+              id="tool"
+            />
+          </div>
           {content.heroText ? <p className="pg-hero-note">{inline(content.heroText)}</p> : null}
           <p className="pg-hero-note">JPG, PNG or WebP for a photo · MP4, MOV or WebM for a video.</p>
           {route.lastModified ? (

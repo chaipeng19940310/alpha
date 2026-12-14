@@ -11,7 +11,7 @@ const content = contactJson as unknown as PageContent & { h1?: string; heroText?
 // The contact page: the form is the page's subject, so it sits inside the first
 // screen beside a short note on what a useful message carries; the longer copy
 // (what we can and cannot help with) reads underneath.
-export default function ContactPage({ config }: { route: Route; content: PageContent; config: SiteConfig }) {
+export default function ContactPage({ config, route }: { route: Route; content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language || "en");
   const sections = (content.sections ?? []) as unknown as Section[];
 
@@ -31,6 +31,11 @@ export default function ContactPage({ config }: { route: Route; content: PageCon
             </ul>
           </aside>
         </div>
+        {route.lastModified ? (
+          <p className="pg-hero-note">
+            Last updated <time dateTime={route.lastModified}>{new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(route.lastModified))}</time>
+          </p>
+        ) : null}
       </PageHero>
       <Sections sections={sections} />
       <Faq items={content.faq} title="Contact questions" />

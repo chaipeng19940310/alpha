@@ -144,7 +144,7 @@ export function SectionBlock({ section, tone }: { section: Section; tone?: "band
   return (
     <section className={`pg-section${tone === "band" ? " pg-section-band" : ""}`} id={section.id} data-reading="" aria-labelledby={`${section.id}-h`}>
       <div className="ac-wrap pg-section-inner">
-        <div className="pg-section-head">
+        <div className="pg-section-head" id={section.id === "three-steps" ? "how-it-works-short" : undefined}>
           <h2 className="pg-h2" id={`${section.id}-h`}>
             {section.title}
           </h2>
