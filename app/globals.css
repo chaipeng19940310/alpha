@@ -593,7 +593,7 @@ img { max-width: 100%; }
 .pg-hero { padding-block: 36px 10px; }
 .pg-hero-copy { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
 .pg-h1 { max-width: 20ch; text-wrap: balance; }
-.pg-lead { max-width: 60ch; font-size: 19px; line-height: 1.55; margin: 0; color: var(--ac-ink-soft); }
+.pg-lead { text-wrap: balance; max-width: 60ch; font-size: 19px; line-height: 1.55; margin: 0; color: var(--ac-ink-soft); }
 .pg-hero-note { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ac-ink-soft); max-width: 70ch; }
 .pg-hero-note a { color: var(--accent-press); font-weight: 600; }
 
