@@ -12,9 +12,11 @@ type AnyContent = PageContent & { h1?: string; heroText?: string };
 export function DocBody({
   content,
   note,
+  lastModified,
 }: {
   content: AnyContent;
   note?: string;
+  lastModified?: string;
 }) {
   const sections = (content.sections ?? []) as unknown as Section[];
 
@@ -38,6 +40,11 @@ export function DocBody({
           </ol>
         </nav>
         <article className="doc-text">
+          {lastModified ? (
+            <p className="pg-hero-note">
+              Last updated <time dateTime={lastModified}>{new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(lastModified))}</time>
+            </p>
+          ) : null}
           <Sections sections={sections} />
           <Faq items={content.faq} title="Questions" />
           {note ? <p className="doc-note">{inline(note)}</p> : null}

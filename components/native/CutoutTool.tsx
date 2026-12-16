@@ -43,6 +43,8 @@ type Props = {
   id?: string;
   /** A combined arrival hint in place of the formats, quote and privacy notes. */
   emptyHint?: string;
+  /** "video" scopes the tool to clips: video picker and copy, no photo samples or disabled photo action. */
+  mode?: "photo" | "video";
 };
 
 type Phase = "idle" | "ready" | "working" | "result" | "error";
@@ -133,7 +135,7 @@ function frameFromVideo(file: File): Promise<File> {
   });
 }
 
-export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer, emptyHint, id = "tool" }: Props) {
+export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer, emptyHint, mode = "photo", id = "tool" }: Props) {
   const ids = useId();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const stageRef = useRef<HTMLCanvasElement | null>(null);
@@ -157,6 +159,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   const [error, setError] = useState<{ title: string; body: string; next: string; credits: string; reason: string } | null>(null);
   const [announce, setAnnounce] = useState("");
   const [pendingStart, setPendingStart] = useState(false);
+  const videoMode = mode === "video";
 
   const baseMask = useRef<HTMLCanvasElement | null>(null);
   const mask = useRef<HTMLCanvasElement | null>(null);
@@ -208,6 +211,12 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         reason: "unsupported_format",
       };
       const map: Record<string, Failure> = {
+        notVideo: {
+          title: t.toolVideoErrorTitle,
+          body: t.toolVideoErrorBody,
+          next: t.toolVideoErrorNext,
+          reason: "unsupported_format",
+        },
         fileSize: {
           title: t.toolErrorSizeTitle,
           body: formatMessage(t.toolErrorFileSize, { size: detail ?? "", limit: SIZE_LIMIT_LABEL }),
@@ -443,6 +452,10 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         setAnnounce(formatMessage(t.toolClipChosen, { name: file.name || "clip" }));
         return;
       }
+      if (videoMode) {
+        fail("notVideo");
+        return;
+      }
       if (file.size > MAX_FILE_BYTES) {
         fail("fileSize", formatBytes(file.size));
         return;
@@ -466,7 +479,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         setPendingStart(true);
       }
     },
-    [fail, remember, t],
+    [fail, remember, t, videoMode],
   );
 
   // A sample photo starts the job in one press: it is chosen, then run.
@@ -487,6 +500,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
 
   useEffect(() => {
     const onPaste = (event: ClipboardEvent) => {
+      if (videoMode) return;
       const item = Array.from(event.clipboardData?.items ?? []).find((entry) => entry.type.startsWith("image/"));
       const file = item?.getAsFile();
       if (file) void accept(file, false);
@@ -618,8 +632,8 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
             className="ac-file"
             data-tool-input="photo"
             type="file"
-            accept="image/png,image/jpeg,image/webp,image/*,video/mp4,video/quicktime,video/webm"
-            aria-label={t.toolInputLabel}
+            accept={videoMode ? "video/mp4,video/quicktime,video/webm" : "image/png,image/jpeg,image/webp,image/*,video/mp4,video/quicktime,video/webm"}
+            aria-label={videoMode ? t.toolVideoInputLabel : t.toolInputLabel}
             onChange={(event) => onPick(event.target.files)}
           />
           <div className="ac-drop-body">
@@ -628,10 +642,10 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
               <circle cx="16" cy="19" r="4.2" fill="currentColor" />
               <path d="M8 36l11-12 8 9 6-6 7 9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <span className="ac-drop-title">{photo ? t.toolChooseAnother : t.toolDropTitle}</span>
-            <span className="ac-drop-sub">{t.toolDropOr}</span>
-            <span className="ac-choose">{t.toolChoose}</span>
-            {!emptyHint && <span className="ac-drop-formats">{t.toolFormats}</span>}
+            <span className="ac-drop-title">{clip ? t.toolVideoChooseAnother : photo ? t.toolChooseAnother : videoMode ? t.toolVideoDropTitle : t.toolDropTitle}</span>
+            <span className="ac-drop-sub">{videoMode ? t.toolVideoDropOr : t.toolDropOr}</span>
+            <span className="ac-choose">{videoMode ? t.toolVideoChoose : t.toolChoose}</span>
+            {!emptyHint && <span className="ac-drop-formats">{videoMode ? t.toolVideoFormats : t.toolFormats}</span>}
           </div>
         </div>
 
@@ -700,26 +714,42 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
             </div>
           ) : (
             <div className="ac-tool-actions">
-              <button
-                type="button"
-                className="ss-primary primary"
-                data-primary
-                data-tool-primary
-                data-tool-start
-                data-jtbd-action
-                data-needs-input={!photo && !clip ? "" : undefined}
-                aria-disabled={ready ? undefined : "true"}
-                onClick={() => {
-                  if (!ready) {
-                    inputRef.current?.focus();
-                    return;
-                  }
-                  void start();
-                }}
-              >
-                {primaryLabel}
-              </button>
-              {!photo && !emptyHint && <p className="ac-tool-hint">{t.toolStartHint}</p>}
+              {videoMode ? (
+                <button
+                  type="button"
+                  className="ss-primary primary"
+                  data-primary
+                  data-tool-primary
+                  data-tool-start
+                  data-jtbd-action
+                  onClick={() => {
+                    inputRef.current?.click();
+                  }}
+                >
+                  {t.toolVideoChoose}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="ss-primary primary"
+                  data-primary
+                  data-tool-primary
+                  data-tool-start
+                  data-jtbd-action
+                  data-needs-input={!photo && !clip ? "" : undefined}
+                  aria-disabled={ready ? undefined : "true"}
+                  onClick={() => {
+                    if (!ready) {
+                      inputRef.current?.focus();
+                      return;
+                    }
+                    void start();
+                  }}
+                >
+                  {primaryLabel}
+                </button>
+              )}
+              {!photo && !emptyHint && !videoMode && <p className="ac-tool-hint">{t.toolStartHint}</p>}
             </div>
           )}
 

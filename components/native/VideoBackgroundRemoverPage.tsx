@@ -5,7 +5,6 @@ import { Faq, PageHero, Sections, ToolReturn, type Section } from "@/components/
 import { inline } from "@/components/site/inline";
 import { uiStringsFor } from "@/lib/ui-strings";
 import CutoutTool from "./CutoutTool";
-import { photoSamples } from "./samples";
 import videoBackgroundJson from "../../content/video-background-remover.json";
 
 const content = videoBackgroundJson as unknown as PageContent & { h1?: string; heroText?: string };
@@ -17,16 +16,16 @@ export default function VideoBackgroundRemoverPage({ config }: { route: Route; c
   return (
     <SiteChrome config={config} path="/video-background-remover/">
       <PageHero title={content.h1 ?? content.title} lead={content.heroText} wide>
-        <CutoutTool t={t} quote={t.toolQuoteVideo} samples={photoSamples} id="tool" />
+        <CutoutTool t={t} quote={t.toolQuoteVideo} mode="video" id="tool" />
         <p className="pg-hero-note">
           {inline(
-            "The free cut above tests the matte on a single frame, on your device. A whole video is matted frame by frame in [cloud refine](/pricing/), 4 credits per video.",
+            "The clip above is matted frame by frame in [cloud refine](/pricing/) — the quote above the tool is what one video costs, and a job that fails costs nothing.",
           )}
         </p>
       </PageHero>
       <Sections sections={sections} bandFrom={2} />
       <Faq items={content.faq} title="Video background: questions" />
-      <ToolReturn label={t.toolStart} hint="Test the matte on a frame above, then send the clip through cloud refine." />
+      <ToolReturn label={t.toolStart} hint="Choose a clip above, then send it through cloud refine." />
     </SiteChrome>
   );
 }

@@ -30,6 +30,7 @@ const INPUT = 320;
 const ORT_URL = "/ort/ort.wasm.min.js";
 const WASM_URL = "/ort/ort-wasm-simd-threaded.wasm";
 const ASSET_TIMEOUT = 45_000;
+const FETCH_TIMEOUT = 90_000;
 
 // A resized copy is what the model sees; the photo itself is never resized for
 // the output. Mask smoothing happens on the way up.
@@ -65,16 +66,32 @@ function loadScript(src: string): Promise<void> {
   });
 }
 
+// The runtime and the model come from this site's own origin, but a first
+// visit on a slow connection must never end in a bogus error: each fetch
+// gets a long timeout and a second, fresh attempt before the honest
+// "model_download" failure (which "Try again" really retries).
+async function fetchBinary(url: string): Promise<Response> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(url, {
+        cache: attempt === 0 ? "force-cache" : "reload",
+        signal: AbortSignal.timeout(FETCH_TIMEOUT),
+      });
+      if (res.ok) return res;
+    } catch {
+      // network hiccup or timeout: fall through to the fresh attempt
+    }
+  }
+  throw new Error("model_download");
+}
+
 async function loadOrt(): Promise<OrtModule> {
   if (!ortPromise) {
     ortPromise = (async () => {
       const globalOrt = (window as unknown as { ort?: OrtModule }).ort;
       const [, wasmBinary] = await Promise.all([
         globalOrt ? Promise.resolve() : loadScript(ORT_URL),
-        fetch(WASM_URL, { cache: "force-cache", signal: AbortSignal.timeout(ASSET_TIMEOUT) }).then((res) => {
-          if (!res.ok) throw new Error("model_download");
-          return res.arrayBuffer();
-        }),
+        fetchBinary(WASM_URL).then((res) => res.arrayBuffer()),
       ]);
       const ort = (window as unknown as { ort?: OrtModule }).ort;
       if (!ort) throw new Error("model_download");
@@ -98,8 +115,7 @@ async function loadOrt(): Promise<OrtModule> {
 export function fetchModel(onProgress?: (p: CutProgress) => void): Promise<ArrayBuffer> {
   if (!modelPromise) {
     modelPromise = (async () => {
-      const res = await fetch(MODEL_URL, { cache: "force-cache", signal: AbortSignal.timeout(ASSET_TIMEOUT) });
-      if (!res.ok) throw new Error("model_download");
+      const res = await fetchBinary(MODEL_URL);
       const total = MODEL_BYTES;
       if (!res.body) {
         const buffer = await res.arrayBuffer();
