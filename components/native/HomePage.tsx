@@ -6,6 +6,7 @@ import { Faq, Sections, ToolReturn, type Section } from "@/components/site/PageP
 import { inline } from "@/components/site/inline";
 import { uiStringsFor } from "@/lib/ui-strings";
 import CutoutTool, { type SamplePhoto } from "./CutoutTool";
+import FirstCutFlow from "@/components/site/FirstCutFlow";
 import { JOB_COSTS, PLANS, priceLineOf } from "../../backend/tiers.mjs";
 import homeJson from "../../content/home.json";
 
@@ -76,7 +77,7 @@ export default function HomePage({ config, route }: { route: Route; content: Pag
 
       <Sections sections={sections} />
 
-      <Faq items={content.faq} title="Background removal questions" />
+      <Faq items={content.faq} title="Background removal questions" mid={<FirstCutFlow />} />
 
       <ToolReturn
         label={t.toolStart}

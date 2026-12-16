@@ -3,6 +3,7 @@ import Link from "next/link";
 import { inline, P } from "./inline";
 import ExampleStrip, { type ExampleImage } from "./ExampleStrip";
 import CreditPrices from "./CreditPrices";
+import AlphaDemo from "./AlphaDemo";
 
 // The blocks every page composes with. Each page picks the blocks it needs and
 // orders them for its own job; the look comes from app/globals.css.
@@ -26,7 +27,7 @@ export type Section = {
   image?: string | { src?: string; alt?: string; caption?: string };
   /** A block the page needs that a paragraph cannot draw: the site's own
    *  examples, or the per-task price read from the plan table. */
-  component?: "examples" | "credit-prices";
+  component?: "examples" | "credit-prices" | "alpha-demo";
   examples?: ExampleImage[];
   closing?: string;
 };
@@ -169,6 +170,7 @@ export function SectionBlock({ section, tone }: { section: Section; tone?: "band
           {section.items ? <ItemList items={section.items} /> : null}
           {section.component === "examples" && section.examples?.length ? <ExampleStrip examples={section.examples} /> : null}
           {section.component === "credit-prices" ? <CreditPrices /> : null}
+          {section.component === "alpha-demo" ? <AlphaDemo /> : null}
           {section.table ? <DataTable table={section.table} /> : null}
           {figure?.src ? (
             <figure className="ac-picture pg-figure">
@@ -194,7 +196,16 @@ export function Sections({ sections, bandFrom }: { sections: Section[]; bandFrom
   );
 }
 
-export function Faq({ items, title = "Questions" }: { items?: { question: string; answer: string }[]; title?: string }) {
+export function Faq({
+  items,
+  title = "Questions",
+  mid,
+}: {
+  items?: { question: string; answer: string }[];
+  title?: string;
+  /** A figure the questions explain, shown between the third and fourth answer. */
+  mid?: ReactNode;
+}) {
   if (!items || !items.length) return null;
   return (
     <section className="pg-section pg-faq" id="faq" aria-labelledby="faq-h">
@@ -206,8 +217,15 @@ export function Faq({ items, title = "Questions" }: { items?: { question: string
         </div>
         <div className="pg-section-body">
           <div className="ac-faq">
-            {items.map((item, index) => (
+            {items.slice(0, 3).map((item, index) => (
               <div className="ac-faq-item" key={index}>
+                <h3 className="ac-faq-q">{item.question}</h3>
+                <p className="ac-faq-a">{inline(item.answer)}</p>
+              </div>
+            ))}
+            {mid}
+            {items.slice(3).map((item, index) => (
+              <div className="ac-faq-item" key={index + 3}>
                 <h3 className="ac-faq-q">{item.question}</h3>
                 <p className="ac-faq-a">{inline(item.answer)}</p>
               </div>
