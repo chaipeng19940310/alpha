@@ -12,6 +12,9 @@
   --ac-ink-soft: #565d59;
   --ac-check-a: #ffffff;
   --ac-check-b: #dfe3dc;
+  /* one measure for reading text, one for headings, everywhere */
+  --ac-measure-text: 680px;
+  --ac-measure-head: 20ch;
 }
 
 * { box-sizing: border-box; }
@@ -147,7 +150,7 @@ img { max-width: 100%; }
   font-size: 18px;
   line-height: 1.55;
   color: var(--text);
-  max-width: 62ch;
+  max-width: var(--ac-measure-text);
 }
 
 /* ---- the tool ---- */
@@ -368,7 +371,7 @@ img { max-width: 100%; }
 .ac-h2 { margin: 0 0 18px; font-size: clamp(24px, 2.7vw, 34px); letter-spacing: -0.02em; }
 .ac-h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -0.01em; }
 
-.ac-prose { max-width: 68ch; }
+.ac-prose { max-width: var(--ac-measure-text); }
 .ac-prose p { margin: 0 0 14px; font-size: 17px; line-height: 1.62; }
 .ac-prose p:last-child { margin-bottom: 0; }
 
@@ -425,7 +428,7 @@ img { max-width: 100%; }
 .ac-table tr:last-child td { border-bottom: 0; }
 .ac-table time { color: var(--ac-ink-soft); font-size: 13px; }
 
-.ac-faq { display: flex; flex-direction: column; gap: 0; max-width: 860px; }
+.ac-faq { display: flex; flex-direction: column; gap: 0; max-width: var(--ac-measure-text); }
 .ac-faq-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
 .ac-faq-item:last-child { border-bottom: 0; }
 .ac-faq-q { margin: 0 0 6px; font-size: 17px; }
@@ -510,7 +513,7 @@ img { max-width: 100%; }
 .ac-legal-index h2 { margin: 0 0 8px; font-size: 14px; color: var(--ac-ink-soft); font-weight: 600; }
 .ac-legal-index a { display: block; padding: 7px 0; font-size: 15px; color: var(--text); text-decoration: none; }
 .ac-legal-index a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
-.ac-legal-body { display: flex; flex-direction: column; gap: 30px; max-width: 72ch; }
+.ac-legal-body { display: flex; flex-direction: column; gap: 30px; max-width: var(--ac-measure-text); }
 .ac-legal-body section { scroll-margin-top: 90px; }
 .ac-legal-body h2 { margin: 0 0 10px; font-size: 22px; }
 .ac-legal-body p { margin: 0 0 12px; font-size: 16.5px; line-height: 1.62; }
@@ -586,26 +589,29 @@ img { max-width: 100%; }
 }
 
 .ac-example { line-height: 1.5; }
-.ac-credit-note { max-inline-size: 80ch; }
+.ac-credit-note { max-inline-size: var(--ac-measure-text); }
 
 /* ---- page blocks (native pages) ---- */
 
+.doc-index, .doc-index-list { max-width: var(--ac-measure-text); }
+.doc-note { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ac-ink-soft); max-width: var(--ac-measure-text); }
+
 .pg-hero { padding-block: 36px 10px; }
 .pg-hero-copy { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
-.pg-h1 { max-width: 20ch; text-wrap: balance; }
-.pg-lead { text-wrap: balance; max-width: 60ch; font-size: 19px; line-height: 1.55; margin: 0; color: var(--ac-ink-soft); }
-.pg-hero-note { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ac-ink-soft); max-width: 70ch; }
+.pg-h1 { max-width: var(--ac-measure-head); text-wrap: balance; }
+.pg-lead { text-wrap: balance; max-width: var(--ac-measure-text); font-size: 19px; line-height: 1.55; margin: 0; color: var(--ac-ink-soft); }
+.pg-hero-note { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ac-ink-soft); max-width: var(--ac-measure-text); }
 .pg-hero-note a { color: var(--accent-press); font-weight: 600; }
 
 .pg-intro { padding-block: 44px 6px; }
 .pg-intro-inner { display: flex; flex-direction: column; gap: 14px; }
-.pg-intro-h1 { max-width: 26ch; text-wrap: balance; }
+.pg-intro-h1 { max-width: var(--ac-measure-head); text-wrap: balance; }
 
 .pg-section { padding-block: 44px; scroll-margin-top: 84px; }
 .pg-section-inner { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.75fr); gap: 40px; align-items: start; }
 .pg-section-head { position: sticky; top: 90px; }
 .pg-h2 { margin: 0; font-size: clamp(23px, 2.3vw, 29px); line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
-.pg-section-body { display: flex; flex-direction: column; gap: 18px; max-width: 74ch; }
+.pg-section-body { display: flex; flex-direction: column; gap: 18px; max-width: var(--ac-measure-text); }
 .pg-body { margin: 0; font-size: 17px; line-height: 1.65; color: var(--text); }
 .pg-body a, .ac-faq-a a, .ac-list a, .ac-card a { color: var(--accent-press); text-decoration: underline; text-underline-offset: 2px; }
 .pg-section-band { background: var(--surface); color: var(--text); }
