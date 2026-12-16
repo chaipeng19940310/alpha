@@ -130,6 +130,67 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Production host hygiene for static public pages. The canonical host is the
+// one NEXT_PUBLIC_SITE_URL names; its www twin (or bare form, when the
+// canonical is www.) answers a permanent 301 to the canonical host. Every
+// other host — the preview, workers.dev, unrelated or internal hosts — is
+// left alone, and so is anything that is not a plain static page path:
+// API, payment, auth and account routes never redirect, and a URL carrying
+// an OAuth or checkout parameter (code, token, state, session_id) is passed
+// through untouched, so a sign-in or payment return can never be bent onto
+// another origin. Skipped entirely unless the configured site URL is an
+// https apex-or-domain with no port and no path (an uncertain or conflicting
+// host rule changes nothing rather than guessing).
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// Public hashed-CSS retention. Next's hashed stylesheets keep their name for
+// the life of one build only; a page cached from the previous build asks for
+// a hashed CSS that no longer exists and used to get a bare 404 — the
+// stale-HTML → unstyled-page failure seen in run_2873ca24. On production a
+// served hashed stylesheet (its own bytes, unchanged) is put into the edge
+// cache, and a production 404 for one is answered with that exact cached
+// CSS. Preview builds, queries, ranged or authorized requests, and anything
+// that is not a public hashed CSS path are passed through untouched; cache
+// availability never blocks asset delivery. Runs on the raw ASSETS response,
+// before this handler applies its own headers, so the cached copy carries
+// the asset's own type and policy and every security header is still applied
+// on the way out.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -158,6 +219,13 @@ export default {
       if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders["X-Robots-Tag"] = "noindex, nofollow";
       return new Response(null, { status: 301, headers: redirectHeaders });
     }
+    // Production only, and only after the config-declared redirects above: a
+    // static public page asked on the canonical host's www twin moves to the
+    // canonical host. The helper itself skips API, payment, auth, preview and
+    // every non-production or uncertain host rule; login, checkout and OAuth
+    // return URLs are never redirected.
+    const hostRedirect = publicHostRedirect(request, env);
+    if (hostRedirect) return new Response(null, { status: 301, headers: { Location: hostRedirect, "Cache-Control": "public, max-age=3600" } });
     // Transport rule slash_redirect: a page asked without its trailing slash
     // answers 308 to the slash form (GET/HEAD, same origin and query). API
     // routes never reach this line, and asset paths carry an extension.
@@ -173,7 +241,7 @@ export default {
       if (env.SHIPSITE_ENVIRONMENT === "preview") slashHeaders["X-Robots-Tag"] = "noindex, nofollow";
       return new Response(null, { status: 308, headers: slashHeaders });
     }
-    const response = await env.ASSETS.fetch(request);
+    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
