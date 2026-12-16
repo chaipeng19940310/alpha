@@ -1,4 +1,22 @@
 import { handleApiRequest } from "./backend/router.mjs";
+import rawSiteConfig from "./lib/site-config.json";
+
+// Routes the site config folds into another URL (routes with redirectTarget:
+// /refund-policy/ and /refund/ were duplicate claims of /refunds/'s content
+// key). Each answers one permanent 301 to its target, so the old URL and its
+// inbound links all end at the one page that keeps the content.
+const routeRedirects = new Map();
+for (const route of rawSiteConfig.routes ?? []) {
+  if (!route.redirectTarget) continue;
+  const path = route.path.endsWith("/") ? route.path : `${route.path}/`;
+  routeRedirects.set(path, route.redirectTarget);
+}
+
+// Matches the keys built above; the caller passes the raw request pathname.
+export function routeRedirectTargetFor(pathname) {
+  const path = pathname.length > 1 && !pathname.endsWith("/") ? `${pathname}/` : pathname;
+  return routeRedirects.get(path) ?? null;
+}
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -129,9 +147,17 @@ export default {
       if (apiPreview) apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(apiResponse.body, { status: apiResponse.status, headers: apiHeaders });
     }
-    // /refund/ and /refunds/ both answer their own page (200): the refund
-    // policy is a required legal route, and a redirect is not a route. Both
-    // render the same approved refunds document; each keeps its own URL.
+    // Config-declared permanent redirects (routeRedirectTargetFor above): a
+    // folded-in URL answers one 301 to its replacement, preserving the query,
+    // and a preview redirect carries X-Robots-Tag like every preview page.
+    const redirectTarget = routeRedirectTargetFor(requestUrl.pathname);
+    if (redirectTarget && (request.method === "GET" || request.method === "HEAD")) {
+      const target = new URL(redirectTarget, requestUrl);
+      target.search = requestUrl.search;
+      const redirectHeaders = { Location: target.toString(), "Cache-Control": "public, max-age=3600" };
+      if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders["X-Robots-Tag"] = "noindex, nofollow";
+      return new Response(null, { status: 301, headers: redirectHeaders });
+    }
     // Transport rule slash_redirect: a page asked without its trailing slash
     // answers 308 to the slash form (GET/HEAD, same origin and query). API
     // routes never reach this line, and asset paths carry an extension.
