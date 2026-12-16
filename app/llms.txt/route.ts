@@ -1,4 +1,4 @@
-import { absoluteSiteUrl, siteConfig } from "../../lib/site-config";
+import { absoluteSiteUrl, siteConfig, type Route } from "../../lib/site-config";
 import { loadPageContent } from "../../lib/content-loader";
 
 export const dynamic = "force-static";
@@ -15,7 +15,11 @@ function inline(text: string): string {
 }
 
 export async function GET(): Promise<Response> {
-  const routes = siteConfig.routes.filter((route) => route.index !== false);
+  // A redirect route claims no content and answers one 301, so like the
+  // sitemap filter (index !== false) it stays out of this map.
+  const routes = siteConfig.routes.filter(
+    (route): route is Route & { contentKey: string } => route.index !== false && typeof route.contentKey === "string",
+  );
   const pages = await Promise.all(routes.map(async (route) => {
     const content = await loadPageContent(route.contentKey, route);
     const title = inline(content.title || route.title || content.h1);

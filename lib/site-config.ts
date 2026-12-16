@@ -2,12 +2,18 @@ import rawSiteConfig from "./site-config.json";
 
 export type Route = {
   path: string;
-  contentKey: string;
-  title: string;
-  description: string;
+  /** The content file's key (content/<key>.json). Absent on a redirect route. */
+  contentKey?: string;
+  title?: string;
+  description?: string;
   index: boolean;
-  canonical: string;
-  navLabel: string;
+  canonical?: string;
+  navLabel?: string;
+  /** Permanent (301) redirect destination. Set only on a redirect route
+   * (coverageMode "redirect"): it renders no page, claims no content key,
+   * stays out of the sitemap and the llms maps, and the Worker answers it
+   * with one 301 to this path. */
+  redirectTarget?: string;
   routeArchetype?: "home_tool" | "tool" | "article_guide" | "pricing" | "auth" | "account" | "billing" | "purchase_status" | "legal";
   coverageMode?: "direct_screen" | "inherited_template" | "redirect";
   representativeScreenId?: string | null;
