@@ -621,6 +621,7 @@ img { max-width: 100%; }
 .pg-table { margin-top: 4px; }
 .pg-checked { margin: 8px 0 0; font-size: 13px; color: var(--ac-ink-soft); }
 .pg-figure { margin: 6px 0 0; }
+.pg-figure-alpha svg, .pg-figure-flow svg { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 
 .pg-band { padding-block: 48px; }
 .pg-band-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }

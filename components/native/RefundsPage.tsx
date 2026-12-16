@@ -11,6 +11,7 @@ export default function RefundsPage({ route, config }: { route: Route; content: 
     <SiteChrome config={config} path={route.path}>
       <DocBody
         content={content}
+        lastModified={route.lastModified}
         note="A job that failed never costs a credit. If a charge looks wrong, [send the date and the plan](/contact/) and we look it up against your account."
       />
     </SiteChrome>

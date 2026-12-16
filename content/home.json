@@ -24,7 +24,8 @@
     {
       "id": "answer-first",
       "title": "What you get back",
-      "body": "A background remover should hand you a file you can use, not a preview. AlphaCut returns a transparent PNG at the photo's own pixel size, with a real alpha channel instead of a white box faked onto the image. If you want the details first, [how background removal works](/transparent-png/) explains the format."
+      "body": "A background remover should hand you a file you can use, not a preview. AlphaCut returns a transparent PNG at the photo's own pixel size, with a real alpha channel instead of a white box faked onto the image. If you want the details first, [how background removal works](/transparent-png/) explains the format.",
+      "component": "alpha-demo"
     },
     {
       "id": "three-steps",
@@ -116,7 +117,16 @@
     {
       "id": "result-moment-offer",
       "title": "If the edges are not good enough",
-      "body": "Your free result is yours the moment it appears and nothing asks you to pay for it. For the photos that need more, the paid route runs the same photo through a stronger cloud model and hands back cleaner hair and glass edges. Each cloud use spends one credit, and the [plans page](/pricing/) shows what a credit costs. Buying is one checkout, and the account it creates is how your credits stay with you."
+      "body": "Your free result is yours the moment it appears and nothing asks you to pay for it. For the photos that need more, the paid route runs the same photo through a stronger cloud model and hands back cleaner hair and glass edges. Each cloud use spends one credit, and the [plans page](/pricing/) shows what a credit costs. Buying is one checkout, and the account it creates is how your credits stay with you.",
+      "table": {
+        "caption": "The free cut and the cloud refine, side by side",
+        "columns": ["", "Free cut", "Cloud refine"],
+        "rows": [
+          { "cells": ["Where it runs", "In your browser, on this device", "On our server, after you choose it"] },
+          { "cells": ["What it costs", "Nothing, no account needed", "One credit per photo"] },
+          { "cells": ["Best for", "Fast full-size cut-outs", "Hair, fur and glass edges"] }
+        ]
+      }
     }
   ],
   "faq": [
