@@ -467,6 +467,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         fail("decode");
         return;
       }
+      warmUp();
       setPhoto({ file, name: file.name || "photo", url, width: image.width, height: image.height });
       setCut(null);
       setPreview("");

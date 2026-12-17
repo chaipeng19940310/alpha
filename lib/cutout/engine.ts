@@ -85,13 +85,30 @@ async function fetchBinary(url: string): Promise<Response> {
   throw new Error("model_download");
 }
 
+// Static hosts do not always compress WASM. Transfer the same runtime in
+// compressed form where the browser can inflate it as it arrives.
+async function runtimeBytes(): Promise<ArrayBuffer> {
+  if (typeof DecompressionStream !== "undefined") {
+    try {
+      const response = await fetchBinary(WASM_URL + ".gz.bin");
+      if (response.body) {
+        const bytes = response.body.pipeThrough(new DecompressionStream("gzip"));
+        return await new Response(bytes).arrayBuffer();
+      }
+    } catch {
+      // Older asset sets still serve the original runtime below.
+    }
+  }
+  return (await fetchBinary(WASM_URL)).arrayBuffer();
+}
+
 async function loadOrt(): Promise<OrtModule> {
   if (!ortPromise) {
     ortPromise = (async () => {
       const globalOrt = (window as unknown as { ort?: OrtModule }).ort;
       const [, wasmBinary] = await Promise.all([
         globalOrt ? Promise.resolve() : loadScript(ORT_URL),
-        fetchBinary(WASM_URL).then((res) => res.arrayBuffer()),
+        runtimeBytes(),
       ]);
       const ort = (window as unknown as { ort?: OrtModule }).ort;
       if (!ort) throw new Error("model_download");

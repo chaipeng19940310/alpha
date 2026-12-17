@@ -1,3 +1,5 @@
+import { gzipSync } from "node:zlib";
+import * as assets from "node:fs/promises";
 // Runtime files the cutout tool loads after the visitor picks a photo. They are
 // never part of the source tree: this runs after `next build` and writes them
 // into dist/, where the Worker serves them beside the exported pages.
@@ -64,6 +66,10 @@ async function copyOrt() {
       continue;
     }
     await copyFile(from, path.join(out, file));
+    if (file.endsWith(".wasm")) {
+      const compressed = gzipSync(await assets.readFile(from), { level: 9 });
+      await assets.writeFile(path.join(out, file + ".gz.bin"), compressed);
+    }
   }
   console.log("fetch-models: onnxruntime-web runtime copied to dist/ort");
 }
