@@ -6,7 +6,7 @@
 import { json, errJson, hex, nowIso, dayKey, readJson, visitorHash, usageFor, bumpUsage } from "./util.mjs";
 
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
-const RESERVED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const RESERVED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
 
 export async function writeEvent(db, name, path, props = {}, sid = null) {
   const id = "evt_" + hex(8);
