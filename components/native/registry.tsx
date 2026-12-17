@@ -13,6 +13,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundsPage from "./RefundsPage";
 import RemoveObjectFromPhotoPage from "./RemoveObjectFromPhotoPage";
 import RemoveObjectFromVideoPage from "./RemoveObjectFromVideoPage";
+import RemoveBackgroundFromLogoPage from "./RemoveBackgroundFromLogoPage";
 import TermsPage from "./TermsPage";
 import TransparentPngPage from "./TransparentPngPage";
 import VideoBackgroundRemoverPage from "./VideoBackgroundRemoverPage";
@@ -39,6 +40,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund-policy/": RefundsPage,
   "/remove-object-from-photo/": RemoveObjectFromPhotoPage,
   "/remove-object-from-video/": RemoveObjectFromVideoPage,
+  "/remove-background-from-logo/": RemoveBackgroundFromLogoPage,
   "/terms/": TermsPage,
   "/transparent-png/": TransparentPngPage,
   "/video-background-remover/": VideoBackgroundRemoverPage,
