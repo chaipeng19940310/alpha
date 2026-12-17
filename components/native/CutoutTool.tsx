@@ -637,15 +637,30 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
             onChange={(event) => onPick(event.target.files)}
           />
           <div className="ac-drop-body">
-            <svg className="ac-drop-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-              <rect x="3" y="7" width="42" height="34" rx="5" fill="none" stroke="currentColor" strokeWidth="3" />
-              <circle cx="16" cy="19" r="4.2" fill="currentColor" />
-              <path d="M8 36l11-12 8 9 6-6 7 9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span className="ac-drop-title">{clip ? t.toolVideoChooseAnother : photo ? t.toolChooseAnother : videoMode ? t.toolVideoDropTitle : t.toolDropTitle}</span>
-            <span className="ac-drop-sub">{videoMode ? t.toolVideoDropOr : t.toolDropOr}</span>
-            <span className="ac-choose">{videoMode ? t.toolVideoChoose : t.toolChoose}</span>
-            {!emptyHint && <span className="ac-drop-formats">{videoMode ? t.toolVideoFormats : t.toolFormats}</span>}
+            {videoMode ? (
+              <>
+                <svg className="ac-drop-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round">
+                  <rect x="3" y="10" width="29" height="28" rx="5" />
+                  <path d="M32 20l13-8v24l-13-8zM18 31V17m-6 6 6-6 6 6" />
+                </svg>
+                <label htmlFor={`${ids}-file`} className="ss-primary primary" data-primary data-tool-primary data-tool-start data-jtbd-action>
+                  {clip ? t.toolVideoChooseAnother : t.toolVideoChoose}
+                </label>
+                <span className="ac-drop-sub">{t.toolVideoDropOr}</span>
+              </>
+            ) : (
+              <>
+                <svg className="ac-drop-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                  <rect x="3" y="7" width="42" height="34" rx="5" fill="none" stroke="currentColor" strokeWidth="3" />
+                  <circle cx="16" cy="19" r="4.2" fill="currentColor" />
+                  <path d="M8 36l11-12 8 9 6-6 7 9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span className="ac-drop-title">{photo ? t.toolChooseAnother : t.toolDropTitle}</span>
+                <span className="ac-drop-sub">{t.toolDropOr}</span>
+                <span className="ac-choose">{t.toolChoose}</span>
+                {!emptyHint && <span className="ac-drop-formats">{t.toolFormats}</span>}
+              </>
+            )}
           </div>
         </div>
 
@@ -714,21 +729,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
             </div>
           ) : (
             <div className="ac-tool-actions">
-              {videoMode ? (
-                <button
-                  type="button"
-                  className="ss-primary primary"
-                  data-primary
-                  data-tool-primary
-                  data-tool-start
-                  data-jtbd-action
-                  onClick={() => {
-                    inputRef.current?.click();
-                  }}
-                >
-                  {t.toolVideoChoose}
-                </button>
-              ) : (
+              {!videoMode && (
                 <button
                   type="button"
                   className="ss-primary primary"
