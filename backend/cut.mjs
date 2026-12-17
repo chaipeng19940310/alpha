@@ -11,6 +11,7 @@ import { json, errJson, hex, nowIso, readJson } from "./util.mjs";
 import { userFromRequest } from "./auth.mjs";
 import { balanceFor, ledgerEntry } from "./credits.mjs";
 import { PLANS } from "./tiers.mjs";
+import { settleTrialTask } from "./trial-task.mjs";
 
 const REPLICATE_BASE = "https://api.replicate.com";
 // BiRefNet, pinned to the model whose licence allows this commercial use.
@@ -127,6 +128,10 @@ export async function handleCutCloud(request, env, db) {
   const refund = async (reason) => {
     await ledgerEntry(db, { userId: user.id, delta: CLOUD_COST, reason: "refund", jobId, meta: { reason } });
     await writeJob({ status: "failed", reason });
+    // Final settlement of a job that delivered nothing usable: the trial_task
+    // row goes in after the refund row, so the ledger this measurement reads
+    // is already settled. Server-only; a failure here never changes the reply.
+    await settleTrialTask(db, env, { jobId, userId: user.id, outcome: "error", path: "/api/cut/cloud" });
     return errJson(reason, "The cloud run failed, so it was not charged. Your free cut is untouched.", 502, {
       refunded: true,
       cost: CLOUD_COST,
@@ -183,6 +188,10 @@ export async function handleCutCloud(request, env, db) {
   }
 
   await writeJob({ status: "success" });
+  // Final settlement of a delivered job: one server-only trial_task row per
+  // logical job (INSERT OR IGNORE), after the job row, so the ledger is
+  // settled when the measurement reads it.
+  await settleTrialTask(db, env, { jobId, userId: user.id, outcome: "ok", path: "/api/cut/cloud" });
 
   let base64 = "";
   const chunk = 0x8000;
