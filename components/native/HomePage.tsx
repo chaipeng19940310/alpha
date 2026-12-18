@@ -79,15 +79,17 @@ export default function HomePage({ config, route }: { route: Route; content: Pag
       <section className="pg-section" aria-labelledby="white-background">
         <div className="ac-wrap pg-section-inner">
           <div className="pg-section-head">
-            <h2 className="pg-h2" id="white-background">How do I remove a white background without erasing the product?</h2>
-            <p className="pg-body">Start with the background remover rather than deleting every white pixel. Choose a photo and run the free cut in your browser. Check the outline before you download, especially where the product blends into the backdrop.</p>
+            <h2 className="pg-h2" id="white-background">How do I remove a white background without losing a white product?</h2>
+            <p className="pg-body"><a href="#tool">Choose a photo</a> and select <strong>{t.toolStart}</strong>. To remove white background pixels without losing the glossy highlights on these earbuds, follow the shape of the plastic rather than deleting everything white. Compare the original with the PNG below.</p>
           </div>
           <div className="pg-section-body">
             <ProductDetail />
-            <h3>Which parts should stay white?</h3>
-            <p className="pg-body">Follow the curve of the earbud shell. The glossy highlights belong to the plastic. Where the cut eats into that curve, brush with <strong>Restore</strong> to bring back the original pixels. Use <strong>Erase</strong> only on leftover backdrop outside the shell or in the gap between earbuds.</p>
-            <h3>Try it on your photo</h3>
-            <p className="pg-body"><a href="#tool">Choose a photo</a> and make the cut. For a thin white fringe, reduce the brush size under More options and use short strokes. If you cross the edge, select Undo. Keep the background transparent and download the PNG.</p>
+            <h3>White fringe or missing edge?</h3>
+            <p className="pg-body">Open <strong>More options</strong> and use a small brush under <strong>Fix the edges</strong>.</p>
+            <p className="pg-body"><strong>Erase</strong> a white rim outside the shell or leftover backdrop in the gap between the earbuds. Work in short strokes so you can undo one if you cross the outline.</p>
+            <p className="pg-body"><strong>Restore</strong> where dark gray cuts into the curve of the earbud. Brush just inside the original outline to bring back the missing plastic.</p>
+            <h3>Check the downloaded PNG on a dark background</h3>
+            <p className="pg-body">Set Backdrop to <strong>Transparent</strong> and download the PNG. Place it over a dark layer in your editor and zoom to 100%. The dark color should show through the gap, but not through the shell. If you see a halo or a notch, touch up that spot and download again.</p>
           </div>
         </div>
       </section>

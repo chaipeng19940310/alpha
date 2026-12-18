@@ -12,7 +12,7 @@ export default function ProductDetail() {
         <span aria-hidden="true" style={{left:`${split}%`}}>↔</span>
         <input type="range" min="0" max="100" value={split} onChange={e=>setSplit(e.target.valueAsNumber)} aria-label="Compare original earbuds with the automatic cut" aria-valuetext={`${split}% original, ${100-split}% cut`} />
       </div>
-      <figcaption>Swipe right for the original or left for the automatic cut. Dark gray shows transparency. Both views show the same detail from <a href="/images/earbuds/photo.jpg">the full photo</a>.</figcaption>
+      <figcaption>Drag right for the <a href="/images/earbuds/photo.jpg">original photo</a> or left for the same detail from the downloaded PNG before touch-ups. Dark gray shows through transparent pixels.</figcaption>
     </figure>
   );
 }
