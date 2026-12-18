@@ -51,6 +51,64 @@
       }
     ]
   },
+  "/images/earbuds/cut.png": {
+    "width": 420,
+    "height": 280,
+    "variants": [
+      {
+        "src": "/images/derived/earbuds/cut.w420.avif",
+        "width": 420,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/earbuds/cut.w420.webp",
+        "width": 420,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/earbuds/original.png": {
+    "width": 420,
+    "height": 280,
+    "variants": [
+      {
+        "src": "/images/derived/earbuds/original.w420.avif",
+        "width": 420,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/earbuds/original.w420.webp",
+        "width": 420,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/earbuds/photo.jpg": {
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "src": "/images/derived/earbuds/photo.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/earbuds/photo.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/earbuds/photo.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/earbuds/photo.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/edit-suite-desk.png": {
     "width": 1880,
     "height": 1253,

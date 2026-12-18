@@ -1,3 +1,4 @@
+import ProductDetail from "./ProductDetail";
 import Link from "next/link";
 import type { PageContent, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
@@ -72,6 +73,22 @@ export default function HomePage({ config, route }: { route: Route; content: Pag
               Last updated <time dateTime={route.lastModified}>{new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(route.lastModified))}</time>
             </p>
           ) : null}
+        </div>
+      </section>
+
+      <section className="pg-section" aria-labelledby="white-background">
+        <div className="ac-wrap pg-section-inner">
+          <div className="pg-section-head">
+            <h2 className="pg-h2" id="white-background">How do I remove a white background without erasing the product?</h2>
+            <p className="pg-body">Start with the background remover rather than deleting every white pixel. Choose a photo and run the free cut in your browser. Check the outline before you download, especially where the product blends into the backdrop.</p>
+          </div>
+          <div className="pg-section-body">
+            <ProductDetail />
+            <h3>Which parts should stay white?</h3>
+            <p className="pg-body">Follow the curve of the earbud shell. The glossy highlights belong to the plastic. Where the cut eats into that curve, brush with <strong>Restore</strong> to bring back the original pixels. Use <strong>Erase</strong> only on leftover backdrop outside the shell or in the gap between earbuds.</p>
+            <h3>Try it on your photo</h3>
+            <p className="pg-body"><a href="#tool">Choose a photo</a> and make the cut. For a thin white fringe, reduce the brush size under More options and use short strokes. If you cross the edge, select Undo. Keep the background transparent and download the PNG.</p>
+          </div>
         </div>
       </section>
 

@@ -524,9 +524,11 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     const canvas = stageRef.current;
     if (!canvas || !cut) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
+    // The stage uses object-fit: contain and may have gutters at its height cap.
+    const scale = Math.min(rect.width / cut.width, rect.height / cut.height);
     return {
-      x: ((event.clientX - rect.left) / rect.width) * cut.width,
-      y: ((event.clientY - rect.top) / rect.height) * cut.height,
+      x: (event.clientX - rect.left - rect.width / 2) / scale + cut.width / 2,
+      y: (event.clientY - rect.top - rect.height / 2) / scale + cut.height / 2,
     };
   };
 
