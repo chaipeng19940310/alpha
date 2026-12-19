@@ -19,6 +19,7 @@ export type SectionTable = {
 
 export type Section = {
   id: string;
+  anchor?: string;
   title: string;
   body?: string;
   items?: SectionItem[];
@@ -33,6 +34,7 @@ export type Section = {
 };
 
 export function PageHero({
+  leadId,
   title,
   lead,
   children,
@@ -40,6 +42,7 @@ export function PageHero({
   wide = false,
 }: {
   title: string;
+  leadId?: string;
   lead?: string;
   children?: ReactNode;
   note?: ReactNode;
@@ -49,7 +52,7 @@ export function PageHero({
     <section className="ac-hero pg-hero">
       <div className={wide ? "ac-wrap" : "ac-wrap pg-hero-inner"}>
         <h1 className="ac-h1 pg-h1">{title}</h1>
-        {lead ? <p className="ac-lead pg-lead">{inline(lead)}</p> : null}
+        {lead ? <p id={leadId} className="ac-lead pg-lead">{inline(lead)}</p> : null}
         {children}
         {note ? <div className="pg-hero-note">{note}</div> : null}
       </div>
@@ -145,7 +148,7 @@ export function SectionBlock({ section, tone }: { section: Section; tone?: "band
   return (
     <section className={`pg-section${tone === "band" ? " pg-section-band" : ""}`} id={section.id} data-reading="" aria-labelledby={`${section.id}-h`}>
       <div className="ac-wrap pg-section-inner">
-        <div className="pg-section-head" id={section.id === "three-steps" ? "how-it-works-short" : undefined}>
+        <div className="pg-section-head" id={section.id === "three-steps" ? "how-it-works-short" : section.anchor}>
           <h2 className="pg-h2" id={`${section.id}-h`}>
             {section.title}
           </h2>
@@ -197,10 +200,12 @@ export function Sections({ sections, bandFrom }: { sections: Section[]; bandFrom
 }
 
 export function Faq({
+  headingAnchor,
   items,
   title = "Questions",
   mid,
 }: {
+  headingAnchor?: string;
   items?: { question: string; answer: string }[];
   title?: string;
   /** A figure the questions explain, shown between the third and fourth answer. */
@@ -210,7 +215,7 @@ export function Faq({
   return (
     <section className="pg-section pg-faq" id="faq" aria-labelledby="faq-h">
       <div className="ac-wrap pg-section-inner">
-        <div className="pg-section-head">
+        <div id={headingAnchor} className="pg-section-head">
           <h2 className="pg-h2" id="faq-h">
             {title}
           </h2>

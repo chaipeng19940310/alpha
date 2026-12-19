@@ -379,7 +379,7 @@
       "contentKey": "remove-background-from-logo",
       "role": "guide",
       "title": "Remove Background From a Logo — Keep Letter Holes Clear",
-      "description": "A real shop logo bitmap cut out on-device: letter holes stay transparent, thin strokes are restored, and the saved transparent PNG is checked on light and dark pages.",
+      "description": "Remove the background from a logo in your browser. Clear letter holes, restore thin strokes and check the transparent PNG on light and dark backgrounds.",
       "index": true,
       "navLabel": "Logo background removal",
       "lastModified": "2026-12-17",

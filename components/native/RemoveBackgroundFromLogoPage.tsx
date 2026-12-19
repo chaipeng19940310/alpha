@@ -17,12 +17,15 @@ export default function RemoveBackgroundFromLogoPage({ route, content, config }:
   const t = uiStringsFor(config.language || "en");
   const sections = (content.sections ?? []) as unknown as Section[];
   const closing = sections.find((section) => section.id === "try-your-own");
-  const main = sections.filter((section) => section.id !== "try-your-own");
+  const main = sections.filter((section) => section.id !== "try-your-own").map(section =>
+    section.id === "compare-with-a-slider" ? { ...section, anchor: "worked-example" } : section
+  );
 
   return (
     <SiteChrome config={config} path="/remove-background-from-logo/">
       <PageHero
         title={content.h1}
+        leadId="the-short-answer"
         lead={content.heroText}
         wide
         note={route.lastModified ? (
@@ -31,10 +34,12 @@ export default function RemoveBackgroundFromLogoPage({ route, content, config }:
           </>
         ) : null}
       >
-        <CutoutTool t={t} quote={t.toolQuoteFree} samples={photoSamples} id="tool" />
+        <div id="cut-the-logo-out">
+          <CutoutTool t={t} quote={t.toolQuoteFree} samples={photoSamples} id="tool" />
+        </div>
       </PageHero>
       <Sections sections={main} />
-      <Faq items={content.faq} title="Logo questions" />
+      <Faq headingAnchor="limits" items={content.faq} title="Logo questions" />
       {closing ? <SectionBlock section={closing} /> : null}
       <div className="ac-wrap pg-return">
         <a className="pg-return-cta" href={content.ctas[0].href}>{content.ctas[0].label}</a>
