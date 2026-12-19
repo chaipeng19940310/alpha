@@ -21,7 +21,16 @@ export default function RemoveBackgroundFromLogoPage({ route, content, config }:
 
   return (
     <SiteChrome config={config} path="/remove-background-from-logo/">
-      <PageHero title={content.h1} lead={content.heroText} wide>
+      <PageHero
+        title={content.h1}
+        lead={content.heroText}
+        wide
+        note={route.lastModified ? (
+          <>
+            Last updated <time dateTime={route.lastModified}>{new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(route.lastModified))}</time>
+          </>
+        ) : null}
+      >
         <CutoutTool t={t} quote={t.toolQuoteFree} samples={photoSamples} id="tool" />
       </PageHero>
       <Sections sections={main} />
