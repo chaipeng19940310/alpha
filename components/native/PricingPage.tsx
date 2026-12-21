@@ -57,7 +57,8 @@ function PlanCards({ items }: { items: SectionItem[] }) {
             ) : null}
             {free ? (
               <a className="ac-plan-cta ac-plan-cta-quiet" href="/">
-                {ctas.find((c) => !c.product)?.label ?? "Try the free cut"}
+                <span aria-hidden="true">←</span>{" "}
+                {ctas.find((c) => !c.product)?.label ?? "Back to background remover"}
               </a>
             ) : null}
           </article>
