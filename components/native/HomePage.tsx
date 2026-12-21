@@ -80,7 +80,8 @@ export default function HomePage({ config, route }: { route: Route; content: Pag
         <div className="ac-wrap pg-section-inner">
           <div className="pg-section-head">
             <h2 className="pg-h2" id="white-background">How do I remove a white background without losing a white product?</h2>
-            <p className="pg-body"><a href="#tool">Choose a photo</a> and select <strong>{t.toolStart}</strong>. To remove white background pixels without losing the glossy highlights on these earbuds, follow the shape of the plastic rather than deleting everything white. Compare the original with the PNG below.</p>
+            <p className="pg-body">A background remover uses opacity to separate the subject from the background: white pixels aren’t necessarily transparent.</p>
+            <p className="pg-body"><a href="#tool">Choose a photo</a> and select <strong>{t.toolStart}</strong>. Set Backdrop to <strong>Transparent</strong> and download the PNG.</p>
           </div>
           <div className="pg-section-body">
             <ProductDetail />
@@ -89,7 +90,7 @@ export default function HomePage({ config, route }: { route: Route; content: Pag
             <p className="pg-body"><strong>Erase</strong> a white rim outside the shell or leftover backdrop in the gap between the earbuds. Work in short strokes so you can undo one if you cross the outline.</p>
             <p className="pg-body"><strong>Restore</strong> where dark gray cuts into the curve of the earbud. Brush just inside the original outline to bring back the missing plastic.</p>
             <h3>Check the downloaded PNG on a dark background</h3>
-            <p className="pg-body">Set Backdrop to <strong>Transparent</strong> and download the PNG. Place it over a dark layer in your editor and zoom to 100%. The dark color should show through the gap, but not through the shell. If you see a halo or a notch, touch up that spot and download again.</p>
+            <p className="pg-body">Place the PNG over a dark layer in your editor at 100% zoom. Look for a halo in the gap or a notch in the shell, then touch up any missed edges and download again.</p>
           </div>
         </div>
       </section>
