@@ -2,7 +2,7 @@
   "title": "AlphaCut Background Remover Pricing: Free On-Device Cuts, Paid Cloud Refine",
   "description": "Free cuts run in your browser at no cost. Pro is $6 a month for 18 cloud uses, $60 a year, or $2.99 for 4 cloud uses that never expire. Secure Stripe checkout.",
   "h1": "Background remover pricing",
-  "heroText": "AlphaCut is for shop owners and makers who cut several photos a month and want the harder ones done in the cloud. The cards below carry the prices and the cloud uses you get; the free cut needs neither.",
+  "heroText": "Remove photo backgrounds for free on your device. For difficult edges, you can pay to refine the cut in the cloud.",
   "ctas": [
     {
       "label": "Get Pro monthly",
@@ -29,7 +29,7 @@
       "provider": "stripe"
     },
     {
-      "label": "Try the free browser cut first",
+      "label": "Back to background remover",
       "href": "/",
       "primary": false
     }
@@ -38,7 +38,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan is sold for the cloud route; the browser cut stays free whichever card you pick.",
+      "body": "Subscribe or buy a one-time cloud pack.",
       "items": [
         {
           "title": "Free",
