@@ -18,7 +18,6 @@ import type { CSSProperties, ReactNode } from "react";
 import {
   cutoutPhoto,
   decodeFile,
-  fetchModel,
   warmUp,
   formatBytes,
   toPng,
@@ -141,7 +140,17 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   const fileId = inputId ?? `${ids}-file`;
   const inputRef = useRef<HTMLInputElement | null>(null);
   const stageRef = useRef<HTMLCanvasElement | null>(null);
-  const cancelRef = useRef(false);
+  const epoch = useRef(0);
+  const running = useRef(false);
+  const decoded = useRef<Awaited<ReturnType<typeof decodeFile>> | null>(null);
+  const invalidate = useCallback(() => {
+    ++epoch.current;
+    running.current = false;
+    const source = decoded.current?.source;
+    if (source && 'close' in source) source.close();
+    decoded.current = null;
+  }, []);
+  useEffect(() => invalidate, [invalidate]);
   const objectUrls = useRef<string[]>([]);
 
   const [phase, setPhase] = useState<Phase>("idle");
@@ -228,13 +237,14 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         format: unreadable,
         decode: unreadable,
         unreadable: unreadable,
-        model_download: busy,
+        model_download: { title: t.toolErrorHeading, body: t.toolErrorModel, next: t.toolErrorLoadNext, reason: "model_download" },
         model: busy,
         model_failed: busy,
         service_busy: busy,
         infer: { title: t.toolErrorHeading, body: t.toolErrorInfer, next: t.toolErrorBusyNext, reason: "processing_failed" },
         out_of_memory: { title: t.toolErrorHeading, body: t.toolErrorMemory, next: t.toolErrorMemoryNext, reason: "out_of_memory" },
-        encode_failed: { title: t.toolErrorHeading, body: t.toolErrorMemory, next: t.toolErrorMemoryNext, reason: "encode_failed" },
+        encode_failed: { title: t.toolErrorHeading, body: t.toolErrorEncodeBody, next: t.toolErrorEncodeNext, reason: "encode_failed" },
+        encode: { title: t.toolErrorHeading, body: t.toolErrorEncodeBody, next: t.toolErrorEncodeNext, reason: "encode_failed" },
         no_subject: { title: t.toolErrorHeading, body: t.toolErrorNoSubject, next: t.toolErrorNoSubjectNext, reason: "no_subject" },
         tooLarge: {
           title: t.toolErrorSizeTitle,
@@ -362,7 +372,12 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       inputRef.current?.focus();
       return;
     }
-    cancelRef.current = false;
+    if (running.current) return;
+    running.current = true;
+    const id = ++epoch.current;
+    const stale = () => id !== epoch.current;
+    let image = decoded.current;
+    decoded.current = null;
     setError(null);
     setPng(null);
     setStrokes([]);
@@ -370,39 +385,24 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     setPhase("working");
     recordEvent("task_start", { tool: "cutout_photo" });
     try {
-      const image = await decodeFile(photo.file);
+      image ??= await decodeFile(photo.file);
+      if (stale()) return;
       if (image.width * image.height > MAX_PIXELS) {
         fail("tooLarge", `${(image.width * image.height / 1_000_000).toFixed(1)} megapixels`);
         return;
       }
       setProgress({ stage: "model", value: 0.05 });
-      warmUp();
-      await fetchModel((p: CutProgress) =>
-        setProgress({
-          stage: "model",
-          value: 0.05 + p.progress * 0.35,
-          note:
-            p.loadedBytes && p.totalBytes
-              ? formatMessage(t.toolStageBytes, {
-                  loaded: (p.loadedBytes / 1_048_576).toFixed(1),
-                  total: (p.totalBytes / 1_048_576).toFixed(1),
-                })
-              : undefined,
-        }),
-      );
-      if (cancelRef.current) return;
-      setProgress({ stage: "infer", value: 0.45 });
       const result = await cutoutPhoto(
         image,
-        (p: CutProgress) =>
+        (p: CutProgress) => !stale() &&
           setProgress({
             stage: p.stage,
-            value: p.stage === "infer" ? 0.45 + p.progress * 0.4 : 0.85 + p.progress * 0.1,
-            note: p.stage === "infer" ? t.toolStageModel : undefined,
+            value: p.stage === "model" ? 0.05 + p.progress * 0.35 : p.stage === "infer" ? 0.45 + p.progress * 0.4 : 0.85 + p.progress * 0.1,
+            note: p.loadedBytes && p.totalBytes ? formatMessage(t.toolStageBytes, { loaded: (p.loadedBytes / 1048576).toFixed(1), total: (p.totalBytes / 1048576).toFixed(1) }) : undefined,
           }),
-        () => cancelRef.current,
+        stale,
       );
-      if (cancelRef.current) return;
+      if (stale()) return;
       setProgress({ stage: "encode", value: 0.95 });
       baseMask.current = result.mask;
       const work = document.createElement("canvas");
@@ -414,27 +414,29 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       setBackdrop("transparent");
       setCompare(0);
       await paint(result, "transparent", work);
-      await encodePng(result, "transparent", work, () => cancelRef.current);
-      if (cancelRef.current) return;
+      await encodePng(result, "transparent", work, stale);
+      if (stale()) return;
       setPhase("result");
       recordEvent("task_complete", { width: result.width, height: result.height });
       setAnnounce(
         formatMessage(t.toolResultAnnounce, { width: result.width, height: result.height }),
       );
     } catch (caught) {
-      if (cancelRef.current) {
-        setPhase(photo ? "ready" : "idle");
-        return;
-      }
+      if (stale()) return;
       const code = caught instanceof Error ? caught.message : "infer";
       recordEvent("task_error", { code });
       fail(code);
+    } finally {
+      if (image && 'close' in image.source) image.source.close();
+      if (!stale()) running.current = false;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [photo, fail, paint, encodePng, t]);
 
   const accept = useCallback(
     async (file: File, autoStart: boolean) => {
+      invalidate();
+      const selection = epoch.current;
       const isVideo = file.type.startsWith("video/");
       if (!isVideo && !file.type.startsWith("image/")) {
         fail("format");
@@ -464,12 +466,17 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       }
       setClip(null);
       const url = remember(URL.createObjectURL(file));
+      warmUp();
       const image = await decodeFile(file).catch(() => null);
+      if (selection !== epoch.current) {
+        if (image && 'close' in image.source) image.source.close();
+        return;
+      }
       if (!image) {
         fail("decode");
         return;
       }
-      warmUp();
+      decoded.current = image;
       setPhoto({ file, name: file.name || "photo", url, width: image.width, height: image.height });
       setCut(null);
       setPreview("");
@@ -591,6 +598,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   };
 
   const startOver = () => {
+    invalidate();
     setPhoto(null);
     setClip(null);
     setCut(null);
@@ -726,7 +734,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
                 type="button"
                 className="ss-secondary ac-cancel"
                 onClick={() => {
-                  cancelRef.current = true;
+                  invalidate(); setPhase("ready");
                 }}
               >
                 {t.toolCancel}

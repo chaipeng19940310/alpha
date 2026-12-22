@@ -29,8 +29,8 @@ const MODEL_BYTES = 4574861;
 const INPUT = 320;
 const ORT_URL = "/ort/ort.wasm.min.js";
 const WASM_URL = "/ort/ort-wasm-simd-threaded.wasm";
-const ASSET_TIMEOUT = 45_000;
-const FETCH_TIMEOUT = 90_000;
+const ASSET_TIMEOUT = 12_000;
+const IDLE_TIMEOUT = 12_000;
 
 // A resized copy is what the model sees; the photo itself is never resized for
 // the output. Mask smoothing happens on the way up.
@@ -66,40 +66,45 @@ function loadScript(src: string): Promise<void> {
   });
 }
 
-// The runtime and the model come from this site's own origin, but a first
-// visit on a slow connection must never end in a bogus error: each fetch
-// gets a long timeout and a second, fresh attempt before the honest
-// "model_download" failure (which "Try again" really retries).
-async function fetchBinary(url: string): Promise<Response> {
+// Keep the abort signal live through the last body read, not just headers.
+// A stalled compressed runtime gets one fresh attempt with the raw asset.
+async function fetchBinary(url: string, progress?: (p: CutProgress) => void): Promise<ArrayBuffer> {
   for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    let timer = setTimeout(abort, IDLE_TIMEOUT);
+    const deadline = setTimeout(abort, 40_000);
+    const gzip = url === WASM_URL && !attempt && typeof DecompressionStream !== "undefined";
     try {
-      const res = await fetch(url, {
-        cache: attempt === 0 ? "force-cache" : "reload",
-        signal: AbortSignal.timeout(FETCH_TIMEOUT),
+      const response = await fetch(gzip ? url + ".gz.bin" : url, {
+        signal: controller.signal, cache: attempt ? "reload" : "force-cache",
       });
-      if (res.ok) return res;
+      if (!response.ok || !response.body) throw new Error("model_download");
+      const stream = gzip ? response.body.pipeThrough(new DecompressionStream("gzip")) : response.body;
+      let loaded = 0;
+      const measured = stream.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+        transform(chunk, sink) {
+          clearTimeout(timer);
+          timer = setTimeout(abort, IDLE_TIMEOUT);
+          loaded += chunk.byteLength;
+          progress?.({ stage: "model", loadedBytes: loaded, totalBytes: MODEL_BYTES,
+            progress: Math.min(1, loaded / MODEL_BYTES) });
+          sink.enqueue(chunk);
+        },
+      }));
+      const bytes = await new Response(measured).arrayBuffer();
+      if ((url === MODEL_URL && bytes.byteLength !== MODEL_BYTES) || (url === WASM_URL && new DataView(bytes).getUint32(0) !== 0x0061736d)) {
+        throw new Error("model_download");
+      }
+      return bytes;
     } catch {
-      // network hiccup or timeout: fall through to the fresh attempt
+      controller.abort();
+    } finally {
+      clearTimeout(timer);
+      clearTimeout(deadline);
     }
   }
   throw new Error("model_download");
-}
-
-// Static hosts do not always compress WASM. Transfer the same runtime in
-// compressed form where the browser can inflate it as it arrives.
-async function runtimeBytes(): Promise<ArrayBuffer> {
-  if (typeof DecompressionStream !== "undefined") {
-    try {
-      const response = await fetchBinary(WASM_URL + ".gz.bin");
-      if (response.body) {
-        const bytes = response.body.pipeThrough(new DecompressionStream("gzip"));
-        return await new Response(bytes).arrayBuffer();
-      }
-    } catch {
-      // Older asset sets still serve the original runtime below.
-    }
-  }
-  return (await fetchBinary(WASM_URL)).arrayBuffer();
 }
 
 async function loadOrt(): Promise<OrtModule> {
@@ -107,8 +112,8 @@ async function loadOrt(): Promise<OrtModule> {
     ortPromise = (async () => {
       const globalOrt = (window as unknown as { ort?: OrtModule }).ort;
       const [, wasmBinary] = await Promise.all([
-        globalOrt ? Promise.resolve() : loadScript(ORT_URL),
-        runtimeBytes(),
+        globalOrt ? Promise.resolve() : loadScript(ORT_URL).catch(() => loadScript(ORT_URL)),
+        fetchBinary(WASM_URL),
       ]);
       const ort = (window as unknown as { ort?: OrtModule }).ort;
       if (!ort) throw new Error("model_download");
@@ -131,35 +136,7 @@ async function loadOrt(): Promise<OrtModule> {
 /** Fetch the model once, reporting the real bytes as they arrive. */
 export function fetchModel(onProgress?: (p: CutProgress) => void): Promise<ArrayBuffer> {
   if (!modelPromise) {
-    modelPromise = (async () => {
-      const res = await fetchBinary(MODEL_URL);
-      const total = MODEL_BYTES;
-      if (!res.body) {
-        const buffer = await res.arrayBuffer();
-        onProgress?.({ stage: "model", progress: 1, loadedBytes: buffer.byteLength, totalBytes: total });
-        return buffer;
-      }
-      const reader = res.body.getReader();
-      const chunks: Uint8Array[] = [];
-      let loaded = 0;
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        if (value) {
-          chunks.push(value);
-          loaded += value.byteLength;
-          onProgress?.({ stage: "model", progress: total ? Math.min(1, loaded / total) : 0.5, loadedBytes: loaded, totalBytes: total });
-        }
-      }
-      const buffer = new Uint8Array(loaded);
-      let offset = 0;
-      for (const chunk of chunks) {
-        buffer.set(chunk, offset);
-        offset += chunk.byteLength;
-      }
-      onProgress?.({ stage: "model", progress: 1, loadedBytes: loaded, totalBytes: total });
-      return buffer.buffer;
-    })();
+    modelPromise = fetchBinary(MODEL_URL, onProgress);
     modelPromise.catch(() => {
       modelPromise = null;
     });
@@ -167,23 +144,32 @@ export function fetchModel(onProgress?: (p: CutProgress) => void): Promise<Array
   return modelPromise;
 }
 
-/** Start the WASM runtime transfer early, without blocking anything. */
+const listeners = new Set<(p: CutProgress) => void>();
+let queue = Promise.resolve();
+
 export function warmUp(): void {
-  void loadOrt().catch(() => undefined);
+  void getSession().catch(() => undefined);
 }
 
 async function getSession(): Promise<OrtSession> {
   if (!sessionPromise) {
     sessionPromise = (async () => {
-      const [ort, bytes] = await Promise.all([loadOrt(), fetchModel()]);
-      return ort.InferenceSession.create(bytes, {
+      const [ort, bytes] = await Promise.all([loadOrt(), fetchModel(p => listeners.forEach(fn => fn(p)))]);
+      performance.mark("cutout:assets-ready");
+      listeners.forEach(fn => fn({ stage: "model", progress: 1 }));
+      const session = await ort.InferenceSession.create(bytes, {
         executionProviders: ["wasm"],
         graphOptimizationLevel: "all",
         executionMode: "sequential",
       });
+      performance.mark("cutout:session-ready");
+      modelPromise = null;
+      delete ort.env.wasm.wasmBinary;
+      return session;
     })();
     sessionPromise.catch(() => {
       sessionPromise = null;
+      modelPromise = null;
     });
   }
   return sessionPromise;
@@ -228,6 +214,23 @@ export async function cutoutPhoto(
   onProgress: (p: CutProgress) => void,
   isCancelled: () => boolean = () => false,
 ): Promise<Cutout> {
+  const previous = queue;
+  let release!: () => void;
+  queue = new Promise<void>(resolve => { release = resolve; });
+  try {
+    await previous;
+    if (isCancelled()) throw new Error("cancelled");
+    listeners.add(onProgress);
+    const session = await getSession().catch(() => { throw new Error("model_download"); });
+    if (isCancelled()) throw new Error("cancelled");
+    return await processPhoto(image, session, onProgress, isCancelled);
+  } finally {
+    listeners.delete(onProgress);
+    release();
+  }
+}
+
+async function processPhoto(image: LoadedImage, session: OrtSession, onProgress: (p: CutProgress) => void, isCancelled: () => boolean): Promise<Cutout> {
   const { width, height } = image;
 
   const small = canvasOf(INPUT, INPUT);
@@ -236,6 +239,7 @@ export async function cutoutPhoto(
   smallCtx.drawImage(image.source, 0, 0, INPUT, INPUT);
   const pixels = smallCtx.getImageData(0, 0, INPUT, INPUT).data;
 
+  small.width = 0;
   const plan = new Float32Array(3 * INPUT * INPUT);
   const mean = [0.485, 0.456, 0.406];
   const std = [0.229, 0.224, 0.225];
@@ -254,7 +258,7 @@ export async function cutoutPhoto(
 
   let maskData: Float32Array;
   try {
-    const session = await getSession();
+    performance.mark("cutout:run");
     if (isCancelled()) throw new Error("cancelled");
     const ort = await loadOrt();
     const tensor = new ort.Tensor("float32", plan, [1, 3, INPUT, INPUT]);
@@ -263,6 +267,7 @@ export async function cutoutPhoto(
     const first = output[session.outputNames[0]];
     if (!first?.data) throw new Error("model_failed");
     maskData = first.data;
+    performance.mark("cutout:run-done");
   } finally {
     clearInterval(timer);
   }
@@ -297,6 +302,7 @@ export async function cutoutPhoto(
   maskCtx.imageSmoothingEnabled = true;
   maskCtx.imageSmoothingQuality = "high";
   maskCtx.drawImage(smallMask, 0, 0, width, height);
+  smallMask.width = 0;
   onProgress({ stage: "edges", progress: 0.6 });
 
   const source = canvasOf(width, height);
