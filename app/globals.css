@@ -617,7 +617,7 @@ img { max-width: 100%; }
 .pg-section-head { position: sticky; top: 90px; }
 .pg-h2 { margin: 0; font-size: clamp(23px, 2.3vw, 29px); line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
 .pg-section-body { display: flex; flex-direction: column; gap: 18px; max-width: var(--ac-measure-text); }
-.pg-body { margin: 0; font-size: 17px; line-height: 1.65; color: var(--text); }
+.pg-body { margin: 0; font-size: 17px; line-height: 1.65; color: var(--text); letter-spacing: 0.015em; text-wrap: balance; }
 .pg-body a, .ac-faq-a a, .ac-list a, .ac-card a { color: var(--accent-press); text-decoration: underline; text-underline-offset: 2px; }
 .pg-section-band { background: var(--surface); color: var(--text); }
 .pg-section-band .pg-body, .pg-section-band .ac-faq-a, .pg-section-band .ac-card p { color: var(--ac-ink-soft); }
