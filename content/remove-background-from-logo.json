@@ -31,7 +31,7 @@
       ]
     },
     {
-      "id": "compare-with-a-slider",
+      "id": "worked-example",
       "title": "Compare the original with the saved PNG",
       "body": "Compare the original Eco-Shop JPG with the reopened PNG."
     },
@@ -86,11 +86,11 @@
         },
         {
           "title": "A counter came out filled",
-          "body": "Zoom into the enclosed hole and erase only its inside ring; the solid fill of the letter itself never changes."
+          "body": "Zoom into the enclosed hole and erase only along its inside edge until the checkerboard shows through it."
         },
         {
           "title": "A stroke is missing or thin",
-          "body": "Trace the restore brush along the line rather than painting over it, so the stroke returns at its drawn weight."
+          "body": "Zoom in to spot which dashes dropped, then fill them back with the restore brush."
         },
         {
           "title": "A fringe of the old background color",
