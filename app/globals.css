@@ -637,6 +637,7 @@ img { max-width: 100%; }
 
 .pg-faq .pg-section-inner { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.75fr); }
 
+.ac-eyebrow { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ac-ink-soft); }
 .pg-return { padding-block: 52px; background: var(--surface-alt); }
 .pg-return-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
 .pg-return-hint { margin: 0; font-size: 15px; color: var(--ac-ink-soft); max-width: 52ch; }

@@ -384,6 +384,19 @@
       "navLabel": "Logo background removal",
       "lastModified": "2026-12-17",
       "canonical": "/remove-background-from-logo/"
+    },
+    {
+      "path": "/white-background/",
+      "contentKey": "white-background",
+      "role": "guide",
+      "title": "White Background for Product Photos — Replace the Backdrop | AlphaCut",
+      "description": "Turn a product photo's background into pure white in your browser: choose White backdrop and export an e-commerce-ready JPG/PNG. Keeps white subjects intact.",
+      "index": true,
+      "nav": false,
+      "routeArchetype": "article_guide",
+      "coverageMode": "page",
+      "lastModified": "2026-12-22",
+      "canonical": "/white-background/"
     }
   ],
   "nav": [
@@ -2071,6 +2084,10 @@
         {
           "label": "Transparent PNG",
           "href": "/transparent-png/"
+        },
+        {
+          "label": "White background for product photos",
+          "href": "/white-background/"
         },
         {
           "label": "Remove an object from a photo",

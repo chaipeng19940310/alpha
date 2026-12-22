@@ -15,7 +15,11 @@ export type Route = {
    * with one 301 to this path. */
   redirectTarget?: string;
   routeArchetype?: "home_tool" | "tool" | "article_guide" | "pricing" | "auth" | "account" | "billing" | "purchase_status" | "legal";
-  coverageMode?: "direct_screen" | "inherited_template" | "redirect";
+  /** A guide content page composed and rendered in full (no screen template). */
+  coverageMode?: "direct_screen" | "inherited_template" | "redirect" | "page";
+  /** False keeps the route out of the header nav; absent means the route's
+   * own navLabel entry decides. */
+  nav?: boolean;
   representativeScreenId?: string | null;
   designIrHash?: string | null;
   publicExposure?: boolean;

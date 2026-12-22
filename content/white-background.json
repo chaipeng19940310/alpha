@@ -1,0 +1,55 @@
+{
+  "title": "White Background for Product Photos — Replace the Backdrop | AlphaCut",
+  "description": "Replace a product photo's background with pure white in your browser: pick a photo, choose the White backdrop, and download an e-commerce-ready result at the original pixel size.",
+  "eyebrow": "White background",
+  "h1": "Put a product photo on a pure white background",
+  "heroText": "Choose a photo, set Backdrop to White, and download the same picture with the backdrop replaced by pure white — the white product stays whole because the cut separates by opacity, not color.",
+  "ctas": [
+    {
+      "href": "/",
+      "label": "Put a photo on white now",
+      "primary": true
+    },
+    {
+      "href": "/transparent-png/",
+      "label": "Need transparent instead?",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "body": "Open the tool, drop in a product photo (JPG, PNG or WebP), then set Backdrop to White and download. The free on-device cut works without an upload; a photo you already cut to transparent PNG can be reopened and re-exported on white.",
+      "id": "replace-white",
+      "title": "Replace the backdrop with white"
+    },
+    {
+      "body": "Amazon and most marketplaces expect the background of the main image to be pure white (RGB 255, 255, 255), edge to edge. With White selected the exported backdrop is filled opaque white, so the file meets that requirement without a second editor pass.",
+      "id": "marketplace-white",
+      "title": "What marketplaces ask for"
+    },
+    {
+      "body": "A white subject on a white backdrop is separated by opacity: the cutout keeps the product's pixels opaque and marks the backdrop transparent first, then white fills the transparent area. Light edges can still show a faint rim — if you see one, open More options and use the edge brush to remove the leftover rim, then re-export.",
+      "id": "keep-white-product",
+      "title": "Why your white product survives"
+    },
+    {
+      "body": "If a listing needs a cut-out instead, keep Backdrop on Transparent and download a PNG; the same cut powers both outputs.",
+      "id": "white-or-transparent",
+      "title": "White or transparent?"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What counts as pure white?",
+      "a": "Pure white RGB 255 is what marketplaces expect for a listing photo. With White selected, every backdrop pixel is filled with opaque white (255/255/255, alpha 255)."
+    },
+    {
+      "q": "Will my white product disappear?",
+      "a": "The separator is opacity, not color: a white earbud stays opaque where the backdrop turns white, so the subject survives the swap. Check the A/B pixel strip on the home page if you want to verify."
+    },
+    {
+      "q": "Does this change the tool's default?",
+      "a": "No. The tool's default stays Transparent; White is a per-photo choice you make in Backdrop, so nothing about your other cuts changes."
+    }
+  ]
+}
