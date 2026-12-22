@@ -81,8 +81,12 @@ export default function PricingPage({ route, config }: { route: Route; content: 
             Last updated <time dateTime={lastModified}>
               {new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(lastModified))}
             </time>
+            {" · "}
+            <a href="#plans">See the plans</a>
           </>
-        ) : null}
+        ) : (
+          <a href="#plans">See the plans</a>
+        )}
       />
       {sections.map((section) =>
         section.id === "plans" ? (

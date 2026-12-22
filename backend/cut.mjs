@@ -1,6 +1,6 @@
 // The site's metered route, as .shipsite/plan/backend-contract.md and the
-// pricing contract state it: POST /api/cut/cloud runs BiRefNet on the owner's
-// Replicate account for a signed-in buyer and spends ONE credit per image (the
+// pricing contract state it: POST /api/cut/cloud runs remove.bg on the owner's
+// remove.bg account for a signed-in buyer and spends ONE credit per image (the
 // contract prices every cloud job at 1 credit: a Pro month grants 18, a credit
 // pack 4, the free plan has no cloud lane). GET /api/cut/usage reads the
 // balance back.
@@ -13,10 +13,8 @@ import { balanceFor, ledgerEntry } from "./credits.mjs";
 import { PLANS } from "./tiers.mjs";
 import { settleTrialTask } from "./trial-task.mjs";
 
-const REPLICATE_BASE = "https://api.replicate.com";
-// BiRefNet, pinned to the model whose licence allows this commercial use.
-const BIREFNET_OWNER = "men1scus";
-const BIREFNET_NAME = "birefnet";
+const REMOVE_BG_BASE = "https://api.remove.bg";
+// remove.bg's API terms cover the commercial use of the returned cutouts.
 const MAX_IMAGE_BYTES = 25 * 1000 * 1000;
 // One cloud refinement = one credit (backend/tiers.mjs is the pricing source).
 const CLOUD_COST = 1;
@@ -72,9 +70,9 @@ export async function handleCutCloud(request, env, db) {
   }
 
   // 3. The owner has not connected the model account yet.
-  const token = env.REPLICATE_API_TOKEN;
-  if (!token) {
-    return errJson("replicate_not_connected", "The cloud model is not connected yet. Nothing was charged.", 503, {
+  const apiKey = env.REMOVE_BG_API_KEY;
+  if (!apiKey) {
+    return errJson("api_key_missing", "The cloud model is not connected yet. Nothing was charged.", 503, {
       cost: CLOUD_COST,
     });
   }
@@ -138,53 +136,44 @@ export async function handleCutCloud(request, env, db) {
     });
   };
 
-  let prediction;
+  let png;
   try {
-    const response = await fetch(`${REPLICATE_BASE}/v1/models/${BIREFNET_OWNER}/${BIREFNET_NAME}/predictions`, {
+    // remove.bg takes the image as base64 without its data: prefix and
+    // answers the finished PNG binary in this one request, so the visitor is
+    // looking at a progress line while it runs.
+    const base64Payload = image.dataUri.replace(/^data:[^;]*;base64,/, "");
+    const response = await fetch(`${REMOVE_BG_BASE}/v1.0/removebg`, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${token}`,
+        "X-Api-Key": apiKey,
         "Content-Type": "application/json",
-        // Wait for the model inside this request: one image is seconds, and
-        // the visitor is looking at a progress line while it runs.
-        Prefer: "wait",
       },
       body: JSON.stringify({
-        input: { image: image.dataUri, ...(body?.shadow === true ? { refine_foreground: true } : {}) },
+        image_file_b64: base64Payload,
+        size: "auto",
       }),
+      // body.shadow is accepted without error; remove.bg has no
+      // refine_foreground equivalent, so the flag is not sent.
       signal: AbortSignal.timeout(120000),
     });
     if (!response.ok) {
       const text = await response.text();
-      console.error("replicate_submit", response.status, text.slice(0, 200));
+      console.error("removebg_submit", response.status, text.slice(0, 200));
       return await refund("model_unavailable");
     }
-    prediction = await response.json();
-  } catch (error) {
-    console.error("replicate_submit_error", String(error?.message ?? error));
-    return await refund("model_unavailable");
-  }
-
-  if (prediction?.status !== "succeeded") {
-    console.error("replicate_status", prediction?.status, String(prediction?.error ?? "").slice(0, 200));
-    return await refund("model_failed");
-  }
-  const output = Array.isArray(prediction.output) ? prediction.output[0] : prediction.output;
-  if (typeof output !== "string" || !/^https?:\/\//.test(output)) {
-    return await refund("model_failed");
-  }
-
-  let png;
-  try {
-    const media = await fetch(output, { signal: AbortSignal.timeout(60000) });
-    if (!media.ok) return await refund("model_failed");
-    const buf = new Uint8Array(await media.arrayBuffer());
-    if (!(buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47)) {
+    // The success body is the PNG binary itself: no job id, no output URL to
+    // fetch afterwards. Accept only bytes that are really a PNG.
+    const buf = new Uint8Array(await response.arrayBuffer());
+    const contentType = response.headers.get("content-type") ?? "";
+    const looksPng = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+    if (!contentType.includes("image/png") || !looksPng) {
+      console.error("removebg_response", response.status, contentType, buf.length);
       return await refund("model_failed");
     }
     png = buf;
-  } catch {
-    return await refund("model_failed");
+  } catch (error) {
+    console.error("removebg_submit_error", String(error?.message ?? error));
+    return await refund("model_unavailable");
   }
 
   await writeJob({ status: "success" });

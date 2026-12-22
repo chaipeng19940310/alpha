@@ -27,13 +27,18 @@ export default function RemoveBackgroundFromLogoPage({ route, content, config }:
         leadId="the-short-answer"
         lead={content.heroText}
         wide
+        note={route.lastModified ? (
+          <>Last updated <time dateTime={route.lastModified}>
+            {new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(route.lastModified))}
+          </time></>
+        ) : undefined}
       >
         <div id="cut-the-logo-out">
           <CutoutTool t={t} quote={t.toolQuoteFree} samples={logoSamples} id="tool" />
         </div>
       </PageHero>
       {main.map(section => section.id === "compare-with-a-slider" ? (
-        <section key={section.id} id="worked-example" className="pg-section"><h2 className="pg-h2">{section.title}</h2><p className="pg-body">We ran the Eco-Shop JPG through the default on-device cut, downloaded the transparent PNG at 4800 × 1396 and reopened it. This is the first pass, without brush repairs or cloud refinement.</p><LogoProof /></section>
+        <section key={section.id} id="compare-with-a-slider" className="pg-section"><h2 className="pg-h2">{section.title}</h2><p className="pg-body">We ran the Eco-Shop JPG through the default on-device cut, downloaded the transparent PNG at 4800 × 1396 and reopened it. This is the first pass, without brush repairs or cloud refinement. Judge your own first pass the same way, at 100% zoom: clean edges and open counters mean you can download and ship as it is; a filled counter, a broken hairline or a fringe of the old background color means one of the short fixes in the next sections, a couple of minutes each.</p><LogoProof /></section>
       ) : <SectionBlock key={section.id} section={section} />)}
       <Faq headingAnchor="limits" items={content.faq} title="Logo questions" />
       {closing ? <SectionBlock section={closing} /> : null}

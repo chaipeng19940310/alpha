@@ -74,6 +74,29 @@
       "id": "try-your-own",
       "title": "Try your own logo",
       "body": "Choose a logo with fine lettering to see which details need a touch-up."
+    },
+    {
+      "id": "when-the-cut-looks-wrong",
+      "title": "When the first cut looks wrong",
+      "body": "Almost every first-pass problem on a logo is one of four, and each has a fix that takes under a minute once you know which one you are looking at. Work down this list before reaching for any other setting: naming the problem first is what keeps a two-minute touch-up from turning into a repaint of the whole mark.",
+      "items": [
+        {
+          "title": "Background left around the edges",
+          "body": "Run the erase brush along the outside edge in one slow pass, then re-check on the light backdrop swatch before downloading."
+        },
+        {
+          "title": "A counter came out filled",
+          "body": "Zoom into the enclosed hole and erase only its inside ring; the solid fill of the letter itself never changes."
+        },
+        {
+          "title": "A stroke is missing or thin",
+          "body": "Trace the restore brush along the line rather than painting over it, so the stroke returns at its drawn weight."
+        },
+        {
+          "title": "A fringe of the old background color",
+          "body": "Zoom to 200% on the edge and erase about half a stroke wide; if a halo still shows, restore that edge whole and erase again, tighter to the letter."
+        }
+      ]
     }
   ],
   "faq": [

@@ -53,7 +53,9 @@ export default function HomePage({ config, route }: { route: Route; content: Pag
         <div className="ac-wrap">
           <div className="pg-hero-copy">
             <h1 className="ac-h1 pg-h1" id="home-h1">
-              <a href="#home-upload">{content.h1}</a>
+              {/* #tool, not #home-upload: the file input is visually hidden, so an anchor to it
+                  cannot scroll anywhere and the headline click reads as dead. */}
+              <a href="#tool">{content.h1}</a>
             </h1>
           </div>
           <div className="ss-hero-tool">

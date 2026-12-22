@@ -7,7 +7,9 @@
 // (--accent, --on-accent, --surface, --text, --text-muted, --line, --radius, --radius-control); every word is a prop.
 //
 //   - Signed out: one "Sign in" control (data-shipsite-google-login) from GET /api/auth/config: ready, a link to
-//     /api/auth/google/start?returnTo=<this page>; not ready or no answer, a disabled "Sign-in coming soon" button.
+//     /api/auth/google/start?return=<this page>; a tap before the readiness read answers finishes the read
+//     first and then opens the same link, and if the read is not ready or there is no answer, a disabled
+//     "Sign-in coming soon" button.
 //   - Signed in: the avatar (the Google picture, else the initial) and the name or the email before the @
 //     (data-shipsite-account), opening a menu: the plan, Manage subscription (/api/pay/portal) for a subscriber or
 //     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
@@ -188,14 +190,31 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", escape); };
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
+  // A tap while the readiness read is still running: finish the read, then open sign-in if it is
+  // ready. If it is not, this very button settles into the honest "coming soon" state — the tap is
+  // never swallowed and the visitor is never sent to a sign-in endpoint that cannot serve them.
+  const trySignIn = useCallback(() => {
+    void refreshAccount().then(() => {
+      const now = accountNow();
+      if (now.status === "signed-out" && now.signInReady) {
+        window.location.assign(`/api/auth/google/start?return=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`);
+      }
+    });
+  }, []);
 
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+          ? <a href={`/api/auth/google/start?return=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          : account.status === "loading"
+            // Not a disabled button while the readiness read runs: a tap on a disabled control is
+            // a dead tap (mobile visitors recorded it as an invalid click and left). This one
+            // awaits the read, opens sign-in when it is ready, and otherwise settles into the
+            // honest "coming soon" state.
+            ? <button type="button" onClick={trySignIn} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</button>
+            : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{words.comingSoon}</button>}
       </div>
     );
   }
