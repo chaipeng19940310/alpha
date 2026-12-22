@@ -12,6 +12,11 @@
   ],
   "sections": [
     {
+      "id": "the-short-answer",
+      "title": "What the job actually is",
+      "body": "Removing the background from a logo is not one cut. It is three: take the solid backdrop away, keep the counters — the enclosed holes inside letters — transparent, and rescue the thin strokes a cutout tends to thin or drop. A logo where the counter of the o turns white instead of transparent will look broken the moment you place it on a colored header. A logo whose hairline rules vanish looks cheap. The guide below does all three on one logo, step by step, using the erase and restore brushes, so you can repeat the same moves on yours."
+    },
+    {
       "id": "three-steps",
       "title": "Cut out your logo in three steps",
       "body": "Start with the largest copy of your logo. Check the first cut before touching up any edges.",
@@ -34,6 +39,21 @@
       "id": "worked-example",
       "title": "Compare the original with the saved PNG",
       "body": "Compare the original Eco-Shop JPG with the reopened PNG."
+    },
+    {
+      "id": "compare-with-a-slider",
+      "title": "Step 2 · Compare the original with the saved PNG",
+      "body": "Before you fix anything fine, check what the cut changed and what it left alone. Place the original logo and the saved transparent PNG side by side with the before-and-after slider.",
+      "items": [
+        {
+          "title": "Slide across the whole logo first",
+          "body": "At full view, the shapes should match: the emblem, the wordmark and the spacing should sit where they started. This is the first proof that the cut took the background and nothing else."
+        },
+        {
+          "title": "Then look for what changed",
+          "body": "Where the slider reveals thinned lines, softened corners or lost marks, note them — those are your restore targets in Step 4. The comparison comes first so your brush work has a list, not a guess."
+        }
+      ]
     },
     {
       "id": "letter-counters",
@@ -97,6 +117,11 @@
           "body": "Zoom to 200% on the edge and erase about half a stroke wide; if a halo still shows, restore that edge whole and erase again, tighter to the letter."
         }
       ]
+    },
+    {
+      "id": "limits",
+      "title": "What this guide does and does not promise",
+      "body": "Everything shown here runs on-device on a bitmap — a JPG or PNG of your logo — inside your browser. Results depend on the source file: a clean logo on a plain solid background, like the one in the worked example, cuts and restores far more cleanly than a low-resolution file or one photographed off a wall. And this guide makes no promise of vectorization: the output stays a transparent PNG at the file's own size, not an SVG that redraws itself at any scale. If you need a vector, that is a different job for a different tool. For the cut itself, the [home tool](/) is the same page this guide worked from."
     }
   ],
   "faq": [
