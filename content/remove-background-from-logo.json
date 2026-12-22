@@ -121,7 +121,7 @@
     {
       "id": "limits",
       "title": "What this guide does and does not promise",
-      "body": "Everything shown here runs on-device on a bitmap — a JPG or PNG of your logo — inside your browser. Results depend on the source file: a clean logo on a plain solid background, like the one in the worked example, cuts and restores far more cleanly than a low-resolution file or one photographed off a wall. And this guide makes no promise of vectorization: the output stays a transparent PNG at the file's own size, not an SVG that redraws itself at any scale. If you need a vector, that is a different job for a different tool. For the cut itself, the [home tool](/) is the same page this guide worked from."
+      "body": "Everything shown here runs on-device on a bitmap — a JPG or PNG of your logo — inside your browser. Results depend on the source file: a clean logo on a plain solid background, like the one in the worked example, cuts and restores far more cleanly than a low-resolution file or one photographed off a wall. And this guide makes no promise of vectorization: the output stays a transparent PNG at the file's own size, not an SVG that redraws itself at any scale. For the cut itself, the [home tool](/) is the same page this guide worked from."
     }
   ],
   "faq": [
