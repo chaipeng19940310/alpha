@@ -41,6 +41,7 @@ type Props = {
   resultOffer?: ReactNode;
   /** An id for the tool section so the page can link back to it. */
   id?: string;
+  inputId?: string;
   /** A combined arrival hint in place of the formats, quote and privacy notes. */
   emptyHint?: string;
   /** "video" scopes the tool to clips: video picker and copy, no photo samples or disabled photo action. */
@@ -135,8 +136,9 @@ function frameFromVideo(file: File): Promise<File> {
   });
 }
 
-export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer, emptyHint, mode = "photo", id = "tool" }: Props) {
+export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer, emptyHint, mode = "photo", id = "tool", inputId }: Props) {
   const ids = useId();
+  const fileId = inputId ?? `${ids}-file`;
   const inputRef = useRef<HTMLInputElement | null>(null);
   const stageRef = useRef<HTMLCanvasElement | null>(null);
   const cancelRef = useRef(false);
@@ -631,7 +633,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         >
           <input
             ref={inputRef}
-            id={`${ids}-file`}
+            id={fileId}
             className="ac-file"
             data-tool-input="photo"
             type="file"
@@ -646,7 +648,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
                   <rect x="3" y="10" width="29" height="28" rx="5" />
                   <path d="M32 20l13-8v24l-13-8zM18 31V17m-6 6 6-6 6 6" />
                 </svg>
-                <label htmlFor={`${ids}-file`} className="ss-primary primary" data-primary data-tool-primary data-tool-start data-jtbd-action>
+                <label htmlFor={fileId} className="ss-primary primary" data-primary data-tool-primary data-tool-start data-jtbd-action>
                   {clip ? t.toolVideoChooseAnother : t.toolVideoChoose}
                 </label>
                 <span className="ac-drop-sub">{t.toolVideoDropOr}</span>

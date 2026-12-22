@@ -53,7 +53,7 @@ export default function HomePage({ config, route }: { route: Route; content: Pag
         <div className="ac-wrap">
           <div className="pg-hero-copy">
             <h1 className="ac-h1 pg-h1" id="home-h1">
-              {content.h1}
+              <a href="#home-upload">{content.h1}</a>
             </h1>
           </div>
           <div className="ss-hero-tool">
@@ -64,6 +64,7 @@ export default function HomePage({ config, route }: { route: Route; content: Pag
               samples={samples}
               resultOffer={resultOffer}
               id="tool"
+              inputId="home-upload"
             />
           </div>
           {content.heroText ? <p className="pg-hero-note">{inline(content.heroText)}</p> : null}

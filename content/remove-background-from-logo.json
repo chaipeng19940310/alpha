@@ -2,52 +2,38 @@
   "title": "Remove Background From a Logo — Free Logo Background Remover",
   "description": "Remove the background from a logo in your browser. Clear letter holes, restore thin strokes and check the transparent PNG on light and dark backgrounds.",
   "h1": "Logo background remover",
-  "heroText": "Drop a JPG, PNG or WebP logo in below — the cut, the letter-hole fixes and the transparent PNG export all run in your browser, with no upload and no account.",
+  "heroText": "Drop a JPG, PNG or WebP logo to make a transparent PNG on this device.",
   "ctas": [
     {
-      "label": "Remove the background",
+      "label": "Choose a logo",
       "href": "/remove-background-from-logo/#tool",
       "primary": true
-    },
-    {
-      "label": "Check your saved PNG",
-      "href": "/transparent-png/"
     }
   ],
   "sections": [
     {
       "id": "three-steps",
       "title": "Cut out your logo in three steps",
-      "body": "Removing the background from a logo is three moves, in this order: the cut takes the solid backdrop away, the erase brush clears what it left behind, and the restore brush brings back what it took too much of. The tool at the top of this page does all three on-device, so you can repeat the same moves on your own logo without ever leaving this page.",
+      "body": "Start with the largest copy of your logo. Check the first cut before touching up any edges.",
       "steps": [
         {
           "title": "Cut",
-          "body": "Drop your logo in and press **Remove the background**. The on-device cut takes the solid background away in a few seconds; the letterforms should stay exactly as drawn."
+          "body": "Choose your logo and press **Remove the background** to run the on-device cut."
         },
         {
-          "title": "Clear",
-          "body": "Pick the **Erase** brush and open anything the cut missed — leftover backdrop hugging a stroke, or a counter that came back filled."
+          "title": "Check the lettering",
+          "body": "Use **Erase** for leftover background inside letters and **Restore** for missing strokes."
         },
         {
-          "title": "Restore",
-          "body": "Pick the **Restore** brush where the cut bit into a letter or thinned a hairline rule, then export the transparent PNG and check it on light and dark."
+          "title": "Save a transparent PNG",
+          "body": "Leave the background transparent, choose **Download PNG** and check the file on light and dark backgrounds."
         }
       ]
     },
     {
       "id": "compare-with-a-slider",
       "title": "Compare the original with the saved PNG",
-      "body": "Before you fix anything fine, check what the cut changed and what it left alone. The result view carries a before-and-after slider: drag it across the whole logo at full view, and the shapes should match — the emblem, the wordmark and the spacing sit where they started.",
-      "items": [
-        {
-          "title": "Slide across the whole logo first",
-          "body": "This is the first proof that the cut took the background and nothing else. Where the slider reveals thinned lines, softened corners or lost marks, note them — those are your restore targets."
-        },
-        {
-          "title": "Then zoom the suspects",
-          "body": "The comparison comes first so your brush work has a list, not a guess. Zoom into each suspect with the brushes off before you touch it."
-        }
-      ]
+      "body": "Compare the original Eco-Shop JPG with the reopened PNG."
     },
     {
       "id": "letter-counters",
@@ -87,13 +73,13 @@
     {
       "id": "try-your-own",
       "title": "Try your own logo",
-      "body": "Scroll back to the tool at the top of this page and drop in your own JPG, PNG or WebP — the upload works without an account. Run the same order this page follows: cut, compare with the slider, clear the letter counters, restore the thin strokes, then switch **Backdrop** between light and dark before you download the transparent PNG. Start with the version of your logo that has the busiest counters and the thinnest rules — if the brushes hold that one, the rest is quick."
+      "body": "Choose a logo with fine lettering to see which details need a touch-up."
     }
   ],
   "faq": [
     {
       "question": "How is this different from other logo background removers?",
-      "answer": "Most logo background removers flatten the enclosed holes inside letters and thin the hairline strokes, and many ask you to upload the file and wait on a server. This one runs the cut in your browser: the counters stay transparent because you clear them yourself with the erase brush, thin strokes come back with the restore brush, and the logo never leaves your device."
+      "answer": "This logo background remover runs locally in your browser. If the first cut leaves background inside a letter, use Erase to clear it. Use Restore to bring back missing strokes."
     },
     {
       "question": "My logo is a photo of a printed sign or a business card, not a flat file. Does this still work?",
