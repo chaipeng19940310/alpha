@@ -66,6 +66,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_60b9e137-4e2"
 STRIPE_PRICE_PRO = "price_1UlMev7JY3eZ68Jhr8anFsT2"
 STRIPE_PRICE_PRO_ANNUAL = "price_1UlMev7JY3eZ68Jh2ZByL4ju"
 STRIPE_PRICE_PACK = "price_1UlMew7JY3eZ68JhbhVOdwov"

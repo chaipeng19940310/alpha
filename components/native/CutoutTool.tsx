@@ -1,6 +1,6 @@
 "use client";
 
-import { recordEvent } from "@/lib/site-events";
+import { track as recordEvent } from "@/lib/shipsite-events";
 
 // The photo cutout tool: pick a photo, press once, the subject arrives on a
 // checkerboard with a real alpha channel — all on this device. The model and
@@ -586,12 +586,12 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   };
 
   const download = () => {
-    recordEvent("export", { format: "png" });
     if (!png || !cut || !photo) return;
     const link = document.createElement("a");
     const base = photo.name.replace(/\.[^.]+$/, "").replace(/[^a-z0-9-_]+/gi, "-").slice(0, 40) || "cutout";
     link.href = png.url;
     link.download = `${base}-transparent.png`;
+    link.setAttribute("data-shipsite-export", "png");
     document.body.appendChild(link);
     link.click();
     link.remove();

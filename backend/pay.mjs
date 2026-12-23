@@ -256,11 +256,11 @@ export async function handleCheckout(request, env, db) {
   // it a subscription purchase records the event but never activates the plan.
   params.set("metadata[user_id]", user.id);
   params.set("metadata[plan]", plan);
-  params.set("metadata[shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "prj_60b9e137-4e2");
+  params.set("metadata[shipsite_project_id]", env.SHIPSITE_PROJECT_ID);
   if (mode === "subscription") {
     params.set("subscription_data[metadata][user_id]", user.id);
     params.set("subscription_data[metadata][plan]", plan);
-    params.set("subscription_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "prj_60b9e137-4e2");
+    params.set("subscription_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID);
     // The $1.49 first month is a first-time customer coupon applied here once
     // setup saves its Stripe coupon id in STRIPE_INTRO_COUPON_ID.
     if (tier.intro_first_month_usd && env.STRIPE_INTRO_COUPON_ID && (user.plan ?? "free") === "free") {
@@ -294,15 +294,10 @@ export async function handleCheckout(request, env, db) {
     if (wantsHtml) return redirect("/pricing/?checkout=unavailable");
     return errJson("checkout_failed", "Checkout could not start — try again.", 502);
   }
-  // A provider session exists; this does not prove the hosted page was viewed.
-  // Use the existing event primary key for atomic per-session deduplication.
-  try {
-    await db.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING")
-      .bind(`checkout_started:${data.id}`, "checkout_started", "/api/pay/checkout", JSON.stringify(props), new Date().toISOString(), null)
-      .run();
-  } catch (error) {
-    console.error("checkout_started could not be recorded", error);
-  }
+  const binding = { project: env.SHIPSITE_PROJECT_ID, user: user.id, plan, cents: Math.round(tier.price_usd * 100), props };
+  await db.prepare("INSERT OR IGNORE INTO site_secrets (k,v,created_at) VALUES (?,?,?)")
+    .bind(`stripe:${data.id}`, JSON.stringify(binding), nowIso()).run();
+  await stripeEvent(db, "checkout_started", data.id, { ...props, tier: plan });
   return redirect(data.url, 303);
 }
 
@@ -342,6 +337,15 @@ export async function handlePayReturn(request, env, db) {
   }
   target.searchParams.set("payment", granted ? "success" : "error");
   return redirect(target.toString());
+}
+
+async function stripeEvent(db, name, sessionId, props, identity = sessionId) {
+  if (!sessionId || typeof sessionId !== 'string') return;
+  const digest = async value => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
+  const order_id = btoa(String.fromCharCode(...await digest(sessionId))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+  const key = Array.from((await digest(`${name}:${identity}`)).slice(0, 8), byte => byte.toString(16).padStart(2, '0')).join('');
+  const path = name === 'checkout_started' ? '/api/pay/checkout' : '/api/pay/webhook';
+  await writeEvent(db, name, path, { ...props, provider: 'stripe', order_id }, null, key);
 }
 
 async function activatePurchase(db, user, plan, checkoutSession) {
@@ -399,24 +403,22 @@ export async function handleWebhook(request, env, db) {
   }
   try {
     switch (event.type) {
+      case "checkout.session.async_payment_succeeded":
       case "checkout.session.completed": {
         const cs = event.data?.object ?? {};
-        const userId = cs.client_reference_id ?? cs.metadata?.user_id ?? null;
-        const plan = cs.metadata?.plan ?? null;
-        const amountUsd = typeof cs.amount_total === "number" ? cs.amount_total / 100 : null;
-        const user = userId ? await db.prepare("SELECT * FROM users WHERE id = ?").bind(userId).first() : null;
-        if (user && plan && PLANS[plan]) await activatePurchase(db, user, plan, cs);
-        // The funnel's own completion event, written once per checkout:
-        // Stripe redelivers completed events, and the session id keys the
-        // dedupe.
-        const csId = typeof cs.id === "string" ? cs.id : null;
-        const seen = csId
-          ? await db.prepare("SELECT id FROM shipsite_events WHERE name = 'checkout_completed' AND json_extract(props, '$.session_id') = ?").bind(csId).first()
-          : null;
-        if (!seen) {
-          await writeEvent(db, "checkout_completed", "/api/pay/webhook", { plan, amount_usd: amountUsd, session_id: csId });
-        }
-        await writeEvent(db, "purchase", "/api/pay/webhook", { tier: plan, plan, amount_usd: amountUsd });
+        if (!cs.id || cs.payment_status !== "paid" || cs.currency !== "usd") break;
+        const row = await db.prepare("SELECT v FROM site_secrets WHERE k = ?").bind(`stripe:${cs.id}`).first();
+        if (!row) break;
+        const saved = JSON.parse(row.v);
+        const { plan, project } = saved;
+        if (!project || project !== env.SHIPSITE_PROJECT_ID || cs.metadata?.shipsite_project_id !== project ||
+            cs.metadata?.plan !== plan || saved.user !== cs.client_reference_id || saved.cents !== cs.amount_total) break;
+        const user = await db.prepare("SELECT * FROM users WHERE id = ?").bind(saved.user).first();
+        if (!user) break;
+        await activatePurchase(db, user, plan, cs);
+        const details = { ...saved.props, tier: plan, plan, amount_usd: cs.amount_total / 100 };
+        await stripeEvent(db, "checkout_completed", cs.id, details);
+        await stripeEvent(db, "purchase", cs.id, details);
         break;
       }
       case "invoice.paid": {
