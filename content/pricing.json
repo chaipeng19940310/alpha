@@ -168,18 +168,27 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "@id": "https://alphacutonline.com/pricing/#pro",
-        "name": "AlphaCut Pro",
-        "description": "18 cloud uses a month for the background remover's cloud route, billed monthly or yearly. The browser cut stays free on every plan.",
-        "brand": {
-          "@type": "Brand",
-          "name": "AlphaCut"
-        },
+        "@type": ["WebApplication", "SoftwareApplication"],
+        "@id": "https://alphacutonline.com/pricing/#application",
+        "name": "AlphaCut",
         "url": "https://alphacutonline.com/pricing/",
+        "description": "AlphaCut background remover: free on-device cuts, with a paid cloud refine for difficult edges, sold on four plans.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "browserRequirements": "Requires JavaScript",
         "offers": [
           {
             "@type": "Offer",
+            "@id": "https://alphacutonline.com/pricing/#offer-free",
+            "name": "free",
+            "price": "0.00",
+            "priceCurrency": "USD",
+            "url": "https://alphacutonline.com/pricing/",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "@id": "https://alphacutonline.com/pricing/#offer-pro",
             "name": "Pro monthly",
             "price": "6.00",
             "priceCurrency": "USD",
@@ -188,27 +197,16 @@
           },
           {
             "@type": "Offer",
+            "@id": "https://alphacutonline.com/pricing/#offer-pro-annual",
             "name": "Pro yearly",
             "price": "60.00",
             "priceCurrency": "USD",
             "url": "https://alphacutonline.com/pricing/",
             "availability": "https://schema.org/InStock"
-          }
-        ]
-      },
-      {
-        "@type": "Product",
-        "@id": "https://alphacutonline.com/pricing/#pack",
-        "name": "AlphaCut Credit pack",
-        "description": "4 cloud uses of the background remover's cloud route, bought once, that never expire.",
-        "brand": {
-          "@type": "Brand",
-          "name": "AlphaCut"
-        },
-        "url": "https://alphacutonline.com/pricing/",
-        "offers": [
+          },
           {
             "@type": "Offer",
+            "@id": "https://alphacutonline.com/pricing/#offer-pack",
             "name": "Credit pack",
             "price": "2.99",
             "priceCurrency": "USD",
