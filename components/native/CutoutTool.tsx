@@ -587,6 +587,8 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
 
   const download = () => {
     if (!png || !cut || !photo) return;
+    // The site's own record of the download, at the moment it happens.
+    recordEvent("export", { format: "png" });
     const link = document.createElement("a");
     const base = photo.name.replace(/\.[^.]+$/, "").replace(/[^a-z0-9-_]+/gi, "-").slice(0, 40) || "cutout";
     link.href = png.url;

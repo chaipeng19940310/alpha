@@ -20,6 +20,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
+import { SiteCtaReporter } from "@/components/site/SiteCtaReporter";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -179,6 +180,7 @@ export function SiteChrome({
         {children}
       </main>
       <SiteFooter config={config} path={path} currentPath={currentPath} language={language} />
+      <SiteCtaReporter />
     </div>
   );
 }
