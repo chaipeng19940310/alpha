@@ -38,7 +38,10 @@ function PlanCards({ items }: { items: SectionItem[] }) {
         const { price, rest } = splitPrice(item.body ?? "");
         const free = index === 0;
         return (
-          <article className={`ac-plan${index === 1 ? " ac-plan-lead" : ""}`} key={index}>
+          <article className={`ac-plan${index === 1 ? " ac-plan-lead" : ""}`} key={index}
+            data-shipsite-paywall={cta ? true : undefined}
+            data-shipsite-moment={cta ? "page" : undefined}
+            data-shipsite-offer={cta ? product : undefined}>
             <h3 className="ac-plan-name">{item.title}</h3>
             {price ? <p className="ac-plan-price">{price}</p> : null}
             <p className="ac-plan-body">{inline(rest)}</p>

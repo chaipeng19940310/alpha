@@ -6,10 +6,11 @@
 import { json, errJson, hex, nowIso, dayKey, readJson, visitorHash, usageFor, bumpUsage } from "./util.mjs";
 
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
-const RESERVED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
+const RESERVED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "checkout_error", "checkout_expired", "payment_failed", "paid_task", "trial_task"]);
 
-export async function writeEvent(db, name, path, props = {}, sid = null) {
-  const id = "evt_" + hex(8);
+export async function writeEvent(db, name, path, props = {}, sid = null, key = null) {
+  const server = RESERVED_EVENT_NAMES.has(name);
+  const id = (server ? "evs_" : "evt_") + (server && key ? key : hex(8));
   let propsJson = "{}";
   try {
     propsJson = JSON.stringify(props ?? {}).slice(0, 2048);
@@ -17,7 +18,7 @@ export async function writeEvent(db, name, path, props = {}, sid = null) {
     propsJson = "{}";
   }
   await db
-    .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+    .prepare("INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
     .bind(id, name, String(path ?? "").slice(0, 300), propsJson, nowIso(), sid ? String(sid).slice(0, 64) : null)
     .run();
   return id;
