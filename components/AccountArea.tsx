@@ -15,8 +15,12 @@
 //     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
 //     data-shipsite-sign-out — a button that fetches, never a bare link to the API).
 //   - The state is read from GET /api/auth/me on every page load and on pageshow (a page restored by Back), so the page
-//     the Google sign-in returns to shows the account at once, with no manual refresh. /api/auth/me is asked only
-//     while the readable shipsite_session_hint cookie says a session is stored: a signed-out visit logs no 401.
+//     the Google sign-in returns to shows the account at once, with no manual refresh. /api/auth/me is asked while the
+//     readable shipsite_session_hint cookie says a session is stored (so an ordinary signed-out visit logs no 401), and
+//     also once when the sessionStorage marker "ac-auth-returned" — set just before the visitor is sent to the Google
+//     sign-in — is still there without the hint cookie: some mobile browsers (iOS Safari in particular) drop or
+//     partition that cookie across the cross-origin redirect, and without the fallback the page would keep showing
+//     signed out although the session is valid. The marker is removed when the answer is read (signed in or 401).
 //
 // The Worker's side (read_plan("owner-accounts.md"), sign-in): GET /api/auth/me answers
 // {"signedIn": true, "user": {"email", "name", "picture"}, "plan": "<tier id>"|"free", "subscription": true|false}
@@ -33,6 +37,11 @@ export type Account =
   | { status: "signed-in"; user: AccountUser; plan: string; subscription: boolean };
 
 const HINT_COOKIE = "shipsite_session_hint";
+// Set just before the visitor is sent to the Google sign-in. Some mobile browsers (iOS Safari in particular) drop or
+// partition the hint cookie across the cross-origin redirect, so on return readAccount() asks /api/auth/me once even
+// without the hint cookie when this sessionStorage marker is still present — otherwise the page would keep showing
+// signed out although the session cookie is valid, and the visitor would sign in again and again.
+const SIGN_IN_RETURN_MARKER = "ac-auth-returned";
 
 let current: Account = { status: "loading" };
 let pending: Promise<void> | null = null;
@@ -41,6 +50,18 @@ const publish = (next: Account) => { current = next; listeners.forEach((listener
 
 function hasSessionHint(): boolean {
   return typeof document !== "undefined" && document.cookie.split(";").some((part) => part.trim().startsWith(`${HINT_COOKIE}=`));
+}
+
+function markSignInReturn(): void {
+  try { sessionStorage.setItem(SIGN_IN_RETURN_MARKER, "1"); } catch { /* no sessionStorage: the hint cookie still covers ordinary sign-ins */ }
+}
+
+function pendingSignInReturn(): boolean {
+  try { return typeof sessionStorage !== "undefined" && sessionStorage.getItem(SIGN_IN_RETURN_MARKER) !== null; } catch { return false; }
+}
+
+function clearSignInReturn(): void {
+  try { sessionStorage.removeItem(SIGN_IN_RETURN_MARKER); } catch { /* no sessionStorage */ }
 }
 
 function clearSessionHint(): void {
@@ -66,13 +87,24 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 async function readAccount(): Promise<void> {
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
     .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
-  if (hasSessionHint()) {
+  // The hint cookie says a session is stored. The sign-in-return marker says the visitor was just sent through the
+  // Google sign-in: ask once even without the hint cookie, because a mobile browser may have dropped or partitioned
+  // it across the cross-origin redirect while the session cookie itself is still valid.
+  const fromSignInReturn = !hasSessionHint() && pendingSignInReturn();
+  if (hasSessionHint() || fromSignInReturn) {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
-      if (response.status === 401) clearSessionHint();
-    } catch { /* read as signed out */ }
+      if (signedIn) {
+        if (fromSignInReturn) clearSignInReturn();
+        publish({ status: "signed-in", ...signedIn });
+        return;
+      }
+      if (response.status === 401) {
+        clearSessionHint();
+        if (fromSignInReturn) clearSignInReturn();
+      }
+    } catch { /* network or server trouble: read as signed out, keep the marker for a later retry */ }
   }
   publish({ status: "signed-out", signInReady: await readiness });
 }
@@ -197,6 +229,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     void refreshAccount().then(() => {
       const now = accountNow();
       if (now.status === "signed-out" && now.signInReady) {
+        markSignInReturn();
         window.location.assign(`/api/auth/google/start?return=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`);
       }
     });
@@ -207,7 +240,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?return=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          ? <a href={`/api/auth/google/start?return=${encodeURIComponent(here)}`} onClick={markSignInReturn} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : account.status === "loading"
             // Not a disabled button while the readiness read runs: a tap on a disabled control is
             // a dead tap (mobile visitors recorded it as an invalid click and left). This one
