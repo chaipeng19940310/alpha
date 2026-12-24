@@ -5,6 +5,7 @@ import { SiteChrome } from "@/components/site/SiteChrome";
 import { Faq, PageHero, SectionBlock, type Section } from "@/components/site/PageParts";
 import { uiStringsFor } from "@/lib/ui-strings";
 import CutoutTool from "./CutoutTool";
+import Link from "next/link";
 const logoSamples = [{ src: "/logo/Eco-Shop_Logo.jpg", label: "Eco-Shop logo", credit: "Stella Soon" }];
 import removeLogoJson from "../../content/remove-background-from-logo.json";
 
@@ -43,7 +44,10 @@ export default function RemoveBackgroundFromLogoPage({ route, content, config }:
       <Faq headingAnchor="limits" items={content.faq} title="Logo questions" />
       {closing ? <SectionBlock section={closing} /> : null}
       <div className="ac-wrap pg-return">
-        <a className="pg-return-cta" href={content.ctas[0].href}>{content.ctas[0].label}</a>
+        <div className="pg-return-inner">
+          <p className="pg-return-hint">Cutting a handwritten signature instead of a logo? The <Link href="/remove-background-from-signature/">signature background remover</Link> presets this same tool for thin strokes, dots and open letter loops.</p>
+          <a className="pg-return-cta" href={content.ctas[0].href}>{content.ctas[0].label}</a>
+        </div>
       </div>
     </SiteChrome>
   );

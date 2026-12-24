@@ -45,6 +45,8 @@ type Props = {
   emptyHint?: string;
   /** "video" scopes the tool to clips: video picker and copy, no photo samples or disabled photo action. */
   mode?: "photo" | "video";
+  /** Mark the sample strip as the page's public sample so the product walkthrough can run it. */
+  demoSample?: boolean;
 };
 
 function WaitTime() {
@@ -145,7 +147,7 @@ function frameFromVideo(file: File): Promise<File> {
   });
 }
 
-export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer, emptyHint, mode = "photo", id = "tool", inputId }: Props) {
+export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer, emptyHint, mode = "photo", id = "tool", inputId, demoSample = false }: Props) {
   const ids = useId();
   const fileId = inputId ?? `${ids}-file`;
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -833,13 +835,14 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
           )}
 
           {samples && samples.length > 0 && (
-            <div className="ac-sample">
+            <div className="ac-sample" data-product-demo={demoSample ? "public-sample" : undefined}>
               <span>{t.toolSampleLead}</span>
               {samples.map((sample) => (
                 <button
                   key={sample.src}
                   type="button"
                   className="ss-quiet ac-sample-link"
+                  data-demo-sample={demoSample ? "" : undefined}
                   onClick={async () => {
                     const response = await fetch(sample.src);
                     const blob = await response.blob();
