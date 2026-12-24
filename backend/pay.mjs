@@ -257,10 +257,21 @@ export async function handleCheckout(request, env, db) {
   params.set("metadata[user_id]", user.id);
   params.set("metadata[plan]", plan);
   params.set("metadata[shipsite_project_id]", env.SHIPSITE_PROJECT_ID);
+  // Opaque merchant reference minted before the redirect and saved with the
+  // checkout binding below; the webhook's analytics events carry the same
+  // provider-order digest, while this id names the site's own order row.
+  const orderId = `ord_${nowIso().slice(0, 10).replaceAll("-", "")}_${Math.random().toString(36).slice(2, 10)}`;
+  params.set("metadata[order_id]", orderId);
+  params.set("metadata[shipsite_tier_id]", plan);
+  params.set("payment_intent_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID);
+  params.set("payment_intent_data[metadata][order_id]", orderId);
+  params.set("payment_intent_data[metadata][shipsite_tier_id]", plan);
   if (mode === "subscription") {
     params.set("subscription_data[metadata][user_id]", user.id);
     params.set("subscription_data[metadata][plan]", plan);
     params.set("subscription_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID);
+    params.set("subscription_data[metadata][order_id]", orderId);
+    params.set("subscription_data[metadata][shipsite_tier_id]", plan);
     // The $1.49 first month is a first-time customer coupon applied here once
     // setup saves its Stripe coupon id in STRIPE_INTRO_COUPON_ID.
     if (tier.intro_first_month_usd && env.STRIPE_INTRO_COUPON_ID && (user.plan ?? "free") === "free") {
@@ -375,6 +386,87 @@ async function activatePurchase(db, user, plan, checkoutSession) {
     .bind(plan, monthKey(), typeof checkoutSession.subscription === "string" ? checkoutSession.subscription : null, customerId, now, user.id).run();
 }
 
+// Shared fulfillment for a Stripe event the caller has ALREADY verified (the
+// direct /api/pay/webhook signature check below, or the platform relay
+// receiver /api/pay/relay). No Stripe-Signature or OWNER_RELAY_SECRET check
+// lives here. Returns {received:true} only after its DB writes commit, and
+// throws on failure so the caller refuses the delivery (the provider retries;
+// the relay answers 5xx). Dedupe is by Stripe event id — both entrances share
+// the shipsite_relay_events receipt table — and by business effect (one grant
+// per checkout session in activatePurchase, one analytics row per
+// stripeEvent/writeEvent key), so a redelivery or a second entrance cannot
+// grant twice.
+export async function fulfillStripeEvent(event, env) {
+  const db = env?.DB;
+  if (!db) throw new Error("fulfill_db_missing");
+  const eventId = typeof event?.id === "string" && /^evt_[A-Za-z0-9]+$/.test(event.id) ? event.id : null;
+  if (eventId) {
+    await db.prepare(`CREATE TABLE IF NOT EXISTS shipsite_relay_events (
+      event_id TEXT PRIMARY KEY,
+      event_type TEXT NOT NULL,
+      processed_at_ms INTEGER NOT NULL
+    )`).run();
+    const seen = await db.prepare("SELECT event_id FROM shipsite_relay_events WHERE event_id = ?").bind(eventId).first();
+    if (seen) return { received: true, duplicate: true };
+  }
+  switch (event.type) {
+    case "checkout.session.async_payment_succeeded":
+    case "checkout.session.completed": {
+      const cs = event.data?.object ?? {};
+      if (!cs.id || cs.payment_status !== "paid" || cs.currency !== "usd") break;
+      const row = await db.prepare("SELECT v FROM site_secrets WHERE k = ?").bind(`stripe:${cs.id}`).first();
+      if (!row) break;
+      const saved = JSON.parse(row.v);
+      const { plan, project } = saved;
+      if (!project || project !== env.SHIPSITE_PROJECT_ID || cs.metadata?.shipsite_project_id !== project ||
+          cs.metadata?.plan !== plan || saved.user !== cs.client_reference_id || saved.cents !== cs.amount_total) break;
+      const user = await db.prepare("SELECT * FROM users WHERE id = ?").bind(saved.user).first();
+      if (!user) break;
+      await activatePurchase(db, user, plan, cs);
+      const details = { ...saved.props, tier: plan, plan, amount_usd: cs.amount_total / 100 };
+      await stripeEvent(db, "checkout_completed", cs.id, details);
+      await stripeEvent(db, "purchase", cs.id, details);
+      break;
+    }
+    case "invoice.paid": {
+      const invoice = event.data?.object ?? {};
+      const subscriptionId = typeof invoice.subscription === "string" ? invoice.subscription : null;
+      if (subscriptionId) {
+        const user = await db.prepare("SELECT * FROM users WHERE subscription_id = ?").bind(subscriptionId).first();
+        if (user && PLANS[user.plan]?.credits_per_month) {
+          await ledgerEntry(db, { userId: user.id, delta: PLANS[user.plan].credits_per_month, reason: "monthly_renewal" });
+          await db.prepare("UPDATE users SET period_start = ?, updated_at = ? WHERE id = ?").bind(monthKey(), nowIso(), user.id).run();
+        }
+      }
+      break;
+    }
+    case "customer.subscription.deleted": {
+      const sub = event.data?.object ?? {};
+      if (typeof sub.id === "string") {
+        await db.prepare("UPDATE users SET plan = 'free', subscription_id = NULL, updated_at = ? WHERE subscription_id = ?").bind(nowIso(), sub.id).run();
+      }
+      break;
+    }
+    case "charge.refunded": {
+      const charge = event.data?.object ?? {};
+      const amountUsd = typeof charge.amount_refunded === "number" ? charge.amount_refunded / 100 : null;
+      const refundId = Array.isArray(charge.refunds?.data)
+        ? charge.refunds.data.map((r) => (typeof r?.id === "string" ? r.id : null)).filter(Boolean).at(-1) ?? null
+        : null;
+      // Same order_id digest and provider tag as checkout_started; the
+      // idempotency key rides on the refund id, so a redelivered refund event
+      // records once while two refunds of one charge record twice.
+      await stripeEvent(db, "refund", charge.id ?? null, { amount_usd: amountUsd, refund_id: refundId }, refundId ?? charge.id ?? undefined);
+      break;
+    }
+  }
+  if (eventId) {
+    await db.prepare("INSERT OR IGNORE INTO shipsite_relay_events (event_id, event_type, processed_at_ms) VALUES (?, ?, ?)")
+      .bind(eventId, String(event.type ?? "").slice(0, 120), Date.now()).run();
+  }
+  return { received: true };
+}
+
 export async function handleWebhook(request, env, db) {
   // A webhook the provider cannot verify is a refusal, not a failure: a 5xx
   // makes the provider retry an event we can never accept. Check the
@@ -401,52 +493,10 @@ export async function handleWebhook(request, env, db) {
   } catch {
     return errJson("bad_payload", "The webhook body is not JSON.", 400);
   }
+  // Business fulfillment is shared with the platform relay receiver: one set
+  // of rules, deduped across both entrances.
   try {
-    switch (event.type) {
-      case "checkout.session.async_payment_succeeded":
-      case "checkout.session.completed": {
-        const cs = event.data?.object ?? {};
-        if (!cs.id || cs.payment_status !== "paid" || cs.currency !== "usd") break;
-        const row = await db.prepare("SELECT v FROM site_secrets WHERE k = ?").bind(`stripe:${cs.id}`).first();
-        if (!row) break;
-        const saved = JSON.parse(row.v);
-        const { plan, project } = saved;
-        if (!project || project !== env.SHIPSITE_PROJECT_ID || cs.metadata?.shipsite_project_id !== project ||
-            cs.metadata?.plan !== plan || saved.user !== cs.client_reference_id || saved.cents !== cs.amount_total) break;
-        const user = await db.prepare("SELECT * FROM users WHERE id = ?").bind(saved.user).first();
-        if (!user) break;
-        await activatePurchase(db, user, plan, cs);
-        const details = { ...saved.props, tier: plan, plan, amount_usd: cs.amount_total / 100 };
-        await stripeEvent(db, "checkout_completed", cs.id, details);
-        await stripeEvent(db, "purchase", cs.id, details);
-        break;
-      }
-      case "invoice.paid": {
-        const invoice = event.data?.object ?? {};
-        const subscriptionId = typeof invoice.subscription === "string" ? invoice.subscription : null;
-        if (subscriptionId) {
-          const user = await db.prepare("SELECT * FROM users WHERE subscription_id = ?").bind(subscriptionId).first();
-          if (user && PLANS[user.plan]?.credits_per_month) {
-            await ledgerEntry(db, { userId: user.id, delta: PLANS[user.plan].credits_per_month, reason: "monthly_renewal" });
-            await db.prepare("UPDATE users SET period_start = ?, updated_at = ? WHERE id = ?").bind(monthKey(), nowIso(), user.id).run();
-          }
-        }
-        break;
-      }
-      case "customer.subscription.deleted": {
-        const sub = event.data?.object ?? {};
-        if (typeof sub.id === "string") {
-          await db.prepare("UPDATE users SET plan = 'free', subscription_id = NULL, updated_at = ? WHERE subscription_id = ?").bind(nowIso(), sub.id).run();
-        }
-        break;
-      }
-      case "charge.refunded": {
-        const charge = event.data?.object ?? {};
-        const amountUsd = typeof charge.amount_refunded === "number" ? charge.amount_refunded / 100 : null;
-        await writeEvent(db, "refund", "/api/pay/webhook", { amount_usd: amountUsd });
-        break;
-      }
-    }
+    await fulfillStripeEvent(event, { ...env, DB: db ?? env.DB });
   } catch (error) {
     console.error("webhook_handler_error", String(error?.message ?? error));
     // A webhook we could not apply is refused, not failed: a 5xx makes the

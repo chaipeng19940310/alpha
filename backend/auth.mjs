@@ -4,7 +4,6 @@
 // OAuth flow writes the same table (plus the contract's sessions table).
 
 import { json, errJson, getCookie, cookieHeader, hex, sha256Hex, nowIso, sameOriginPath, monthKey } from "./util.mjs";
-import { balanceFor } from "./credits.mjs";
 
 export function googleConfigured(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
@@ -64,30 +63,21 @@ export async function handleConfig(request, env) {
   return json(await authConfig(env));
 }
 
-// GET /api/auth/me
+// GET /api/auth/me — the contract envelope: signedIn + user{email,name,
+// picture} + plan + subscription; 401 {"signedIn":false} with no unexpired
+// session.
 export async function handleMe(request, env, db) {
   const { session, user } = await userFromRequest(request, db);
-  if (!session) return json({ signed_in: false });
-  // The ledger and the jobs table key off users.id; the session's sub is
-  // Google's id and must not be used as a balance or history key.
-  const uid = user?.id ?? session.user_sub;
-  const balance = await balanceFor(db, uid);
-  const jobs = await db
-    .prepare("SELECT id, job_type, status, credits, created_at FROM jobs WHERE user_id = ? ORDER BY created_at DESC LIMIT 10")
-    .bind(uid)
-    .all();
+  if (!session) return json({ signedIn: false }, 401);
   return json({
-    signed_in: true,
-    user: { sub: session.user_sub, email: session.user_email },
+    signedIn: true,
+    user: {
+      email: session.user_email ?? user?.email ?? null,
+      name: user?.name ?? null,
+      picture: user?.picture ?? null,
+    },
     plan: user?.plan ?? "free",
-    balance,
-    recent_jobs: (jobs.results ?? []).map((j) => ({
-      id: j.id,
-      job_type: j.job_type,
-      status: j.status,
-      credits: j.credits,
-      created_at: j.created_at,
-    })),
+    subscription: Boolean(user?.subscription_id),
   });
 }
 
@@ -226,9 +216,23 @@ export async function handleLogout(request, env, db) {
       db.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(tokenHash),
     ]);
   }
-  return redirect(sameOriginPath(url.searchParams.get("return"), "/"), 302, {
-    "Set-Cookie": cookieHeader("shipsite_session", "", { clear: true }),
-  });
+  // Both cookies the session used are cleared: the token cookie and the
+  // platform bridge's signed-in hint. A browser navigation gets a 303 back
+  // to the site (or the same-origin return path); a fetch gets JSON. A
+  // logout may arrive as a form POST, so navigation is decided by the
+  // fetch-metadata/Accept headers, not the method.
+  const headers = new Headers();
+  headers.append("Set-Cookie", cookieHeader("shipsite_session", "", { clear: true }));
+  headers.append("Set-Cookie", cookieHeader("shipsite_session_hint", "", { clear: true }));
+  const browserNavigation =
+    (request.headers.get("sec-fetch-mode") || "").toLowerCase() === "navigate" ||
+    (request.headers.get("accept") || "").includes("text/html");
+  if (browserNavigation) {
+    headers.set("Location", sameOriginPath(url.searchParams.get("return"), "/"));
+    return new Response(null, { status: 303, headers });
+  }
+  headers.set("Content-Type", "application/json");
+  return new Response(JSON.stringify({ signedOut: true }), { status: 200, headers });
 }
 
 export { monthKey };
