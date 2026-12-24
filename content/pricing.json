@@ -45,16 +45,41 @@
           "body": "$0 · Use the whole tool on your own device, no sign-in, no credits. The cut runs at your photo's size in the browser and never touches our server."
         },
         {
-          "title": "Pro",
-          "body": "$6 a month · 18 cloud uses a month, billed monthly. Each use runs one photo through the stronger cloud model for hair and glass edges. Recommended."
+          "title": "Subscription",
+          "kind": "column",
+          "options": [
+            {
+              "product": "pro",
+              "name": "Pro",
+              "size": "18 cloud uses a month",
+              "price": "$6 a month",
+              "perUse": "$0.33 a use",
+              "recommended": true,
+              "note": "Each use runs one photo through the stronger cloud model for hair and glass edges."
+            },
+            {
+              "product": "pro-annual",
+              "name": "Pro yearly",
+              "size": "18 cloud uses a month, billed yearly",
+              "price": "$60 a year ($5 a month)",
+              "perUse": "$0.28 a use",
+              "note": "Pick it if you already cut photos every week; you pay for ten months and get twelve."
+            }
+          ]
         },
         {
-          "title": "Pro yearly",
-          "body": "$60 a year, which works out to $5 a month, and the same 18 cloud uses a month billed yearly. Pick it if you already cut photos every week; you pay for ten months and get twelve."
-        },
-        {
-          "title": "Credit pack",
-          "body": "$2.99 once · 4 cloud uses that never expire and nothing to renew. It suits a single awkward photo or a quiet month, though each use costs more than Pro's."
+          "title": "One-time pack",
+          "kind": "column",
+          "options": [
+            {
+              "product": "pack",
+              "name": "Credit pack",
+              "size": "4 cloud uses that never expire",
+              "price": "$2.99 once",
+              "perUse": "$0.75 a use",
+              "note": "Nothing to renew. It suits a single awkward photo or a quiet month, though each use costs more than Pro's."
+            }
+          ]
         }
       ]
     },
