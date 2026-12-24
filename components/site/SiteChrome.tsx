@@ -15,7 +15,7 @@
 // Every word the site's own code writes comes from lib/ui-strings.ts; page copy
 // comes from content/*.json.
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -120,6 +120,50 @@ export function SiteHeader({ config, path, currentPath, language }: ChromeProps)
   );
 }
 
+/** One footer column. On a phone the title becomes a real disclosure button so a
+ * tap answers (the title used to be a plain heading that swallowed taps); on and
+ * above the 760px break it stays the plain column it always was. Starts open, so
+ * every link is reachable even before the page hydrates. */
+function FooterGroup({ group, activePath }: { group: NonNullable<SiteConfig["footerGroups"]>[number]; activePath: string }) {
+  const [phone, setPhone] = useState(false);
+  const [open, setOpen] = useState(true);
+  const listId = useId();
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 760px)");
+    const apply = () => { setPhone(query.matches); if (!query.matches) setOpen(true); };
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
+  const links = (group.links || []).filter((item) => item && item.href);
+  const list = (
+    <ul id={phone ? listId : undefined} className="ac-footer-links" hidden={phone && !open}>
+      {links.map((item) => (
+        <li key={item.href}>
+          <Link href={item.href} aria-current={samePath(activePath, item.href) ? "page" : undefined}>
+            {item.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <nav className="ac-footer-group" aria-label={group.title}>
+      {phone ? (
+        <h2 className="ac-footer-title">
+          <button type="button" className="ac-footer-toggle" aria-expanded={open} aria-controls={listId} onClick={() => setOpen((was) => !was)}>
+            {group.title}
+            <span className="ac-footer-caret" aria-hidden="true">{open ? "−" : "+"}</span>
+          </button>
+        </h2>
+      ) : (
+        <h2 className="ac-footer-title">{group.title}</h2>
+      )}
+      {list}
+    </nav>
+  );
+}
+
 export function SiteFooter({ config, path, currentPath, language }: ChromeProps) {
   const t = uiStringsFor(language || config.language || "en");
   const routerPath = usePathname();
@@ -140,18 +184,7 @@ export function SiteFooter({ config, path, currentPath, language }: ChromeProps)
         </div>
 
         {groups.map((group) => (
-          <nav key={group.title} className="ac-footer-group" aria-label={group.title}>
-            <h2 className="ac-footer-title">{group.title}</h2>
-            <ul className="ac-footer-links">
-              {(group.links || []).map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} aria-current={samePath(activePath, item.href) ? "page" : undefined}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <FooterGroup key={group.title} group={group} activePath={activePath} />
         ))}
       </div>
       <div className="ac-wrap ac-footer-end">

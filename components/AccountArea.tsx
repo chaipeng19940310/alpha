@@ -225,14 +225,36 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?return=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-          : account.status === "loading"
-            // Not a disabled button while the readiness read runs: a tap on a disabled control is
-            // a dead tap (mobile visitors recorded it as an invalid click and left). This one
-            // awaits the read, opens sign-in when it is ready, and otherwise settles into the
-            // honest "coming soon" state.
-            ? <button type="button" onClick={trySignIn} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</button>
-            : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{words.comingSoon}</button>}
+        ? <a
+            data-shipsite-google-login="true"
+            href={`/api/auth/google/start?return=${encodeURIComponent(here)}`}
+            style={look.signIn}
+          >{words.signIn}</a>
+        /* One stable <a> for every signed-out sub-state. The readiness read of /api/auth/me +
+           /api/auth/config can finish mid-tap; rendering three different elements (a, button,
+           disabled button) let React swap the element type and remove the control a visitor or
+           checker had already located before the tap landed. The element itself and its DOM
+           position never change — only the href, click handler, aria-disabled, label and look. */
+        : account.status === "loading"
+          // The read is still running: await it, then open sign-in when it is ready, and
+          // otherwise settle into the honest "coming soon" state.
+          ? <a
+              data-shipsite-google-login="true"
+              onClick={(event) => { event.preventDefault(); trySignIn(); }}
+              style={look.signIn}
+            >{words.signIn}</a>
+          : !account.signInReady
+            ? <a
+                data-shipsite-google-login="true"
+                aria-disabled="true"
+                onClick={(event) => { event.preventDefault(); trySignIn(); }}
+                style={{ ...look.signIn, ...look.disabled }}
+              >{words.comingSoon}</a>
+            : <a
+                data-shipsite-google-login="true"
+                href={`/api/auth/google/start?return=${encodeURIComponent(here)}`}
+                style={look.signIn}
+              >{words.signIn}</a>}
       </div>
     );
   }
