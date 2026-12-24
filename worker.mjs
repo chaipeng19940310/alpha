@@ -1,4 +1,7 @@
 import { handleApiRequest } from "./backend/router.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/pay.mjs";
 import rawSiteConfig from "./lib/site-config.json";
 
 // Routes the site config folds into another URL (routes with redirectTarget:
@@ -197,6 +200,14 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
     if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) {
+      // Platform mounts before the site's own dispatch: the unified sign-in
+      // bridge and the Stripe relay receiver answer their own routes (null for
+      // everything else), so /api/auth/me, /api/auth/logout and
+      // /api/pay/webhook still fall through to handleApiRequest below.
+      const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (authResponse) return authResponse;
+      const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+      if (relayResponse) return relayResponse;
       const apiResponse = await handleApiRequest(request, env, ctx);
       const apiHeaders = new Headers(apiResponse.headers);
       const apiPreview = env.SHIPSITE_ENVIRONMENT === "preview";
