@@ -47,6 +47,16 @@ type Props = {
   mode?: "photo" | "video";
 };
 
+function WaitTime() {
+  const [started] = useState(() => performance.now());
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setSeconds(Math.floor((performance.now() - started) / 1000)), 1000);
+    return () => window.clearInterval(timer);
+  }, [started]);
+  return <span>{seconds}s elapsed</span>;
+}
+
 type Phase = "idle" | "ready" | "working" | "result" | "error";
 
 type Stroke = { mode: "erase" | "restore"; size: number; points: { x: number; y: number }[] };
@@ -161,6 +171,9 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   const [preview, setPreview] = useState<string>("");
   const [backdrop, setBackdrop] = useState<string>("transparent");
   const [customColour, setCustomColour] = useState("#d92c1f");
+  const [writing, setWriting] = useState(false);
+  const [writeError, setWriteError] = useState(false);
+  const revision = useRef(0);
   const [png, setPng] = useState<{ blob: Blob; url: string } | null>(null);
   const [compare, setCompare] = useState(0);
   const [brush, setBrush] = useState<"off" | "erase" | "restore">("off");
@@ -237,7 +250,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         format: unreadable,
         decode: unreadable,
         unreadable: unreadable,
-        model_download: { title: t.toolErrorHeading, body: t.toolErrorModel, next: t.toolErrorLoadNext, reason: "model_download" },
+        model_download: { title: t.toolErrorHeading, body: "The cutout model or its browser runtime could not load.", next: t.toolErrorLoadNext, reason: "model_download" },
         model: busy,
         model_failed: busy,
         service_busy: busy,
@@ -304,19 +317,14 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       canvas.height = nextCut.height;
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("encode");
+      ctx.drawImage(nextCut.source, 0, 0);
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.drawImage(maskCanvas, 0, 0);
       if (ground !== "transparent") {
+        ctx.globalCompositeOperation = "destination-over";
         ctx.fillStyle = ground;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
-      const layer = document.createElement("canvas");
-      layer.width = nextCut.width;
-      layer.height = nextCut.height;
-      const layerCtx = layer.getContext("2d");
-      if (!layerCtx) throw new Error("encode");
-      layerCtx.drawImage(nextCut.source, 0, 0);
-      layerCtx.globalCompositeOperation = "destination-in";
-      layerCtx.drawImage(maskCanvas, 0, 0);
-      ctx.drawImage(layer, 0, 0);
       const blob = await toPng(canvas);
       if (cancelled?.()) return;
       setPng((old) => {
@@ -359,14 +367,6 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     [paint],
   );
 
-  useEffect(() => {
-    if (!cut) return;
-    if (backdrop === "custom") return;
-    void rebuild(cut, backdrop, strokes);
-    void encodePng(cut, backdrop, mask.current ?? cut.mask);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [backdrop, cut]);
-
   const start = useCallback(async () => {
     if (!photo) {
       inputRef.current?.focus();
@@ -379,7 +379,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     let image = decoded.current;
     decoded.current = null;
     setError(null);
-    setPng(null);
+    setWriting(false); setWriteError(false); setPng(null);
     setStrokes([]);
     setProgress({ stage: "decode", value: 0.04 });
     setPhase("working");
@@ -392,14 +392,21 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         return;
       }
       setProgress({ stage: "model", value: 0.05 });
+      let lastStage = "";
+      let lastUpdate = 0;
       const result = await cutoutPhoto(
         image,
-        (p: CutProgress) => !stale() &&
+        (p: CutProgress) => {
+          const now = performance.now();
+          if (stale() || (lastStage === p.stage && now - lastUpdate < 100 && p.progress < 1)) return;
+          lastStage = p.stage;
+          lastUpdate = now;
           setProgress({
             stage: p.stage,
             value: p.stage === "model" ? 0.05 + p.progress * 0.35 : p.stage === "infer" ? 0.45 + p.progress * 0.4 : 0.85 + p.progress * 0.1,
             note: p.loadedBytes && p.totalBytes ? formatMessage(t.toolStageBytes, { loaded: (p.loadedBytes / 1048576).toFixed(1), total: (p.totalBytes / 1048576).toFixed(1) }) : undefined,
-          }),
+          });
+        },
         stale,
       );
       if (stale()) return;
@@ -408,13 +415,23 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       const work = document.createElement("canvas");
       work.width = result.width;
       work.height = result.height;
-      work.getContext("2d")?.drawImage(result.mask, 0, 0);
+      const workContext = work.getContext("2d");
+      if (!workContext) throw new Error("out_of_memory");
+      workContext.drawImage(result.mask, 0, 0);
       mask.current = work;
       setCut(result);
       setBackdrop("transparent");
       setCompare(0);
       await paint(result, "transparent", work);
-      await encodePng(result, "transparent", work, stale);
+      try {
+        await encodePng(result, "transparent", work, stale);
+      } catch {
+        if (!stale()) {
+          setWriteError(true);
+          setPhase("result");
+        }
+        return;
+      }
       if (stale()) return;
       setPhase("result");
       recordEvent("task_complete", { width: result.width, height: result.height });
@@ -435,6 +452,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
 
   const accept = useCallback(
     async (file: File, autoStart: boolean) => {
+      if (running.current) return;
       invalidate();
       const selection = epoch.current;
       const isVideo = file.type.startsWith("video/");
@@ -448,7 +466,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         setPhoto(null);
         setCut(null);
         setPreview("");
-        setPng(null);
+        setWriting(false); setWriteError(false); setPng(null);
         setError(null);
         setStrokes([]);
         setClip({ name: file.name || "clip" });
@@ -480,7 +498,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       setPhoto({ file, name: file.name || "photo", url, width: image.width, height: image.height });
       setCut(null);
       setPreview("");
-      setPng(null);
+      setWriting(false); setWriteError(false); setPng(null);
       setError(null);
       setStrokes([]);
       setPhase("ready");
@@ -507,6 +525,15 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     },
     [accept],
   );
+
+  // The native picker is usable before hydration. Consume an early selection
+  // whose change event fired before React attached the handler.
+  const initialPickChecked = useRef(false);
+  useEffect(() => {
+    if (initialPickChecked.current) return;
+    initialPickChecked.current = true;
+    if (epoch.current === 0 && inputRef.current?.files?.length) onPick(inputRef.current.files);
+  }, [onPick]);
 
   useEffect(() => {
     const onPaste = (event: ClipboardEvent) => {
@@ -566,6 +593,23 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     void paint(cut, backdrop === "custom" ? customColour : backdrop, work);
   };
 
+  const exportEdit = async (ground: string, edits: Stroke[]) => {
+    if (!cut) return;
+    const job = epoch.current;
+    const version = ++revision.current;
+    const stale = () => job !== epoch.current || version !== revision.current;
+    setWriting(true);
+    setWriteError(false);
+    try {
+      await rebuild(cut, ground, edits);
+      if (!stale()) await encodePng(cut, ground, mask.current ?? cut.mask, stale);
+    } catch {
+      if (!stale()) setWriteError(true);
+    } finally {
+      if (!stale()) setWriting(false);
+    }
+  };
+
   const onPointerUp = () => {
     if (!brushDown.current) return;
     const stroke: Stroke = { mode: brush === "erase" ? "erase" : "restore", size: brushSize, points: brushDown.current.points };
@@ -573,20 +617,18 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     if (!cut || stroke.points.length === 0) return;
     const next = [...strokes, stroke];
     setStrokes(next);
-    void rebuild(cut, backdrop === "custom" ? customColour : backdrop, next);
-    void encodePng(cut, backdrop === "custom" ? customColour : backdrop, mask.current ?? cut.mask);
+    void exportEdit(backdrop === "custom" ? customColour : backdrop, next);
   };
 
   const undo = () => {
     if (!cut || strokes.length === 0) return;
     const next = strokes.slice(0, -1);
     setStrokes(next);
-    void rebuild(cut, backdrop === "custom" ? customColour : backdrop, next);
-    void encodePng(cut, backdrop === "custom" ? customColour : backdrop, mask.current ?? cut.mask);
+    void exportEdit(backdrop === "custom" ? customColour : backdrop, next);
   };
 
   const download = () => {
-    if (!png || !cut || !photo) return;
+    if (writing || writeError || !png || !cut || !photo) return;
     // The site's own record of the download, at the moment it happens.
     recordEvent("export", { format: "png" });
     const link = document.createElement("a");
@@ -605,7 +647,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     setClip(null);
     setCut(null);
     setPreview("");
-    setPng(null);
+    setWriting(false); setWriteError(false); setPng(null);
     setStrokes([]);
     setError(null);
     setPhase("idle");
@@ -646,6 +688,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
             id={fileId}
             className="ac-file"
             data-tool-input="photo"
+            disabled={phase === "working"}
             type="file"
             accept={videoMode ? "video/mp4,video/quicktime,video/webm" : "image/png,image/jpeg,image/webp,image/*,video/mp4,video/quicktime,video/webm"}
             aria-label={videoMode ? t.toolVideoInputLabel : t.toolInputLabel}
@@ -730,8 +773,9 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
               </div>
               <div className="ac-progress-notes">
                 <span>{formatMessage(t.toolStagePercent, { percent: Math.round(progress.value * 100) })}</span>
-                <span>{t.toolWaitNote}</span>
+                <WaitTime />
               </div>
+              <p className="ac-wait-note">No need to click. Your cutout will appear automatically.</p>
               <button
                 type="button"
                 className="ss-secondary ac-cancel"
@@ -844,10 +888,11 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
             <span className="ac-result-meta">
               <span>{t.toolResultTransparent}</span>
               <span aria-hidden="true">·</span>
-              <span>{png ? formatBytes(png.blob.size) + " PNG" : t.toolDownloading}</span>
+              <span role="status">{writing ? t.toolDownloading : writeError ? "PNG export failed. Your edits are still here." : png && formatBytes(png.blob.size) + " PNG"}</span>
             </span>
-            <button type="button" className="ss-primary" data-download onClick={download} disabled={!png}>
-              {png ? t.toolDownload : t.toolDownloading}
+            {writeError && <button type="button" className="ss-secondary" onClick={() => void exportEdit(backdrop === "custom" ? customColour : backdrop, strokes)}>Retry PNG</button>}
+            <button type="button" className="ss-primary" data-download onClick={download} disabled={!png || writing || writeError} aria-busy={writing}>
+              {writing ? t.toolDownloading : t.toolDownload}
             </button>
             <button type="button" className="ss-secondary" onClick={startOver}>
               {t.toolStartOver}
@@ -885,8 +930,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
                 onClick={() => {
                   setBackdrop(swatch.value);
                   if (cut) {
-                    void rebuild(cut, swatch.value, strokes);
-                    void encodePng(cut, swatch.value, mask.current ?? cut.mask);
+                    void exportEdit(swatch.value, strokes);
                   }
                 }}
               />
@@ -901,8 +945,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
                   setCustomColour(event.target.value);
                   setBackdrop("custom");
                   if (cut) {
-                    void rebuild(cut, event.target.value, strokes);
-                    void encodePng(cut, event.target.value, mask.current ?? cut.mask);
+                    void exportEdit(event.target.value, strokes);
                   }
                 }}
               />

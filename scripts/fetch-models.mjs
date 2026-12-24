@@ -62,8 +62,7 @@ async function copyOrt() {
   for (const file of files) {
     const from = path.join(dist, file);
     if (!(await exists(from))) {
-      console.warn(`fetch-models: onnxruntime-web/dist/${file} is missing`);
-      continue;
+      throw new Error(`fetch-models: onnxruntime-web/dist/${file} is missing`);
     }
     await copyFile(from, path.join(out, file));
     if (file.endsWith(".wasm")) {

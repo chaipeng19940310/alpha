@@ -14,14 +14,7 @@
 //     (data-shipsite-account), opening a menu: the plan, Manage subscription (/api/pay/portal) for a subscriber or
 //     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
 //     data-shipsite-sign-out — a button that fetches, never a bare link to the API).
-//   - The state is read from GET /api/auth/me on every page load and on pageshow (a page restored by Back), so the page
-//     the Google sign-in returns to shows the account at once, with no manual refresh. /api/auth/me is asked while the
-//     readable shipsite_session_hint cookie says a session is stored (so an ordinary signed-out visit logs no 401), and
-//     also once when the sessionStorage marker "ac-auth-returned" — set just before the visitor is sent to the Google
-//     sign-in — is still there without the hint cookie: some mobile browsers (iOS Safari in particular) drop or
-//     partition that cookie across the cross-origin redirect, and without the fallback the page would keep showing
-//     signed out although the session is valid. The marker is removed when the answer is read (signed in or 401).
-//
+// Session cookies can be HttpOnly: never gate the server read on a browser hint.
 // The Worker's side (read_plan("owner-accounts.md"), sign-in): GET /api/auth/me answers
 // {"signedIn": true, "user": {"email", "name", "picture"}, "plan": "<tier id>"|"free", "subscription": true|false}
 // for a session, 401 without one; POST /api/auth/logout ends it and clears both cookies — and answers 303 to the
@@ -33,46 +26,22 @@ import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, 
 export type AccountUser = { email: string; name: string | null; picture: string | null };
 export type Account =
   | { status: "loading" }
+  | { status: "error"; logout?: boolean }
   | { status: "signed-out"; signInReady: boolean }
   | { status: "signed-in"; user: AccountUser; plan: string; subscription: boolean };
 
-const HINT_COOKIE = "shipsite_session_hint";
-// Set just before the visitor is sent to the Google sign-in. Some mobile browsers (iOS Safari in particular) drop or
-// partition the hint cookie across the cross-origin redirect, so on return readAccount() asks /api/auth/me once even
-// without the hint cookie when this sessionStorage marker is still present — otherwise the page would keep showing
-// signed out although the session cookie is valid, and the visitor would sign in again and again.
-const SIGN_IN_RETURN_MARKER = "ac-auth-returned";
-
-let current: Account = { status: "loading" };
+const initial: Account = { status: "loading" };
+let current: Account = initial;
 let pending: Promise<void> | null = null;
+let generation = 0;
 const listeners = new Set<() => void>();
 const publish = (next: Account) => { current = next; listeners.forEach((listener) => listener()); };
-
-function hasSessionHint(): boolean {
-  return typeof document !== "undefined" && document.cookie.split(";").some((part) => part.trim().startsWith(`${HINT_COOKIE}=`));
-}
-
-function markSignInReturn(): void {
-  try { sessionStorage.setItem(SIGN_IN_RETURN_MARKER, "1"); } catch { /* no sessionStorage: the hint cookie still covers ordinary sign-ins */ }
-}
-
-function pendingSignInReturn(): boolean {
-  try { return typeof sessionStorage !== "undefined" && sessionStorage.getItem(SIGN_IN_RETURN_MARKER) !== null; } catch { return false; }
-}
-
-function clearSignInReturn(): void {
-  try { sessionStorage.removeItem(SIGN_IN_RETURN_MARKER); } catch { /* no sessionStorage */ }
-}
-
-function clearSessionHint(): void {
-  try { document.cookie = `${HINT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`; } catch { /* no cookie access */ }
-}
 
 /** The signed-in user in an account answer, whatever its envelope ({data: …}, signedIn or authenticated). */
 export function accountOf(body: unknown): { user: AccountUser; plan: string; subscription: boolean } | null {
   const outer = body && typeof body === "object" ? body as Record<string, unknown> : null;
   const data = outer && outer.data && typeof outer.data === "object" ? outer.data as Record<string, unknown> : outer;
-  if (!data || data.signedIn === false || data.authenticated === false) return null;
+  if (!data || data.signed_in === false || data.signedIn === false || data.authenticated === false) return null;
   const raw = data.user && typeof data.user === "object" ? data.user as Record<string, unknown> : null;
   const email = String(raw?.email ?? data.email ?? "").trim();
   if (!email && !raw?.name) return null;
@@ -84,29 +53,24 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
   };
 }
 
-async function readAccount(): Promise<void> {
-  const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
-    .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
-  // The hint cookie says a session is stored. The sign-in-return marker says the visitor was just sent through the
-  // Google sign-in: ask once even without the hint cookie, because a mobile browser may have dropped or partitioned
-  // it across the cross-origin redirect while the session cookie itself is still valid.
-  const fromSignInReturn = !hasSessionHint() && pendingSignInReturn();
-  if (hasSessionHint() || fromSignInReturn) {
-    try {
-      const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
-      const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) {
-        if (fromSignInReturn) clearSignInReturn();
-        publish({ status: "signed-in", ...signedIn });
-        return;
-      }
-      if (response.status === 401) {
-        clearSessionHint();
-        if (fromSignInReturn) clearSignInReturn();
-      }
-    } catch { /* network or server trouble: read as signed out, keep the marker for a later retry */ }
+function sessionRequest(path: string, method = "GET") {
+  return fetch(path, { method, credentials: "same-origin", mode: "same-origin", cache: "no-store",
+    signal: AbortSignal.timeout(12000), headers: { accept: "application/json", "x-requested-with": "fetch" } });
+}
+
+async function readAccount(): Promise<Account> {
+  const response = await sessionRequest("/api/auth/me");
+  if (response.status !== 401) {
+    if (!response.ok) throw new Error("Session unavailable");
+    const body = await response.json();
+    const data = body?.data ?? body;
+    const signedIn = accountOf(body);
+    if (signedIn) return { status: "signed-in", ...signedIn };
+    if (data?.signed_in !== false && data?.signedIn !== false && data?.authenticated !== false) throw new Error("Invalid session response");
   }
-  publish({ status: "signed-out", signInReady: await readiness });
+  const config = await sessionRequest("/api/auth/config");
+  if (!config.ok) throw new Error("Sign-in unavailable");
+  return { status: "signed-out", signInReady: Boolean((await config.json()).sign_in_ready) };
 }
 
 /** The account as last read (loading until the first read ends). */
@@ -116,15 +80,27 @@ export function accountNow(): Account {
 
 /** Reads the account again (after a sign-in or sign-out elsewhere on the page). */
 export function refreshAccount(): Promise<void> {
-  pending ??= readAccount().finally(() => { pending = null; });
+  if (pending) return pending;
+  const id = ++generation;
+  pending = readAccount().then(account => {
+    if (id === generation) publish(account);
+  }).catch(() => {
+    if (id === generation) publish({ status: "error" });
+  }).finally(() => { if (id === generation) pending = null; });
+  if (current.status === "error") publish(initial);
   return pending;
 }
 
-/** Ends the session: the Worker clears its cookies, the header shows Sign in again at once. The fetch marker keeps the JSON answer — this is a button that fetches, never a bare link to the API. */
-export async function signOut(): Promise<void> {
-  await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" } }).then((response) => response.body?.cancel()).catch(() => undefined);
-  clearSessionHint();
-  publish({ status: "signed-out", signInReady: true });
+export function signOut(): Promise<void> {
+  const id = ++generation;
+  pending = sessionRequest("/api/auth/logout", "POST").then(response => {
+    if (!response.ok && response.status !== 401) throw new Error("Logout failed");
+    if (id === generation) publish({ status: "signed-out", signInReady: true });
+  }).catch(() => {
+    if (id === generation) publish({ status: "error", logout: true });
+  }).finally(() => { if (id === generation) pending = null; });
+  publish(initial);
+  return pending;
 }
 
 /** The visitor's account, read once per page load and shared by every caller (the header, the phone menu, a paywall). */
@@ -132,13 +108,18 @@ export function useAccount(): Account {
   const account = useSyncExternalStore(
     (listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; },
     () => current,
-    () => ({ status: "loading" }) as Account,
+    () => initial,
   );
   useEffect(() => {
-    if (current.status === "loading") void refreshAccount();
+    void refreshAccount();
     const restored = (event: PageTransitionEvent) => { if (event.persisted) void refreshAccount(); };
     window.addEventListener("pageshow", restored);
-    return () => window.removeEventListener("pageshow", restored);
+    const visible = () => { if (document.visibilityState === "visible") void refreshAccount(); };
+    document.addEventListener("visibilitychange", visible);
+    return () => {
+      window.removeEventListener("pageshow", restored);
+      document.removeEventListener("visibilitychange", visible);
+    };
   }, []);
   return account;
 }
@@ -229,18 +210,22 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     void refreshAccount().then(() => {
       const now = accountNow();
       if (now.status === "signed-out" && now.signInReady) {
-        markSignInReturn();
         window.location.assign(`/api/auth/google/start?return=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`);
       }
     });
   }, []);
 
+  if (account.status === "error") {
+    return <button type="button" style={look.signIn} onClick={() => void (account.logout ? signOut() : refreshAccount())}>
+      {account.logout ? "Sign-out failed. Retry" : "Account check failed. Retry"}
+    </button>;
+  }
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?return=${encodeURIComponent(here)}`} onClick={markSignInReturn} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          ? <a href={`/api/auth/google/start?return=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : account.status === "loading"
             // Not a disabled button while the readiness read runs: a tap on a disabled control is
             // a dead tap (mobile visitors recorded it as an invalid click and left). This one
@@ -256,7 +241,10 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const shownPlan = planName?.(plan) ?? (plan === "free" ? "Free" : plan.charAt(0).toUpperCase() + plan.slice(1));
   const items = (
     <>
-      <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
+      <a className="ac-account-link" href="/account/" style={look.meta}>
+        {layout === "list" && <Avatar user={user} />}
+        <span><strong>Account →</strong><br />{user.email}<br />{words.plan(shownPlan)}</span>
+      </a>
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
         : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
@@ -266,7 +254,6 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   if (layout === "list") {
     return (
       <div ref={root} className={className} data-shipsite-account="signed-in" style={look.list}>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}><Avatar user={user} /><span style={look.name}>{displayName(user)}</span></span>
         {items}
       </div>
     );

@@ -93,7 +93,7 @@ async function fetchBinary(url: string, progress?: (p: CutProgress) => void): Pr
         },
       }));
       const bytes = await new Response(measured).arrayBuffer();
-      if ((url === MODEL_URL && bytes.byteLength !== MODEL_BYTES) || (url === WASM_URL && new DataView(bytes).getUint32(0) !== 0x0061736d)) {
+      if ((url === MODEL_URL && bytes.byteLength !== MODEL_BYTES) || (url === WASM_URL && (bytes.byteLength !== 11246032 || new DataView(bytes).getUint32(0) !== 0x0061736d))) {
         throw new Error("model_download");
       }
       return bytes;
@@ -107,21 +107,29 @@ async function fetchBinary(url: string, progress?: (p: CutProgress) => void): Pr
   throw new Error("model_download");
 }
 
+let runtimeAttempt = 0;
+async function loadRuntimeScript() {
+  const host = window as unknown as { ort?: OrtModule };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const src = runtimeAttempt++ ? `${ORT_URL}?retry=${Date.now()}` : ORT_URL;
+    try {
+      await loadScript(src);
+      if (host.ort?.env?.wasm && host.ort.InferenceSession) return host.ort;
+    } catch { /* Retry with a fresh script URL. */ }
+  }
+  throw new Error("model_download");
+}
+
 async function loadOrt(): Promise<OrtModule> {
   if (!ortPromise) {
     ortPromise = (async () => {
-      const globalOrt = (window as unknown as { ort?: OrtModule }).ort;
-      const [, wasmBinary] = await Promise.all([
-        globalOrt ? Promise.resolve() : loadScript(ORT_URL).catch(() => loadScript(ORT_URL)),
-        fetchBinary(WASM_URL),
-      ]);
-      const ort = (window as unknown as { ort?: OrtModule }).ort;
-      if (!ort) throw new Error("model_download");
+      const [ort, wasmBinary] = await Promise.all([loadRuntimeScript(), fetchBinary(WASM_URL)]);
       ort.env.wasm.wasmBinary = wasmBinary;
       ort.env.wasm.wasmPaths = "/ort/";
       // One thread keeps the tool working on ordinary hosting and on phones
       // without cross-origin isolation.
       ort.env.wasm.numThreads = 1;
+      // Use the preloaded single-thread WASM runtime directly, without a proxy worker.
       ort.env.wasm.proxy = false;
       ort.env.wasm.simd = true;
       return ort;
@@ -161,6 +169,11 @@ async function getSession(): Promise<OrtSession> {
         executionProviders: ["wasm"],
         graphOptimizationLevel: "all",
         executionMode: "sequential",
+      }).catch(() => {
+        // ORT memoizes failed backend initialization inside the script instance.
+        ortPromise = null;
+        modelPromise = null;
+        throw new Error("model_download");
       });
       performance.mark("cutout:session-ready");
       modelPromise = null;
@@ -169,7 +182,6 @@ async function getSession(): Promise<OrtSession> {
     })();
     sessionPromise.catch(() => {
       sessionPromise = null;
-      modelPromise = null;
     });
   }
   return sessionPromise;
