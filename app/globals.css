@@ -486,6 +486,20 @@ button[data-download]:disabled { opacity: 1; background: var(--ac-ink-soft); col
 .ac-plan-cta .ac-quiet-cta { background: var(--surface); color: var(--text); border: 1.5px solid var(--line); transition: border-color 140ms ease, background-color 140ms ease; }
 .ac-plan-cta .ac-quiet-cta:hover { border-color: var(--text); background: var(--surface-alt); }
 .ac-manage-line { margin: 18px 0 0; font-size: 15px; line-height: 1.65; color: var(--ac-ink-soft); }
+/* The sold plans' sizes as selectable rows inside their column: the uses, the
+   price and the price per use on each row, the picked row marked. */
+.ac-plan-opts { display: flex; flex-direction: column; gap: 10px; margin: 0 0 16px; }
+.ac-opt { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: var(--radius-control); cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease; }
+.ac-opt:hover { border-color: var(--line-strong); }
+.ac-opt-on, .ac-opt-on:hover { border-color: var(--text); background: var(--surface-alt); }
+.ac-opt input { margin: 5px 0 0; accent-color: var(--accent); flex: 0 0 auto; }
+.ac-opt-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ac-opt-name { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ac-opt-badge { font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-deep); border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; }
+.ac-opt-size { font-size: 15px; }
+.ac-opt-nums { font-size: 14px; color: var(--ac-ink-soft); }
+.ac-opt-nums strong { color: var(--text); font-weight: 600; }
+.ac-opt-note { font-size: 13.5px; line-height: 1.55; color: var(--ac-ink-soft); }
 .ac-manage-line a.ac-plan-cta { margin-top: 0; color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .ac-manage-line a.ac-plan-cta:hover { color: var(--accent-deep); }
 .ac-toggle { display: inline-flex; padding: 4px; background: var(--surface-alt); border-radius: 999px; gap: 4px; margin: 0 0 20px; }

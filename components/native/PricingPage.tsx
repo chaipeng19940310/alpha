@@ -3,25 +3,24 @@ import type { SiteConfig } from "@/lib/site-config";
 import { SiteChrome } from "@/components/site/SiteChrome";
 import { Faq, PageHero, SectionBlock, type Section, type SectionItem } from "@/components/site/PageParts";
 import { inline } from "@/components/site/inline";
+import { PlanColumns, type PlanOption } from "@/components/native/PlanColumns";
 import pricingJson from "../../content/pricing.json";
 
-// Pricing: four cards side by side, the numbers buyers pay today, one button
-// per paid plan straight to that plan's checkout, the comparison table under
-// them and the FAQ last. The copy is content/pricing.json, kept in its order.
+// Pricing: the Free card, then the sold plans as columns — the subscription
+// sizes and the one-time pack as a vertical list of selectable rows each
+// (data-shipsite-plan-option), one buy button per column for the row picked —
+// the comparison table under them and the FAQ last. The copy is
+// content/pricing.json, kept in its order.
 
 type Cta = { label: string; href: string; primary?: boolean; action?: string; product?: string };
+
+type PlanItemJson = { title: string; body?: string; options?: PlanOption[] };
 
 const raw = pricingJson as unknown as PageContent & { h1?: string; heroText?: string; ctas?: Cta[] };
 const sections = (raw.sections ?? []) as unknown as Section[];
 const ctas = raw.ctas ?? [];
 
-const PRODUCT_BY_CARD = ["", "pro", "pro-annual", "pack"];
-
-function ctaFor(product: string): Cta | undefined {
-  return ctas.find((cta) => cta.product === product);
-}
-
-/** "Pro" → "$6" big, "a month · 18 cloud uses…" small: the price leads the card. */
+/** "$0 · Use the whole tool…" → "$0" big, the rest small: the price leads the card. */
 function splitPrice(body: string): { price: string; rest: string } {
   const at = body.indexOf(" · ");
   if (at === -1) return { price: "", rest: body };
@@ -29,44 +28,34 @@ function splitPrice(body: string): { price: string; rest: string } {
 }
 
 function PlanCards({ items }: { items: SectionItem[] }) {
+  const buyLabels: Record<string, string> = {};
+  for (const cta of ctas) {
+    if (cta.product) buyLabels[cta.product] = cta.label;
+  }
+  const freeLabel = ctas.find((cta) => !cta.product)?.label ?? "Back to background remover";
+
+  const planItems = items as unknown as PlanItemJson[];
+  const free = planItems.find((item) => item.body && !item.options);
+  const columns = planItems
+    .filter((item) => item.options && item.options.length > 0)
+    .map((item) => ({ title: item.title, options: item.options as PlanOption[] }));
+
+  const { price, rest } = splitPrice(free?.body ?? "");
   return (
     <div className="ac-plans">
-      {items.map((item, index) => {
-        if (typeof item === "string") return null;
-        const product = PRODUCT_BY_CARD[index] ?? "";
-        const cta = product ? ctaFor(product) : undefined;
-        const { price, rest } = splitPrice(item.body ?? "");
-        const free = index === 0;
-        return (
-          <article className={`ac-plan${index === 1 ? " ac-plan-lead" : ""}`} key={index}
-            data-shipsite-paywall={cta ? true : undefined}
-            data-shipsite-moment={cta ? "page" : undefined}
-            data-shipsite-offer={cta ? product : undefined}>
-            <h3 className="ac-plan-name">{item.title}</h3>
-            {price ? <p className="ac-plan-price">{price}</p> : null}
-            <p className="ac-plan-body">{inline(rest)}</p>
-            {cta ? (
-              <a
-                className={index === 1 ? "ss-primary ac-plan-cta" : "ac-plan-cta ac-plan-cta-quiet"}
-                href={`/api/pay/checkout?plan=${product}`}
-                data-shipsite-checkout
-                data-product={product}
-                data-shipsite-cta
-                data-shipsite-moment="page"
-                data-shipsite-offer={product}
-              >
-                {cta.label}
-              </a>
-            ) : null}
-            {free ? (
-              <a className="ac-plan-cta ac-plan-cta-quiet" href="/">
-                <span aria-hidden="true">←</span>{" "}
-                {ctas.find((c) => !c.product)?.label ?? "Back to background remover"}
-              </a>
-            ) : null}
-          </article>
-        );
-      })}
+      {free ? (
+        <article className="ac-plan" key="free">
+          <h3 className="ac-plan-name">{free.title}</h3>
+          {price ? <p className="ac-plan-price">{price}</p> : null}
+          <p className="ac-plan-body">{inline(rest)}</p>
+          <div className="ac-plan-cta">
+            <a className="ac-quiet-cta" href="/">
+              <span aria-hidden="true">←</span> {freeLabel}
+            </a>
+          </div>
+        </article>
+      ) : null}
+      <PlanColumns columns={columns} buyLabels={buyLabels} />
     </div>
   );
 }
