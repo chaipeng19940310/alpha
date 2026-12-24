@@ -253,7 +253,14 @@ img { max-width: 100%; }
 
 /* the working state */
 .ac-working { display: flex; flex-direction: column; gap: 10px; }
-.ac-working-stage { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; }
+.ac-working-stage { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; cursor: default; }
+.ac-working-stage::before { content: ""; flex: none; inline-size: 1em; block-size: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .ac-working-stage::before { animation: ac-spin 1s linear infinite; }
+}
+@keyframes ac-spin { to { transform: rotate(1turn); } }
+.ac-wait-note { font-size: 14px; color: var(--ac-ink-soft); }
+button[data-download]:disabled { opacity: 1; background: var(--ac-ink-soft); color: white; cursor: not-allowed; }
 .ac-working-bytes { font-size: 13px; font-weight: 500; color: var(--ac-ink-soft); font-variant-numeric: tabular-nums; }
 .ac-progress { position: relative; height: 10px; overflow: hidden; border: 1px solid var(--line); }
 .ac-progress > span { display: block; height: 100%; }
