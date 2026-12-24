@@ -526,6 +526,15 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     [accept],
   );
 
+  // The native picker is usable before hydration. Consume an early selection
+  // whose change event fired before React attached the handler.
+  const initialPickChecked = useRef(false);
+  useEffect(() => {
+    if (initialPickChecked.current) return;
+    initialPickChecked.current = true;
+    if (epoch.current === 0 && inputRef.current?.files?.length) onPick(inputRef.current.files);
+  }, [onPick]);
+
   useEffect(() => {
     const onPaste = (event: ClipboardEvent) => {
       if (videoMode) return;
