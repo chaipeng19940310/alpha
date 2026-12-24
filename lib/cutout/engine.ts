@@ -122,7 +122,8 @@ async function loadOrt(): Promise<OrtModule> {
       // One thread keeps the tool working on ordinary hosting and on phones
       // without cross-origin isolation.
       ort.env.wasm.numThreads = 1;
-      ort.env.wasm.proxy = false;
+      // Run WASM inference in ORT's worker so the wait UI and cancel action stay responsive.
+      ort.env.wasm.proxy = typeof Worker !== "undefined";
       ort.env.wasm.simd = true;
       return ort;
     })();
