@@ -11,24 +11,24 @@
     },
     {
       "label": "Subscribe monthly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro",
       "primary": true,
       "action": "checkout",
       "product": "pro"
     },
     {
       "label": "Subscribe yearly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro-year",
       "primary": false,
       "action": "checkout",
-      "product": "pro-yearly"
+      "product": "pro-year"
     },
     {
       "label": "Buy credits",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pack",
       "primary": false,
       "action": "checkout",
-      "product": "credit-pack"
+      "product": "pack"
     }
   ],
   "sections": [
@@ -39,19 +39,42 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. No sign-in, no payment and no daily limit. Remove backgrounds and save your cutouts."
+          "body": "$0 · No sign-in, no payment and no daily limit. Remove backgrounds and save your cutouts."
         },
         {
           "title": "Pro",
-          "body": "Monthly · A stronger cloud model for fine edges. $6 a month for 18 cloud images a month. About $0.33 per image at full use."
-        },
-        {
-          "title": "Pro (yearly)",
-          "body": "Yearly · Best value for regular cutouts. $5 a month, billed $60 yearly. Save 16.7% compared with monthly billing. 18 cloud images a month, about $0.28 each at full use."
+          "options": [
+            {
+              "product": "pro",
+              "name": "Monthly",
+              "size": "18 cloud images a month",
+              "price": "$6 a month",
+              "perUse": "About $0.33 per image at full use.",
+              "note": "A stronger cloud model for fine edges.",
+              "recommended": true
+            },
+            {
+              "product": "pro-year",
+              "name": "Yearly",
+              "size": "18 cloud images a month",
+              "price": "$5 a month, billed $60 yearly",
+              "perUse": "About $0.28 each at full use.",
+              "note": "Best value for regular cutouts. Save 16.7% compared with monthly billing."
+            }
+          ]
         },
         {
           "title": "Credit pack",
-          "body": "Handle occasional difficult outlines without subscribing. $2.99 once for 4 cloud images that never expire. About $0.75 each."
+          "options": [
+            {
+              "product": "pack",
+              "name": "One-time purchase",
+              "size": "4 cloud images that never expire",
+              "price": "$2.99 once",
+              "perUse": "About $0.75 each.",
+              "note": "Handle occasional difficult outlines without subscribing."
+            }
+          ]
         }
       ]
     },

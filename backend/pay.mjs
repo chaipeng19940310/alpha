@@ -198,7 +198,8 @@ export async function handleCheckout(request, env, db) {
   const wantsHtml = (request.headers.get("accept") || "").includes("text/html");
   // Contract ids are hyphenated (starter-annual, pass-500); this site's tier
   // ids are the same words with underscores. Accept either spelling.
-  const plan = (url.searchParams.get("plan") ?? "").replace(/-/g, "_");
+  const requested = url.searchParams.get("plan") ?? "";
+  const plan = requested === "pro-year" ? "pro_annual" : requested.replace(/-/g, "_");
   if (!Object.hasOwn(PLANS, plan) || plan === "free") {
     if (wantsHtml) return redirect("/pricing/?checkout=unknown_plan");
     return errJson("unknown_plan", `Unknown plan. Valid plans: ${Object.keys(PLANS).filter((p) => p !== "free").join(", ")}.`, 400);

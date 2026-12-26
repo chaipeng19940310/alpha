@@ -64,7 +64,7 @@ export const PLANS = {
 };
 
 export function checkoutIdOf(planId) {
-  return planId.replace(/_/g, "-");
+  return planId === "pro_annual" ? "pro-year" : planId.replace(/_/g, "-");
 }
 
 // The visitor-facing price for one plan, exactly as the contract states it.

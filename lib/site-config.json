@@ -6,746 +6,576 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Free Background Remover for Photos | AlphaCut",
-    "description": "Use AlphaCut’s free background remover on your device. Get a watermark-free transparent PNG without signing in or uploading your photo.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Background remover",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "8afb3814c03bf2e0db3976814713e547f5ba71d54f63e98c339b0746f0922f44",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:a664648251aca2515762727994da32613d7632c61530a5d10321fc85763ee8f7",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Background Remover Pricing | AlphaCut",
-    "description": "Compare AlphaCut background remover pricing for free photo cutouts, recurring cloud use and one-time purchases. Check renewal and refund terms.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "afab328d1b1a8c0db4b67ec63e760dd3ca4feec17c897d4d4c77d9fee76f97af",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:be814de70dc25ffdf3eea2e6a3add5daf26c69f1acb567a726fc398024cb041a",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact AlphaCut | Photo and Billing Help",
-    "description": "Contact AlphaCut about an unexpected cutout, a feature request, a payment or your personal information.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "3f84aef3bfdda850cc509e847b0da07ad0145b2fb42aa13df1bacd04606c10e0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:98d93c6e178f7e0ae31e44c7f980eb9d51840e2c30c36800086147a6cc399e1e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Photo and Account Privacy | AlphaCut",
-    "description": "Find out when AlphaCut receives your image, what happens to a support message and how to ask about your records.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e17c3e5b039bce90198edb0f530439ab91ba8df4072b4797bd081a3e6ff7e9cc",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use | AlphaCut",
-    "description": "Read the terms for editing photos with AlphaCut, publishing a cutout and purchasing cloud processing.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:687d4467f014a75b02cc91b5d5b732b65522868225fc5ef5b8c2081cee84bf0d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/refunds/",
-    "contentKey": "refunds",
-    "title": "Refunds and Cancellation | AlphaCut",
-    "description": "Stop an AlphaCut Pro renewal, check what happens to remaining credits or ask for a charge to be reviewed.",
-    "index": true,
-    "canonical": "/refunds/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ef36625defe80cde97aa8aaec27b23ea03281f6dbeb4d864c0861eeb3484f7b7",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/refund-policy/",
-    "contentKey": "refund-policy",
-    "title": "Refund Policy | AlphaCut",
-    "description": "Understand how AlphaCut handles undelivered cloud purchases and what to report if a cutout looks wrong.",
-    "index": false,
-    "canonical": "/refunds/",
-    "navLabel": "Refund policy",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:035f5e4e931b3390a29122184c0acd7767e9c579a63462c02e058ccd887193f2",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Requests | AlphaCut",
-    "description": "Prepare a refund request for an AlphaCut purchase with the payment reference, date and a description of what happened.",
-    "index": false,
-    "canonical": "/refunds/",
-    "navLabel": "Refund requests",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2c878bd62f770eac3085b9149e19c9343d8a99a469a6c85166f90221e3648791",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies | AlphaCut",
-    "description": "Manage cookies for AlphaCut, check what your browser stores and understand how clearing site data can affect sign-in.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:028795474cf7767cd5296af60e6efd269714282f6aa42cd83df8acbde30d04b9",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/account/",
-    "contentKey": "account",
-    "title": "Account and Cloud Images | AlphaCut",
-    "description": "Check which AlphaCut account holds your cloud purchase, what your allowance covers and how to resolve a billing mismatch.",
-    "index": false,
-    "canonical": "/account/",
-    "navLabel": "Account",
-    "role": "detail",
-    "routeArchetype": "account",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/account/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "5dbcb75826cdd791a0de47f6c1fb8812b041f586da67afab7750bf2ef0e20d57",
-    "requiredStates": [
-      "unauthenticated_redirect",
-      "loading",
-      "ready",
-      "error",
-      "session_expired"
-    ],
-    "requiredActions": [
-      "load_session_identity",
-      "navigate_account_sections",
-      "logout"
-    ],
-    "copyContractRef": "copy:69519b79bc80e77e0ea27afa8820c2dc1eaa99f2bec98199f166754171186098",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/transparent-png/",
-    "contentKey": "transparent-png",
-    "title": "Transparent PNG Maker for Photos | AlphaCut",
-    "description": "Make a transparent PNG on your device for free. Check the saved file for a solid backdrop before sending it to someone else.",
-    "index": false,
-    "canonical": "/",
-    "navLabel": "Transparent PNG",
-    "role": "landing_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:4868a8721859f45d6c7ad5aa61f0525c29fa7a8ce9814b891043b022c14be159",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/remove-object-from-photo/",
-    "contentKey": "remove-object-from-photo",
-    "title": "Photo Cutouts for Product Listings | AlphaCut",
-    "description": "Make photo cutouts of individual items. Learn when a cleaner shot will help and when you need a repair editor instead.",
-    "index": false,
-    "canonical": "/",
-    "navLabel": "Photo cutouts",
-    "role": "landing_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c8b8666db57c421548e99df7c83362c518aced6e9bb6b63d0d0db06d4cf2f492",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/video-background-remover/",
-    "contentKey": "video-background-remover",
-    "title": "Still Photos from Video Frames | AlphaCut",
-    "description": "Prepare still photos from a clip for background removal. Pick a sharp frame and save the subject as a transparent PNG.",
-    "index": false,
-    "canonical": "/",
-    "navLabel": "Still photos",
-    "role": "landing_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:978ad7b008ad63b6ea0ef397b3f73032a0891435b533f55a5d456100547e8a57",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/remove-object-from-video/",
-    "contentKey": "remove-object-from-video",
-    "title": "Photo Editing for Cover Images | AlphaCut",
-    "description": "Start photo editing for a cover with a transparent cutout. Arrange your subject and headline in a separate layout editor.",
-    "index": false,
-    "canonical": "/",
-    "navLabel": "Photo editing",
-    "role": "landing_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:9104e294daf5db234a56920a949ce8c1f98ef16b18b5b0aafc6296d30d292291",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/remove-background-from-logo/",
-    "contentKey": "remove-background-from-logo",
-    "title": "Remove Background from Logo Files | AlphaCut",
-    "description": "Remove background from logo files without mistaking white artwork for empty space. Check letter openings and fine lines on contrasting colors.",
-    "index": true,
-    "canonical": "/remove-background-from-logo/",
-    "navLabel": "Logo background",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/remove-background-from-logo/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "bd6c17fa7e3ee5216b6c18cc5d1dcf1fcf2a9d6fa5914a163423956c85643b85",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:2de11b16a05bb5fd5ca8a44b5299b6afc91abaa6dbcb781349bc2e0bd0f86a35",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/white-background/",
-    "contentKey": "white-background",
-    "title": "White Background Product Photo Guide | AlphaCut",
-    "description": "Make a white background product photo with an AlphaCut cutout and a white layer in your editor. Check pale edges, align a set and verify the final file.",
-    "index": true,
-    "canonical": "/white-background/",
-    "navLabel": "White background",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/white-background/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "bd6c17fa7e3ee5216b6c18cc5d1dcf1fcf2a9d6fa5914a163423956c85643b85",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a821449620bb21979889578a4f1ff84e86fbf66e2f59ff33717924992926651c",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/remove-background-from-signature/",
-    "contentKey": "remove-background-from-signature",
-    "title": "Free Signature Background Remover for Scans and Photos | AlphaCut",
-    "description": "Use the free signature background remover to turn a photo of your handwriting into a transparent PNG. Work on your device without uploading your signature.",
-    "index": true,
-    "canonical": "/remove-background-from-signature/",
-    "navLabel": "Signature remover",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b7c6c2d7c47761441ff6a3ed5765703c6754c3b01f71ec28f3c43a60200bdc23",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free Background Remover for Photos | AlphaCut",
+      "description": "Use AlphaCut’s free background remover on your device. Get a watermark-free transparent PNG without signing in or uploading your photo.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Background remover",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "8afb3814c03bf2e0db3976814713e547f5ba71d54f63e98c339b0746f0922f44",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:a664648251aca2515762727994da32613d7632c61530a5d10321fc85763ee8f7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Background Remover Pricing | AlphaCut",
+      "description": "Compare AlphaCut background remover pricing for free photo cutouts, recurring cloud use and one-time purchases. Check renewal and refund terms.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "afab328d1b1a8c0db4b67ec63e760dd3ca4feec17c897d4d4c77d9fee76f97af",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:be814de70dc25ffdf3eea2e6a3add5daf26c69f1acb567a726fc398024cb041a",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact AlphaCut | Photo and Billing Help",
+      "description": "Contact AlphaCut about an unexpected cutout, a feature request, a payment or your personal information.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3f84aef3bfdda850cc509e847b0da07ad0145b2fb42aa13df1bacd04606c10e0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:98d93c6e178f7e0ae31e44c7f980eb9d51840e2c30c36800086147a6cc399e1e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Photo and Account Privacy | AlphaCut",
+      "description": "Find out when AlphaCut receives your image, what happens to a support message and how to ask about your records.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e17c3e5b039bce90198edb0f530439ab91ba8df4072b4797bd081a3e6ff7e9cc",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use | AlphaCut",
+      "description": "Read the terms for editing photos with AlphaCut, publishing a cutout and purchasing cloud processing.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:687d4467f014a75b02cc91b5d5b732b65522868225fc5ef5b8c2081cee84bf0d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "Refunds and Cancellation | AlphaCut",
+      "description": "Stop an AlphaCut Pro renewal, check what happens to remaining credits or ask for a charge to be reviewed.",
+      "index": true,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ef36625defe80cde97aa8aaec27b23ea03281f6dbeb4d864c0861eeb3484f7b7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/refund-policy/",
+      "contentKey": "refund-policy",
+      "title": "Refund Policy | AlphaCut",
+      "description": "Understand how AlphaCut handles undelivered cloud purchases and what to report if a cutout looks wrong.",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "Refund policy",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:035f5e4e931b3390a29122184c0acd7767e9c579a63462c02e058ccd887193f2",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Requests | AlphaCut",
+      "description": "Prepare a refund request for an AlphaCut purchase with the payment reference, date and a description of what happened.",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "Refund requests",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2c878bd62f770eac3085b9149e19c9343d8a99a469a6c85166f90221e3648791",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies | AlphaCut",
+      "description": "Manage cookies for AlphaCut, check what your browser stores and understand how clearing site data can affect sign-in.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:028795474cf7767cd5296af60e6efd269714282f6aa42cd83df8acbde30d04b9",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/account/",
+      "contentKey": "account",
+      "title": "Account and Cloud Images | AlphaCut",
+      "description": "Check which AlphaCut account holds your cloud purchase, what your allowance covers and how to resolve a billing mismatch.",
+      "index": false,
+      "canonical": "/account/",
+      "navLabel": "Account",
+      "role": "detail",
+      "routeArchetype": "account",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/account/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "5dbcb75826cdd791a0de47f6c1fb8812b041f586da67afab7750bf2ef0e20d57",
+      "requiredStates": [
+        "unauthenticated_redirect",
+        "loading",
+        "ready",
+        "error",
+        "session_expired"
+      ],
+      "requiredActions": [
+        "load_session_identity",
+        "navigate_account_sections",
+        "logout"
+      ],
+      "copyContractRef": "copy:69519b79bc80e77e0ea27afa8820c2dc1eaa99f2bec98199f166754171186098",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/transparent-png/",
+      "contentKey": "transparent-png",
+      "title": "Transparent PNG Maker for Photos | AlphaCut",
+      "description": "Make a transparent PNG on your device for free. Check the saved file for a solid backdrop before sending it to someone else.",
+      "index": false,
+      "canonical": "/",
+      "navLabel": "Transparent PNG",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4868a8721859f45d6c7ad5aa61f0525c29fa7a8ce9814b891043b022c14be159",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/remove-object-from-photo/",
+      "contentKey": "remove-object-from-photo",
+      "title": "Photo Cutouts for Product Listings | AlphaCut",
+      "description": "Make photo cutouts of individual items. Learn when a cleaner shot will help and when you need a repair editor instead.",
+      "index": false,
+      "canonical": "/",
+      "navLabel": "Photo cutouts",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c8b8666db57c421548e99df7c83362c518aced6e9bb6b63d0d0db06d4cf2f492",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/video-background-remover/",
+      "contentKey": "video-background-remover",
+      "title": "Still Photos from Video Frames | AlphaCut",
+      "description": "Prepare still photos from a clip for background removal. Pick a sharp frame and save the subject as a transparent PNG.",
+      "index": false,
+      "canonical": "/",
+      "navLabel": "Still photos",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:978ad7b008ad63b6ea0ef397b3f73032a0891435b533f55a5d456100547e8a57",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/remove-object-from-video/",
+      "contentKey": "remove-object-from-video",
+      "title": "Photo Editing for Cover Images | AlphaCut",
+      "description": "Start photo editing for a cover with a transparent cutout. Arrange your subject and headline in a separate layout editor.",
+      "index": false,
+      "canonical": "/",
+      "navLabel": "Photo editing",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9104e294daf5db234a56920a949ce8c1f98ef16b18b5b0aafc6296d30d292291",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/remove-background-from-logo/",
+      "contentKey": "remove-background-from-logo",
+      "title": "Remove Background from Logo Files | AlphaCut",
+      "description": "Remove background from logo files without mistaking white artwork for empty space. Check letter openings and fine lines on contrasting colors.",
+      "index": true,
+      "canonical": "/remove-background-from-logo/",
+      "navLabel": "Logo background",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/remove-background-from-logo/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bd6c17fa7e3ee5216b6c18cc5d1dcf1fcf2a9d6fa5914a163423956c85643b85",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:2de11b16a05bb5fd5ca8a44b5299b6afc91abaa6dbcb781349bc2e0bd0f86a35",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/white-background/",
+      "contentKey": "white-background",
+      "title": "White Background Product Photo Guide | AlphaCut",
+      "description": "Make a white background product photo with an AlphaCut cutout and a white layer in your editor. Check pale edges, align a set and verify the final file.",
+      "index": true,
+      "canonical": "/white-background/",
+      "navLabel": "White background",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/white-background/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bd6c17fa7e3ee5216b6c18cc5d1dcf1fcf2a9d6fa5914a163423956c85643b85",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a821449620bb21979889578a4f1ff84e86fbf66e2f59ff33717924992926651c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/remove-background-from-signature/",
+      "contentKey": "remove-background-from-signature",
+      "title": "Free Signature Background Remover for Scans and Photos | AlphaCut",
+      "description": "Use the free signature background remover to turn a photo of your handwriting into a transparent PNG. Work on your device without uploading your signature.",
+      "index": true,
+      "canonical": "/remove-background-from-signature/",
+      "navLabel": "Signature remover",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b7c6c2d7c47761441ff6a3ed5765703c6754c3b01f71ec28f3c43a60200bdc23",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    }
+  ],
   "nav": [
-  {
-    "label": "Background remover",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Signature remover",
-    "href": "/remove-background-from-signature/"
-  },
-  {
-    "label": "Account",
-    "href": "/account/"
-  }
-],
+    {
+      "label": "Background remover",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Signature remover",
+      "href": "/remove-background-from-signature/"
+    },
+    {
+      "label": "Account",
+      "href": "/account/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#bcebe3",
-  "surface": "#ffffff",
-  "text": "#102c2b",
-  "accent": "#005d54",
-  "font": "Public Sans, sans-serif"
-},
-  "visual": {
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [],
-  "typeScale": 1.28,
-  "headingWeight": 800,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#bcebe3",
     "surface": "#ffffff",
     "text": "#102c2b",
     "accent": "#005d54",
-    "secondary": "#49736d",
-    "gradient": {
-      "angle": 195,
-      "from": "#a5dad2",
-      "to": "#84c0b8"
+    "font": "Public Sans, sans-serif"
+  },
+  "visual": {
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [],
+    "typeScale": 1.28,
+    "headingWeight": 800,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#bcebe3",
+      "surface": "#ffffff",
+      "text": "#102c2b",
+      "accent": "#005d54",
+      "secondary": "#49736d",
+      "gradient": {
+        "angle": 195,
+        "from": "#a5dad2",
+        "to": "#84c0b8"
+      },
+      "font": "Public Sans, sans-serif",
+      "headingFont": "DM Sans, sans-serif"
     },
-    "font": "Public Sans, sans-serif",
-    "headingFont": "DM Sans, sans-serif"
-  },
-  "variantDefaults": {
-    "primary": "",
-    "secondary": "",
-    "disabled": "",
-    "dropzone": "",
-    "input": "",
-    "select": "",
-    "slider": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Did the strap survive the cut?",
-    "lede": "Remove the background on your device and restore fine edges before saving a transparent PNG."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "stack",
-        "children": [
-          {
-            "type": "hero"
-          },
-          {
-            "type": "tool",
-            "variant": "原位露出提带孔的透明底",
-            "capability": "cutout"
-          }
-        ]
-      },
-      {
-        "type": "steps"
-      },
-      {
-        "type": "media"
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "prose"
-          },
-          {
-            "type": "prose"
-          }
-        ]
-      },
-      {
-        "type": "actions"
-      },
-      {
-        "type": "footer"
+    "variantDefaults": {
+      "primary": "",
+      "secondary": "",
+      "disabled": "",
+      "dropzone": "",
+      "input": "",
+      "select": "",
+      "slider": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards"
-        },
-        {
-          "type": "table"
-        },
-        {
-          "type": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Did the strap survive the cut?",
+      "lede": "Remove the background on your device and restore fine edges before saving a transparent PNG."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/account/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "dataGrid"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "联系表单"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/white-background/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "steps"
-        },
-        {
-          "type": "media"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/remove-background-from-logo/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "steps"
-        },
-        {
-          "type": "media"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -790,172 +620,365 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards"
+          },
+          {
+            "type": "table"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/account/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "dataGrid"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "联系表单"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/white-background/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "media"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/remove-background-from-logo/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "media"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "原位露出提带孔的透明底",
+                "capability": "cutout"
+              }
+            ]
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "media"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose"
+              },
+              {
+                "type": "prose"
+              }
+            ]
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "cutout",
-    "title": "Photo Background Remover",
-    "jtbd": "Remove the background from an uploaded image and export a watermark-free transparent PNG with a real alpha channel; subject pixels stay unchanged and the background becomes fully transparent.",
-    "inputs": [
-      {
-        "id": "photo",
-        "kind": "file",
-        "label": "Upload image",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Download PNG",
-      "description": "Original dimensions, transparent background and unchanged subject colors."
-    },
-    "acceptance": [
-      {
-        "id": "square",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "download",
-            "target": "Download PNG",
-            "type": "png"
-          }
-        ],
-        "files": {
-          "photo": {
-            "name": "square.bmp",
-            "mimeType": "image/bmp",
-            "base64": "Qk1aAAAAAAAAADYAAAAoAAAAAwAAAAMAAAABABgAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAA////////////AAAA////AAD/////AAAA////////////AAAA"
+    {
+      "id": "cutout",
+      "title": "Photo Background Remover",
+      "jtbd": "Remove the background from an uploaded image and export a watermark-free transparent PNG with a real alpha channel; subject pixels stay unchanged and the background becomes fully transparent.",
+      "inputs": [
+        {
+          "id": "photo",
+          "kind": "file",
+          "label": "Upload image",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Download PNG",
+        "description": "Original dimensions, transparent background and unchanged subject colors."
+      },
+      "acceptance": [
+        {
+          "id": "square",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "download",
+              "target": "Download PNG",
+              "type": "png"
+            }
+          ],
+          "files": {
+            "photo": {
+              "name": "square.bmp",
+              "mimeType": "image/bmp",
+              "base64": "Qk1aAAAAAAAAADYAAAAoAAAAAwAAAAMAAAABABgAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAA////////////AAAA////AAD/////AAAA////////////AAAA"
+            }
           }
         }
-      }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Free processing stays on your device."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Remove the background from an uploaded image and export a watermark-free transparent PNG with a real alpha channel; subject pixels stay unchanged and the background becomes fully transparent."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Free processing stays on your device."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Remove the background from an uploaded image and export a watermark-free transparent PNG with a real alpha channel; subject pixels stay unchanged and the background becomes fully transparent."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "0081b52cca8b299d1399211b3651aafff06b21b5a20fc35de6f86063dfe841b8",
   "assetPlan": [
-  {
-    "path": "/images/entities/processing.svg",
-    "subject": "Processing",
-    "purpose": "",
-    "alt": "Processing",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "processing",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/input.svg",
-    "subject": "Original file",
-    "purpose": "",
-    "alt": "Original file",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "input",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/processing.svg",
+      "subject": "Processing",
+      "purpose": "",
+      "alt": "Processing",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "processing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/input.svg",
+      "subject": "Original file",
+      "purpose": "",
+      "alt": "Original file",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "input",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#bcebe3;--surface:#ffffff;--surface-alt:#def7f1;--text:#102c2b;--accent:#005d54;--on-accent:#ffffff;--line:#49736d;--radius:18px}body{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif;line-height:1.6}h1,h2,h3{font-family:'DM Sans',sans-serif;font-weight:800;letter-spacing:-.035em}.ss-tool{background:white}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line)}.ss-drop.drag-over,.ss-drop:hover{background:#bcebe3;border-style:solid}.ss-primary{background:var(--accent);color:white}.ss-secondary,input,select,textarea{background:white;color:var(--text);border:2px solid var(--line)}button:hover,.ss-primary:hover{background:#00483f;color:white}button:active,.ss-primary:active{background:#102c2b;color:white}:focus-visible,input:hover,select:hover{outline:3px solid #102c2b;outline-offset:3px}:disabled,[aria-disabled=true]{opacity:.55}input[type=range]{accent-color:#005d54}[data-state=success] canvas{animation:show .16s ease-out}@keyframes show{from{opacity:.35;transform:translateY(3px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "cutout"
+    "executableCapabilityIds": [
+      "cutout"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap"],
   "ogImage": "/images/contact-note-desk.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Photos",
-    "links": [
-      {
-        "label": "Background remover",
-        "href": "/"
-      },
-      {
-        "label": "Signature remover",
-        "href": "/remove-background-from-signature/"
-      },
-      {
-        "label": "White background",
-        "href": "/white-background/"
-      },
-      {
-        "label": "Logo background",
-        "href": "/remove-background-from-logo/"
-      }
-    ]
-  },
-  {
-    "title": "Help",
-    "links": [
-      {
-        "label": "Account",
-        "href": "/account/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refunds/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Photos",
+      "links": [
+        {
+          "label": "Background remover",
+          "href": "/"
+        },
+        {
+          "label": "Signature remover",
+          "href": "/remove-background-from-signature/"
+        },
+        {
+          "label": "White background",
+          "href": "/white-background/"
+        },
+        {
+          "label": "Logo background",
+          "href": "/remove-background-from-logo/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Account",
+          "href": "/account/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refunds/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AlphaCut is independently operated.",
+  "analyticsTags": {
+    "ga4": "G-B5TRN5ZTHL",
+    "clarity": "zp4mraaxf7",
+    "cloudflare": "2a4333922d534107b71d44e4f84452ef",
+    "gtm": "GTM-N6M2KJQW",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "alphacutonline.com"
+    }
   }
-],
-  "footerNote": "AlphaCut is independently operated."
 }
