@@ -29,7 +29,8 @@ const samples: SamplePhoto[] = [
 const cloudCost = JOB_COSTS.image_background_removal ?? 1;
 
 const resultOffer = (
-  <aside className="ac-result-offer" aria-label="Cloud refine and plans">
+  <aside className="ac-result-offer" aria-label="Cloud refine and plans"
+    data-shipsite-paywall="true" data-shipsite-moment="result" data-offer-reason="quality" data-shipsite-offer="cloud-refine">
     <p className="ac-result-offer-lead">
       <strong>Hair, fur or glass edges not clean enough?</strong> The cloud refine runs this same photo
       through a stronger model for {cloudCost} {cloudCost === 1 ? "credit" : "credits"}. Pro is{" "}
@@ -37,7 +38,7 @@ const resultOffer = (
       {priceLineOf("pro_annual")}, and a pack is {priceLineOf("pack")} for {PLANS.pack.credits} that never
       expire.
     </p>
-    <Link className="ss-secondary" href="/pricing/">
+    <Link className="ss-secondary" href="/pricing/" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="cloud-refine">
       See plans and cloud uses
     </Link>
   </aside>
