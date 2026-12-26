@@ -9,7 +9,7 @@ const content = transparentPngJson;
 export default function TransparentPngPage({ config }: { route: Route; content: PageContent; config: SiteConfig }) {
   return (
     <SiteChrome config={config} path="/transparent-png/">
-      <PageHero title={content.h1} lead={content.heroText}>
+      <PageHero title={content.h1} lead={content.heroText} leadBelow>
         <figure className="png-proof" data-png-proof>
           <div className="ss-switcher png-proof-pair">
             {(["light", "dark"] as const).map((surface) => (

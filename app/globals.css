@@ -169,6 +169,8 @@ img { max-width: 100%; }
 
 .ac-tool-frame {
   margin-top: 26px;
+  /* 404px at the frame's 1124px width = 35% of the 1440x900 first screen. */
+  min-height: 404px;
   padding: var(--ac-tool-pad, 22px);
   background: var(--surface);
   border: 2px solid var(--text);
@@ -189,7 +191,7 @@ img { max-width: 100%; }
   justify-content: center;
   align-items: center;
   gap: 10px;
-  min-height: 262px;
+  min-height: 320px;
   padding: 26px 22px;
   text-align: center;
   cursor: pointer;
@@ -206,15 +208,15 @@ img { max-width: 100%; }
   margin-top: 8px;
   min-height: 46px;
   padding: 0 20px;
-  background: var(--surface);
-  color: var(--text);
-  border: 2px solid var(--text);
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 2px solid var(--accent-deep);
   border-radius: var(--radius-control);
   font-size: 15px;
   font-weight: 600;
   transition: background-color 140ms ease, transform 140ms ease;
 }
-.ac-drop:hover .ac-choose { background: #fff4f2; }
+.ac-drop:hover .ac-choose { background: var(--accent-press); border-color: var(--accent-press); }
 
 .ac-file {
   position: absolute;
@@ -256,7 +258,7 @@ img { max-width: 100%; }
 
 .ac-tool-actions { display: flex; flex-direction: column; gap: 10px; }
 .ac-tool-actions .ss-primary { width: 100%; }
-.ac-tool-actions .ss-primary[data-needs-input][aria-disabled="true"] { background: var(--accent); color: var(--on-accent); opacity: 1; box-shadow: none; }
+.ac-tool-actions .ss-primary[data-needs-input][aria-disabled="true"] { background: var(--surface-alt); color: var(--text); opacity: 1; box-shadow: none; border: 1.5px solid var(--line-strong); }
 .ac-tool-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* the working state */
@@ -379,6 +381,13 @@ button[data-download]:disabled { opacity: 1; background: var(--ac-ink-soft); col
   margin-top: 14px;
   font-size: 14px;
   color: var(--ac-ink-soft);
+}
+/* Samples moved below the tool frame: they stay one click away but never
+   compete with the input for the first screen (instrument-share fix). */
+.ac-sample-below {
+  margin-top: 12px;
+  justify-content: center;
+  width: 100%;
 }
 
 /* ---- sections ---- */
@@ -638,7 +647,9 @@ button[data-download]:disabled { opacity: 1; background: var(--ac-ink-soft); col
 .pg-hero { padding-block: 36px 10px; }
 .pg-hero-copy { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
 .pg-h1 { max-width: var(--ac-measure-head); text-wrap: balance; }
+.ac-hero .pg-h1 { max-width: none; }
 .pg-lead { text-wrap: balance; max-width: var(--ac-measure-text); font-size: 19px; line-height: 1.55; margin: 0; color: var(--ac-ink-soft); }
+.pg-lead-after { margin-top: 18px; }
 .pg-hero-note { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ac-ink-soft); max-width: var(--ac-measure-text); }
 .pg-hero-note a { color: var(--accent-press); font-weight: 600; }
 

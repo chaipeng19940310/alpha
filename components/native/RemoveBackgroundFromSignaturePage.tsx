@@ -30,6 +30,7 @@ export default function RemoveBackgroundFromSignaturePage({ route, content, conf
         title={content.h1}
         leadId="the-short-answer"
         lead={content.heroText}
+        leadBelow
         wide
         note={route.lastModified ? (
           <>Last updated <time dateTime={route.lastModified}>

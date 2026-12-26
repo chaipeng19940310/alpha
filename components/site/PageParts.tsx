@@ -41,6 +41,7 @@ export function PageHero({
   children,
   note,
   wide = false,
+  leadBelow = false,
 }: {
   title: string;
   leadId?: string;
@@ -48,13 +49,17 @@ export function PageHero({
   children?: ReactNode;
   note?: ReactNode;
   wide?: boolean;
+  /** Tool heroes: the headline takes the first screen with the tool; the lead
+   *  reads below it, so the instrument stays the page's subject. */
+  leadBelow?: boolean;
 }) {
   return (
     <section className="ac-hero pg-hero">
       <div className={wide ? "ac-wrap" : "ac-wrap pg-hero-inner"}>
         <h1 className="ac-h1 pg-h1">{title}</h1>
-        {lead ? <p id={leadId} className="ac-lead pg-lead">{inline(lead)}</p> : null}
+        {lead && !leadBelow ? <p id={leadId} className="ac-lead pg-lead">{inline(lead)}</p> : null}
         {children}
+        {lead && leadBelow ? <p id={leadId} className="ac-lead pg-lead pg-lead-after">{inline(lead)}</p> : null}
         {note ? <div className="pg-hero-note">{note}</div> : null}
       </div>
     </section>
