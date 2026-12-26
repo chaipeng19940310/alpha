@@ -18,6 +18,11 @@ export default function WhiteBackgroundPage({ route, content: pageContent, confi
           {c.eyebrow ? <p className="ac-eyebrow">{c.eyebrow}</p> : null}
           <h1 className="ac-h1 pg-h1">{c.h1}</h1>
           {c.heroText ? <p className="ac-lead pg-lead">{c.heroText}</p> : null}
+          {route.lastModified ? (
+            <p className="pg-hero-note">
+              Last updated <time dateTime={route.lastModified}>{new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(route.lastModified))}</time>
+            </p>
+          ) : null}
         </div>
       </section>
       <Sections sections={(c.sections ?? []) as unknown as Section[]} />
