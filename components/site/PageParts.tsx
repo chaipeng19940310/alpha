@@ -202,11 +202,13 @@ export function Sections({ sections, bandFrom }: { sections: Section[]; bandFrom
 }
 
 export function Faq({
+  id = "faq",
   headingAnchor,
   items,
   title = "Questions",
   mid,
 }: {
+  id?: string;
   headingAnchor?: string;
   items?: { question: string; answer: string }[];
   title?: string;
@@ -215,10 +217,10 @@ export function Faq({
 }) {
   if (!items || !items.length) return null;
   return (
-    <section className="pg-section pg-faq" id="faq" aria-labelledby="faq-h">
+    <section className="pg-section pg-faq" id={id} aria-labelledby={`${id}-h`}>
       <div className="ac-wrap pg-section-inner">
         <div id={headingAnchor} className="pg-section-head">
-          <h2 className="pg-h2" id="faq-h">
+          <h2 className="pg-h2" id={`${id}-h`}>
             {title}
           </h2>
         </div>

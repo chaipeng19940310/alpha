@@ -71,7 +71,7 @@ export function PlanColumns({
                     </span>
                     <span className="ac-opt-size">{option.size}</span>
                     <span className="ac-opt-nums">
-                      <strong>{option.price}</strong> · {option.perUse}
+                      <strong>{option.price}</strong>{option.product === "pro-year" ? " · Save 17%" : ""} · {option.perUse}
                     </span>
                     <span className="ac-opt-note">{option.note}</span>
                   </span>

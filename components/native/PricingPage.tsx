@@ -42,20 +42,28 @@ function PlanCards({ items }: { items: SectionItem[] }) {
 
   const { price, rest } = splitPrice(free?.body ?? "");
   return (
-    <div className="ac-plans">
+    <div className="ss-stack">
       {free ? (
         <article className="ac-plan" key="free">
-          <h3 className="ac-plan-name">{free.title}</h3>
-          {price ? <p className="ac-plan-price">{price}</p> : null}
-          <p className="ac-plan-body">{inline(rest)}</p>
-          <div className="ac-plan-cta">
-            <a className="ac-quiet-cta" href="/">
-              <span aria-hidden="true">←</span> {freeLabel}
-            </a>
+          <div className="ss-grid">
+            <div className="ss-stack">
+              <h3 className="ac-plan-name">{free.title}</h3>
+              {price ? <p className="ac-plan-price">{price}</p> : null}
+            </div>
+            <div className="ss-stack">
+              <p className="ac-plan-body">{inline(rest)}</p>
+              <div className="ac-plan-cta">
+                <a className="ac-quiet-cta" href="/">
+                  <span aria-hidden="true">←</span> {freeLabel}
+                </a>
+              </div>
+            </div>
           </div>
         </article>
       ) : null}
-      <PlanColumns columns={columns} buyLabels={buyLabels} />
+      <div className="ss-plans">
+        <PlanColumns columns={columns} buyLabels={buyLabels} />
+      </div>
     </div>
   );
 }
@@ -108,7 +116,7 @@ export default function PricingPage({ route, config }: { route: Route; content: 
           <SectionBlock key={section.id} section={section} />
         ),
       )}
-      <Faq items={raw.faq} title="Pricing questions" />
+      <Faq id="pricing-questions" items={raw.faq} title="Pricing questions" />
     </SiteChrome>
   );
 }
