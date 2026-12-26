@@ -1,0 +1,28 @@
+{
+  "title": "Refund Requests | AlphaCut",
+  "description": "Prepare a refund request for an AlphaCut purchase with the payment reference, date and a description of what happened.",
+  "h1": "Refund Requests",
+  "heroText": "Use the [contact form](/contact/) and start your message with “Refund request” so the owner can identify the payment issue.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "receipt",
+      "title": "Identify the charge",
+      "body": "Include the purchase email, receipt reference, date, amount and plan or pack name. For a suspected duplicate payment, list both references."
+    },
+    {
+      "id": "issue",
+      "title": "Describe the problem",
+      "body": "State what you received and what was missing under the [refund policy](/refund-policy/). For example: “My payment went through, but my account still shows no cloud images available.”"
+    },
+    {
+      "id": "protect",
+      "title": "Protect your details",
+      "body": "Leave out card numbers, security codes and passwords. You don’t need to share your original image to report a billing issue."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

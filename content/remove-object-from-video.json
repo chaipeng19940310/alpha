@@ -1,175 +1,41 @@
 {
-  "title": "Remove an Object From a Video — Paid Cloud Edit | AlphaCut",
-  "description": "Mark a person, sign or prop and it is rebuilt frame by frame across the clip. The video edit is sold on the paid plans; photo erasing stays free.",
-  "h1": "Remove an object from a video",
-  "heroText": "Tell the tool which object is not welcome — a passer-by, a logo, a tool left on the table — and it rebuilds that area in every frame so the thing disappears as the clip plays. This is a server job sold on the paid plans; erasing from a still photo stays free.",
-  "ctas": [
-    {
-      "label": "Erase it from a photo free",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Compare plans",
-      "href": "/pricing/",
-      "primary": false
-    }
-  ],
+  "title": "Photo Editing for Cover Images | AlphaCut",
+  "description": "Start photo editing for a cover with a transparent cutout. Arrange your subject and headline in a separate layout editor.",
+  "h1": "Photo editing for covers",
+  "heroText": "Start photo editing for a cover by removing the background from a portrait. The result is a still image for your design, not an edited video.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-you-get",
-      "title": "What you get back",
-      "body": "A video the same length and frame size as the one you sent, with the marked area rebuilt on every frame. The audio track is kept as it went in.",
-      "items": [
-        {
-          "title": "One object per pass",
-          "body": "Mark a single object on the frame you choose, and that mark is followed through the clip. Two unwanted things mean two jobs."
-        },
-        {
-          "title": "No keyframe hunting",
-          "body": "The tool follows the object as it moves; you do not place a mask by hand on every frame."
-        },
-        {
-          "title": "Sync kept",
-          "body": "Nothing is stretched or re-timed, so a replacement cut slips back into the edit at the same point as the original."
-        }
-      ]
+      "id": "space",
+      "title": "Leave room for text",
+      "body": "If the headline belongs on the left, try a portrait facing left from the right side of the cover. A shoulder cropped on the right can sit flush against that edge."
     },
     {
-      "id": "what-it-is-good-at",
-      "title": "What it is good at",
-      "body": "The fill is judged frame by frame, so a shot that barely moves cleans up better than one that crosses the whole frame.",
-      "table": {
-        "caption": "Shot types, honestly rated",
-        "columns": [
-          "Shot",
-          "What to expect"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Locked-off camera, plain wall behind",
-              "Strong: the fill repeats the same surface on every frame"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Sign or logo on a fixed surface",
-              "Good: the letters' area is rebuilt from the surrounding panel"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Object crossing a busy street or a crowd",
-              "Mixed: faces and moving limbs behind the mark are hard to invent"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Hair, thin branches or text over the object",
-              "Weak: the outline shimmers between frames"
-            ],
-            "status": "unconfirmed"
-          }
-        ],
-        "lastCheckedAt": "2026-12-11"
-      }
-    },
-    {
-      "id": "how-a-job-runs",
-      "title": "How a job runs",
-      "body": "The clip is processed on AlphaCut's server, which is why this job costs money while photo erasing does not.",
+      "id": "layers",
+      "title": "Build the cover",
+      "body": "Finish in a layout editor that supports layers.",
       "steps": [
         {
-          "title": "Upload the clip",
-          "body": "Your file is sent to the site's server for processing; it is the one step here that leaves your device."
+          "title": "Place the portrait",
+          "body": "Put the downloaded PNG above your cover artwork. Keep the face clear of any timestamp the publishing platform adds."
         },
         {
-          "title": "Mark the object",
-          "body": "Pick a clear frame and draw over the thing to remove."
-        },
-        {
-          "title": "Wait for the frames",
-          "body": "The server rebuilds the marked area on each frame in turn. Longer clips take longer."
-        },
-        {
-          "title": "Review before you download",
-          "body": "Scrub the result and check the shots where the camera moved fastest, then save the clip."
+          "title": "Test the headline",
+          "body": "Add the title on a separate layer and view the cover at thumbnail size. If a letter blends into the hair, move the title before changing its color."
         }
       ]
     },
     {
-      "id": "what-it-costs",
-      "title": "What it costs",
-      "body": "The plans are laid out on the [pricing page](/pricing/), and the [refunds page](/refunds/) says what happens if a clip comes back wrong.",
-      "items": [
-        {
-          "title": "Pro",
-          "body": "$6 a month for 18 video jobs a month. Sign-in is created with the purchase, so there is no separate registration step."
-        },
-        {
-          "title": "Pro yearly",
-          "body": "$60 a year, with the same 18 jobs a month."
-        },
-        {
-          "title": "4 videos for $2.99",
-          "body": "A one-time pack of 4 jobs that never expires, for a single project."
-        }
-      ]
-    },
-    {
-      "id": "closing",
-      "title": "Clean up a still shot now",
-      "body": "Photo erasing is free in your browser, with no sign-in."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Is removing an object from a video the same as removing its background?",
-      "answer": "No. Background removal cuts the subject out and makes everything behind it transparent, which is the job of the [video background remover](/video-background-remover/). Object removal keeps the whole frame and invents only the marked area, so the scene stays intact around it."
-    },
-    {
-      "question": "Can the tool follow a person walking across the frame?",
-      "answer": "It follows the marked object as it moves, but a person who turns, bends or passes behind others often slips out of the tracked area. Mark the person on a frame where they are clearest, and check the result before you rely on it."
-    },
-    {
-      "question": "Do I lose the sound?",
-      "answer": "No. The audio track carries over unchanged, so lip sync and background sound stay as they were in the source file."
-    },
-    {
-      "question": "Will I see the result before paying for more jobs?",
-      "answer": "Yes. A job is charged from your plan when it runs, and you review the finished clip before you download it or run another. If a clip comes back wrong, write through the [contact form](/contact/) and the [refund terms](/refunds/) apply."
-    },
-    {
-      "question": "Is there a free trial of the video editor?",
-      "answer": "There is no free cloud trial and no free video job. The free part of AlphaCut is the photo background remover, which runs on your own device and is worth a look first if you are unsure about the quality you need."
+      "id": "start",
+      "title": "Prepare your portrait",
+      "body": "Work free on your own device without uploading the photo, signing in or tracking a daily allowance."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "AlphaCut — remove an object from a video",
-    "url": "https://alphacutonline.com/remove-object-from-video/",
+    "name": "AlphaCut",
     "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web browser",
-    "isAccessibleForFree": false,
-    "offers": {
-      "@type": "Offer",
-      "price": "6",
-      "priceCurrency": "USD"
-    },
-    "isPartOf": {
-      "@id": "https://alphacutonline.com/#website"
-    }
-  },
-  "hero": {
-    "src": "/images/video-cleanup-hands.png",
-    "alt": "A designer drawing on a tablet with a stylus at a desk",
-    "caption": "Retouching frame after frame is the job the tool takes over",
-    "credit": "Jakub Zerdzicki via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/digital-artist-using-tablet-and-stylus-pen-29645160/"
+    "operatingSystem": "Web"
   }
 }

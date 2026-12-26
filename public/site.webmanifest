@@ -1,11 +1,11 @@
 {
   "name": "AlphaCut",
   "short_name": "AlphaCut",
-  "description": "Remove a photo's background in your browser and download a transparent PNG at its original size — no sign-up, no upload, no daily cap. Cloud refine when edges matter.",
+  "description": "Remove a photo background on your device, touch up the edges and download a transparent PNG.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f3f4f2",
-  "theme_color": "#f3f4f2",
+  "background_color": "#bcebe3",
+  "theme_color": "#bcebe3",
   "icons": [
     {
       "src": "/favicon.svg",

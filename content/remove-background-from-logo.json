@@ -1,145 +1,126 @@
 {
-  "title": "Remove Background From a Logo — Free Logo Background Remover",
-  "description": "Remove the background from a logo in your browser. Clear letter holes, restore thin strokes and check the transparent PNG on light and dark backgrounds.",
-  "h1": "Logo background remover",
-  "heroText": "Drop a JPG, PNG or WebP logo to make a transparent PNG on this device.",
-  "ctas": [
-    {
-      "label": "Choose a logo",
-      "href": "/remove-background-from-logo/#tool",
-      "primary": true
-    }
-  ],
+  "title": "Remove Background from Logo Files | AlphaCut",
+  "description": "Remove background from logo files without mistaking white artwork for empty space. Check letter openings and fine lines on contrasting colors.",
+  "h1": "Remove background from logo files",
+  "heroText": "To remove background from logo artwork, first decide which white areas belong to the design. A white star inside a badge should stay solid even when the space around the badge turns transparent.",
+  "ctas": [],
   "sections": [
     {
-      "id": "the-short-answer",
-      "title": "What the job actually is",
-      "body": "Removing the background from a logo is not one cut. It is three: take the solid backdrop away, keep the counters — the enclosed holes inside letters — transparent, and rescue the thin strokes a cutout tends to thin or drop. A logo where the counter of the o turns white instead of transparent will look broken the moment you place it on a colored header. A logo whose hairline rules vanish looks cheap. The guide below does all three on one logo, step by step, using the erase and restore brushes, so you can repeat the same moves on yours."
+      "id": "source",
+      "title": "Identify the intended shape",
+      "body": "Find a reference showing the mark on a colored surface, such as a brand sheet or an approved package design.",
+      "items": [
+        {
+          "title": "Enclosed areas",
+          "body": "Look at the centers of letters like A and O. If the package color shows through those openings, the same spaces should be clear in your file."
+        },
+        {
+          "title": "Outer border",
+          "body": "Notice where a pale outline begins and ends. A uniform border around a sticker may be part of the artwork, especially if it follows every bend in the lettering."
+        }
+      ]
     },
     {
-      "id": "three-steps",
-      "title": "Cut out your logo in three steps",
-      "body": "Start with the largest copy of your logo. Check the first cut before touching up any edges.",
+      "id": "cutout",
+      "title": "Make the cutout",
+      "body": "Use the cleanest copy you have. A screenshot from a busy webpage may include nearby text or shadows that look like part of the mark.",
       "steps": [
         {
-          "title": "Cut",
-          "body": "Choose your logo and press **Remove the background** to run the on-device cut."
+          "title": "Prepare a working copy",
+          "body": "Crop out surrounding captions in your image editor. Leave a little space around detached details such as the dot above a lowercase i or a small registration symbol."
         },
         {
-          "title": "Check the lettering",
-          "body": "Use **Erase** for leftover background inside letters and **Restore** for missing strokes."
+          "title": "Separate the artwork",
+          "body": "Choose the copy in the [free photo background remover](/). It runs on your device without uploading the file, asking you to sign in or counting uses."
         },
         {
-          "title": "Save a transparent PNG",
-          "body": "Leave the background transparent, choose **Download PNG** and check the file on light and dark backgrounds."
+          "title": "Save the result",
+          "body": "Download the transparent PNG under a new name. Keep the source open beside it so you can compare the width of the thinnest strokes."
         }
       ]
     },
     {
-      "id": "worked-example",
-      "title": "Compare the original with the saved PNG",
-      "body": "Compare the original Eco-Shop JPG with the reopened PNG."
-    },
-    {
-      "id": "compare-with-a-slider",
-      "title": "Step 2 · Compare the original with the saved PNG",
-      "body": "Before you fix anything fine, check what the cut changed and what it left alone. Place the original logo and the saved transparent PNG side by side with the before-and-after slider.",
+      "id": "proof",
+      "title": "Check two backgrounds",
+      "body": "Place the saved mark over two solid layers in an external editor and alternate between them without moving the logo.",
       "items": [
         {
-          "title": "Slide across the whole logo first",
-          "body": "At full view, the shapes should match: the emblem, the wordmark and the spacing should sit where they started. This is the first proof that the cut took the background and nothing else."
+          "title": "Light surface",
+          "body": "Follow a dark stroke from end to end. If it breaks at the same point on both surfaces but continues in the source, part of the stroke may be missing."
         },
         {
-          "title": "Then look for what changed",
-          "body": "Where the slider reveals thinned lines, softened corners or lost marks, note them — those are your restore targets in Step 4. The comparison comes first so your brush work has a list, not a guess."
+          "title": "Black background",
+          "body": "A white fringe outside the approved outline can reveal leftover pixels. If an intact navy line simply loses contrast here, use an approved light version for dark placements."
         }
       ]
-    },
-    {
-      "id": "letter-counters",
-      "title": "Clear letter holes without erasing solid fills",
-      "body": "The counters — the enclosed holes inside o, e, a, g and their kin — are where most logo background removers fail. If the cut fills one, the letter reads as a blob on a colored page. Zoom a closed counter with the brushes off, then work the erase brush around the inside edge of the ring: the hole between the marks returns to transparency, and the checkerboard of the preview runs through it just as it does around the outside. Keep the strokes on the hole, not on the letter: a small erase stroke that crosses a solid fill takes a bite out of it, and the restore brush has to paint the fill back at its original weight. If you do cross, undo is cheaper than repair.",
-      "items": [
-        {
-          "title": "Zoom before the fix",
-          "body": "At full size a filled counter reads as solid ink; zoomed in, it is unmistakable — a solid patch where the page color should show through."
-        },
-        {
-          "title": "Erase the hole, not the ring",
-          "body": "Short strokes around the inside edge open the counter in one pass. The ring itself is a solid fill and should never change."
-        }
-      ]
-    },
-    {
-      "id": "thin-strokes",
-      "title": "Restore thin strokes",
-      "body": "What a cut thins or drops, it usually drops in the same places: hairline rules, serif tips, the smallest shapes of an emblem, and any small filled area the model mistook for background. Zoom the thin lines after the cut — at full size a broken hairline reads as a dotted line; zoomed in, the dashes are clear. Then trace the restore brush along each line rather than painting over it: the brush restores what was drawn, so the strokes come back at their original weight, not thicker.",
-      "items": [
-        {
-          "title": "Zoom the thin lines after the cut",
-          "body": "The usual casualties are hairline rules, serif tips and small solid marks: at full size a broken hairline reads as a dotted line, and a dropped dot reads as missing ink."
-        },
-        {
-          "title": "Trace, do not paint over",
-          "body": "Trace the restore brush along the rule until the dashes join again, and fill a dropped dot back to its drawn shape."
-        }
-      ]
-    },
-    {
-      "id": "light-and-dark-headers",
-      "title": "Check the logo on light and dark backgrounds",
-      "body": "The export is where counter and stroke mistakes surface for real, so check the logo where it will live before you download. Switch **Backdrop** between the light and dark swatches in the tool: on the light one, look for stray dark residue around the lettering; on the dark one, look at the counters — each hole should show the dark color through it, proving it is transparent and not filled white. Then download the PNG and place it over a light header and a dark one in your editor, zoomed to 100%. An exported edge that looks wrong anywhere is an export problem: send it to the [transparency page](/transparent-png/), which covers what to check in the saved file and how to fix it."
-    },
-    {
-      "id": "try-your-own",
-      "title": "Try your own logo",
-      "body": "Choose a logo with fine lettering to see which details need a touch-up."
-    },
-    {
-      "id": "when-the-cut-looks-wrong",
-      "title": "When the first cut looks wrong",
-      "body": "Almost every first-pass problem on a logo is one of four, and each has a fix that takes under a minute once you know which one you are looking at. Work down this list before reaching for any other setting: naming the problem first is what keeps a two-minute touch-up from turning into a repaint of the whole mark.",
-      "items": [
-        {
-          "title": "Background left around the edges",
-          "body": "Run the erase brush along the outside edge in one slow pass, then re-check on the light backdrop swatch before downloading."
-        },
-        {
-          "title": "A counter came out filled",
-          "body": "Zoom into the enclosed hole and erase only along its inside edge until the checkerboard shows through it."
-        },
-        {
-          "title": "A stroke is missing or thin",
-          "body": "Zoom in to spot which dashes dropped, then fill them back with the restore brush."
-        },
-        {
-          "title": "A fringe of the old background color",
-          "body": "Zoom to 200% on the edge and erase about half a stroke wide; if a halo still shows, restore that edge whole and erase again, tighter to the letter."
-        }
-      ]
-    },
-    {
-      "id": "limits",
-      "title": "What this guide does and does not promise",
-      "body": "Everything shown here runs on-device on a bitmap — a JPG or PNG of your logo — inside your browser. Results depend on the source file: a clean logo on a plain solid background, like the one in the worked example, cuts and restores far more cleanly than a low-resolution file or one photographed off a wall. And this guide makes no promise of vectorization: the output stays a transparent PNG at the file's own size, not an SVG that redraws itself at any scale. For the cut itself, the [home tool](/) is the same page this guide worked from. Cutting a handwritten signature rather than a logo mark? The [signature background remover](/remove-background-from-signature/) presets this same browser tool for thin strokes, dots and open letter loops, with a pen-on-paper worked example."
     }
   ],
   "faq": [
     {
-      "question": "How is this different from other logo background removers?",
-      "answer": "This logo background remover runs locally in your browser. If the first cut leaves background inside a letter, use Erase to clear it. Use Restore to bring back missing strokes."
+      "question": "Can I enlarge the PNG for a banner?",
+      "answer": "Ask for vector artwork for large banners. A PNG contains a fixed grid of pixels, so enlarging it can make curved edges look stepped."
     },
     {
-      "question": "My logo is a photo of a printed sign or a business card, not a flat file. Does this still work?",
-      "answer": "It can, but expect more brush work. A photographed logo carries shadows, paper texture and perspective that a flat file on a solid background does not, so the cut leaves more residue at the edges and the erase and restore brushes do more of the job. Start the same way — cut first, brush only the edges."
+      "question": "Is a transparent file ready for printing?",
+      "answer": "Check with the printer first. On colored stock, white ink may require a separate print layer that a transparent image alone does not specify."
     },
     {
-      "question": "Can I do all of this on a phone?",
-      "answer": "Yes. The cut runs on your device, so the tool works in any browser you have, including on a phone or an older laptop. Zooming in to check counters and thin strokes is worth the extra taps on a small screen."
+      "question": "How much space should surround the mark?",
+      "answer": "Follow the brand’s clear-space rule in the final layout. If it calls for one capital letter’s height, measure from the visible artwork rather than the file boundary."
     },
     {
-      "question": "Does the saved logo become a vector file?",
-      "answer": "No. The output is a transparent PNG at the file's own size, not an SVG that redraws itself at any scale — a logo cut this way stays sharp at its native resolution and looks soft past it. If you need a vector, that is a different job for a different tool."
+      "question": "What if the tagline disappears at icon size?",
+      "answer": "Use an approved symbol-only version for small placements. Shrinking a full wordmark into a square can make even perfectly preserved text unreadable."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Remove background from logo files",
+        "author": {
+          "@type": "Organization",
+          "name": "AlphaCut"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I enlarge the PNG for a banner?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ask for vector artwork for large banners. A PNG contains a fixed grid of pixels, so enlarging it can make curved edges look stepped."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a transparent file ready for printing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check with the printer first. On colored stock, white ink may require a separate print layer that a transparent image alone does not specify."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much space should surround the mark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Follow the brand’s clear-space rule in the final layout. If it calls for one capital letter’s height, measure from the visible artwork rather than the file boundary."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the tagline disappears at icon size?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use an approved symbol-only version for small placements. Shrinking a full wordmark into a square can make even perfectly preserved text unreadable."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

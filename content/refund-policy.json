@@ -1,0 +1,28 @@
+{
+  "title": "Refund Policy | AlphaCut",
+  "description": "Understand how AlphaCut handles undelivered cloud purchases and what to report if a cutout looks wrong.",
+  "h1": "Refund Policy",
+  "heroText": "If AlphaCut can’t provide the paid cloud processing you purchased, AlphaCut will refund that purchase.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "delivery",
+      "title": "Missing access",
+      "body": "If payment went through but your cloud images aren’t available, check that you signed in with the account used at checkout. Report any mismatch in a [refund request](/refund/)."
+    },
+    {
+      "id": "quality",
+      "title": "Unexpected results",
+      "body": "A cutout that misses a difficult edge isn’t automatically proof of non-delivery. [Contact AlphaCut](/contact/) with a description of the missing detail so the owner can review the issue."
+    },
+    {
+      "id": "rights",
+      "title": "Consumer rights",
+      "body": "This policy does not limit any refund rights you have under applicable law. For future charges, see [subscription cancellation](/refunds/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

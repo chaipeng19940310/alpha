@@ -1,96 +1,165 @@
 {
-  "title": "Signature Background Remover — Transparent PNG in Your Browser",
-  "description": "Remove paper color and shadow from a photo of your handwritten signature. Keep thin strokes and dots, and download a transparent PNG that drops straight into documents.",
-  "h1": "Remove the Background From a Handwritten Signature",
-  "heroText": "This preset removes paper color and shadow from a signature photo and hands back a transparent PNG with the ink untouched. Drop, paste or pick your photo below — it stays on this device.",
+  "title": "Free Signature Background Remover for Scans and Photos | AlphaCut",
+  "description": "Use the free signature background remover to turn a photo of your handwriting into a transparent PNG. Work on your device without uploading your signature.",
+  "h1": "Signature Background Remover",
+  "heroText": "Use the signature background remover to save your handwriting as a watermark-free transparent PNG without the paper rectangle. Free processing runs on your own device with no upload, sign-in, payment or daily limit.",
   "ctas": [
     {
-      "label": "Choose a signature photo",
-      "href": "/remove-background-from-signature/#tool",
+      "label": "Remove signature background",
+      "href": "#tool",
       "primary": true
+    },
+    {
+      "label": "Check photo tips",
+      "href": "#photo",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "worked-example",
-      "title": "What a clean signature cutout looks like",
-      "body": "The sample below is a handwritten pseudonym photographed on paper. The first image is the original photo; the second is this tool's actual export; the third is a short trim-up clip. Three things are marked so you know what to protect on your own: the pen tip where the stroke starts thin, the small dots above the letters, and the paper left inside the letter loops — those gaps must stay transparent, not white.",
-      "items": [
+      "id": "photo",
+      "title": "Photograph the ink",
+      "body": "For the signature background remover, start with dark ink on a plain white background. A ruled line crossing a letter can look like part of your handwriting.",
+      "steps": [
         {
-          "title": "The pen tip",
-          "body": "The model can thin or drop a tapering entry stroke. It is the first place to zoom after the cut."
+          "title": "Light the paper evenly",
+          "body": "Lay the sheet flat near a window. Hold your phone parallel to the sheet and move it until its shadow falls outside the writing."
         },
         {
-          "title": "The dots",
-          "body": "Small marks are easy for a model to mistake for background specks. On this sample they survive, and they should on yours."
-        },
-        {
-          "title": "The paper inside the loops",
-          "body": "The holes in letters like e, o and g stay open in the export. Paper tone left inside a loop shows up as a gray patch on any colored page."
+          "title": "Frame the whole name",
+          "body": "Before choosing the photo here, crop away nearby text in your photo app. Leave a narrow margin beyond the highest dot and the lowest loop, including any long underline."
         }
       ]
     },
     {
-      "id": "three-steps",
-      "title": "From paper photo to transparent PNG",
-      "body": "The photo is drawn on this page and processed here — no request leaves your browser, and nothing is uploaded. Then download the transparent PNG at the photo's own pixel size, printed beside the download button.",
+      "id": "check",
+      "title": "Inspect the fine strokes",
+      "body": "Open the download in a document editor and place it over a colored shape. Compare it with the original photo at the same magnification.",
       "items": [
         {
-          "title": "Drag, paste or pick the photo",
-          "body": "Drop the file onto the tool, paste it from your clipboard, or pick it from your device."
+          "title": "A broken loop",
+          "body": "Trace the turn of a cursive letter. If the gap also appears in the photo, check the paper for a skip in the ink before taking another shot."
         },
         {
-          "title": "Let the model separate ink from paper",
-          "body": "The on-device model runs in your browser and lifts the ink off the paper. The transparent-background option is already selected for you."
+          "title": "A missing dot",
+          "body": "If a dot is distinct in the original but absent from the result, the cutout lost detail. Try a closer photo so the dot occupies more pixels."
         },
         {
-          "title": "Download the transparent PNG",
-          "body": "The export keeps the photo's original pixel size, shown next to the download button so you can confirm it."
+          "title": "A white fringe",
+          "body": "A pale rim following the ink can be hard to see on a blank page. If the original looks blurry there, refocus on the pen strokes rather than the paper edge."
         }
       ]
     },
     {
-      "id": "brushes",
-      "title": "Keep faint strokes and clear the loops",
-      "body": "Two brushes finish what the model misses, and undo takes back a change that went wrong.",
-      "items": [
+      "id": "place",
+      "title": "Fit the signature line",
+      "body": "In your document, align the base of the shorter letters with the signing line. Let the tail of a letter like ‘y’ dip below it.",
+      "steps": [
         {
-          "title": "Restore thin strokes and dots",
-          "body": "If the cut drops a faint stroke or a small dot, trace the restore brush along it. The brush brings back what was drawn, at its original weight."
+          "title": "Keep the proportions",
+          "body": "Resize from a corner with the aspect ratio locked. If the name runs into the date field, reduce the whole image rather than squeezing it sideways."
         },
         {
-          "title": "Erase leftover paper tone and shadow",
-          "body": "Use the erase brush to clear gray patches of shadow or paper color between strokes and inside the letter loops, until the checkerboard preview shows through."
+          "title": "Check the final page",
+          "body": "Reopen the document you intend to send. Check that the line shows through the spaces between letters and that the bottom of the signature clears the printed name."
         }
       ]
     },
     {
-      "id": "check-the-download",
-      "title": "Check your download on a colored page",
-      "body": "The export is where mistakes surface, so check the file before it goes into a document. Reopen the downloaded PNG on a light blue page background and inspect it point by point: the pen tip, each dot, and the paper inside each loop. If the gaps between strokes show the light blue, they stayed transparent — the file is ready to drop into your document as it is. If any gap shows white or gray, reopen it in the tool and erase that patch."
+      "id": "cloud",
+      "title": "Cloud processing for difficult edges",
+      "body": "A stronger cloud model is a paid option for difficult strokes. Each cloud image sends your input to AlphaCut’s server, so review the [privacy policy](/privacy/) before sending a signature.",
+      "items": [
+        {
+          "title": "Pro",
+          "body": "Choose $6 a month or $60 a year. Both include 18 cloud images a month."
+        },
+        {
+          "title": "Credit pack",
+          "body": "Pay $2.99 once for 4 cloud images that never expire. Compare [background remover pricing](/pricing/) and [refund terms](/refunds/) before checkout."
+        },
+        {
+          "title": "Monthly allowance used up",
+          "body": "If you’ve used this month’s cloud images, continue with free processing on your device."
+        }
+      ]
     },
     {
-      "id": "use-your-own",
-      "title": "Use your own signature photo",
-      "body": "Scroll back to the tool at the top of this page and process your own photo — the preset and the brushes work the same on yours as they did on the sample. If you are cutting a logo rather than a signature, the [logo guide](/remove-background-from-logo/) covers keeping letter holes clear on the same tool."
+      "id": "start",
+      "title": "Ready to remove the paper?",
+      "body": "Choose your signature photo to begin."
     }
   ],
   "faq": [
     {
-      "question": "How should I shoot the original?",
-      "answer": "In even light with no harsh shadow across the paper. Lay the sheet flat, fill the frame with the signature, and shoot straight on so the strokes are not foreshortened."
+      "question": "Will blue ink turn black?",
+      "answer": "No. AlphaCut leaves the color of the retained ink pixels unchanged."
     },
     {
-      "question": "Why does a shadow leave gray patches?",
-      "answer": "The model reads shadow as part of the ink because it is darker than the surrounding paper. Erase those patches with the erase brush — the shadow sits between strokes or inside loops, not on the ink itself."
+      "question": "Can I use someone else’s signature?",
+      "answer": "Only use another person’s signature with their explicit permission for that specific document and purpose."
     },
     {
-      "question": "How do I keep the small dots from disappearing?",
-      "answer": "Check them right after the cut, and fill any dropped one back with the restore brush in a single short stroke."
+      "question": "Does the image verify who signed?",
+      "answer": "No. A signature image does not authenticate the signer. If the recipient requires identity verification, follow their signing process."
     },
     {
-      "question": "Why is the download a PNG and not a JPG?",
-      "answer": "JPG has no transparency — it would fill the gaps between your strokes with a solid color. PNG keeps them transparent, which is what lets the signature sit on any document background."
+      "question": "Where should I keep the file?",
+      "answer": "Store it in a private folder, outside shared templates. Send the completed document rather than a separate copy of your reusable signature."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AlphaCut Signature Background Remover",
+        "url": "https://alphacutonline.com/remove-background-from-signature/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will blue ink turn black?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. AlphaCut leaves the color of the retained ink pixels unchanged."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use someone else’s signature?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only use another person’s signature with their explicit permission for that specific document and purpose."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the image verify who signed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A signature image does not authenticate the signer. If the recipient requires identity verification, follow their signing process."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should I keep the file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Store it in a private folder, outside shared templates. Send the completed document rather than a separate copy of your reusable signature."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

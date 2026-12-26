@@ -1,201 +1,28 @@
 {
   "title": "Refunds and Cancellation | AlphaCut",
-  "description": "Cancel a plan in your account, keep it to the end of the paid period, and ask for a refund within 14 days of a charge when the plan has barely been used.",
-  "h1": "Refunds and cancellation",
-  "heroText": "You can cancel any time from your account, and a refund for a paid plan is available within 14 days of the charge when the plan has barely been used. The free cut costs nothing, so the only money to discuss is a cloud job plan.",
-  "ctas": [
-    {
-      "label": "Cancel or change your plan",
-      "href": "/account/",
-      "primary": true
-    },
-    {
-      "label": "Ask for a refund",
-      "href": "/contact/",
-      "primary": false
-    }
-  ],
+  "description": "Stop an AlphaCut Pro renewal, check what happens to remaining credits or ask for a charge to be reviewed.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "Cancel Pro to stop the next renewal. If you also want a past payment returned, request a refund separately.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cancelling-a-plan",
-      "title": "Cancelling a plan",
-      "body": "Cancelling stops a renewal rather than a period you have already paid for. The plan stays active to its end date and then ends. Cancel or change a subscription with the [Manage or cancel a subscription](/api/pay/portal) link on the pricing page, or with the \"Manage subscription\" entry in the account menu at the top right; both lead to the billing portal.",
-      "items": [
-        {
-          "title": "Cancelling a one-time pack",
-          "body": "A pack has no renewal, so there is nothing to cancel. A pack is never topped up and never expires; use its credits whenever the job needs one."
-        }
-      ]
+      "id": "cancel",
+      "title": "Stop Pro renewal",
+      "body": "Open [your account](/account/) under the sign-in you used at checkout and cancel the subscription before renewal. Your remaining subscription credits stay available through the paid period, subject to the monthly reset."
     },
     {
-      "id": "when-a-refund-is-given",
-      "title": "When a refund is given",
-      "body": "These are the cases in which money comes back, and the ones where it does not, so the answer is known before you ask.",
-      "items": [
-        {
-          "title": "Within 14 days, barely used",
-          "body": "A first charge is refunded on request within 14 days when no cloud job from that plan was finished. Ask through the [contact form](/contact/) and name the plan and the date of the charge."
-        },
-        {
-          "title": "After 14 days",
-          "body": "No refund is given after the 14 days. A cut made on the free tool costs nothing, so try the job there before paying for a plan."
-        },
-        {
-          "title": "A broken cloud job",
-          "body": "A job that fails on our side is not counted against your allowance. If a charge still looks wrong, write in and the record is corrected or the money is returned."
-        }
-      ]
+      "id": "packs",
+      "title": "One-time purchases",
+      "body": "A credit pack has no renewal to cancel. Unused pack credits never expire."
     },
     {
-      "id": "the-window",
-      "title": "14 days, first charge included",
-      "body": "Every paid plan and every credit pack can be refunded in full within 14 days of the charge. The window covers renewals too, so a yearly plan can be refunded in its first fortnight like the monthly one."
-    },
-    {
-      "id": "how-to-cancel",
-      "title": "How to cancel",
-      "body": "Cancelling is a single action in your account, and it can be done the day you subscribe.",
-      "items": [
-        {
-          "title": "Where",
-          "body": "Open the account page from the header and use the control beside your plan; it opens the payment provider's own cancellation screen."
-        },
-        {
-          "title": "What stops",
-          "body": "Your next renewal stops. The plan runs to the end of the period you already paid for."
-        },
-        {
-          "title": "What you keep",
-          "body": "Nothing is clawed back mid-period: the video jobs left in that paid period can still be used until it ends."
-        }
-      ]
-    },
-    {
-      "id": "unused-jobs",
-      "title": "What happens to jobs you have not used",
-      "body": "The two paid routes treat the rest of your allowance differently, and the difference is the point of the pack.",
-      "table": {
-        "caption": "Unused allowance, by plan type",
-        "columns": [
-          "Plan type",
-          "After the period ends",
-          "After cancelling"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Pro or Pro yearly",
-              "The 18-job allowance resets each month",
-              "Ends with the paid period you already paid for"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "4-video pack",
-              "Never expires",
-              "Never expires; the pack stays in your account"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Refunded plan",
-              "Jobs bought are removed with the refund",
-              "A refund ends access to the refunded jobs"
-            ],
-            "status": "working"
-          }
-        ]
-      }
-    },
-    {
-      "id": "how-to-ask",
-      "title": "How to ask",
-      "body": "One message with the paid account's email, the date of the charge and the amount is enough to start.",
-      "items": [
-        {
-          "title": "Where to write",
-          "body": "Use the [contact form](/contact/). It is kept by AlphaCut, so nothing is lost in a mail app."
-        },
-        {
-          "title": "What to include",
-          "body": "The email on the account, the charge date and amount, and either the clip that failed or a line on what you expected. A refusal is answered with the reason and the option to fix the job instead."
-        },
-        {
-          "title": "What happens next",
-          "body": "We reply from that form, and a refund goes back to the payment method that paid, so it arrives in your provider's usual time."
-        }
-      ]
-    },
-    {
-      "id": "scope",
-      "title": "What this policy does not cover",
-      "body": "The free photo background remover involves no charge, so there is nothing to refund there, and AlphaCut is independent: it is not affiliated with any other background-removal brand and cannot refund a purchase made on another tool."
-    },
-    {
-      "id": "how-a-refund-is-paid",
-      "title": "How a refund is paid",
-      "body": "A refund goes back to the payment method that was charged, through the payment provider, never by another route.",
-      "items": [
-        {
-          "title": "A one-time pack",
-          "body": "A pack follows the same 14-day rule as a subscription. The refund is paid by the provider like any other, and its confirmation names the pack."
-        }
-      ]
-    },
-    {
-      "id": "fees-and-terms",
-      "title": "Fees and what the refund does not cover",
-      "body": "A refund returns what was charged for the plan itself. It does not cover money you spent elsewhere, and a period with a delivered result is not refunded merely because the cut fell short of a marketplace's rules.",
-      "items": [
-        {
-          "title": "The price you paid",
-          "body": "Refunds follow the plan's price at the time of the charge as the [pricing page](/pricing/) lists it. A price change never applies to a charge already made."
-        },
-        {
-          "title": "The 14 days",
-          "body": "The window counts from the date of the charge, and the date on the receipt is the one used. A late request is answered but is not refunded."
-        },
-        {
-          "title": "Your consumer rights",
-          "body": "Nothing here takes away a right your local consumer law gives you. Where the two differ, the law decides."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "Can I get a refund after I have used some cloud jobs?",
-      "answer": "A used cloud job spends part of the plan, so a refund on a plan that has finished jobs is not given. A broken job that never finished does not count and is corrected or refunded."
-    },
-    {
-      "question": "How do I cancel a yearly plan?",
-      "answer": "In [your account](/account/), on the same screen as the renewal date. The yearly plan stays active to the end of its year and then ends; a refund inside the 14-day window follows the rules above."
-    },
-    {
-      "question": "Do the 4 credits in a $2.99 pack expire if I cancel?",
-      "answer": "No. Pack credits never expire and stay on your account after a subscription ends. They are refunded inside 14 days only while none of them has been used."
-    },
-    {
-      "question": "Will I be told before a renewal charge?",
-      "answer": "Yes. The renewal date is on the account screen and a reminder is sent a few days ahead, so a cancellation is made in time. Cancel any day before the renewal and no charge is made."
+      "id": "past",
+      "title": "Review a past payment",
+      "body": "Check the [refund policy](/refund-policy/) for purchases AlphaCut can’t deliver. Use the [refund request checklist](/refund/) to identify the charge."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refunds and Cancellation",
-    "url": "https://alphacutonline.com/refunds/",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "AlphaCut",
-      "url": "https://alphacutonline.com/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AlphaCut",
-      "url": "https://alphacutonline.com/"
-    }
+    "@type": "WebPage"
   }
 }

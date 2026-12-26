@@ -1,77 +1,47 @@
 {
-  "title": "Your Account | AlphaCut",
-  "description": "Sign in to AlphaCut to see your plan, this month's cloud jobs and your credit balance, and to cancel, change or delete your account.",
-  "h1": "Your account",
-  "heroText": "Sign in with the email you bought with to see one screen: the plan on your account, the cloud jobs this month, the credits left in a one-time pack, and the buttons to cancel, switch plans or delete everything.",
-  "ctas": [
-    {
-      "label": "Sign in to your account",
-      "href": "/account/",
-      "primary": true,
-      "action": "google_login"
-    },
-    {
-      "label": "See the plans and what they include",
-      "href": "/pricing/",
-      "primary": false
-    }
-  ],
+  "title": "Account and Cloud Images | AlphaCut",
+  "description": "Check which AlphaCut account holds your cloud purchase, what your allowance covers and how to resolve a billing mismatch.",
+  "h1": "Account and cloud images",
+  "heroText": "Sign in with the account you used at checkout to manage your cloud purchase. If you have several addresses, match the one on your receipt.",
+  "ctas": [],
   "sections": [
     {
-      "id": "plan-and-jobs-this-month",
-      "title": "Plan and jobs this month",
-      "body": "This screen holds the live numbers, so check them here rather than in an invoice.",
+      "id": "purchase",
+      "title": "Identify your purchase",
+      "body": "Only paid purchases include cloud images. Each one sends your input to the site’s server for processing with a stronger cloud model.",
       "items": [
         {
-          "title": "The plan on the account",
-          "body": "Pro monthly, Pro yearly, a one-time credit pack or no plan at all. A subscription shows the date it renews; a pack shows only its balance, because pack credits do not expire."
+          "title": "Pro",
+          "body": "$6 a month, 18 cloud images a month."
         },
         {
-          "title": "Jobs this period",
-          "body": "Cloud jobs used and the number left in the allowance, with the date the allowance resets. Free cuts made on your own device are never counted here."
+          "title": "Pro (yearly)",
+          "body": "$60 a year, 18 cloud images a month."
         },
         {
-          "title": "Credits from a pack",
-          "body": "A balance that falls as you use it and does not expire at the end of a month. A pack pays only for cloud jobs."
+          "title": "Credit pack",
+          "body": "$2.99 once, 4 cloud images once that never expire."
         }
       ]
     },
     {
-      "id": "cancel-change-or-delete",
-      "title": "Cancel, change or delete",
-      "body": "Three actions live on this screen, each one click away, and no reply from support is needed for any of them.",
-      "items": [
-        {
-          "title": "Delete the account",
-          "body": "Removes the email, the plan record and the job history. Deletion is final: credits left in a pack go with it, and the photos you cut are not kept by us in any case."
-        }
-      ]
+      "id": "used",
+      "title": "Monthly allowance used up?",
+      "body": "Continue with the [free photo background remover](/) on your own device without signing in, uploading your file or counting uses. For more cloud images, see [credit pack pricing](/pricing/)."
     },
     {
-      "id": "devices-and-sign-in",
-      "title": "Devices and sign-in",
-      "body": "One account works on any phone or computer, and a cut made there does not need the account at all. Only a cloud job or a paid allowance does. If a sign-in email does not arrive, check the spam folder, then write through the [contact form](/contact/)."
+      "id": "billing",
+      "title": "Resolve a billing mismatch",
+      "body": "If a purchase is missing, send the receipt reference, payment date and amount through the [contact form](/contact/). Never include card details or passwords."
     },
     {
-      "id": "account-data-and-privacy",
-      "title": "What the account holds about you",
-      "body": "Your email, your plan, the dates it renews or ends, and a count of cloud jobs. The photos a cloud job sent are not stored for browsing, and the free result never left your device. The [privacy page](/privacy/) says what the cloud job's photo uses and for how long."
+      "id": "renewal",
+      "title": "Stopping a renewal",
+      "body": "Review [refunds and cancellation](/refunds/) before changing your subscription. Signing out alone does not cancel a recurring payment."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Your Account",
-    "url": "https://alphacutonline.com/account/",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "AlphaCut",
-      "url": "https://alphacutonline.com/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AlphaCut",
-      "url": "https://alphacutonline.com/"
-    }
+    "@type": "WebPage"
   }
 }

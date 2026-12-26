@@ -1,104 +1,43 @@
 {
   "title": "Cookies | AlphaCut",
-  "description": "AlphaCut sets three necessary cookies: one to keep you signed in, one to protect forms, and one that remembers a closed notice. No advertising or tracking cookie.",
+  "description": "Manage cookies for AlphaCut, check what your browser stores and understand how clearing site data can affect sign-in.",
   "h1": "Cookies",
-  "heroText": "AlphaCut uses a small number of cookies, each with one job. None of them carries your photos, and none of them is used for advertising or to follow you to another site.",
-  "ctas": [
-    {
-      "label": "Use the background remover",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Read where photos go",
-      "href": "/privacy/",
-      "primary": false
-    }
-  ],
+  "heroText": "Cookies are small records your browser keeps for a website. They can help a site recognize your session as you move between pages.",
+  "ctas": [],
   "sections": [
     {
-      "id": "the-cookies-we-set",
-      "title": "The cookies we set",
-      "body": "Three cookies and no more. The first two keep you signed in; the third remembers whether you closed the site's notice.",
-      "items": [
+      "id": "session",
+      "title": "Before clearing site data",
+      "body": "Removing a session cookie can sign you out during a purchase. If you already confirmed payment, check for a receipt before trying again."
+    },
+    {
+      "id": "controls",
+      "title": "Manage browser storage",
+      "body": "Settings vary by browser and apply separately to each profile.",
+      "steps": [
         {
-          "title": "Sign-in session",
-          "body": "Tells the site that you are signed in as you move between pages. Removing it signs you out and leaves the free cut working as before."
+          "title": "Find the site",
+          "body": "Open your browser’s privacy settings and search stored site data for alphacutonline.com."
         },
         {
-          "title": "Security check",
-          "body": "Stops someone making a change through a form in your browser that you did not send. It holds nothing about your photos."
-        },
-        {
-          "title": "Notice closed",
-          "body": "Remembers that you dismissed the notice at the foot of the site, which explains these three cookies and links here. It holds no other detail and lasts a year."
+          "title": "Choose what to clear",
+          "body": "Select this domain to avoid clearing other sites. Check whether your browser groups cookies with other local storage before confirming."
         }
       ]
     },
     {
-      "id": "what-is-not-used",
-      "title": "What is not used",
-      "body": "You will not find an advertising cookie here, a pixel that reports a visit elsewhere, or a third-party script that profiles the photos you cut.",
-      "items": [
-        {
-          "title": "No adverts",
-          "body": "AlphaCut sells plans and shows no advertising. So there is no advertiser to pass a cookie to."
-        },
-        {
-          "title": "Cutting is not watched",
-          "body": "A cut is not linked to a cookie or counted against one. The tool runs in your tab, and the file stays there."
-        },
-        {
-          "title": "The payment page",
-          "body": "Checkout runs on the payment provider's own pages and the provider sets what it needs there, under its own cookie policy. AlphaCut's pages set none for a payment."
-        }
-      ]
+      "id": "privacy",
+      "title": "Photos and privacy",
+      "body": "Clearing cookies does not delete files sent to a server. Free processing keeps your file on your device without uploading it; paid cloud processing sends your input to the site’s server."
     },
     {
-      "id": "choosing-cookies",
-      "title": "Choosing your cookies",
-      "body": "All three are there to make the site work, not to learn about you, so none of them asks for a click before a photo can be cut. Your browser gives you the final say: it can block or clear every one of them.",
-      "items": [
-        {
-          "title": "Blocking them",
-          "body": "Blocked cookies still leave the free cut working. Only signing in and keeping a plan need the session cookie."
-        },
-        {
-          "title": "Clearing them",
-          "body": "Clearing cookies signs you out. Sign in again from [your account](/account/) and the plan and its job count come back."
-        },
-        {
-          "title": "Do not track",
-          "body": "A do-not-track signal changes nothing here, because nothing is tracking you in the first place."
-        }
-      ]
-    },
-    {
-      "id": "more-on-your-data",
-      "title": "More on your data",
-      "body": "What each cookie holds, what an account holds and how long it is kept are in [the privacy page](/privacy/). A question about cookies goes through the [contact form](/contact/) and is answered by the owner."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Can I use AlphaCut without signing in?",
-      "answer": "Yes. A cloud job or a paid plan needs an account, and the free full-size cut never asks for one: it runs in your browser with cookies blocked and the photo is not uploaded."
+      "id": "questions",
+      "title": "Ask about a cookie",
+      "body": "See [AlphaCut privacy information](/privacy/) or use the [contact form](/contact/) with the cookie name, browser and page where you found it. Leave out the cookie value, which may contain private session information."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookies",
-    "url": "https://alphacutonline.com/cookies/",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "AlphaCut",
-      "url": "https://alphacutonline.com/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AlphaCut",
-      "url": "https://alphacutonline.com/"
-    }
+    "@type": "WebPage"
   }
 }

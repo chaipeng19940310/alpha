@@ -1,244 +1,146 @@
 {
-  "title": "Background Remover for Photos — Free, Full Size, No Upload",
-  "description": "Remove a photo’s background in your browser without uploading it. Touch up the edges and download a transparent PNG at the original pixel size. No sign-up.",
-  "h1": "Free background remover",
-  "heroText": "Drop a photo on AlphaCut and get its subject cut out at the exact pixel size you shot, as a transparent PNG. The free cut runs on your own device, so nothing is uploaded and you can make as many cuts as you want.",
+  "title": "Free Background Remover for Photos | AlphaCut",
+  "description": "Use AlphaCut’s free background remover on your device. Get a watermark-free transparent PNG without signing in or uploading your photo.",
+  "h1": "Photo Background Remover",
+  "heroText": "Choose a photo to get a watermark-free transparent PNG with AlphaCut’s free background remover, right on your device with no upload, sign-in, payment or daily limit.",
   "ctas": [
     {
-      "label": "Choose a photo",
+      "label": "Remove the background",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See plans and credits",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "tool-overview",
-      "title": "Cut out your photo",
-      "body": "This is the whole tool: drop a photo, watch the subject separate from the background, fix the edges with the brush, then download. Nothing to install and no sign-in before your first cut."
-    },
-    {
-      "id": "answer-first",
-      "title": "What you get back",
-      "body": "A background remover should hand you a file you can use, not a preview. AlphaCut returns a transparent PNG at the photo's own pixel size, with a real alpha channel instead of a white box faked onto the image. If you want the details first, [how background removal works](/transparent-png/) explains the format.",
-      "component": "alpha-demo"
-    },
-    {
-      "id": "three-steps",
-      "title": "Four steps, about a minute",
-      "body": "Most cuts go through in four steps, and each one stays on the page you are on.",
-      "steps": [
+      "id": "choose",
+      "title": "Pick the clearest shot",
+      "body": "If you have several photos of the same object, compare the smallest detail you need to keep. A sharp zipper pull tells you more about the shot than a large patch of fabric does.",
+      "items": [
         {
-          "title": "Choose the photo",
-          "body": "Drag it in, paste it, or pick it from your files. It is drawn on the page and no request leaves your browser."
+          "title": "Framing",
+          "body": "Leave a little space around the subject. A bicycle wheel touching the edge of the frame can look flat on one side once the street behind it disappears."
         },
         {
-          "title": "Let your device work it out",
-          "body": "A background removal model runs in your browser and marks the subject, keeping partly transparent amounts at hair and fur edges. On a phone expect tens of seconds; a laptop is quicker."
+          "title": "Separation",
+          "body": "Look for a gap between objects. A plant leaf crossing a chair leg makes it hard to tell which outline belongs to the chair."
         },
         {
-          "title": "Fix what is left",
-          "body": "Erase a stray patch of background or restore a strand of hair with the brush, then undo if you change your mind."
-        },
-        {
-          "title": "Download the PNG",
-          "body": "The pixel count is printed beside the button, so you can check the download matches your original before you use it."
+          "title": "File quality",
+          "body": "Use the camera original rather than a screenshot of a message. Zoom in on diagonal lines to spot blocks of color left by compression."
         }
       ]
     },
     {
       "id": "examples",
-      "title": "Real before-and-after examples",
-      "body": "Try one of the existing sample photos in the tool to compare the original with its actual cutout. The hands and product stay in frame while the backdrop disappears; the marketplace and studio samples show how the cut follows the product outline.",
-      "component": "examples",
-      "examples": [
+      "title": "Check a headphone cutout",
+      "body": "Imagine a pair of wired headphones lying on a wooden desk. Follow the cable from one end to the other before deciding whether the cutout is ready for a product listing.",
+      "steps": [
         {
-          "src": "/images/home-hands-crop.png",
-          "alt": "Hands holding a product against a plain background",
-          "caption": "Hands and a product · Ron Lach via Pexels"
+          "title": "Start at the plug",
+          "body": "Find the metal tip and the small rubber sleeve where the wire begins. Check the original to see how far the sleeve extends. A shortened plug can look quite convincing until you put the two pictures side by side."
         },
         {
-          "src": "/images/home-marketplace-listing.png",
-          "alt": "A product photographed for a marketplace listing",
-          "caption": "Marketplace listing · Alexey Demidov via Pexels"
+          "title": "Trace the loops",
+          "body": "Look inside every loop of cable for patches of wood grain. At a crossing, follow the upper wire straight through the junction. The lower wire should meet it on both sides without a break."
         },
         {
-          "src": "/images/studio-product-shoot.png",
-          "alt": "A studio product shot on a seamless background",
-          "caption": "Studio product shot · Alexey Demidov via Pexels"
+          "title": "Look inside the headband",
+          "body": "The desk should disappear from the wide opening above the ear cups. The fabric inside each ear pad belongs to the headphones, even if its color happens to match the wood underneath."
         }
       ]
     },
     {
-      "id": "export-formats",
-      "title": "Export formats for photos and videos",
-      "body": "Photo and video workflows are separate.",
+      "id": "alpha",
+      "title": "Test the empty space",
+      "body": "A photo viewer may show white behind a cutout. To see what the file actually contains, download it and open it in an editor that supports layers.",
+      "steps": [
+        {
+          "title": "Put a color underneath",
+          "body": "Add a bright blue layer below the picture. The removed background is fully transparent, so the blue should show through at full strength. If you see a fixed grid of squares instead, check that you opened the download rather than a screenshot."
+        },
+        {
+          "title": "Read the alpha channel",
+          "body": "Alpha is the part of the file that records each pixel’s opacity. A value of zero means the pixel is invisible. Intermediate values along a curve can smooth its outline, so don’t erase every soft pixel you find."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What the photo determines",
+      "body": "The background remover leaves the colors of retained subject pixels unchanged. That matters when the old surroundings affect the appearance of the object itself.",
       "items": [
         {
-          "title": "Photos: transparent PNG",
-          "body": "The free background remover keeps the original pixel dimensions and saves a watermark-free PNG with transparency. Use the [transparent PNG guide](/transparent-png/) to check the result against light and dark backgrounds. For a wordmark or emblem, the page that shows how to [remove background from a logo](/remove-background-from-logo/) keeps the letter holes clear and the thin strokes intact."
+          "title": "Reflected color",
+          "body": "A red table can tint the underside of a silver watch. Cutting away the table leaves the reflection in the metal. Photograph the watch on a neutral surface for a different reflection."
         },
         {
-          "title": "Videos: separate workflow",
-          "body": "For clips, see the dedicated [video background remover](/video-background-remover/). The photo tool’s PNG download does not apply to video."
+          "title": "Clear materials",
+          "body": "A patterned wall seen through a glass bottle bends around its sides. For a simpler cutout, start with plain paper behind the bottle and keep bright highlights on the glass."
+        },
+        {
+          "title": "Hidden details",
+          "body": "A hand holding a pendant hides part of the chain. No cutout can restore links that the camera never saw. Lay the necklace flat for a complete view."
         }
       ]
     },
     {
-      "id": "free-credits-and-price",
-      "title": "Free photo cuts and cloud pricing",
-      "body": "The on-device photo cut needs no account and has no daily limit. Cloud processing is separate; check the applicable quote before starting a paid job.",
-      "component": "credit-prices",
-      "closing": "Prices and allowances come from the same plan table used at checkout."
-    },
-    {
-      "id": "limits-and-privacy",
-      "title": "Where your photo goes",
-      "body": "The free cut is made on-device, inside the tab you are looking at, so your file is never uploaded for it. That also sets the honest limits: a slow phone makes you wait, and hard edges may come out rough.",
+      "id": "cloud",
+      "title": "When fine edges matter",
+      "body": "If the free result loses fine curls or fur, a stronger cloud model is a paid option. Each cloud image sends your input to the site’s server.",
       "items": [
         {
-          "title": "Nothing to clean up",
-          "body": "No account, no daily count and no watermark. A viewer of a picture you later publish sees the result, not our name."
+          "title": "Regular editing",
+          "body": "Pro costs $6 a month or $60 a year. Both options include 18 cloud images a month."
         },
         {
-          "title": "The device has the final say",
-          "body": "A recent phone or laptop copes; a very old browser may not run the model at all, and an extreme photo can take a while."
+          "title": "Occasional photos",
+          "body": "The credit pack costs $2.99 once for 4 cloud images that never expire. Compare [cloud plans and billing](/pricing/) before you buy."
         },
         {
-          "title": "When you choose the cloud",
-          "body": "Only the paid route sends your input to our server, and only after you pick it. Paid plans and their credits are on the [pricing page](/pricing/)."
+          "title": "After the monthly allowance",
+          "body": "If you’ve used this month’s cloud images, continue on your device or use a credit pack for additional photos."
         }
       ]
     },
     {
-      "id": "result-moment-offer",
-      "title": "If the edges are not good enough",
-      "body": "Your free result is yours the moment it appears and nothing asks you to pay for it. For the photos that need more, the paid route runs the same photo through a stronger cloud model and hands back cleaner hair and glass edges. Each cloud use spends one credit, and the [plans page](/pricing/) shows what a credit costs. Buying is one checkout, and the account it creates is how your credits stay with you.",
-      "table": {
-        "caption": "The free cut and the cloud refine, side by side",
-        "columns": ["", "Free cut", "Cloud refine"],
-        "rows": [
-          { "cells": ["Where it runs", "In your browser, on this device", "On our server, after you choose it"] },
-          { "cells": ["What it costs", "Nothing, no account needed", "One credit per photo"] },
-          { "cells": ["Best for", "Fast full-size cut-outs", "Hair, fur and glass edges"] }
-        ]
-      }
-    }
-  ],
-  "faq": [
-    {
-      "question": "Is the free background remover really free at full size?",
-      "answer": "Yes. The free cut runs in your browser at the photo's original pixel size and downloads as a transparent PNG with no watermark. There is no account and no daily limit, and the file never leaves your device."
+      "id": "reuse",
+      "title": "Keep a reusable master",
+      "body": "Save the cutout separately from the original and any finished designs. Give each version a name that identifies the subject and the view, such as headphones-side-cutout.png.",
+      "items": [
+        {
+          "title": "Store listing",
+          "body": "For a catalog that requires a solid backdrop, follow the [white background guide](/white-background/). Keep the listing copy in a separate folder so it won’t replace your master."
+        },
+        {
+          "title": "Profile picture",
+          "body": "Try a circular crop in your destination app. Move the portrait down slightly if the circle clips the top of the hair, then check both shoulders."
+        },
+        {
+          "title": "Presentation slide",
+          "body": "Place the subject beside a heading with the face turned toward the words. Leave enough room for the longest line of text when the slide is projected."
+        }
+      ]
     },
     {
-      "question": "Do I need to sign up?",
-      "answer": "Not to run a cut. Photos go through the browser without an account; you only sign in when you buy credits, because the account is what carries them between visits and devices."
-    },
-    {
-      "question": "Why is the first cut slower than the second?",
-      "answer": "The background removal model has to arrive in your browser the first time you use it. Your browser caches it afterwards, so later cuts in the same browser start working straight away."
-    },
-    {
-      "question": "Can I use a cut-out photo commercially?",
-      "answer": "As the owner of the photo you brought and the result you made, you may use the download for your product photos, listings and print files, including the ones you sell. AlphaCut claims no rights over your photo or the result."
-    },
-    {
-      "question": "Does it work on a phone?",
-      "answer": "It runs on modern mobile browsers. A phone is slower than a laptop for the free cut, so give it a moment and keep the tab open while it works. The [transparent PNG guide](/transparent-png/) has notes on what a phone can and cannot handle."
-    },
-    {
-      "question": "What happens if my photo has no clear subject?",
-      "answer": "A busy background with no obvious person or object leaves the model unsure, and the cut may take in background you did not want. Erase it with the brush, or use the cloud route on a [paid plan](/pricing/) where the model handles harder edges."
+      "id": "start",
+      "title": "Try your photo",
+      "body": "Start with the shot you want to use."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": "https://alphacutonline.com/#organization",
-        "name": "AlphaCut",
-        "url": "https://alphacutonline.com/",
-        "description": "An independent background remover that cuts photos out in the visitor's browser and sells cloud refinements for harder edges."
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://alphacutonline.com/#website",
-        "name": "AlphaCut",
-        "url": "https://alphacutonline.com/",
-        "publisher": {
-          "@id": "https://alphacutonline.com/#organization"
-        }
-      },
-      {
         "@type": "SoftwareApplication",
-        "@id": "https://alphacutonline.com/#app",
         "name": "AlphaCut",
         "url": "https://alphacutonline.com/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern browser",
-        "description": "A background remover that runs in the visitor's browser and returns a transparent PNG at the photo's original pixel size.",
-        "publisher": {
-          "@id": "https://alphacutonline.com/#organization"
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
         }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://alphacutonline.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is the free background remover really free at full size?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The free cut runs in your browser at the photo's original pixel size and downloads as a transparent PNG with no watermark. There is no account and no daily limit, and the file never leaves your device."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need to sign up?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Not to run a cut. Photos go through the browser without an account; you only sign in when you buy credits, because the account is what carries them between visits and devices."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why is the first cut slower than the second?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The background removal model has to arrive in your browser the first time you use it. Your browser caches it afterwards, so later cuts in the same browser start working straight away."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use a cut-out photo commercially?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "As the owner of the photo you brought and the result you made, you may use the download for your product photos, listings and print files, including the ones you sell. AlphaCut claims no rights over your photo or the result."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it work on a phone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It runs on modern mobile browsers. A phone is slower than a laptop for the free cut, so give it a moment and keep the tab open while it works. The transparent PNG guide has notes on what a phone can and cannot handle."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens if my photo has no clear subject?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A busy background with no obvious person or object leaves the model unsure, and the cut may take in background you did not want. Erase it with the brush, or use the cloud route on a paid plan where the model handles harder edges."
-            }
-          }
-        ]
       }
     ]
   }

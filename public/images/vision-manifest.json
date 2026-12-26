@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T03:12:19.447Z",
+  "updatedAt": "2026-12-21T12:23:46.319Z",
   "assets": {
     "/images/account-balance-mat.png": {
       "path": "/images/account-balance-mat.png",
@@ -235,6 +235,40 @@
       "annotatedAt": "2026-12-03T03:12:19.447Z",
       "sourceEtag": "a4b2eadbf0afd6725bdf078589e696f4"
     },
+    "/images/pale-mug.png": {
+      "path": "/images/pale-mug.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#3a2513",
+        "#181e1a",
+        "#232721",
+        "#563b25",
+        "#462a13"
+      ],
+      "contentDescription": "White ceramic mug with a green siren logo and an open handle, a metal spoon inside, standing on a wooden table with a dark blurred background.",
+      "subjectTags": [
+        "mug",
+        "ceramic",
+        "coffee",
+        "logo",
+        "table",
+        "spoon"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T12:23:46.319Z",
+      "sourceEtag": "095875f332891900b73bb4a2e4562d39"
+    },
     "/images/pricing-plans-desk.png": {
       "path": "/images/pricing-plans-desk.png",
       "width": 1880,
@@ -338,6 +372,40 @@
       "annotatedAt": "2026-12-01T19:22:47.444Z",
       "sourceEtag": "fe729df76caeb94146e5b521fb692b15"
     },
+    "/images/thin-strap.png": {
+      "path": "/images/thin-strap.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#fefefe",
+        "#63748d",
+        "#67686a",
+        "#b8babb",
+        "#7e8ea3"
+      ],
+      "contentDescription": "Woman in a blue denim dress wearing a yellow crocodile-textured handbag with a thin shoulder strap and gold chain, on a white studio background.",
+      "subjectTags": [
+        "handbag",
+        "yellow",
+        "strap",
+        "fashion",
+        "denim",
+        "model"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T12:23:46.319Z",
+      "sourceEtag": "b11d0ad3de791a81cd25cc99e8b25bf5"
+    },
     "/images/video-cleanup-hands.png": {
       "path": "/images/video-cleanup-hands.png",
       "width": 1880,
@@ -373,6 +441,6 @@
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-03T03:12:19.447Z"
+    "lastVlmSuccessAt": "2026-12-21T12:23:46.319Z"
   }
 }
