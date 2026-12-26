@@ -4,20 +4,7 @@ import { SiteChrome } from "@/components/site/SiteChrome";
 import { DocBody } from "@/components/site/DocBody";
 import termsJson from "../../content/terms.json";
 
-const content = {
-  ...termsJson,
-  sections: termsJson.sections.map(section => {
-    if (!section.items || section.id === "the-service") return section;
-    const { items, ...clause } = section;
-    return {
-      ...clause,
-      table: {
-        columns: ["Topic", "What the terms say"],
-        rows: items.map(({ title, body }) => ({ cells: [title, body] })),
-      },
-    };
-  }),
-} as unknown as PageContent & { h1?: string; heroText?: string };
+const content = termsJson as unknown as PageContent & { h1?: string; heroText?: string };
 
 export default function TermsPage({ route, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   return (

@@ -46,7 +46,7 @@ export default function RemoveBackgroundFromLogoPage({ route, content, config }:
       <div className="ac-wrap pg-return">
         <div className="pg-return-inner">
           <p className="pg-return-hint">Cutting a handwritten signature instead of a logo? The <Link href="/remove-background-from-signature/">signature background remover</Link> presets this same tool for thin strokes, dots and open letter loops.</p>
-          <a className="pg-return-cta" href={content.ctas[0].href}>{content.ctas[0].label}</a>
+          <a className="pg-return-cta" href="#tool">{t.logoReturn}</a>
         </div>
       </div>
     </SiteChrome>

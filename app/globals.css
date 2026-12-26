@@ -9,7 +9,12 @@
   --ac-gutter: 28px;
   --ac-seam: 84px;
   --ac-seam-sm: 52px;
-  --ac-ink-soft: #565d59;
+  --ac-ink-soft: #315650;
+  --line-strong: #315650;
+  --accent-deep: #00483f;
+  --accent-press: #00352f;
+  --radius-frame: 24px;
+  --radius-control: 12px;
   --ac-check-a: #ffffff;
   --ac-check-b: #dfe3dc;
   /* one measure for reading text, one for headings, everywhere */

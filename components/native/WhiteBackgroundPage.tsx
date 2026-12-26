@@ -25,7 +25,6 @@ export default function WhiteBackgroundPage({ route, content: pageContent, confi
       <div className="ac-wrap pg-return">
         <div className="pg-return-inner">
           <a className="pg-return-cta" href={c.ctas[0].href}>{c.ctas[0].label}</a>
-          <a className="ss-secondary" href={c.ctas[1].href}>{c.ctas[1].label}</a>
         </div>
       </div>
     </SiteChrome>

@@ -835,7 +835,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
           )}
 
           {samples && samples.length > 0 && (
-            <div className="ac-sample" data-product-demo={demoSample ? "public-sample" : undefined}>
+            <div data-shipsite-sample="true" className="ac-sample" data-product-demo={demoSample ? "public-sample" : undefined}>
               <span>{t.toolSampleLead}</span>
               {samples.map((sample) => (
                 <button

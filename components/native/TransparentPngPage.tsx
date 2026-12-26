@@ -1,7 +1,7 @@
 import type { PageContent, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteChrome } from "@/components/site/SiteChrome";
-import { Faq, PageHero, Sections, type Section } from "@/components/site/PageParts";
+import { PageHero, Sections, type Section } from "@/components/site/PageParts";
 import transparentPngJson from "../../content/transparent-png.json";
 
 const content = transparentPngJson;
@@ -25,10 +25,6 @@ export default function TransparentPngPage({ config }: { route: Route; content: 
         </figure>
       </PageHero>
       <Sections sections={content.sections as Section[]} />
-      <Faq items={content.faq} title="Transparent PNG questions" />
-      <div className="ac-wrap pg-return">
-        <a className="pg-return-cta" href={content.ctas[0].href}>{content.ctas[0].label}</a>
-      </div>
     </SiteChrome>
   );
 }

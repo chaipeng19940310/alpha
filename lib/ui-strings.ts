@@ -7,6 +7,8 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
+  logoReturn: "Remove a logo background",
+  chunkRetry: "Part of the editor couldn’t load. Check your connection and retry the action. Your work is still here.",
   // chrome
   skipToContent: "Skip to content",
   menuLabel: "Menu",
