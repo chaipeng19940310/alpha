@@ -9,7 +9,7 @@ import contactJson from "../../content/contact.json";
 const content = contactJson as unknown as PageContent & { h1?: string; heroText?: string };
 
 // The contact page: the form is the page's subject, so it sits inside the first
-// screen beside a short note on what a useful message carries; the longer copy
+// screen below a short note on what a useful message carries; the longer copy
 // (what we can and cannot help with) reads underneath.
 export default function ContactPage({ config, route }: { route: Route; content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language || "en");
@@ -18,10 +18,7 @@ export default function ContactPage({ config, route }: { route: Route; content: 
   return (
     <SiteChrome config={config} path="/contact/">
       <PageHero title={content.h1 ?? content.title} lead={content.heroText} wide>
-        <div className="ac-contact-grid">
-          <div className="ac-contact-card">
-            <ContactForm language={config.language} />
-          </div>
+        <div className="ss-stack">
           <aside className="ac-contact-side">
             <p className="ac-contact-side-h">{t.contactSideTitle}</p>
             <ul className="ac-list ac-contact-side-list">
@@ -30,6 +27,9 @@ export default function ContactPage({ config, route }: { route: Route; content: 
               <li>{t.contactSideDelete}</li>
             </ul>
           </aside>
+          <div className="ac-contact-card">
+            <ContactForm language={config.language} />
+          </div>
         </div>
         {route.lastModified ? (
           <p className="pg-hero-note">

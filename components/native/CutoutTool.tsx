@@ -837,22 +837,24 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
           {samples && samples.length > 0 && (
             <div data-shipsite-sample="true" className="ac-sample" data-product-demo={demoSample ? "public-sample" : undefined}>
               <span>{t.toolSampleLead}</span>
-              {samples.map((sample) => (
-                <button
-                  key={sample.src}
-                  type="button"
-                  className="ss-quiet ac-sample-link"
-                  data-demo-sample={demoSample ? "" : undefined}
-                  onClick={async () => {
-                    const response = await fetch(sample.src);
-                    const blob = await response.blob();
-                    const file = new File([blob], sample.src.split("/").pop() ?? "sample.png", { type: blob.type || "image/png" });
-                    await accept(file, true);
-                  }}
-                >
-                  {sample.label}
-                </button>
-              ))}
+              <div className="ss-cluster">
+                {samples.map((sample) => (
+                  <button
+                    key={sample.src}
+                    type="button"
+                    className="ss-quiet ac-sample-link"
+                    data-demo-sample={demoSample ? "" : undefined}
+                    onClick={async () => {
+                      const response = await fetch(sample.src);
+                      const blob = await response.blob();
+                      const file = new File([blob], sample.src.split("/").pop() ?? "sample.png", { type: blob.type || "image/png" });
+                      await accept(file, true);
+                    }}
+                  >
+                    {sample.label}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
         </div>

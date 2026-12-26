@@ -370,6 +370,7 @@ button[data-download]:disabled { opacity: 1; background: var(--ac-ink-soft); col
 .ac-fact strong { font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; font-size: 16px; }
 .ac-fact span { color: var(--ac-ink-soft); }
 
+.ac-sample-link { cursor: pointer; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; min-height: 24px; }
 .ac-sample {
   display: flex;
   flex-wrap: wrap;
@@ -514,7 +515,6 @@ button[data-download]:disabled { opacity: 1; background: var(--ac-ink-soft); col
 
 /* ---- contact ---- */
 
-.ac-contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 44px; align-items: start; }
 .ac-form { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
 .ac-field { display: flex; flex-direction: column; gap: 6px; }
 .ac-label { font-size: 14px; font-weight: 600; }
@@ -582,11 +582,12 @@ button[data-download]:disabled { opacity: 1; background: var(--ac-ink-soft); col
 @media (max-width: 1040px) {
   .ac-tool-grid { grid-template-columns: minmax(0, 1fr); }
   .ac-tool-side { padding-top: 4px; }
-  .ac-split, .ac-contact-grid, .ac-legal { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .ac-split, .ac-legal { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .ac-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
+  .ac-sample-link { min-height: 40px; }
   :root { --ac-gutter: 18px; --ac-seam: 52px; --ac-seam-sm: 34px; }
   .ac-nav, .ac-account { display: none; }
   .ac-menu-toggle { display: inline-flex; }

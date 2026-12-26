@@ -83,13 +83,13 @@ export default function PricingPage({ route, config }: { route: Route; content: 
       {sections.map((section) =>
         section.id === "plans" ? (
           <section className="pg-section" id="plans" key="plans" aria-labelledby="plans-h">
-            <div className="ac-wrap pg-section-inner">
+            <div className="ac-wrap ss-stack">
               <div className="pg-section-head">
                 <h2 className="pg-h2" id="plans-h">
                   {section.title}
                 </h2>
               </div>
-              <div className="pg-section-body">
+              <div className="ss-stack">
                 {section.body ? <p className="ac-p">{inline(section.body)}</p> : null}
                 <PlanCards items={section.items ?? []} />
                 <p className="ac-manage-line">
