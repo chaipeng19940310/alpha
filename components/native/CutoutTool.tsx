@@ -167,7 +167,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
 
   const [phase, setPhase] = useState<Phase>("idle");
   const [photo, setPhoto] = useState<Loaded | null>(null);
-  const [clip, setClip] = useState<{ name: string } | null>(null);
+  const [clip, setClip] = useState<File | null>(null);
   const [progress, setProgress] = useState<{ stage: string; value: number; note?: string }>({ stage: "decode", value: 0 });
   const [cut, setCut] = useState<Cutout | null>(null);
   const [preview, setPreview] = useState<string>("");
@@ -457,27 +457,25 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       if (running.current) return;
       invalidate();
       const selection = epoch.current;
-      const isVideo = file.type.startsWith("video/");
+      const isVideo = file.type.startsWith("video/") || (videoMode && !file.type && /[.](mp4|mov|webm)$/i.test(file.name));
+      if (videoMode && !isVideo) {
+        fail("notVideo");
+        return;
+      }
       if (!isVideo && !file.type.startsWith("image/")) {
         fail("format");
         return;
       }
       if (isVideo) {
-        // The file type picks the path: a clip is a cloud job, so the box
-        // answers with the two video exports instead of a task question.
         setPhoto(null);
         setCut(null);
         setPreview("");
         setWriting(false); setWriteError(false); setPng(null);
         setError(null);
         setStrokes([]);
-        setClip({ name: file.name || "clip" });
+        setClip(file);
         setPhase("idle");
-        setAnnounce(formatMessage(t.toolClipChosen, { name: file.name || "clip" }));
-        return;
-      }
-      if (videoMode) {
-        fail("notVideo");
+        setAnnounce(videoMode ? "Video selected for local preview." : formatMessage(t.toolClipChosen, { name: file.name || "clip" }));
         return;
       }
       if (file.size > MAX_FILE_BYTES) {
@@ -739,10 +737,12 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
           )}
 
           <p className="ac-quote" data-quote={emptyHint && !photo && !clip ? undefined : true}>
-            {clip ? (quoteVideo ?? t.toolQuoteVideo) : photo || !emptyHint ? quote : emptyHint}
+            {videoMode ? quote : clip ? (quoteVideo ?? t.toolQuoteVideo) : photo || !emptyHint ? quote : emptyHint}
           </p>
 
-          {clip ? (
+          {clip && videoMode ? (
+            <VideoAvailability file={clip} />
+          ) : clip ? (
             <div className="ac-video-panel">
               <h3 className="ac-video-title">{t.toolVideoTitle}</h3>
               <p className="ac-video-body">{t.toolVideoBody}</p>
@@ -1003,6 +1003,37 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       <p className="ac-live" role="status" aria-live="polite">
         {announce}
       </p>
+    </div>
+  );
+}
+
+function VideoAvailability({ file }: { file: File }) {
+  const [source, setSource] = useState("");
+  const [unreadable, setUnreadable] = useState(false);
+  const [checks, setChecks] = useState(0);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const url = URL.createObjectURL(file);
+    setSource(url);
+
+    setUnreadable(false);
+    return () => URL.revokeObjectURL(url);
+  }, [file, attempt]);
+  useEffect(() => setChecks(0), [file]);
+
+  return (
+    <div className="ac-video">
+      <p style={{ overflowWrap: "anywhere" }}>Original · {file.name} · {formatBytes(file.size)}</p>
+      {source && <video key={source} src={source} controls playsInline preload="metadata" aria-label="Original clip" style={{ maxWidth: "100%", maxHeight: "24vh" }} onError={() => setUnreadable(true)} />}
+      {unreadable && <p role="alert">This browser couldn’t preview the original. Try an H.264 MP4 for playback. <button type="button" className="ss-secondary" onClick={() => setAttempt(n => n + 1)}>Retry preview</button></p>}
+      <div className="ac-tool-actions">
+        <button type="button" className="ss-primary primary" onClick={() => setChecks(n => n + 1)}>
+          {checks ? "Show export options again" : "Check video background removal"}
+        </button>
+      </div>
+      <p role="status" className="ac-hint"><span key={checks}>{checks
+        ? "Full-video background removal is unavailable. Nothing was uploaded or charged. Your clip stays selected here. For transparent video, use an editor with subject masking and alpha export."
+        : "Local preview only. Full-video background removal is unavailable here."}</span></p>
     </div>
   );
 }

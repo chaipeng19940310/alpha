@@ -16,17 +16,12 @@ export default function VideoBackgroundRemoverPage({ config }: { route: Route; c
   return (
     <SiteChrome config={config} path="/video-background-remover/">
       <PageHero title={content.h1 ?? content.title} wide>
-        <CutoutTool t={t} quote={t.toolQuoteVideo} mode="video" id="tool" />
+        <CutoutTool t={t} quote="Full-video removal is unavailable · Local preview only · No credits charged" mode="video" id="tool" />
         {content.heroText && <p className="ac-lead pg-lead">{inline(content.heroText)}</p>}
-        <p className="pg-hero-note">
-          {inline(
-            "The clip above is matted frame by frame in [cloud refine](/pricing/) — the quote above the tool is what one video costs, and a job that fails costs nothing.",
-          )}
-        </p>
       </PageHero>
       <Sections sections={sections} bandFrom={2} />
       <Faq items={content.faq} title="Video background: questions" />
-      <ToolReturn label={t.toolStart} hint="Choose a clip above, then send it through cloud refine." />
+      <ToolReturn label={t.toolVideoChoose} hint="Return to the video tool to check your clip." />
     </SiteChrome>
   );
 }
