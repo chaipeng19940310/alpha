@@ -271,7 +271,7 @@ img { max-width: 100%; }
 button[data-download]:disabled { opacity: 1; background: var(--ac-ink-soft); color: white; cursor: not-allowed; }
 .ac-working-bytes { font-size: 13px; font-weight: 500; color: var(--ac-ink-soft); font-variant-numeric: tabular-nums; }
 .ac-progress { position: relative; height: 10px; overflow: hidden; border: 1px solid var(--line); }
-.ac-progress > span { display: block; height: 100%; }
+.ac-progress > span { display: block; height: 100%; background: currentColor; }
 .ac-progress-notes { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ac-ink-soft); user-select: none; -webkit-user-select: none; }
 
 /* ---- result ---- */

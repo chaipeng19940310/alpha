@@ -1,3 +1,4 @@
+import { TrackingBoundary } from "@/components/site/TrackingBoundary";
 // Importing globals.css is what pulls the Tailwind theme into Next's CSS
 // pipeline (compiled, hashed, and linked into the document head). PageRenderer
 // owns <html>/<head>, but Next 16 hoists imported stylesheets into the
@@ -20,8 +21,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   // lib/site-config.json (components/site/SiteAnalytics.tsx renders nothing).
   return (
     <>
-      <SiteAnalytics />
-      <SiteMeasurement />
+      <TrackingBoundary><SiteAnalytics /></TrackingBoundary>
+      <TrackingBoundary><SiteMeasurement /></TrackingBoundary>
       {children}
     </>
   );

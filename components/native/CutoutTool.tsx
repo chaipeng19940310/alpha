@@ -154,9 +154,11 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   const stageRef = useRef<HTMLCanvasElement | null>(null);
   const epoch = useRef(0);
   const running = useRef(false);
+  const exportOnSuccess = useRef(false);
   const decoded = useRef<Awaited<ReturnType<typeof decodeFile>> | null>(null);
   const invalidate = useCallback(() => {
     ++epoch.current;
+    exportOnSuccess.current = false;
     running.current = false;
     const source = decoded.current?.source;
     if (source && 'close' in source) source.close();
@@ -369,13 +371,14 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     [paint],
   );
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (saveImmediately = false) => {
     if (!photo) {
       inputRef.current?.focus();
       return;
     }
     if (running.current) return;
     running.current = true;
+    exportOnSuccess.current = saveImmediately;
     const id = ++epoch.current;
     const stale = () => id !== epoch.current;
     let image = decoded.current;
@@ -429,6 +432,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         await encodePng(result, "transparent", work, stale);
       } catch {
         if (!stale()) {
+          exportOnSuccess.current = false;
           setWriteError(true);
           setPhase("result");
         }
@@ -641,6 +645,12 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     link.remove();
   };
 
+  useEffect(() => {
+    if (!exportOnSuccess.current || phase !== "result" || !png || !cut || writing || writeError) return;
+    exportOnSuccess.current = false;
+    download();
+  }, [phase, png, cut, writing, writeError, download]);
+
   const startOver = () => {
     invalidate();
     setPhoto(null);
@@ -664,9 +674,10 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     <div
       className="ac-tool-frame ss-tool"
       id={id}
-      data-capability="cutout-photo"
+      data-capability={videoMode ? "cutout-photo" : "cutout"}
       data-operation="cutout"
       data-state={phase}
+      aria-busy={working}
       data-error={error ? error.reason : undefined}
     >
       <div className="ac-tool-grid">
@@ -715,7 +726,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
                 </svg>
                 <span className="ac-drop-title">{photo ? t.toolChooseAnother : t.toolDropTitle}</span>
                 <span className="ac-drop-sub">{t.toolDropOr}</span>
-                <span className="ac-choose">{t.toolChoose}</span>
+                <label htmlFor={fileId} className="ac-choose">{t.toolChoose}</label>
                 {!emptyHint && <span className="ac-drop-formats">{t.toolFormats}</span>}
               </>
             )}
@@ -758,9 +769,9 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
               <p className="ac-hint">{t.toolVideoKeep}</p>
             </div>
           ) : working ? (
-            <div className="ac-working" data-tool-result data-state="working">
-              <div className="ac-working-stage">
-                <span>{stageLine}</span>
+            <div className="ac-working" data-state="working">
+              <div role="status" className="ac-working-stage">
+                <span>Processing, please wait<br /><small>{stageLine}</small></span>
                 <span className="ac-working-bytes">{progress.note ?? ""}</span>
               </div>
               <div
@@ -809,6 +820,11 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
                   }}
                 >
                   {primaryLabel}
+                </button>
+              )}
+              {!videoMode && ready && phase === "ready" && (
+                <button type="button" className="ss-secondary" onClick={() => void start(true)}>
+                  {t.toolDownload}
                 </button>
               )}
               {!photo && !emptyHint && !videoMode && <p className="ac-tool-hint">{t.toolStartHint}</p>}
@@ -1010,7 +1026,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
 function VideoAvailability({ file }: { file: File }) {
   const [source, setSource] = useState("");
   const [unreadable, setUnreadable] = useState(false);
-  const [checks, setChecks] = useState(0);
+  const [expanded, setExpanded] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const url = URL.createObjectURL(file);
@@ -1019,7 +1035,7 @@ function VideoAvailability({ file }: { file: File }) {
     setUnreadable(false);
     return () => URL.revokeObjectURL(url);
   }, [file, attempt]);
-  useEffect(() => setChecks(0), [file]);
+  useEffect(() => setExpanded(false), [file]);
 
   return (
     <div className="ac-video">
@@ -1027,13 +1043,19 @@ function VideoAvailability({ file }: { file: File }) {
       {source && <video key={source} src={source} controls playsInline preload="metadata" aria-label="Original clip" style={{ maxWidth: "100%", maxHeight: "24vh" }} onError={() => setUnreadable(true)} />}
       {unreadable && <p role="alert">This browser couldn’t preview the original. Try an H.264 MP4 for playback. <button type="button" className="ss-secondary" onClick={() => setAttempt(n => n + 1)}>Retry preview</button></p>}
       <div className="ac-tool-actions">
-        <button type="button" className="ss-primary primary" onClick={() => setChecks(n => n + 1)}>
-          {checks ? "Show export options again" : "Check video background removal"}
+        <button type="button" className="ss-primary primary" aria-expanded={expanded} aria-controls="video-export-guide" onClick={() => setExpanded(open => !open)}>
+          {expanded ? "Hide export steps" : "Show transparent video export steps"}
         </button>
       </div>
-      <p role="status" className="ac-hint"><span key={checks}>{checks
-        ? "Full-video background removal is unavailable. Nothing was uploaded or charged. Your clip stays selected here. For transparent video, use an editor with subject masking and alpha export."
-        : "Local preview only. Full-video background removal is unavailable here."}</span></p>
+      <p className="ac-hint">Local preview only. Full-video background removal is unavailable here. Nothing was uploaded or charged.</p>
+      <div id="video-export-guide" hidden={!expanded}>
+        <strong>To export with transparency in a video editor:</strong>
+        <ol>
+          <li>Open the original clip and mask the subject across all frames.</li>
+          <li>Hide the background and check the edges during playback.</li>
+          <li>Export as ProRes 4444 with the alpha channel enabled.</li>
+        </ol>
+      </div>
     </div>
   );
 }
