@@ -16,7 +16,7 @@ export default function RemoveObjectFromPhotoPage({ config }: { route: Route; co
 
   return (
     <SiteChrome config={config} path="/remove-object-from-photo/">
-      <PageHero title={content.h1 ?? content.title} lead={content.heroText} wide>
+      <PageHero title={content.h1 ?? content.title} lead={content.heroText} leadBelow wide>
         <CutoutTool t={t} quote={t.toolQuoteObject} samples={photoSamples} id="tool" />
         <p className="pg-hero-note">
           {inline(
