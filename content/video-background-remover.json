@@ -1,34 +1,34 @@
 {
-  "title": "Still Photos from Video Frames | AlphaCut",
-  "description": "Prepare still photos from a clip for background removal. Pick a sharp frame and save the subject as a transparent PNG.",
-  "h1": "Still photos from a clip",
-  "heroText": "AlphaCut works on still photos, not moving footage. Save one frame as an image first to get a transparent PNG of the subject.",
+  "title": "Video Background Remover Availability | AlphaCut",
+  "description": "Preview your original video locally. Full-clip background removal and transparent video export are currently unavailable on AlphaCut.",
+  "h1": "Video background removal",
+  "heroText": "For a transparent video now, open the original in a video editor that can track a subject and export an alpha channel.",
   "ctas": [],
   "sections": [
     {
       "id": "frame",
-      "title": "Find a sharp frame",
-      "body": "For a presenter holding up a book, look for the pause after the lift.",
+      "title": "Check the subject in motion",
+      "body": "Play the clip from beginning to end. For a presenter holding up a book, watch the lift and the pause that follows.",
       "steps": [
         {
-          "title": "Compare nearby moments",
-          "body": "Step through the clip in your video editor. Look at the fingers and book corners for doubled edges from motion."
+          "title": "Inspect the edges",
+          "body": "Look for blur around the fingers and book corners. A sharp, well-lit clip makes it easier to separate the subject from the background."
         },
         {
-          "title": "Save a clean image",
-          "body": "Use the editor’s frame export if available. Hide captions before export so the words do not cover the presenter’s hands."
+          "title": "Track the subject",
+          "body": "In your editor, mask the presenter and book together. Track the mask through the clip and correct it where the hands cross the cover."
         }
       ]
     },
     {
       "id": "quality",
-      "title": "Watch for dark bands",
-      "body": "Check the top and bottom of the saved picture. If the player added bars, crop them in a photo editor without cutting into the subject."
+      "title": "Check for gaps",
+      "body": "Place a contrasting color behind the subject to spot missing edges or bits of the old background. Hide that layer before export."
     },
     {
       "id": "start",
-      "title": "Isolate your subject",
-      "body": "Use the saved frame free on your device with no upload, sign-in or usage count."
+      "title": "Keep transparency on export",
+      "body": "Choose a format that supports alpha, such as ProRes 4444 with RGB and alpha enabled. Import the exported video over another clip to verify that the background shows through."
     }
   ],
   "schema": {
