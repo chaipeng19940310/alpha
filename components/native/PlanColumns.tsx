@@ -44,6 +44,7 @@ export function PlanColumns({
             className={`ac-plan${index === 0 ? " ac-plan-hl" : ""}`}
             key={col.title}
             data-shipsite-paywall="true"
+            data-offer-reason="pricing"
             data-shipsite-moment="page"
             data-shipsite-offer={picked}
           >
