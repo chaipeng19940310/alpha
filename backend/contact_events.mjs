@@ -63,6 +63,13 @@ export async function handleEvents(request, env, db) {
   }
   const path = String(body.path ?? "");
   const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  // The shared wall observer reports the offer and moment, but not the
+  // site's reason. Enrich that same impression rather than count it twice.
+  if (name === "paywall_shown" && !props.reason) {
+    if (props.offer_id === "cloud-refine" || props.moment === "result") props.reason = "quality";
+    else if (props.moment === "page") props.reason = "pricing";
+    else if (typeof props.moment === "string") props.reason = props.moment;
+  }
   const sid = typeof body.sid === "string" ? body.sid : null;
   await writeEvent(db, name, path, props, sid);
   return json({ ok: true });

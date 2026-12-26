@@ -309,7 +309,11 @@ export async function handleCheckout(request, env, db) {
   const binding = { project: env.SHIPSITE_PROJECT_ID, user: user.id, plan, cents: Math.round(tier.price_usd * 100), props };
   await db.prepare("INSERT OR IGNORE INTO site_secrets (k,v,created_at) VALUES (?,?,?)")
     .bind(`stripe:${data.id}`, JSON.stringify(binding), nowIso()).run();
-  await stripeEvent(db, "checkout_started", data.id, { ...props, tier: plan });
+  const version = data.id.startsWith('cs_live_') && env.SHIPSITE_ENVIRONMENT === 'production'
+    ? env.SHIPSITE_EVENT_VERSION : undefined;
+  await stripeEvent(db, "checkout_started", data.id, {
+    ...props, tier: plan, ...(version ? { site_version_id: version } : {})
+  });
   return redirect(data.url, 303);
 }
 
