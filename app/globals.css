@@ -206,14 +206,16 @@ img { max-width: 100%; }
   align-items: center;
   justify-content: center;
   margin-top: 8px;
-  min-height: 46px;
-  padding: 0 20px;
+  /* The available step while nothing is picked: the biggest, strongest control. */
+  min-height: 54px;
+  padding: 0 24px;
   background: var(--accent);
   color: var(--on-accent);
   border: 2px solid var(--accent-deep);
   border-radius: var(--radius-control);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
   transition: background-color 140ms ease, transform 140ms ease;
 }
 .ac-drop:hover .ac-choose { background: var(--accent-press); border-color: var(--accent-press); }
@@ -258,7 +260,18 @@ img { max-width: 100%; }
 
 .ac-tool-actions { display: flex; flex-direction: column; gap: 10px; }
 .ac-tool-actions .ss-primary { width: 100%; }
-.ac-tool-actions .ss-primary[data-needs-input][aria-disabled="true"] { background: var(--surface-alt); color: var(--text); opacity: 1; box-shadow: none; border: 1.5px solid var(--line-strong); }
+.ac-tool-actions .ss-primary[data-needs-input][aria-disabled="true"] {
+  /* Nothing picked yet: the next action recedes to a hint so the choose
+     control is the strongest thing in the picker. */
+  background: transparent;
+  color: var(--ac-ink-soft);
+  border: 1px dashed var(--line-strong);
+  min-block-size: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 1;
+  box-shadow: none;
+}
 .ac-tool-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* the working state */
