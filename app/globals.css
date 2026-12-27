@@ -262,13 +262,12 @@ img { max-width: 100%; }
 .ac-tool-actions .ss-primary { width: 100%; }
 .ac-tool-actions .ss-primary[data-needs-input][aria-disabled="true"] {
   /* Nothing picked yet: the next action recedes to a hint so the choose
-     control is the strongest thing in the picker. */
+     control is the strongest thing in the picker. Only its colors recede —
+     geometry stays identical to the ready state (same height, radius and
+     type), so pressing it never resizes. */
   background: transparent;
   color: var(--ac-ink-soft);
   border: 1px dashed var(--line-strong);
-  min-block-size: 40px;
-  font-size: 14px;
-  font-weight: 500;
   opacity: 1;
   box-shadow: none;
 }
