@@ -814,6 +814,13 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
                   aria-disabled={ready ? undefined : "true"}
                   onClick={() => {
                     if (!ready) {
+                      // No photo yet: the press itself opens the file picker,
+                      // never a dead end (focus is only the fallback when the
+                      // picker cannot be opened).
+                      if (!photo && inputRef.current) {
+                        inputRef.current.click();
+                        return;
+                      }
                       inputRef.current?.focus();
                       return;
                     }
@@ -828,7 +835,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
                   {t.toolDownload}
                 </button>
               )}
-              {!photo && !emptyHint && !videoMode && <p className="ac-tool-hint">{t.toolStartHint}</p>}
+              {!photo && !videoMode && <p className="ac-tool-hint">{t.toolStartHint}</p>}
             </div>
           )}
 
