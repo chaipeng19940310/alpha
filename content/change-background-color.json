@@ -1,0 +1,158 @@
+{
+  "title": "How to Change a Photo Background Color (Keep Holes) | AlphaCut",
+  "description": "Change a photo background to any solid color starting from a transparent cutout: keep the subject's own colors, keep see-through holes, and verify the exported PNG.",
+  "h1": "How to change a photo's background color",
+  "heroText": "To change background color the reliable way, don't paint over the photo — remove the background first, then put a solid color layer underneath the transparent cutout. That keeps the subject's own colors untouched and keeps every hole see-through.",
+  "ctas": [
+    {
+      "label": "Try it on the headphones example",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-cutout",
+      "title": "Why a transparent cutout is the way",
+      "body": "The obvious shortcut — selecting the background and filling it with a new color, or tinting the whole photo — fails on anything with openings. It works only until the subject has a hole, and most subjects do.",
+      "items": [
+        {
+          "title": "The mistake this guide avoids",
+          "body": "Recoloring or tinting the whole photo shifts every pixel, including the subject. A navy headphone pad turns muddy, a white logo picks up the new color, and the edges of the old background often leave a fringe. The subject should never change; only what sits behind it should."
+        },
+        {
+          "title": "What a cutout preserves",
+          "body": "When you remove the background, the subject keeps its own colors exactly, and anything meant to be see-through — the openings in ear pads, a looped cable, the gap inside a handle — becomes genuinely transparent. Whatever color you place underneath shows through those holes, which is how the object reads as a real thing sitting on a surface rather than a sticker on top of one."
+        },
+        {
+          "title": "The reusable asset",
+          "body": "Once the background is gone, the transparent file works for every future color. You never redo the removal; you only swap the layer underneath. That is the whole payoff of doing it this way."
+        }
+      ]
+    },
+    {
+      "id": "try-the-tool",
+      "title": "Start from a real removal",
+      "body": "You can try the entire method on the editable headphone example in the [homepage tool](/), without your own file.",
+      "items": [
+        {
+          "title": "Pick the photo",
+          "body": "Open the tool and choose the headphone example instead of uploading anything. It is fully editable, so you can zoom into the thin cable and the ear pad openings — the exact areas a whole-photo recolor would ruin."
+        },
+        {
+          "title": "Removal runs in your browser",
+          "body": "The removal happens on your device, inside the browser. Nothing uploads, no sign-in is asked, and use is not counted. The erased background becomes transparent while the headphones themselves stay untouched — every stitch, cable and pad keeps its original color."
+        },
+        {
+          "title": "See the transparency",
+          "body": "The on-page preview shows the transparent checkerboard where the background used to be, including through the holes. That preview is a working view, not final proof — the next section covers how to actually verify the file."
+        }
+      ]
+    },
+    {
+      "id": "download-and-inspect",
+      "title": "Download the transparent PNG and inspect it",
+      "body": "Download the transparent PNG at its original size and open it in an editor that supports layers — a file where the empty area is truly see-through is the foundation everything else rests on.",
+      "items": [
+        {
+          "title": "What to check",
+          "body": "Reopen the downloaded file in a layer-aware editor. Probe the empty space where the background was: it should read alpha 0, fully transparent, with no residue. Then probe the headphones themselves: they should be fully opaque. Pay attention to the ear pad openings and the space inside the cable loop — those gaps must be transparent, not filled with leftover background."
+        },
+        {
+          "title": "What is not proof",
+          "body": "A checkerboard pattern is a common stand-in for transparency, so a screenshot of the preview proves nothing about the file. The on-page preview shows you the result, but the exported PNG is the deliverable. The only real evidence is opening the downloaded file itself and reading its transparency there."
+        },
+        {
+          "title": "Keep it as your master",
+          "body": "Save this file under a name that marks it as the cutout, and never overwrite it. Every color experiment from here on is a copy layered over this master. If an experiment goes wrong, you discard the copy, not the removal."
+        }
+      ]
+    },
+    {
+      "id": "add-color-layer",
+      "title": "Put the solid color underneath",
+      "body": "Now, in your image editor, add a solid color layer underneath the cutout — underneath is what makes the method work.",
+      "items": [
+        {
+          "title": "Order matters",
+          "body": "The cutout sits on the top layer, the solid color on the layer below. The color shows through the transparent areas and through every hole at full strength, while the headphone colors do not shift by a single value, because nothing is being applied to them at all."
+        },
+        {
+          "title": "Why not paint behind in the same layer",
+          "body": "Painting a color into the same layer as the subject puts you back on the path of the whole-photo recolor: one slip and the brush touches the subject, and the cutout stops being reusable. Separate layers keep the subject and the color independent, so you can change the color indefinitely."
+        },
+        {
+          "title": "What you should see",
+          "body": "In a correct stack, the area around the headphones and the openings inside the pads and cable loop all show the new color. If a hole shows white or the old background instead, that area was not fully transparent in the cutout — go back and clean it before judging the color."
+        }
+      ]
+    },
+    {
+      "id": "compare-two-colors",
+      "title": "Compare two colors before committing",
+      "body": "One color at a time is a weak way to choose. With layers, you can hold two candidates side by side using the same cutout.",
+      "items": [
+        {
+          "title": "Set up two underlays",
+          "body": "Make two solid color layers underneath the cutout and toggle their visibility to switch between them. Keep the cutout at the same zoom level and the same position both times — the eye judges contrast differently at different sizes, and a color that looks fine zoomed in can fall apart at thumbnail scale."
+        },
+        {
+          "title": "Judge against the darkest parts",
+          "body": "The headphone cable and the dark pads are the test. A mid-tone background that swallows a dark cable will make it look broken; a background too close to the pads will blur the pad's outline into the backdrop. Toggle until both the cable and the pad edges read clearly against the color, then commit."
+        }
+      ]
+    },
+    {
+      "id": "verify-export",
+      "title": "Check the exported PNG",
+      "body": "The last check happens on the final file, not on your working document — what you verify is what a viewer will actually see.",
+      "items": [
+        {
+          "title": "Flatten and export",
+          "body": "Flatten the stack over the chosen color and export as a PNG. Reopen the exported file and view it at actual size, not zoomed in or out."
+        },
+        {
+          "title": "Corners and holes",
+          "body": "Check that the corners and every hole — the ear pad openings, the space inside the cable loop — show the exact target color you chose, with no gradient toward the subject and no patch of the old background surviving anywhere."
+        },
+        {
+          "title": "Edges and fringe",
+          "body": "Look along the subject's edges for a fringe: a light or colored outline left over from the original background, most visible where dark headphones met a light backdrop. If you find one, clean the edge on the transparent master, re-export from the cutout, and check again — which is exactly why the master was never overwritten."
+        }
+      ]
+    },
+    {
+      "id": "reuse-and-next",
+      "title": "Reuse the cutout for the next color",
+      "body": "The cutout you made is not a one-off deliverable; it is the asset that makes every future background a two-minute change.",
+      "items": [
+        {
+          "title": "One removal, many colors",
+          "body": "For the next color, open the same transparent master, drop a new solid layer underneath, and export. You never redo the removal — the subject's pixels, including every hole, are already correct in the file."
+        },
+        {
+          "title": "The light-backdrop edge check",
+          "body": "Dark colors hide edge flaws that light ones expose. Before shipping a cutout onto a white or pale background, follow the edge check in the [white background guide](/white-background/), which walks through the same master against a light underlay where a leftover fringe shows most clearly."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I change the background color directly in the tool?",
+      "answer": "No. The tool removes the background and gives you a transparent PNG at original size; the color layer and the export checks happen in your image editor. This split is what keeps the subject's colors untouched and the cutout reusable."
+    },
+    {
+      "question": "What if my subject has no holes?",
+      "answer": "The method is the same, only faster to verify. Without openings you check the outer edge and the corners of the exported PNG rather than the pad and cable gaps — but the transparent-cutout-first workflow is unchanged."
+    },
+    {
+      "question": "Which image editor do I need?",
+      "answer": "Any editor that supports layers and shows transparency, such as a free browser-based one. The requirements are modest: a solid color layer, visibility toggles, a flatten step and a PNG export."
+    },
+    {
+      "question": "Why does a hole show the old background color after export?",
+      "answer": "The area was not fully transparent in the cutout — leftover pixels read as a filled hole once a color sits underneath. Reopen the transparent master, clean that area to alpha 0, and re-export from the cutout."
+    }
+  ]
+}

@@ -497,6 +497,17 @@
       "copyContractRef": "copy:b7c6c2d7c47761441ff6a3ed5765703c6754c3b01f71ec28f3c43a60200bdc23",
       "verdict": "not_applicable",
       "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/change-background-color/",
+      "contentKey": "change-background-color",
+      "role": "guide",
+      "title": "How to Change a Photo Background Color (Keep Holes)",
+      "description": "Change a photo background to any solid color starting from a transparent cutout: keep the subject's own colors, keep see-through holes, and verify the exported PNG.",
+      "index": true,
+      "navLabel": "Change background color",
+      "lastModified": "2026-12-27",
+      "canonical": "/change-background-color/"
     }
   ],
   "nav": [
@@ -924,6 +935,10 @@
         {
           "label": "Logo background",
           "href": "/remove-background-from-logo/"
+        },
+        {
+          "label": "Change background color",
+          "href": "/change-background-color/"
         }
       ]
     },
