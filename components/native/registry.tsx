@@ -18,6 +18,7 @@ import RemoveBackgroundFromSignaturePage from "./RemoveBackgroundFromSignaturePa
 import TermsPage from "./TermsPage";
 import TransparentPngPage from "./TransparentPngPage";
 import WhiteBackgroundPage from "./WhiteBackgroundPage";
+import ChangeBackgroundColorPage from "./ChangeBackgroundColorPage";
 import VideoBackgroundRemoverPage from "./VideoBackgroundRemoverPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -48,5 +49,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/white-background/": WhiteBackgroundPage,
   "/transparent-png/": TransparentPngPage,
   "/video-background-remover/": VideoBackgroundRemoverPage,
+  "/change-background-color/": ChangeBackgroundColorPage,
 };
 

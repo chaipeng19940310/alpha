@@ -30,6 +30,9 @@ export default function WhiteBackgroundPage({ route, content: pageContent, confi
       <div className="ac-wrap pg-return">
         <div className="pg-return-inner">
           <a className="pg-return-cta" href={c.ctas[0].href}>{c.ctas[0].label}</a>
+          <p className="pg-return-hint">
+            Need any color instead of white? The <a href="/change-background-color/">change background color guide</a> reuses the same cutout for every color.
+          </p>
         </div>
       </div>
     </SiteChrome>
