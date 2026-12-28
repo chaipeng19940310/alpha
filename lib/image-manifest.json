@@ -295,6 +295,32 @@
       }
     ]
   },
+  "/images/loop-proof.png": {
+    "width": 1067,
+    "height": 533,
+    "variants": [
+      {
+        "src": "/images/derived/loop-proof.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/loop-proof.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/loop-proof.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/loop-proof.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/pale-mug.png": {
     "width": 867,
     "height": 1300,
