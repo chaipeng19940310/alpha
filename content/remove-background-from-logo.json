@@ -52,7 +52,12 @@
           "title": "Black background",
           "body": "A white fringe outside the approved outline can reveal leftover pixels. If an intact navy line simply loses contrast here, use an approved light version for dark placements."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/loop-proof.png",
+        "alt": "An open counter and a filled counter in two abstract rings",
+        "caption": "An open counter (left ring) and a filled counter (right disc) — the two shapes the check protects."
+      }
     }
   ],
   "faq": [

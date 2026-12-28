@@ -18,7 +18,7 @@
   --ac-check-a: #ffffff;
   --ac-check-b: #dfe3dc;
   /* one measure for reading text, one for headings, everywhere */
-  --ac-measure-text: 680px;
+  --ac-measure-text: 600px;
   --ac-measure-head: 20ch;
 }
 
@@ -436,8 +436,16 @@ button[data-download]:disabled { opacity: 1; background: var(--ac-ink-soft); col
   background: var(--accent);
 }
 
-.ac-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; counter-reset: acstep; }
-.ac-step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; }
+.ac-steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; counter-reset: acstep; }
+.ac-step {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 16px 18px;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
 .ac-step-num {
   display: inline-flex;
   align-items: center;
@@ -445,7 +453,7 @@ button[data-download]:disabled { opacity: 1; background: var(--ac-ink-soft); col
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--surface-alt);
   border: 2px solid var(--text);
   font-size: 14px;
   font-weight: 600;

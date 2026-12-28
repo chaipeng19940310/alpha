@@ -8,15 +8,15 @@
     {
       "id": "purchase",
       "title": "Identify your purchase",
-      "body": "Only paid purchases include cloud images. Each one sends your input to the site’s server for processing with a stronger cloud model.",
+      "body": "Only paid purchases include cloud images. Each one sends your input to the site’s server for processing with a stronger cloud model. Both Pro plans include 18 cloud images a month.",
       "items": [
         {
           "title": "Pro",
-          "body": "$6 a month, 18 cloud images a month."
+    "body": "$6 a month."
         },
         {
           "title": "Pro (yearly)",
-          "body": "$60 a year, 18 cloud images a month."
+    "body": "$60 a year."
         },
         {
           "title": "Credit pack",
