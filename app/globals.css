@@ -262,12 +262,15 @@ img { max-width: 100%; }
 .ac-tool-actions .ss-primary { width: 100%; }
 .ac-tool-actions .ss-primary[data-needs-input][aria-disabled="true"] {
   /* Nothing picked yet: the next action recedes to a hint so the choose
-     control is the strongest thing in the picker. Only its colors recede —
-     geometry stays identical to the ready state (same height, radius and
-     type), so pressing it never resizes. */
+     control is the strongest thing in the picker. Its colors and its
+     geometry both recede — smaller and quieter than .ac-choose — and the
+     emphasis moves to this button (accent fill, hero scale) once a file
+     is selected. */
   background: transparent;
   color: var(--ac-ink-soft);
   border: 1px dashed var(--line-strong);
+  font-size: 16px;
+  min-block-size: 48px;
   opacity: 1;
   box-shadow: none;
 }
