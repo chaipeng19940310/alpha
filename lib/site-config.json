@@ -508,6 +508,17 @@
       "navLabel": "Change background color",
       "lastModified": "2026-12-27",
       "canonical": "/change-background-color/"
+    },
+    {
+      "path": "/remove-background-from-gif/",
+      "contentKey": "remove-background-from-gif",
+      "role": "guide",
+      "title": "How to Remove the Background from a GIF | AlphaCut",
+      "description": "Learn how to split a short product GIF in an animation editor, remove each PNG frame’s background in AlphaCut, and rebuild the loop without ghost trails.",
+      "index": true,
+      "navLabel": "Remove a GIF background",
+      "lastModified": "2026-12-28",
+      "canonical": "/remove-background-from-gif/"
     }
   ],
   "nav": [
@@ -935,6 +946,10 @@
         {
           "label": "Logo background",
           "href": "/remove-background-from-logo/"
+        },
+        {
+          "label": "Remove a GIF background",
+          "href": "/remove-background-from-gif/"
         },
         {
           "label": "Change background color",

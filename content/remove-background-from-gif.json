@@ -1,0 +1,119 @@
+{
+  "title": "How to Remove the Background from a GIF | AlphaCut",
+  "description": "Learn how to split a short product GIF in an animation editor, remove each PNG frame’s background in AlphaCut, and rebuild the loop without ghost trails.",
+  "h1": "How to remove the background from a GIF frame by frame",
+  "heroText": "You’ll need an external animation editor to split the GIF and put it back together. [AlphaCut](/) removes the background from individual still PNG frames in this workflow, not from the animated GIF itself.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "record-the-loop",
+      "title": "Record the original motion before you edit",
+      "body": "Open the GIF in your animation editor and find the frame timeline. Note the full canvas width and height in pixels, then copy the loop setting exactly as it appears. Look for the delay on each frame. That’s how long the picture stays on screen before the next one appears. Write down the value and its unit beside the frame number.",
+      "items": [
+        {
+          "title": "Illustrative three-frame loop: a backpack turns slightly",
+          "body": "Imagine a dark backpack turning just far enough to reveal a side pocket. The notes below show how to match each view to its place on the timeline. They’re an example, not a tested AlphaCut result. Use the actual delay values from your GIF in place of the descriptions."
+        },
+        {
+          "title": "001 · Front view · Longer pause",
+          "body": "The front pocket faces the camera. Both ends of the carry handle are visible above the bag. The opening pause gives the viewer time to read the badge."
+        },
+        {
+          "title": "002 · Mid-turn · Short delay",
+          "body": "The badge moves toward the left of the picture. A narrow strip of the side pocket comes into view along the right edge."
+        },
+        {
+          "title": "003 · Side pocket visible · Brief hold",
+          "body": "The pocket is at its widest and the far end of the handle sits partly behind the bag. Playback returns directly to the front view."
+        }
+      ]
+    },
+    {
+      "id": "export-complete-frames",
+      "title": "Export the complete picture at each point in the turn",
+      "body": "Some GIFs store only the parts of the picture that change between frames. During playback, the viewer combines those updates with pixels already on screen. If you export a raw update, you might get a strip of the side pocket with most of the backpack missing.",
+      "items": [
+        {
+          "title": "Choose fully composited PNG frames",
+          "body": "In the animation editor, look for an option to render or export each frame as it appears during playback. Open the middle export by itself. You should see the entire scene at that point in the turn, including the parts of the bag that haven’t moved. If you see only patches, return to the editor and combine the updates into complete frames before exporting."
+        },
+        {
+          "title": "Keep the original canvas and product position",
+          "body": "Turn off any option that trims empty margins or crops each image to its contents. Leave the backpack where it sits in each view. Centering every cutout independently can make the bag slide sideways as the pocket comes into view."
+        },
+        {
+          "title": "Name the originals in playback order",
+          "body": "Save the views as frame-001.png, frame-002.png and frame-003.png in an originals folder. The leading zeros keep the files in sequence when you sort by name. Keep the timing notes with this folder so you can match a delay to a filename later."
+        }
+      ]
+    },
+    {
+      "id": "remove-the-background",
+      "title": "Remove the background from each PNG",
+      "body": "Start with the front view and work through the files one at a time. Make a separate folder for the cutouts so you can keep the same filenames without overwriting your source images.",
+      "items": [
+        {
+          "title": "Choose the still image",
+          "body": "On the [AlphaCut homepage](/), select “Choose a photo or video” and choose the first numbered PNG from your originals folder."
+        },
+        {
+          "title": "Make the background transparent",
+          "body": "Select “Remove the background”. Once the cutout appears, set Backdrop to Transparent. Pay particular attention to the opening under the handle, where a small patch of the old background can be easy to miss."
+        },
+        {
+          "title": "Download and file the cutout",
+          "body": "Download the PNG and save it in the cutouts folder under its original frame number. If your browser adds a suffix to the filename, remove it before moving on to the next view."
+        }
+      ]
+    },
+    {
+      "id": "compare-cutouts",
+      "title": "Look for details that flicker between cutouts",
+      "body": "Reopen the downloaded files in your image editor. Check their canvas dimensions against your notes. Place each cutout above its matching original and toggle the top layer on and off at the same zoom. The badge and zipper should line up with the source beneath them. Hide the originals, then switch between consecutive cutouts to see where the outline changes.",
+      "items": [
+        {
+          "title": "A piece of the handle disappears",
+          "body": "Check the corresponding source view before restoring anything. In the side view, the bag itself hides part of the handle. A gap halfway along a strap that’s continuous in the original is a better reason to restore missing material."
+        },
+        {
+          "title": "The pocket edge changes thickness",
+          "body": "Use a temporary layer beneath the cutout to [inspect the product edge against white](/white-background/). Follow the seam as you switch views. If a dark strip blends into a dark surface but shows up intact on white, the strip is still there. Erasing it would narrow the pocket."
+        },
+        {
+          "title": "The old background shows through",
+          "body": "Change the color of the layer underneath. A clear opening takes on the new color; a patch that stays the color of the original scene needs a closer look. For a cutout tag or delicate badge, use the [guide to fine lettering and enclosed spaces](/remove-background-from-logo/) to distinguish openings from solid artwork."
+        }
+      ]
+    },
+    {
+      "id": "rebuild-the-animation",
+      "title": "Rebuild the turn in your animation editor",
+      "body": "Create an animation on the original canvas and import the transparent PNGs from the cutouts folder in numerical order. Choose the option that places each image in its own timeline frame. If you can see several views of the backpack at once, check whether the editor imported them as visible layers in a single frame instead.",
+      "items": [
+        {
+          "title": "Put the pauses back in place",
+          "body": "Match each filename to your notes and enter its recorded delay in the unit the editor expects. Applying a single delay across the timeline would give the front view and the passing mid-turn view equal time on screen. Restore the original loop setting as well."
+        },
+        {
+          "title": "Export an animated GIF",
+          "body": "Leave any inspection layers out of the animation and enable transparency in the GIF export settings. Save the result under a new name so you can open it alongside the original."
+        }
+      ]
+    },
+    {
+      "id": "check-the-export",
+      "title": "Play the saved GIF through the return to the front",
+      "body": "Reopen the exported GIF outside the editing timeline. Play it beside the original through a complete loop, including the jump from the last frame back to the first. Watch the base of the backpack for an unexpected shift, then compare the length of the opening pause and the pace of the turn.",
+      "items": [
+        {
+          "title": "An old silhouette hangs behind the bag",
+          "body": "Watch the space where the side pocket was widest. If its outline lingers after the front view returns, inspect the animation editor’s frame disposal or clearing settings. Disposal tells the viewer what to do with the previous picture before drawing the next one. For complete frames, try clearing the previous frame to transparency rather than leaving it in place. Export again and replay that transition."
+        },
+        {
+          "title": "A smooth PNG edge looks jagged in the GIF",
+          "body": "GIF transparency can’t retain the full range of partial transparency in a PNG. Each exported pixel is either transparent or opaque. A softly blended edge can therefore turn into visible steps even when the frame is correctly aligned. Check the GIF on the surface where it will appear before deciding whether to adjust the export. Keep the transparent PNGs so you can try another setting without cutting out the backpack again."
+        }
+      ]
+    }
+  ]
+}
