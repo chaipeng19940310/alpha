@@ -519,6 +519,17 @@
       "navLabel": "Remove a GIF background",
       "lastModified": "2026-12-28",
       "canonical": "/remove-background-from-gif/"
+    },
+    {
+      "path": "/remove-background-from-photo-on-iphone/",
+      "contentKey": "remove-background-from-photo-on-iphone",
+      "role": "guide",
+      "title": "Remove a Photo Background on iPhone | AlphaCut",
+      "description": "Remove a photo background on iPhone with AlphaCut's browser tool. Save a transparent PNG to Files, test it on a dark base, and skip the screenshot trap.",
+      "index": true,
+      "navLabel": "iPhone Guide",
+      "lastModified": "2026-12-28",
+      "canonical": "/remove-background-from-photo-on-iphone/"
     }
   ],
   "nav": [
@@ -954,6 +965,10 @@
         {
           "label": "Change background color",
           "href": "/change-background-color/"
+        },
+        {
+          "label": "iPhone Guide",
+          "href": "/remove-background-from-photo-on-iphone/"
         }
       ]
     },
