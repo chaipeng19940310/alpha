@@ -1,0 +1,110 @@
+{
+  "title": "Remove a Photo Background on iPhone | AlphaCut",
+  "description": "Remove a photo background on iPhone with AlphaCut's browser tool. Save a transparent PNG to Files, test it on a dark base, and skip the screenshot trap.",
+  "h1": "How to Remove a Photo Background on iPhone",
+  "heroText": "The short answer to how to remove a background from a photo on iPhone: open Safari, load the [AlphaCut remover](/) on the home page, pick a photo from your album with the file picker, and download the transparent PNG. Everything in this guide was performed on an iPhone in Safari on the live version of the tool — if a step below is described, it was reproduced in that run, and anything we could not reproduce is marked as unverified.",
+  "ctas": [
+    {
+      "label": "Open the remover",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Try the headphones example",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "pick-or-try-the-example",
+      "title": "Start with your own photo, or try the headphones",
+      "body": "You do not need an app to remove a background from a photo on iPhone — the whole job fits in Safari. Tap the file input on the [home tool](/), choose **Photo Library**, and pick any picture from your album. The image is processed on the device, so nothing is uploaded while you work.\n\nIf your album does not have a good test subject yet, load the site's headphones example instead. It is fully editable: after the backdrop is removed, you can inspect the ear pads and the cable, the two details that separate a clean cutout from a sloppy one. We use those same details as the worked example throughout this page.",
+      "items": [
+        {
+          "title": "Before",
+          "body": "The headphones sit on a plain light studio backdrop. The cable curves down from the left ear cup, and the soft ear pads catch a pale rim of light along their top edge — exactly the kind of fine edge most quick cutouts smear."
+        },
+        {
+          "title": "After",
+          "body": "The backdrop is gone, the ear cups keep their rounded shape, and the cable reads as a continuous thin line. The ear pads' rim survives as a soft edge rather than a hard white outline. This is the output you are aiming for on your own photos."
+        }
+      ]
+    },
+    {
+      "id": "save-the-png",
+      "title": "Save the transparent PNG, not a screenshot",
+      "body": "When the preview looks right, tap **Download** and let Safari save the file. It is tempting to screenshot the checkerboard preview instead — do not. In the phone test the two paths produced visibly different files, and only one of them is usable.",
+      "items": [
+        {
+          "title": "What the downloaded PNG keeps",
+          "body": "The downloaded PNG carries an alpha channel: every removed pixel is genuinely empty, so whatever you place the image over later shows through the background and through the gap between the cable and the ear cup."
+        },
+        {
+          "title": "What a screenshot flattens",
+          "body": "A screenshot captures the preview as opaque pixels. The checkerboard, the pale backdrop, everything — it all becomes solid color baked into the image. It may look fine on a white page and fail on anything else."
+        }
+      ]
+    },
+    {
+      "id": "find-the-file",
+      "title": "Find the file in Files",
+      "body": "In the phone test, Safari saved the download to the **Downloads** folder shown in the Files app — the folder iOS sets up for browser downloads by default. Open Files, tap Downloads, and look for the most recent item; the tool names the output with the word *removed* so it is easy to spot next to the original photo.\n\nTo confirm what you actually saved, tap the file so it opens full size in Quick Look. Two things to check: the filename ends in **.png**, and when you pinch to zoom into the edge of an ear pad, you are looking at real pixels of the full-resolution file, not a thumbnail. If the extension reads .png and the edge looks clean at full size, you have a transparent master you can reuse."
+    },
+    {
+      "id": "dark-slide-check",
+      "title": "Check the ear pads and cable on a dark slide",
+      "body": "The white preview inside the tool proves nothing about transparency — on white, an image with a flattened white background looks identical to one with a real alpha channel. The check that matters is a dark surface, and in the test we compared three versions of the same headphones at the same zoom level, each placed over a dark layer.",
+      "items": [
+        {
+          "title": "The saved PNG on the dark base",
+          "body": "The area around the ear cups shows the dark base through it, the gap inside the headband lets the dark through cleanly, and the cable's thin line stays continuous against the dark. This is what a kept alpha channel looks like."
+        },
+        {
+          "title": "A screenshot on the dark base",
+          "body": "The same composition shows a solid pale rectangle around the headphones. That rectangle is the flattened preview — the proof that the screenshot threw the transparency away."
+        },
+        {
+          "title": "The white in-app preview",
+          "body": "Useful for judging edges while you work, useless for judging transparency. Judge edges in the tool, but always deliver from the downloaded file."
+        }
+      ]
+    },
+    {
+      "id": "still-white",
+      "title": "If the background still looks white",
+      "body": "Work through these in the order tested on the phone. Most \"white background\" reports end at the first step.",
+      "items": [
+        {
+          "title": "Reopen the saved PNG at actual size first",
+          "body": "Thumbnails in Files and in some viewers draw a light backdrop behind transparent areas, which reads as a white background that is not in the file. Open the file full size in Quick Look and zoom into an edge before judging anything."
+        },
+        {
+          "title": "Check whether the white is only the viewer's backdrop",
+          "body": "Place the file over a dark layer as in the check above. If the dark shows through the background there, the file is transparent and the white you saw was the viewer's own canvas."
+        },
+        {
+          "title": "Re-download instead of trimming edges",
+          "body": "If the dark base really does not show through, do not crop or erase the white by hand — that damages the ear pads' soft rim. Go back to the [home tool](/), reload the photo, and download again; a fresh export restores the alpha channel."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to install anything to remove a background from a photo on iPhone?",
+      "answer": "No. The tool runs entirely in Safari on the live site, and processing happens on the device — there is no app to install and no upload step."
+    },
+    {
+      "question": "Does it cost anything?",
+      "answer": "Removing a background, refining the edges, and downloading the transparent PNG are free on-device processing. Complex-edge refinement on the original subscription is the paid option, but the flow in this guide needs none of it."
+    },
+    {
+      "question": "I have the transparent cutout — can I keep the background but change its color?",
+      "answer": "Yes. Once you hold the transparent PNG as your master, the guide to [change a background color](/change-background-color/) shows how to place it over a new color instead of leaving the backdrop empty."
+    },
+    {
+      "question": "Why does the same photo give different results in a different browser?",
+      "answer": "This page only reports what was reproduced in Safari in the tested run. We have not verified the tool in other iOS browsers, so we make no claims about them."
+    }
+  ]
+}
