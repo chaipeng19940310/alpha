@@ -1,10 +1,15 @@
 {
-  "title": "Video Background Remover Availability | AlphaCut",
-  "description": "Preview your original video locally. Full-clip background removal and transparent video export are currently unavailable on AlphaCut.",
+  "title": "Remove BG From a Video | Video BG Remover Availability | AlphaCut",
+  "description": "Want to remove bg from a video? This video bg remover previews your original clip locally — full-clip background removal and transparent video export are currently unavailable on AlphaCut.",
   "h1": "Video background removal",
   "heroText": "For a transparent video now, open the original in a video editor that can track a subject and export an alpha channel.",
   "ctas": [],
   "sections": [
+    {
+      "id": "what-today",
+      "title": "Remove bg video: what this page does today",
+      "body": "Searching to remove bg from a video lands here, and this page is honest about what runs today: a local preview only. You can open your original clip, watch it frame by frame and check the subject you plan to cut out — the footage never leaves your device and no credits are charged. Full-video background removal and transparent video export are unavailable on AlphaCut right now. When you are ready to remove the background for real, open the clip in a video editor that can mask the subject and export an alpha channel, such as ProRes 4444 with RGB and alpha enabled."
+    },
     {
       "id": "frame",
       "title": "Check the subject in motion",
@@ -29,6 +34,12 @@
       "id": "start",
       "title": "Keep transparency on export",
       "body": "Choose a format that supports alpha, such as ProRes 4444 with RGB and alpha enabled. Import the exported video over another clip to verify that the background shows through."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I remove bg from a video here?",
+      "answer": "No. Today this page gives a local preview only — the original clip never leaves your device and no full-clip background removal runs. For a transparent video now, open it in a video editor that can mask the subject and export an alpha channel, such as ProRes 4444 with RGB and alpha enabled."
     }
   ],
   "schema": {
