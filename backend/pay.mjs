@@ -131,7 +131,7 @@ export async function handleStatus(request, env) {
   const products = {};
   for (const [tier, priceVar] of Object.entries(TIER_PRICE_VARS)) {
     const id = env[priceVar];
-    if (id) products[tier] = id;
+    if (id) products[checkoutIdOf(tier)] = id;
   }
   return json({ keysBound: Boolean(key), mode, project: env.SHIPSITE_PROJECT_ID ?? null, products });
 }
