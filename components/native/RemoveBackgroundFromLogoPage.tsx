@@ -46,6 +46,7 @@ export default function RemoveBackgroundFromLogoPage({ route, content, config }:
       {closing ? <SectionBlock section={closing} /> : null}
       <div className="ac-wrap pg-return">
         <div className="pg-return-inner">
+          <a className="pg-return-hint" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, textDecoration: "underline" }} href="/remove-background-from-gif/">Remove a GIF background frame by frame</a>
           <p className="pg-return-hint">Cutting a handwritten signature instead of a logo? The <Link href="/remove-background-from-signature/">signature background remover</Link> presets this same tool for thin strokes, dots and open letter loops.</p>
           <a className="pg-return-cta" href="#tool">{t.logoReturn}</a>
         </div>
