@@ -26,8 +26,13 @@ import {
 } from "@/lib/cutout/engine";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
+import { useAccount, useSignInAction } from "@/components/AccountArea";
 
 export type SamplePhoto = { src: string; label: string; credit: string };
+
+/** Set just before the video panel's inline sign-in opens /api/auth/google/start, so the
+ *  video pages can greet the visitor on return and ask them to choose the clip again. */
+const VIDEO_SIGNIN_RETURN_KEY = "alphacut-video-signin-return";
 
 type Props = {
   t: UiStrings;
@@ -550,6 +555,20 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     return () => window.removeEventListener("paste", onPaste);
   }, [accept]);
 
+  // A visitor who came back from the Google sign-in round-trip on a video page:
+  // the browser cannot keep the chosen file across the navigation, so only the
+  // fact of the return is remembered and the panel asks them to pick it again.
+  const [signInReturn, setSignInReturn] = useState(false);
+  useEffect(() => {
+    if (!videoMode) return;
+    try {
+      if (window.sessionStorage.getItem(VIDEO_SIGNIN_RETURN_KEY) === "1") {
+        window.sessionStorage.removeItem(VIDEO_SIGNIN_RETURN_KEY);
+        setSignInReturn(true);
+      }
+    } catch { /* private browsing: no session storage */ }
+  }, [videoMode]);
+
   const ready = Boolean(photo) && phase !== "working";
   const working = phase === "working";
   const showResult = phase === "result" && cut && preview;
@@ -753,7 +772,12 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
           </p>
 
           {clip && videoMode ? (
-            <VideoAvailability file={clip} />
+            <div style={{ display: "grid", gap: "8px" }}>
+              <VideoAvailability file={clip} />
+              <VideoSignInPanel t={t} />
+            </div>
+          ) : videoMode && signInReturn ? (
+            <VideoSignInPanel t={t} returned />
           ) : clip ? (
             <div className="ac-video-panel">
               <h3 className="ac-video-title">{t.toolVideoTitle}</h3>
@@ -1066,6 +1090,48 @@ function VideoAvailability({ file }: { file: File }) {
           <li>Export as ProRes 4444 with the alpha channel enabled.</li>
         </ol>
       </div>
+    </div>
+  );
+}
+
+/** The inline sign-in entry beside a chosen clip on a video page (and the note a visitor is
+ *  greeted by on return): cloud video jobs need an account, so the control sits next to the
+ *  file they chose, tall enough to tap on a phone. It reuses the header sign-in's one shared
+ *  behaviour — the label changes to "Signing in…" the moment it is tapped (aria-busy), the
+ *  account read finishes, and the tap either opens /api/auth/google/start pointed back at this
+ *  page or settles the button with a brief error note. The browser cannot keep the file across
+ *  that navigation, so the panel only promises the same page and a clear "choose it again". */
+function VideoSignInPanel({ t, returned = false }: { t: UiStrings; returned?: boolean }) {
+  const account = useAccount();
+  const signInAction = useSignInAction();
+  const signedIn = account.status === "signed-in";
+  const signIn = useCallback(() => {
+    try { window.sessionStorage.setItem(VIDEO_SIGNIN_RETURN_KEY, "1"); } catch { /* private browsing: no session storage */ }
+    signInAction.signIn();
+  }, [signInAction]);
+  if (signedIn && !returned) return null;
+  return (
+    <div style={{ display: "grid", gap: "8px" }}>
+      {returned && (
+        <p role="status" className="ac-hint" style={{ margin: 0 }}>
+          {signedIn ? t.toolVideoSignInReturn : t.toolVideoSignInBack}
+        </p>
+      )}
+      {!signedIn && (
+        <>
+          <button
+            type="button"
+            className="ss-secondary"
+            data-shipsite-google-login="true"
+            aria-busy={signInAction.busy || undefined}
+            onClick={signIn}
+            style={{ minHeight: "40px", ...(signInAction.busy ? { opacity: 0.72, cursor: "progress" } : null) }}
+          >
+            {signInAction.busy ? t.toolVideoSignInBusy : t.toolVideoSignIn}
+          </button>
+          {signInAction.failed ? <p role="alert" className="ac-hint" style={{ margin: 0 }}>{t.toolVideoSignInError}</p> : null}
+        </>
+      )}
     </div>
   );
 }

@@ -115,6 +115,11 @@ const primary = {
   toolVideoObject: "Remove an object and fill the video background",
   toolVideoCredit: "1 credit per video job, returned automatically if the job fails.",
   toolVideoKeep: "Your clip stays on your device until you start the cloud job.",
+  toolVideoSignIn: "Sign in to process this video",
+  toolVideoSignInBusy: "Signing in…",
+  toolVideoSignInError: "Sign-in is unavailable right now",
+  toolVideoSignInReturn: "You are signed in. A page cannot keep your file across sign-in — choose your video again to continue.",
+  toolVideoSignInBack: "Sign-in did not finish. Choose your video again, then sign in to process it.",
   // tool: cloud refine offer
   cloudCardTitle: "Cleaner edges in the cloud",
   cloudCardBody: "The free cut runs on your device. Cloud refine runs the same photo through a stronger model for hair, fur and glass — one credit per photo, and the free download above stays free.",

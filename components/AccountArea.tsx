@@ -103,6 +103,56 @@ export function signOut(): Promise<void> {
   return pending;
 }
 
+/** /api/auth/google/start pointed back at the page the visitor is on now. */
+export function signInStartHref(): string {
+  return `/api/auth/google/start?return=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`;
+}
+
+export type SignInAction = { busy: boolean; failed: boolean; signIn: () => void; recheck: () => void };
+
+/** The sign-in tap's one shared behaviour, for every sign-in entry on the page (the header, the
+ *  phone menu, an in-tool button): the tapped control shows "Signing in…" the moment it is tapped,
+ *  the account read finishes, and the tap either opens /api/auth/google/start (return = this page)
+ *  or settles the control back with a brief error note. A tap is never without visible feedback.
+ *  `recheck` re-reads the account with the same visible busy state, without opening sign-in. */
+export function useSignInAction(): SignInAction {
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const busyRef = useRef(false);
+  const settle = useCallback((note: boolean) => {
+    busyRef.current = false;
+    setBusy(false);
+    setFailed(note);
+  }, []);
+  const signIn = useCallback(() => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(true);
+    setFailed(false);
+    void refreshAccount().then(() => {
+      const now = accountNow();
+      if (now.status === "signed-out" && now.signInReady) {
+        window.location.assign(signInStartHref());
+        return;
+      }
+      settle(true);
+    }).catch(() => settle(true));
+  }, [settle]);
+  const recheck = useCallback(() => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(true);
+    setFailed(false);
+    void refreshAccount().then(() => settle(accountNow().status === "error")).catch(() => settle(true));
+  }, [settle]);
+  useEffect(() => {
+    if (!failed) return;
+    const timer = window.setTimeout(() => setFailed(false), 6000);
+    return () => window.clearTimeout(timer);
+  }, [failed]);
+  return { busy, failed, signIn, recheck };
+}
+
 /** The visitor's account, read once per page load and shared by every caller (the header, the phone menu, a paywall). */
 export function useAccount(): Account {
   const account = useSyncExternalStore(
@@ -126,6 +176,12 @@ export function useAccount(): Account {
 
 export type AccountAreaLabels = {
   signIn: string;
+  /** The label while a tap is finishing the account read before sign-in opens. */
+  signInBusy: string;
+  /** The brief note when a tap ends without sign-in being ready. */
+  signInError: string;
+  /** The label while the account is re-checked after a failed read. */
+  checking: string;
   comingSoon: string;
   signOut: string;
   manage: string;
@@ -137,7 +193,8 @@ export type AccountAreaLabels = {
 };
 
 const ENGLISH: AccountAreaLabels = {
-  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
+  signIn: "Sign in", signInBusy: "Signing in…", signInError: "Sign-in is unavailable right now", checking: "Checking…",
+  comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -157,6 +214,9 @@ const look: Record<string, CSSProperties> = {
   list: { display: "grid", gap: "8px", width: "100%" },
   signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
   disabled: { opacity: 0.6, cursor: "not-allowed" },
+  busy: { opacity: 0.72, cursor: "progress" },
+  noteList: { margin: 0, padding: 0, fontSize: "0.8125rem", color: "var(--text-muted, inherit)", textAlign: "start" },
+  noteMenu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 6px)", zIndex: 60, margin: 0, padding: "6px 10px", fontSize: "0.8125rem", color: "var(--text, CanvasText)", background: "var(--surface, Canvas)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)", whiteSpace: "nowrap" },
   trigger: { display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "40px", padding: "4px 10px 4px 4px", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "999px", background: "transparent", color: "var(--text, inherit)", font: "inherit", cursor: "pointer", maxWidth: "220px" },
   avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "32px", height: "32px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.875rem" },
   name: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
@@ -206,19 +266,23 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   // A tap while the readiness read is still running: finish the read, then open sign-in if it is
   // ready. If it is not, this very button settles into the honest "coming soon" state — the tap is
   // never swallowed and the visitor is never sent to a sign-in endpoint that cannot serve them.
-  const trySignIn = useCallback(() => {
-    void refreshAccount().then(() => {
-      const now = accountNow();
-      if (now.status === "signed-out" && now.signInReady) {
-        window.location.assign(`/api/auth/google/start?return=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`);
-      }
-    });
-  }, []);
+  const signInAction = useSignInAction();
+  const trySignIn = signInAction.signIn;
 
   if (account.status === "error") {
-    return <button type="button" style={look.signIn} onClick={() => void (account.logout ? signOut() : refreshAccount())}>
-      {account.logout ? "Sign-out failed. Retry" : "Account check failed. Retry"}
-    </button>;
+    // The read itself failed (network, 5xx, timeout): the control stays in place with its retry
+    // wording, and the same brief error note the not-ready tap shows appears beside it, so a
+    // failed tap is still never without visible, explained feedback.
+    return (
+      <div ref={root} className={className} style={layout === "list" ? look.list : look.area}>
+        <button type="button" style={signInAction.busy ? { ...look.signIn, ...look.busy } : look.signIn} aria-busy={signInAction.busy || undefined} onClick={() => void (account.logout ? signOut() : signInAction.recheck())}>
+          {account.logout ? "Sign-out failed. Retry" : signInAction.busy ? words.checking : "Account check failed. Retry"}
+        </button>
+        {!account.logout && signInAction.failed
+          ? <p role="alert" style={layout === "list" ? look.noteList : look.noteMenu}>{words.signInError}</p>
+          : null}
+      </div>
+    );
   }
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
@@ -237,24 +301,31 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
            position never change — only the href, click handler, aria-disabled, label and look. */
         : account.status === "loading"
           // The read is still running: await it, then open sign-in when it is ready, and
-          // otherwise settle into the honest "coming soon" state.
+          // otherwise settle into the honest "coming soon" state. While it runs the control
+          // itself shows "Signing in…" (aria-busy + a dimmed look) — a tap is never without
+          // visible feedback, however long the read takes.
           ? <a
               data-shipsite-google-login="true"
+              aria-busy={signInAction.busy || undefined}
               onClick={(event) => { event.preventDefault(); trySignIn(); }}
-              style={look.signIn}
-            >{words.signIn}</a>
+              style={signInAction.busy ? { ...look.signIn, ...look.busy } : look.signIn}
+            >{signInAction.busy ? words.signInBusy : words.signIn}</a>
           : !account.signInReady
             ? <a
                 data-shipsite-google-login="true"
                 aria-disabled="true"
+                aria-busy={signInAction.busy || undefined}
                 onClick={(event) => { event.preventDefault(); trySignIn(); }}
-                style={{ ...look.signIn, ...look.disabled }}
-              >{words.comingSoon}</a>
+                style={signInAction.busy ? { ...look.signIn, ...look.busy } : { ...look.signIn, ...look.disabled }}
+              >{signInAction.busy ? words.signInBusy : words.comingSoon}</a>
             : <a
                 data-shipsite-google-login="true"
                 href={`/api/auth/google/start?return=${encodeURIComponent(here)}`}
                 style={look.signIn}
               >{words.signIn}</a>}
+        {signInAction.failed
+          ? <p role="alert" style={layout === "list" ? look.noteList : look.noteMenu}>{words.signInError}</p>
+          : null}
       </div>
     );
   }
