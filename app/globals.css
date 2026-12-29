@@ -436,7 +436,8 @@ button[data-download]:disabled { opacity: 1; background: var(--ac-ink-soft); col
   background: var(--accent);
 }
 
-.ac-steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; counter-reset: acstep; }
+.ac-steps { margin: 0; padding: 0; list-style: none; counter-reset: acstep; }
+.ac-steps:not(.ss-stack) { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .ac-step {
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr);

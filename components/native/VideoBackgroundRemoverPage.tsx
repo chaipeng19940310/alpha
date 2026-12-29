@@ -16,7 +16,7 @@ export default function VideoBackgroundRemoverPage({ config }: { route: Route; c
   return (
     <SiteChrome config={config} path="/video-background-remover/">
       <PageHero title={content.h1 ?? content.title} wide>
-        <CutoutTool t={t} quote="Full-video removal is unavailable · File stays on this device · No credits charged" mode="video" id="tool" />
+        <CutoutTool t={t} quote="File stays on this device · No credits charged" mode="video" id="tool" />
         {content.heroText && <p className="ac-lead pg-lead">{inline(content.heroText)}</p>}
       </PageHero>
       <Sections sections={sections} bandFrom={2} />

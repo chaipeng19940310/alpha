@@ -162,7 +162,7 @@ export function SectionBlock({ section, tone }: { section: Section; tone?: "band
         <div className="pg-section-body">
           <P text={section.body} />
           {section.steps ? (
-            <ol className="ac-steps">
+            <ol className={section.steps.length === 3 ? "ac-steps ss-stack" : "ac-steps"}>
               {section.steps.map((step, index) => (
                 <li className="ac-step" key={index}>
                   <span className="ac-step-num" aria-hidden="true">

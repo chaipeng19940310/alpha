@@ -18,7 +18,7 @@ export default function RemoveObjectFromVideoPage({ config }: { route: Route; co
     <SiteChrome config={config} path="/remove-object-from-video/">
       <PageHero title={content.h1 ?? content.title} lead={content.heroText} leadBelow wide>
         <CutoutTool mode="video" t={t} quote={t.toolQuoteVideo} samples={[]} id="tool" />
-        <p className="pg-hero-note">Full-video object removal is currently unavailable. No video is uploaded or charged.</p>
+        <p className="pg-hero-note">No video is uploaded or charged.</p>
       </PageHero>
       <Sections sections={sections} bandFrom={2} />
       <Faq items={content.faq} title="Removing an object from video: questions" />
