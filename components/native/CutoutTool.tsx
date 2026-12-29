@@ -12,7 +12,7 @@ import { track as recordEvent } from "@/lib/shipsite-events";
 // button, [data-tool-result] with data-state ("working" | "ready" | "error"),
 // [data-tool-output] inside it, [data-quote] before the run, and a download.
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import {
@@ -75,84 +75,21 @@ const MAX_FILE_BYTES = 50 * 1024 * 1024;
 const SIZE_LIMIT_LABEL = "50 MB";
 const PREVIEW_MAX = 1280;
 
-/**
- * One still frame from a dropped clip. The single upload box on the home page
- * takes a photo or a clip; a clip's own frame is what the free, on-device cut
- * can read, so the file type decides the path instead of a task question.
- */
-function frameFromVideo(file: File): Promise<File> {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const video = document.createElement("video");
-    let settled = false;
-    const cleanup = () => {
-      URL.revokeObjectURL(url);
-      video.removeAttribute("src");
-    };
-    const giveUp = (code: string) => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      reject(new Error(code));
-    };
-    const grab = () => {
-      if (settled) return;
-      const width = video.videoWidth;
-      const height = video.videoHeight;
-      if (!width || !height) {
-        giveUp("format");
-        return;
-      }
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) {
-        giveUp("out_of_memory");
-        return;
-      }
-      try {
-        ctx.drawImage(video, 0, 0, width, height);
-      } catch {
-        giveUp("format");
-        return;
-      }
-      const base = file.name.replace(/\.[^.]+$/, "") || "clip";
-      canvas.toBlob((blob) => {
-        if (!blob) {
-          giveUp("format");
-          return;
-        }
-        settled = true;
-        cleanup();
-        resolve(new File([blob], `${base}-frame.png`, { type: "image/png" }));
-      }, "image/png");
-    };
-    video.muted = true;
-    video.playsInline = true;
-    video.preload = "auto";
-    video.onloadeddata = () => {
-      const duration = Number.isFinite(video.duration) ? video.duration : 0;
-      const target = duration > 2 ? Math.min(1, duration / 2) : 0;
-      if (target > 0) {
-        try {
-          video.currentTime = target;
-        } catch {
-          grab();
-          return;
-        }
-        window.setTimeout(grab, 4000);
-      } else {
-        grab();
-      }
-    };
-    video.onseeked = () => grab();
-    video.onerror = () => giveUp("format");
-    video.src = url;
-  });
+// Only a short-lived reference in this tab. No File or filename in history.
+let pendingClip: { file: File; path: string; timer: number } | undefined;
+function clearPendingClip() {
+  if (pendingClip) window.clearTimeout(pendingClip.timer);
+  pendingClip = undefined;
+  window.removeEventListener("pagehide", clearPendingClip);
+}
+function transferClip(file: File, path: string, expire: () => void) {
+  clearPendingClip();
+  pendingClip = { file, path, timer: window.setTimeout(expire, 20000) };
+  window.addEventListener("pagehide", clearPendingClip);
 }
 
 export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer, emptyHint, mode = "photo", id = "tool", inputId, demoSample = false }: Props) {
+  const router = useRouter();
   const ids = useId();
   const fileId = inputId ?? `${ids}-file`;
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -464,9 +401,23 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   const accept = useCallback(
     async (file: File, autoStart: boolean) => {
       if (running.current) return;
+      if (!videoMode) {
+        clearPendingClip();
+        setTransferError(false);
+        if (file.type.startsWith("video/") || (!file.type && /[.](mp4|mov|webm)$/i.test(file.name))) {
+          const path = "/video-background-remover/";
+          const expire = () => {
+            clearPendingClip();
+            setTransferError(true);
+          };
+          transferClip(file, path, expire);
+          try { router.push(path + "#selected-video"); } catch { expire(); }
+          return;
+        }
+      }
       invalidate();
       const selection = epoch.current;
-      const isVideo = file.type.startsWith("video/") || (videoMode && !file.type && /[.](mp4|mov|webm)$/i.test(file.name));
+      const isVideo = file.type.startsWith("video/") || (!file.type && /[.](mp4|mov|webm)$/i.test(file.name));
       if (videoMode && !isVideo) {
         fail("notVideo");
         return;
@@ -483,8 +434,9 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         setError(null);
         setStrokes([]);
         setClip(file);
+        setTransferError(false);
         setPhase("idle");
-        setAnnounce(videoMode ? "Video selected for local preview." : formatMessage(t.toolClipChosen, { name: file.name || "clip" }));
+        setAnnounce(formatMessage(t.toolClipChosen, { name: file.name || "clip" }));
         return;
       }
       if (file.size > MAX_FILE_BYTES) {
@@ -530,7 +482,10 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   const onPick = useCallback(
     (files: FileList | null) => {
       const file = files?.[0];
-      if (file) void accept(file, false);
+      if (file) {
+        if (inputRef.current) inputRef.current.value = "";
+        void accept(file, false);
+      }
     },
     [accept],
   );
@@ -549,24 +504,23 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       if (videoMode) return;
       const item = Array.from(event.clipboardData?.items ?? []).find((entry) => entry.type.startsWith("image/"));
       const file = item?.getAsFile();
-      if (file) void accept(file, false);
+      if (file) {
+        if (inputRef.current) inputRef.current.value = "";
+        void accept(file, false);
+      }
     };
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
   }, [accept]);
 
-  // A visitor who came back from the Google sign-in round-trip on a video page:
-  // the browser cannot keep the chosen file across the navigation, so only the
-  // fact of the return is remembered and the panel asks them to pick it again.
-  const [signInReturn, setSignInReturn] = useState(false);
+  const [transferError, setTransferError] = useState(false);
   useEffect(() => {
-    if (!videoMode) return;
-    try {
-      if (window.sessionStorage.getItem(VIDEO_SIGNIN_RETURN_KEY) === "1") {
-        window.sessionStorage.removeItem(VIDEO_SIGNIN_RETURN_KEY);
-        setSignInReturn(true);
-      }
-    } catch { /* private browsing: no session storage */ }
+    if (!videoMode || location.hash !== "#selected-video") return;
+    const file = pendingClip?.path === location.pathname ? pendingClip.file : null;
+    clearPendingClip();
+    history.replaceState(history.state, "", location.pathname + location.search);
+    if (file) setClip(file);
+    else setTransferError(true);
   }, [videoMode]);
 
   const ready = Boolean(photo) && phase !== "working";
@@ -718,7 +672,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
             ref={inputRef}
             id={fileId}
             className="ac-file"
-            data-tool-input="photo"
+            data-tool-input={videoMode ? "video" : "photo"}
             disabled={phase === "working"}
             type="file"
             accept={videoMode ? "video/mp4,video/quicktime,video/webm" : "image/png,image/jpeg,image/webp,image/*,video/mp4,video/quicktime,video/webm"}
@@ -768,31 +722,12 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
           )}
 
           <p className="ac-quote" data-quote={emptyHint && !photo && !clip ? undefined : true}>
-            {videoMode ? quote : clip ? (quoteVideo ?? t.toolQuoteVideo) : photo || !emptyHint ? quote : emptyHint}
+            {videoMode ? quote : clip ? "Video tools · Currently unavailable" : photo || !emptyHint ? quote : emptyHint}
           </p>
 
-          {clip && videoMode ? (
-            <div style={{ display: "grid", gap: "8px" }}>
-              <VideoAvailability file={clip} />
-              <VideoSignInPanel t={t} />
-            </div>
-          ) : videoMode && signInReturn ? (
-            <VideoSignInPanel t={t} returned />
-          ) : clip ? (
-            <div className="ac-video-panel">
-              <h3 className="ac-video-title">{t.toolVideoTitle}</h3>
-              <p className="ac-video-body">{t.toolVideoBody}</p>
-              <div className="ac-video-links">
-                <Link className="ss-primary" href="/video-background-remover/">
-                  {t.toolVideoTransparent}
-                </Link>
-                <Link className="ss-secondary" href="/remove-object-from-video/">
-                  {t.toolVideoObject}
-                </Link>
-              </div>
-              <p className="ac-hint">{t.toolVideoCredit}</p>
-              <p className="ac-hint">{t.toolVideoKeep}</p>
-            </div>
+          {transferError && <p role="alert">The video didn’t carry over. Choose it again here. Nothing was uploaded.</p>}
+          {clip ? (
+            <VideoAvailability file={clip} />
           ) : working ? (
             <div className="ac-working" data-state="working">
               <div role="status" className="ac-working-stage">
@@ -1058,80 +993,10 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
 }
 
 function VideoAvailability({ file }: { file: File }) {
-  const [source, setSource] = useState("");
-  const [unreadable, setUnreadable] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    const url = URL.createObjectURL(file);
-    setSource(url);
-
-    setUnreadable(false);
-    return () => URL.revokeObjectURL(url);
-  }, [file, attempt]);
-  useEffect(() => setExpanded(false), [file]);
-
   return (
-    <div className="ac-video">
-      <p style={{ overflowWrap: "anywhere" }}>Original · {file.name} · {formatBytes(file.size)}</p>
-      {source && <video key={source} src={source} controls playsInline preload="metadata" aria-label="Original clip" style={{ maxWidth: "100%", maxHeight: "24vh" }} onError={() => setUnreadable(true)} />}
-      {unreadable && <p role="alert">This browser couldn’t preview the original. Try an H.264 MP4 for playback. <button type="button" className="ss-secondary" onClick={() => setAttempt(n => n + 1)}>Retry preview</button></p>}
-      <div className="ac-tool-actions">
-        <button type="button" className="ss-primary primary" aria-expanded={expanded} aria-controls="video-export-guide" onClick={() => setExpanded(open => !open)}>
-          {expanded ? "Hide export steps" : "Show transparent video export steps"}
-        </button>
-      </div>
-      <p className="ac-hint">Local preview only. Full-video background removal is unavailable here. Nothing was uploaded or charged.</p>
-      <div id="video-export-guide" hidden={!expanded}>
-        <strong>To export with transparency in a video editor:</strong>
-        <ol>
-          <li>Open the original clip and mask the subject across all frames.</li>
-          <li>Hide the background and check the edges during playback.</li>
-          <li>Export as ProRes 4444 with the alpha channel enabled.</li>
-        </ol>
-      </div>
-    </div>
-  );
-}
-
-/** The inline sign-in entry beside a chosen clip on a video page (and the note a visitor is
- *  greeted by on return): cloud video jobs need an account, so the control sits next to the
- *  file they chose, tall enough to tap on a phone. It reuses the header sign-in's one shared
- *  behaviour — the label changes to "Signing in…" the moment it is tapped (aria-busy), the
- *  account read finishes, and the tap either opens /api/auth/google/start pointed back at this
- *  page or settles the button with a brief error note. The browser cannot keep the file across
- *  that navigation, so the panel only promises the same page and a clear "choose it again". */
-function VideoSignInPanel({ t, returned = false }: { t: UiStrings; returned?: boolean }) {
-  const account = useAccount();
-  const signInAction = useSignInAction();
-  const signedIn = account.status === "signed-in";
-  const signIn = useCallback(() => {
-    try { window.sessionStorage.setItem(VIDEO_SIGNIN_RETURN_KEY, "1"); } catch { /* private browsing: no session storage */ }
-    signInAction.signIn();
-  }, [signInAction]);
-  if (signedIn && !returned) return null;
-  return (
-    <div style={{ display: "grid", gap: "8px" }}>
-      {returned && (
-        <p role="status" className="ac-hint" style={{ margin: 0 }}>
-          {signedIn ? t.toolVideoSignInReturn : t.toolVideoSignInBack}
-        </p>
-      )}
-      {!signedIn && (
-        <>
-          <button
-            type="button"
-            className="ss-secondary"
-            data-shipsite-google-login="true"
-            aria-busy={signInAction.busy || undefined}
-            onClick={signIn}
-            style={{ minHeight: "40px", ...(signInAction.busy ? { opacity: 0.72, cursor: "progress" } : null) }}
-          >
-            {signInAction.busy ? t.toolVideoSignInBusy : t.toolVideoSignIn}
-          </button>
-          {signInAction.failed ? <p role="alert" className="ac-hint" style={{ margin: 0 }}>{t.toolVideoSignInError}</p> : null}
-        </>
-      )}
+    <div className="ac-video" role="status">
+      <p style={{ overflowWrap: "anywhere" }}>Selected · {file.name} · {formatBytes(file.size)}</p>
+      <p className="ac-hint">Full-video background removal and transparent video export are currently unavailable. Nothing was uploaded or charged.</p>
     </div>
   );
 }

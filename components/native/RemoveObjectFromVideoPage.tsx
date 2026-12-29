@@ -17,16 +17,12 @@ export default function RemoveObjectFromVideoPage({ config }: { route: Route; co
   return (
     <SiteChrome config={config} path="/remove-object-from-video/">
       <PageHero title={content.h1 ?? content.title} lead={content.heroText} leadBelow wide>
-        <CutoutTool t={t} quote={t.toolQuoteVideo} samples={photoSamples} id="tool" />
-        <p className="pg-hero-note">
-          {inline(
-            "Try the matte on one frame here for free; a scene-wide object removal runs in [cloud refine](/pricing/) at 4 credits per video, and a failed job costs nothing.",
-          )}
-        </p>
+        <CutoutTool mode="video" t={t} quote={t.toolQuoteVideo} samples={[]} id="tool" />
+        <p className="pg-hero-note">Full-video object removal is currently unavailable. No video is uploaded or charged.</p>
       </PageHero>
       <Sections sections={sections} bandFrom={2} />
       <Faq items={content.faq} title="Removing an object from video: questions" />
-      <ToolReturn label={t.toolStart} hint="Start with a frame above; the clip follows once the matte looks right." />
+      <ToolReturn label={t.toolVideoChoose} hint="Return to video selection." />
     </SiteChrome>
   );
 }

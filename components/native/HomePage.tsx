@@ -63,7 +63,7 @@ export default function HomePage({ config, route }: { route: Route; content: Pag
             <CutoutTool
               t={t}
               quote={t.toolQuoteFree}
-              emptyHint="Free on-device photo cuts · Paid cloud processing for finer edges and video."
+              emptyHint="Free photo cuts · Full-video background removal and transparent video export are currently unavailable."
               samples={samples}
               resultOffer={resultOffer}
               id="tool"

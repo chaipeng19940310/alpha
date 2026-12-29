@@ -1,45 +1,49 @@
 {
   "title": "Remove BG From a Video | Video BG Remover Availability | AlphaCut",
-  "description": "Want to remove bg from a video? This video bg remover previews your original clip locally — full-clip background removal and transparent video export are currently unavailable on AlphaCut.",
+  "description": "Full-video background removal and transparent video export are currently unavailable. Select a clip without uploading it or spending credits.",
   "h1": "Video background removal",
-  "heroText": "For a transparent video now, open the original in a video editor that can track a subject and export an alpha channel.",
+  "heroText": "Full-video background removal and transparent video export are currently unavailable. Choosing a file does not start a job.",
   "ctas": [],
   "sections": [
     {
       "id": "what-today",
-      "title": "Remove bg video: what this page does today",
-      "body": "Searching to remove bg from a video lands here, and this page is honest about what runs today: a local preview only. You can open your original clip, watch it frame by frame and check the subject you plan to cut out — the footage never leaves your device and no credits are charged. Full-video background removal and transparent video export are unavailable on AlphaCut right now. When you are ready to remove the background for real, open the clip in a video editor that can mask the subject and export an alpha channel, such as ProRes 4444 with RGB and alpha enabled."
+      "title": "What happens when I choose a video?",
+      "body": "You can select an MP4, MOV or WebM file. Check its name and size here. The original stays on your device and no credits are spent. If you chose a clip on the home page, this tab passes the same file to the video page once. You don’t need to choose it twice. If you refresh the page, open a new tab or see a message that the file didn’t come through, choose it again here. You can also replace the clip without changing the original. Full-video background removal and transparent video export are currently unavailable. A transparent photo captures only one frame, not the moving subject across the entire clip."
     },
     {
       "id": "frame",
-      "title": "Check the subject in motion",
-      "body": "Play the clip from beginning to end. For a presenter holding up a book, watch the lift and the pause that follows.",
+      "title": "How do I change clips?",
+      "body": "Choose another video or drop a new file in the same area. This replaces the selection without changing either original.",
       "steps": [
         {
-          "title": "Inspect the edges",
-          "body": "Look for blur around the fingers and book corners. A sharp, well-lit clip makes it easier to separate the subject from the background."
+          "title": "Choose another video",
+          "body": "Select an MP4, MOV or WebM file from this device. Cancel the picker to keep the current selection."
         },
         {
-          "title": "Track the subject",
-          "body": "In your editor, mask the presenter and book together. Track the mask through the clip and correct it where the hands cross the cover."
+          "title": "Check the file",
+          "body": "The new filename and size replace the previous details. No video is uploaded or processed."
         }
       ]
     },
     {
       "id": "quality",
-      "title": "Check for gaps",
-      "body": "Place a contrasting color behind the subject to spot missing edges or bits of the old background. Hide that layer before export."
+      "title": "Where is my selection?",
+      "body": "Your selection is kept only in memory in this tab. If you reload the page or open it in a new tab, choose the file again."
     },
     {
       "id": "start",
-      "title": "Keep transparency on export",
-      "body": "Choose a format that supports alpha, such as ProRes 4444 with RGB and alpha enabled. Import the exported video over another clip to verify that the background shows through."
+      "title": "What does transparent video mean?",
+      "body": "An alpha channel records opacity in every frame. A cutout of one frame cannot preserve movement or the timing of the original clip."
     }
   ],
   "faq": [
     {
       "question": "Can I remove bg from a video here?",
-      "answer": "No. Today this page gives a local preview only — the original clip never leaves your device and no full-clip background removal runs. For a transparent video now, open it in a video editor that can mask the subject and export an alpha channel, such as ProRes 4444 with RGB and alpha enabled."
+      "answer": "No. Full-video background removal and transparent video export are currently unavailable."
+    },
+    {
+      "question": "Will signing in or buying credits enable video processing?",
+      "answer": "No. Video processing is unavailable on all plans. Selecting a clip requires neither a purchase nor a sign-in."
     }
   ],
   "schema": {

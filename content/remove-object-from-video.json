@@ -1,34 +1,34 @@
 {
-  "title": "Photo Editing for Cover Images | AlphaCut",
-  "description": "Start photo editing for a cover with a transparent cutout. Arrange your subject and headline in a separate layout editor.",
-  "h1": "Photo editing for covers",
-  "heroText": "Start photo editing for a cover by removing the background from a portrait. The result is a still image for your design, not an edited video.",
+  "title": "Video Object Removal Availability | AlphaCut",
+  "description": "Full-video object removal and background reconstruction are currently unavailable. Select a clip without uploading it or spending credits.",
+  "h1": "Video object removal",
+  "heroText": "Full-video object removal and background reconstruction are currently unavailable. Choosing a file does not start a job.",
   "ctas": [],
   "sections": [
     {
       "id": "space",
-      "title": "Leave room for text",
-      "body": "If the headline belongs on the left, try a portrait facing left from the right side of the cover. A shoulder cropped on the right can sit flush against that edge."
+      "title": "What happens when I choose a video?",
+      "body": "You can select an MP4, MOV or WebM file. Check its name and size here. The original stays on your device and no credits are spent."
     },
     {
       "id": "layers",
-      "title": "Build the cover",
-      "body": "Finish in a layout editor that supports layers.",
+      "title": "How do I change clips?",
+      "body": "Choose another video or drop a new file in the same area. This replaces the selection without changing either original.",
       "steps": [
         {
-          "title": "Place the portrait",
-          "body": "Put the downloaded PNG above your cover artwork. Keep the face clear of any timestamp the publishing platform adds."
+          "title": "Choose another video",
+          "body": "Select an MP4, MOV or WebM file from this device. Cancel the picker to keep the current selection."
         },
         {
-          "title": "Test the headline",
-          "body": "Add the title on a separate layer and view the cover at thumbnail size. If a letter blends into the hair, move the title before changing its color."
+          "title": "Check the file",
+          "body": "The new filename and size replace the previous details. No video is uploaded or processed."
         }
       ]
     },
     {
       "id": "start",
-      "title": "Prepare your portrait",
-      "body": "Work free on your own device without uploading the photo, signing in or tracking a daily allowance."
+      "title": "Where is my selection?",
+      "body": "Your selection is kept only in memory in this tab. If you reload the page or open it in a new tab, choose the file again."
     }
   ],
   "schema": {
@@ -37,5 +37,15 @@
     "name": "AlphaCut",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Web"
-  }
+  },
+  "faq": [
+    {
+      "question": "Can I erase an object throughout my video?",
+      "answer": "No. Full-video object removal and background reconstruction are currently unavailable."
+    },
+    {
+      "question": "Will signing in or buying credits enable video processing?",
+      "answer": "No. Video processing is unavailable on all plans. Selecting a clip requires neither a purchase nor a sign-in."
+    }
+  ]
 }
