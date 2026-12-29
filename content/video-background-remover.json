@@ -8,7 +8,7 @@
     {
       "id": "what-today",
       "title": "What happens when I choose a video?",
-      "body": "You can select an MP4, MOV or WebM file. Check its name and size here. The original stays on your device and no credits are spent. If you chose a clip on the home page, this tab passes the same file to the video page once. You don’t need to choose it twice. If you refresh the page, open a new tab or see a message that the file didn’t come through, choose it again here. You can also replace the clip without changing the original. Full-video background removal and transparent video export are currently unavailable. A transparent photo captures only one frame, not the moving subject across the entire clip."
+      "body": "Check the file name and size here. The original stays on your device and no credits are spent. If you chose a clip on the home page, this tab passes the same file to the video page once. You don’t need to choose it twice. If you refresh the page, open a new tab or see a message that the file didn’t come through, choose it again here. You can also replace the clip without changing the original. A transparent photo captures only one frame, not the moving subject across the entire clip."
     },
     {
       "id": "frame",
@@ -17,7 +17,7 @@
       "steps": [
         {
           "title": "Choose another video",
-          "body": "Select an MP4, MOV or WebM file from this device. Cancel the picker to keep the current selection."
+          "body": "Select a clip from this device. Cancel the picker to keep the current selection."
         },
         {
           "title": "Check the file",
@@ -39,11 +39,11 @@
   "faq": [
     {
       "question": "Can I remove bg from a video here?",
-      "answer": "No. Full-video background removal and transparent video export are currently unavailable."
+      "answer": "No."
     },
     {
       "question": "Will signing in or buying credits enable video processing?",
-      "answer": "No. Video processing is unavailable on all plans. Selecting a clip requires neither a purchase nor a sign-in."
+      "answer": "No. Selecting a clip requires neither a purchase nor a sign-in."
     }
   ],
   "schema": {

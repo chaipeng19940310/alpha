@@ -8,7 +8,7 @@
     {
       "id": "space",
       "title": "What happens when I choose a video?",
-      "body": "You can select an MP4, MOV or WebM file. Check its name and size here. The original stays on your device and no credits are spent."
+      "body": "Check the file name and size here. The original stays on your device and no credits are spent."
     },
     {
       "id": "layers",
@@ -17,7 +17,7 @@
       "steps": [
         {
           "title": "Choose another video",
-          "body": "Select an MP4, MOV or WebM file from this device. Cancel the picker to keep the current selection."
+          "body": "Select a clip from this device. Cancel the picker to keep the current selection."
         },
         {
           "title": "Check the file",
@@ -41,11 +41,11 @@
   "faq": [
     {
       "question": "Can I erase an object throughout my video?",
-      "answer": "No. Full-video object removal and background reconstruction are currently unavailable."
+      "answer": "No."
     },
     {
       "question": "Will signing in or buying credits enable video processing?",
-      "answer": "No. Video processing is unavailable on all plans. Selecting a clip requires neither a purchase nor a sign-in."
+      "answer": "No. Selecting a clip requires neither a purchase nor a sign-in."
     }
   ]
 }
