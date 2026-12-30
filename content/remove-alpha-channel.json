@@ -1,0 +1,136 @@
+{
+  "title": "How to Remove an Alpha Channel from an Image | AlphaCut",
+  "description": "Learn what an alpha channel does, how to make or flatten transparency, and how to export a JPEG or solid-background image without an alpha channel.",
+  "h1": "How to remove an alpha channel",
+  "heroText": "To remove an alpha channel, flatten the image onto an opaque color and export it in a format that cannot store transparency, such as JPEG. Start by making a clean transparent PNG in the [AlphaCut background remover](/), then keep that master unchanged and flatten a separate copy. Removing a background creates transparency; removing alpha removes that transparency.",
+  "ctas": [
+    {
+      "label": "Make a transparent PNG",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-alpha-does",
+      "title": "What the alpha channel records",
+      "body": "An image’s color channels describe its red, green and blue values. Its alpha channel describes how opaque each pixel is. An alpha value of 0 is fully transparent, 255 is fully opaque, and a value between them makes the pixel partly transparent. A viewer displays whatever sits behind those partly transparent or transparent pixels: a white page, a dark canvas, a checkerboard pattern or a background layer.",
+      "items": [
+        {
+          "title": "Remove a background to create alpha",
+          "body": "Background removal separates a subject from its surroundings. Pixels classified as background become transparent, while pixels assigned to the subject remain opaque or partly opaque at soft edges. The result needs an alpha-capable format such as PNG. A checkerboard in an editor is usually a preview of transparency, not a pattern stored in the picture."
+        },
+        {
+          "title": "Remove the alpha channel by flattening",
+          "body": "Flattening composites the visible image onto one opaque backing. Transparent areas become that backing color, and partly transparent edge pixels are mixed with it according to their opacity. Once exported without alpha, the file contains the resulting colors but no separate opacity information for each pixel. You cannot recover the hidden background or the original transparency merely by switching the file back to PNG."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A reproducible before-and-after example",
+      "body": "Use one backpack photograph that you are licensed to edit, ideally with a handle and a visible gap beneath it. Those two features make mistakes easy to see: the handle tests a narrow outline, while the gap tests whether an enclosed background area really became transparent. Work from a copy and give each stage its own filename so the source, cutout and flattened deliverable remain separate.",
+      "items": [
+        {
+          "title": "Source: backpack-source.jpg",
+          "body": "Open the untouched photograph and note where the handle meets the bag body, where daylight or background shows through the gap, and where the outer edge crosses both light and dark areas of the room. This reference tells you which details existed before any editing."
+        },
+        {
+          "title": "Cutout: backpack-cutout.png",
+          "body": "Make the transparent PNG with the local workflow below. For inspection, place the saved PNG above a white rectangle, then above a black rectangle, without resizing or moving it between checks. On white, look for dark leftover background outside the bag. On black, look for pale remnants and for dark handle segments that seem to break only because they blend into the backing. The gap beneath the handle should show the backing on both layers, proving that it is open rather than filled with white."
+        },
+        {
+          "title": "Flattened copy: backpack-white.jpg",
+          "body": "Make a duplicate of the cutout for delivery, place opaque white beneath it and export JPEG as described in the flattening section. The expected before-and-after difference is specific: transparency around the bag becomes white, edge pixels are composited against white, and the reopened JPEG has an opaque rectangle of pixels with no checkerboard or alpha channel. Retain backpack-cutout.png separately for uses that need transparency."
+        }
+      ]
+    },
+    {
+      "id": "alpha-cut-workflow",
+      "title": "Make and preserve the transparent master",
+      "body": "Use the homepage tool to produce the separation before doing any format conversion. The point of keeping a PNG master is that later changes of backing do not require another attempt at separating the subject.",
+      "items": [
+        {
+          "title": "Choose the photo",
+          "body": "Open [AlphaCut](/) and choose the source copy. Pick a sharp photograph rather than a small screenshot where the outline is already merged with nearby colors. Background removal runs locally on your device, so the source is not uploaded for that step."
+        },
+        {
+          "title": "Run local background removal",
+          "body": "Start background removal and leave cloud refinement off. Let the local result finish before judging the outline. Do not infer edge quality from a small preview alone; the same pixels can look acceptable on one backing and flawed on another."
+        },
+        {
+          "title": "Download and protect the PNG",
+          "body": "Download the transparent result at the tool’s original-size download setting and save it as a new PNG file. Never export the white-backed JPEG over this file. If you need several deliverables, make each from a duplicate of the master so a mistake in one export does not propagate to the others."
+        }
+      ]
+    },
+    {
+      "id": "flatten-a-copy",
+      "title": "Flatten a copy onto white or another solid color",
+      "body": "A browser layer editor such as Photopea lets you see the backing as an actual layer rather than relying on a viewer’s checkerboard. The following method makes a white, no-alpha deliverable; substitute another opaque color when your layout specifies one.",
+      "items": [
+        {
+          "title": "Open the master without changing it",
+          "body": "In Photopea, choose File > Open and open your downloaded transparent PNG. Confirm in the Layers panel that the artwork sits on a layer with transparency. Immediately use File > Save As or your browser’s equivalent download command to save an editor copy under another name, leaving the downloaded PNG untouched."
+        },
+        {
+          "title": "Place an opaque backing underneath",
+          "body": "Create a new layer and drag it below the PNG layer in the Layers panel. Select that lower layer, choose a solid paint or fill tool, and fill it with white. For a chosen-color deliverable, enter the exact color specified by your layout instead. The artwork should remain above the fill; if it vanishes, you have filled the upper layer or covered it with an opaque layer."
+        },
+        {
+          "title": "Remove competing layers and flatten",
+          "body": "Hide or delete any other visible layers that should not appear in the deliverable. Check the canvas at high magnification before committing. With the white or chosen-color layer still beneath the artwork, choose Layer > Flatten Image. The layer stack should collapse to one opaque background layer."
+        },
+        {
+          "title": "Export JPEG and reopen it",
+          "body": "Choose File > Export as > JPG and download the result. Reopen the exported file in a new tab or a fresh editor document rather than assuming the export dialog proved the result. Confirm that its outer rectangle is opaque, its background has the intended color and no transparent checkerboard appears. Keep the flattened editor copy only if you may need to adjust the backing later."
+        }
+      ]
+    },
+    {
+      "id": "semi-transparent-edges",
+      "title": "Why pale or dark fringes survive",
+      "body": "Anti-aliasing is the smoothing applied where a curved or diagonal outline crosses the pixel grid. Pixels along that boundary often contain intermediate alpha instead of being wholly opaque or transparent. They can also retain RGB color sampled from the old background before the alpha value was reduced. Consequently, a fringe is not automatically a brush mistake, and erasing every pale pixel can destroy a good edge.",
+      "items": [
+        {
+          "title": "Compare at the same coordinates",
+          "body": "Open the original and cutout side by side in a layer editor. Align the layers exactly, use the same zoom level and inspect the same spot on light and dark backing layers. A pale line present outside the original subject boundary is more likely to be leftover background than a pale edge that appears inside it."
+        },
+        {
+          "title": "Separate blending from missing subject pixels",
+          "body": "If a narrow dark strap looks continuous on white but fades on black, first check whether its original pixels are genuinely dark. Low contrast against the new backing is not the same defect as erased opacity. Conversely, if the strap breaks at the same coordinates on both backings while it continues in the original, investigate missing subject pixels. Fix color-contaminated edge pixels in a layer editor with appropriate edge or color cleanup rather than repeatedly erasing inward."
+        }
+      ]
+    },
+    {
+      "id": "fine-detail-cleanup",
+      "title": "Clean fine detail with small strokes",
+      "body": "AlphaCut’s homepage provides erase and restore brushes for correcting the local mask. Use them for clear boundary decisions, not as a general polish for every partially transparent pixel. Work on a copy of your source session and download a fresh master after the correction.",
+      "items": [
+        {
+          "title": "Choose restore or erase from evidence",
+          "body": "Zoom until the target outline is easy to distinguish from its surroundings, then reduce the brush size to fit the detail. Use restore only where pixels belong to the subject and are missing from the cutout. Use erase only where leftover background lies outside the subject’s true outline. Compare against the original photo rather than against the checkerboard alone."
+        },
+        {
+          "title": "Check after each stroke",
+          "body": "Make one short stroke and inspect it on a light backing and a dark backing before making the next. This reveals both newly removed halos and newly created gaps. Leave genuine holes open, and avoid bridging the space inside handles, loops or strap openings. Stop when further strokes would require guessing at delicate hairs, threads or anti-aliased edges; a narrower judgment is safer than smoothing away real structure."
+        }
+      ]
+    },
+    {
+      "id": "keep-or-drop-alpha",
+      "title": "When to keep alpha and when to drop it",
+      "body": "Choose the file format from the destination, not from a preference for a particular extension. If the background will change after delivery, alpha remains useful. If the file must be an opaque rectangle, remove alpha deliberately and verify the result after reopening it.",
+      "items": [
+        {
+          "title": "Keep transparency for reusable artwork",
+          "body": "Keep the transparent PNG for overlays, logos, signatures and product cutouts placed on changing backgrounds. The same principle applies to detailed marks: when separating artwork with white internal areas, use the checks in the guide to [remove background from logo files](/remove-background-from-logo/) so real artwork is not mistaken for background. Handwritten marks have their own contrast traps, covered in the guide to [removing a signature background](/remove-background-from-signature/)."
+        },
+        {
+          "title": "Drop transparency for opaque delivery",
+          "body": "Flatten when a recipient’s system rejects alpha, a layout supplies a fixed solid backdrop, a print workflow asks for an opaque image or the deliverable must be JPEG. For a simple white product presentation where you still want transparency during editing, see the [white background guide](/white-background/) before committing to the flattened export."
+        }
+      ]
+    }
+  ]
+}

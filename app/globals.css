@@ -710,6 +710,8 @@ button[data-download]:disabled { opacity: 1; background: var(--ac-ink-soft); col
 .pg-return { padding-block: 52px; background: var(--surface-alt); }
 .pg-return-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
 .pg-return-hint { margin: 0; font-size: 15px; color: var(--ac-ink-soft); max-width: 52ch; }
+.pg-return-note { margin-bottom: 18px; }
+.pg-return-hint a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .pg-return-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px; border-radius: var(--radius-control); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; transition: background-color 140ms ease, transform 140ms ease; }
 .pg-return-cta:hover { background: var(--accent-deep); }
 .pg-return-cta:active { background: var(--accent-press); }
