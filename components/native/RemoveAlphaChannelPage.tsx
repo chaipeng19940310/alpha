@@ -7,7 +7,13 @@ export default function RemoveAlphaChannelPage({ content, config, route }: Nativ
   return (
     <SiteChrome config={config}>
       <main>
-        <PageHero title={content.h1} lead={content.heroText} note="Guide · Updated December 30, 2026" />
+        <PageHero
+          title={content.h1}
+          lead={content.heroText}
+          note={route.lastModified ? (
+            <>Guide · Updated <time dateTime={route.lastModified}>{new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(route.lastModified))}</time></>
+          ) : null}
+        />
         <Sections sections={content.sections} />
         {cta ? (
           <section className="pg-return" aria-label="Next step">
