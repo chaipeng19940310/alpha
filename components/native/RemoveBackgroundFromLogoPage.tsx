@@ -45,6 +45,10 @@ export default function RemoveBackgroundFromLogoPage({ route, content, config }:
       <Faq headingAnchor="limits" items={content.faq} title="Logo questions" />
       {closing ? <SectionBlock section={closing} /> : null}
       <div className="ac-wrap pg-return">
+        <p className="pg-return-hint pg-return-note">
+          Need a JPEG or an opaque layout instead? <Link href="/remove-alpha-channel/">Learn how to remove an alpha channel</Link>{" "}
+          and flatten the logo onto a solid background.
+        </p>
         <div className="pg-return-inner">
           <a className="pg-return-hint" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, textDecoration: "underline" }} href="/remove-background-from-gif/">Remove a GIF background frame by frame</a>
           <p className="pg-return-hint">Cutting a handwritten signature instead of a logo? The <Link href="/remove-background-from-signature/">signature background remover</Link> presets this same tool for thin strokes, dots and open letter loops.</p>

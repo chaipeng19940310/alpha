@@ -96,11 +96,9 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   const stageRef = useRef<HTMLCanvasElement | null>(null);
   const epoch = useRef(0);
   const running = useRef(false);
-  const exportOnSuccess = useRef(false);
   const decoded = useRef<Awaited<ReturnType<typeof decodeFile>> | null>(null);
   const invalidate = useCallback(() => {
     ++epoch.current;
-    exportOnSuccess.current = false;
     running.current = false;
     const source = decoded.current?.source;
     if (source && 'close' in source) source.close();
@@ -141,6 +139,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
 
   useEffect(
     () => () => {
+      ++epoch.current;
       objectUrls.current.forEach((url) => URL.revokeObjectURL(url));
       objectUrls.current = [];
     },
@@ -273,10 +272,8 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       }
       const blob = await toPng(canvas);
       if (cancelled?.()) return;
-      setPng((old) => {
-        if (old) URL.revokeObjectURL(old.url);
-        return { blob, url: URL.createObjectURL(blob) };
-      });
+      if (!blob.size || blob.type !== "image/png") throw new Error("encode");
+      setPng({ blob, url: URL.createObjectURL(blob) });
     },
     [],
   );
@@ -285,9 +282,9 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     async (nextCut: Cutout, ground: string, strokeList: Stroke[]) => {
       const base = baseMask.current;
       const work = mask.current;
-      if (!base || !work) return;
+      if (!base || !work) throw new Error("encode");
       const ctx = work.getContext("2d");
-      if (!ctx) return;
+      if (!ctx) throw new Error("encode");
       ctx.clearRect(0, 0, work.width, work.height);
       ctx.drawImage(base, 0, 0);
       for (const stroke of strokeList) {
@@ -313,14 +310,13 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     [paint],
   );
 
-  const start = useCallback(async (saveImmediately = false) => {
+  const start = useCallback(async () => {
     if (!photo) {
       inputRef.current?.focus();
       return;
     }
     if (running.current) return;
     running.current = true;
-    exportOnSuccess.current = saveImmediately;
     const id = ++epoch.current;
     const stale = () => id !== epoch.current;
     let image = decoded.current;
@@ -330,7 +326,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     setStrokes([]);
     setProgress({ stage: "decode", value: 0.04 });
     setPhase("working");
-    recordEvent("task_start", { tool: "cutout_photo" });
+    safeTrack("task_start", { tool: "cutout_photo" });
     try {
       image ??= await decodeFile(photo.file);
       if (stale()) return;
@@ -374,7 +370,6 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
         await encodePng(result, "transparent", work, stale);
       } catch {
         if (!stale()) {
-          exportOnSuccess.current = false;
           setWriteError(true);
           setPhase("result");
         }
@@ -382,14 +377,14 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       }
       if (stale()) return;
       setPhase("result");
-      recordEvent("task_complete", { width: result.width, height: result.height });
+      safeTrack("task_complete", { width: result.width, height: result.height });
       setAnnounce(
         formatMessage(t.toolResultAnnounce, { width: result.width, height: result.height }),
       );
     } catch (caught) {
       if (stale()) return;
       const code = caught instanceof Error ? caught.message : "infer";
-      recordEvent("task_error", { code });
+      safeTrack("task_error", { code });
       fail(code);
     } finally {
       if (image && 'close' in image.source) image.source.close();
@@ -464,11 +459,11 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       setStrokes([]);
       setPhase("ready");
       setAnnounce(t.toolChosen);
-      if (autoStart) {
+      if (autoStart || inputId === "home-upload") {
         setPendingStart(true);
       }
     },
-    [fail, remember, t, videoMode],
+    [fail, remember, t, videoMode, inputId],
   );
 
   // A sample photo starts the job in one press: it is chosen, then run.
@@ -604,25 +599,9 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     void exportEdit(backdrop === "custom" ? customColour : backdrop, next);
   };
 
-  const download = () => {
-    if (writing || writeError || !png || !cut || !photo) return;
-    // The site's own record of the download, at the moment it happens.
-    recordEvent("export", { format: "png" });
-    const link = document.createElement("a");
-    const base = photo.name.replace(/\.[^.]+$/, "").replace(/[^a-z0-9-_]+/gi, "-").slice(0, 40) || "cutout";
-    link.href = png.url;
-    link.download = `${base}-transparent.png`;
-    link.setAttribute("data-shipsite-export", "png");
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  };
-
   useEffect(() => {
-    if (!exportOnSuccess.current || phase !== "result" || !png || !cut || writing || writeError) return;
-    exportOnSuccess.current = false;
-    download();
-  }, [phase, png, cut, writing, writeError, download]);
+    if (png) return () => URL.revokeObjectURL(png.url);
+  }, [png]);
 
   const startOver = () => {
     invalidate();
@@ -789,11 +768,6 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
                   {primaryLabel}
                 </button>
               )}
-              {!videoMode && ready && phase === "ready" && (
-                <button type="button" className="ss-secondary" onClick={() => void start(true)}>
-                  {t.toolDownload}
-                </button>
-              )}
               {!photo && !videoMode && <p className="ac-tool-hint">{t.toolStartHint}</p>}
             </div>
           )}
@@ -856,9 +830,13 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
               <span role="status">{writing ? t.toolDownloading : writeError ? "PNG export failed. Your edits are still here." : png && formatBytes(png.blob.size) + " PNG"}</span>
             </span>
             {writeError && <button type="button" className="ss-secondary" onClick={() => void exportEdit(backdrop === "custom" ? customColour : backdrop, strokes)}>Retry PNG</button>}
-            <button type="button" className="ss-primary" data-download onClick={download} disabled={!png || writing || writeError} aria-busy={writing}>
-              {writing ? t.toolDownloading : t.toolDownload}
-            </button>
+            {png && !writing && !writeError && (
+              <a className="ss-primary" data-download href={png.url}
+                data-shipsite-export="png" download={`${photo?.name.replace(/\.[^.]+$/, "").replace(/[^a-z0-9-_]+/gi, "-").slice(0, 40) || "cutout"}-transparent.png`}
+                onClick={() => safeTrack("export", { format: "png" })}>
+                {t.toolDownload}
+              </a>
+            )}
             <button type="button" className="ss-secondary" onClick={startOver}>
               {t.toolStartOver}
             </button>
@@ -999,4 +977,10 @@ function VideoAvailability({ file }: { file: File }) {
       <p className="ac-hint">Full-video background removal and transparent video export are currently unavailable. Nothing was uploaded or charged.</p>
     </div>
   );
+}
+
+function safeTrack(name: string, props: Record<string, unknown>) {
+  void Promise.resolve().then(() => recordEvent(name, props)).catch(() => {
+    // Analytics is optional and must never interrupt processing or saving.
+  });
 }

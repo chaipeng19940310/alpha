@@ -530,6 +530,17 @@
       "navLabel": "iPhone Guide",
       "lastModified": "2026-12-28",
       "canonical": "/remove-background-from-photo-on-iphone/"
+    },
+    {
+      "path": "/remove-alpha-channel/",
+      "contentKey": "remove-alpha-channel",
+      "role": "guide",
+      "title": "How to Remove an Alpha Channel from an Image",
+      "description": "Learn what an alpha channel does, how to make or flatten transparency, and how to export a JPEG or solid-background image without an alpha channel.",
+      "index": true,
+      "navLabel": "Remove alpha channel",
+      "lastModified": "2026-12-30",
+      "canonical": "/remove-alpha-channel/"
     }
   ],
   "nav": [
@@ -957,6 +968,10 @@
         {
           "label": "Logo background",
           "href": "/remove-background-from-logo/"
+        },
+        {
+          "label": "Remove alpha channel",
+          "href": "/remove-alpha-channel/"
         },
         {
           "label": "Remove a GIF background",

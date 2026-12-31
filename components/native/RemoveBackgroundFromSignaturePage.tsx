@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { PageContent, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteChrome } from "@/components/site/SiteChrome";
@@ -47,6 +48,10 @@ export default function RemoveBackgroundFromSignaturePage({ route, content, conf
       <Faq items={content.faq} title="Signature questions" />
       {closing ? <SectionBlock section={closing} /> : null}
       <div className="ac-wrap pg-return">
+        <p className="pg-return-hint pg-return-note">
+          Exporting for a print or layout that rejects transparency?{" "}
+          <Link href="/remove-alpha-channel/">See how to remove an alpha channel</Link> to flatten the signature for JPEG.
+        </p>
         <a className="pg-return-cta" href={content.ctas[0].href}>{content.ctas[0].label}</a>
       </div>
     </SiteChrome>
