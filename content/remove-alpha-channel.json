@@ -1,5 +1,5 @@
 {
-  "title": "How to Remove an Alpha Channel from an Image | AlphaCut",
+  "title": "How to Remove an Alpha Channel from an Image",
   "description": "Learn what an alpha channel does, how to make or flatten transparency, and how to export a JPEG or solid-background image without an alpha channel.",
   "h1": "How to remove an alpha channel",
   "heroText": "To remove an alpha channel, flatten the image onto an opaque color and export it in a format that cannot store transparency, such as JPEG. Start by making a clean transparent PNG in the [AlphaCut background remover](/), then keep that master unchanged and flatten a separate copy. Removing a background creates transparency; removing alpha removes that transparency.",
@@ -14,7 +14,7 @@
     {
       "id": "what-alpha-does",
       "title": "What the alpha channel records",
-      "body": "An image’s color channels describe its red, green and blue values. Its alpha channel describes how opaque each pixel is. An alpha value of 0 is fully transparent, 255 is fully opaque, and a value between them makes the pixel partly transparent. A viewer displays whatever sits behind those partly transparent or transparent pixels: a white page, a dark canvas, a checkerboard pattern or a background layer.",
+      "body": "An image’s color channels describe its red, green and blue values. Its alpha channel describes how opaque each pixel is. An alpha value of 0 is fully transparent, 255 is fully opaque, and a value between them makes the pixel partly transparent. A viewer displays whatever sits behind those partly transparent or transparent pixels: a white page, a dark canvas, a checkerboard pattern or a background layer. In GIMP, the Layer > Transparency > Remove Alpha Channel command fills transparent areas with the current background color. Check that swatch first.",
       "items": [
         {
           "title": "Remove a background to create alpha",
@@ -41,7 +41,7 @@
         },
         {
           "title": "Flattened copy: backpack-white.jpg",
-          "body": "Make a duplicate of the cutout for delivery, place opaque white beneath it and export JPEG as described in the flattening section. The expected before-and-after difference is specific: transparency around the bag becomes white, edge pixels are composited against white, and the reopened JPEG has an opaque rectangle of pixels with no checkerboard or alpha channel. Retain backpack-cutout.png separately for uses that need transparency."
+          "body": "Make a duplicate of the cutout for delivery, place opaque white beneath it and export JPEG as described in the flattening section. The expected before-and-after difference is specific: transparency around the bag becomes white, edge pixels are composited against white, and the reopened JPEG has an opaque rectangle of pixels with no checkerboard or alpha channel. Retain backpack-cutout.png separately for uses that need transparency. For a store that requires pure white, remove alpha channel data only after checking the gap at full size."
         }
       ]
     },
@@ -56,18 +56,18 @@
         },
         {
           "title": "Run local background removal",
-          "body": "Start background removal and leave cloud refinement off. Let the local result finish before judging the outline. Do not infer edge quality from a small preview alone; the same pixels can look acceptable on one backing and flawed on another."
+          "body": "Wait for automatic background removal to finish. Let the local result finish before judging the outline. Do not infer edge quality from a small preview alone; the same pixels can look acceptable on one backing and flawed on another."
         },
         {
           "title": "Download and protect the PNG",
-          "body": "Download the transparent result at the tool’s original-size download setting and save it as a new PNG file. Never export the white-backed JPEG over this file. If you need several deliverables, make each from a duplicate of the master so a mistake in one export does not propagate to the others."
+          "body": "Choose Download PNG when the transparent result is ready and save it as a new PNG file. Never export the white-backed JPEG over this file. If you need several deliverables, make each from a duplicate of the master so a mistake in one export does not propagate to the others. If you use GIMP, a disabled Remove Alpha Channel command on the selected layer can indicate that it already lacks transparency support."
         }
       ]
     },
     {
       "id": "flatten-a-copy",
       "title": "Flatten a copy onto white or another solid color",
-      "body": "A browser layer editor such as Photopea lets you see the backing as an actual layer rather than relying on a viewer’s checkerboard. The following method makes a white, no-alpha deliverable; substitute another opaque color when your layout specifies one.",
+      "body": "A browser layer editor such as Photopea lets you see the backing as an actual layer rather than relying on a viewer’s checkerboard. The following method makes a white, no-alpha deliverable; substitute another opaque color when your layout specifies one. You do not need to find a separate Remove Alpha Channel button in Photopea for this workflow.",
       "items": [
         {
           "title": "Open the master without changing it",
@@ -83,14 +83,33 @@
         },
         {
           "title": "Export JPEG and reopen it",
-          "body": "Choose File > Export as > JPG and download the result. Reopen the exported file in a new tab or a fresh editor document rather than assuming the export dialog proved the result. Confirm that its outer rectangle is opaque, its background has the intended color and no transparent checkerboard appears. Keep the flattened editor copy only if you may need to adjust the backing later."
+          "body": "Choose File > Export as > JPG and download the result. Reopen the exported file in a new tab or a fresh editor document rather than assuming the export dialog proved the result. Confirm that its outer rectangle is opaque, its background has the intended color and no transparent checkerboard appears. Keep the flattened editor copy only if you may need to adjust the backing later. Renaming a PNG with a .jpg extension will not remove alpha channel data or convert the file."
+        }
+      ]
+    },
+    {
+      "id": "proof-sheet",
+      "title": "How to remove an alpha channel without losing a soft shadow",
+      "body": "Suppose a catalog needs a square photograph of a mug on cream paper. The handle opening should match the paper, but the shadow beneath the base should stay darker. A white preview makes it hard to tell whether the opening is empty or filled with white paint. Use two temporary backgrounds to find out before you flatten the artwork. If you use GIMP instead of a backing layer, set the background swatch to cream before choosing Remove Alpha Channel on the isolated mug layer.",
+      "items": [
+        {
+          "title": "Set up a color test",
+          "body": "Start with a 1200 × 1200 pixel document. Place the mug cutout above a solid cream layer set to #FFF2DC. Insert a bright blue layer between them. Toggle blue on and off while watching three places: the upper corner, the space inside the handle and the shadow. Both empty areas should switch colors completely. The shadow should pick up the new hue but remain darker than the surrounding surface. The ceramic glaze should stay the same."
+        },
+        {
+          "title": "Read the differences before committing",
+          "body": "If the corner turns blue while the handle opening stays white, the opening still contains opaque pixels. Return to the [photo cutout tool](/) and erase the patch inside the handle, working from the center toward the rim. If the whole mug turns blue, check whether the test layer sits above the photograph. If the glaze only takes on a slight tint, inspect the opacity of the photograph layer before changing its mask. Reducing opacity affects even the parts you wanted to keep solid."
+        },
+        {
+          "title": "Check the delivered copy against the proof",
+          "body": "Delete the blue test layer, leave cream visible and save the layered document under a separate name. Flatten the delivery copy and export it as mug-cream.jpg at the original dimensions. Open that JPEG above a fresh blue layer. This time toggling blue should change nothing inside the square, including the handle opening. Confirm the file still measures 1200 pixels on each side. A smaller rectangle with blue strips around it indicates a size or placement mismatch, not necessarily transparency. If the buyer later requests gray paper, change the fill in the layered document rather than selecting and replacing cream pixels in the JPEG. That keeps the gradual fade beneath the mug intact."
         }
       ]
     },
     {
       "id": "semi-transparent-edges",
       "title": "Why pale or dark fringes survive",
-      "body": "Anti-aliasing is the smoothing applied where a curved or diagonal outline crosses the pixel grid. Pixels along that boundary often contain intermediate alpha instead of being wholly opaque or transparent. They can also retain RGB color sampled from the old background before the alpha value was reduced. Consequently, a fringe is not automatically a brush mistake, and erasing every pale pixel can destroy a good edge.",
+      "body": "Anti-aliasing is the smoothing applied where a curved or diagonal outline crosses the pixel grid. Pixels along that boundary often contain intermediate alpha instead of being wholly opaque or transparent. They can also retain RGB color sampled from the old background before the alpha value was reduced. Consequently, a fringe is not automatically a brush mistake, and erasing every pale pixel can destroy a good edge. When you remove alpha channel information by flattening, those leftover colors become part of the final outline.",
       "items": [
         {
           "title": "Compare at the same coordinates",
@@ -109,7 +128,7 @@
       "items": [
         {
           "title": "Choose restore or erase from evidence",
-          "body": "Zoom until the target outline is easy to distinguish from its surroundings, then reduce the brush size to fit the detail. Use restore only where pixels belong to the subject and are missing from the cutout. Use erase only where leftover background lies outside the subject’s true outline. Compare against the original photo rather than against the checkerboard alone."
+          "body": "Zoom until the target outline is easy to distinguish from its surroundings, then reduce the brush size to fit the detail. Use restore only where pixels belong to the subject and are missing from the cutout. Use erase only where leftover background lies outside the subject’s true outline. Compare against the original photo rather than against the checkerboard alone. Avoid the layer-wide Remove Alpha Channel command during retouching: it fills every opening, not just the spot under the brush."
         },
         {
           "title": "Check after each stroke",
@@ -124,11 +143,11 @@
       "items": [
         {
           "title": "Keep transparency for reusable artwork",
-          "body": "Keep the transparent PNG for overlays, logos, signatures and product cutouts placed on changing backgrounds. The same principle applies to detailed marks: when separating artwork with white internal areas, use the checks in the guide to [remove background from logo files](/remove-background-from-logo/) so real artwork is not mistaken for background. Handwritten marks have their own contrast traps, covered in the guide to [removing a signature background](/remove-background-from-signature/)."
+          "body": "Keep the transparent PNG for overlays, logos, signatures and product cutouts placed on changing backgrounds. The same principle applies to detailed marks: when separating artwork with white internal areas, use the checks in the guide to [remove background from logo files](/remove-background-from-logo/) so real artwork is not mistaken for background. Handwritten marks have their own contrast traps, covered in the guide to [removing a signature background](/remove-background-from-signature/). For example, if you remove alpha channel data from a signature by flattening it onto white, the white rectangle will cover any ruled lines beneath it."
         },
         {
           "title": "Drop transparency for opaque delivery",
-          "body": "Flatten when a recipient’s system rejects alpha, a layout supplies a fixed solid backdrop, a print workflow asks for an opaque image or the deliverable must be JPEG. For a simple white product presentation where you still want transparency during editing, see the [white background guide](/white-background/) before committing to the flattened export."
+          "body": "Flatten when a recipient’s system rejects alpha, a layout supplies a fixed solid backdrop, a print workflow asks for an opaque image or the deliverable must be JPEG. For a simple white product presentation where you still want transparency during editing, see the [white background guide](/white-background/) before committing to the flattened export. If an upload form says “Remove alpha channel” but requires PNG, export the flattened image as RGB PNG without transparency and check the saved file’s channels. An all-white alpha mask still counts as a channel."
         }
       ]
     }
