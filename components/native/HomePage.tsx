@@ -59,11 +59,12 @@ export default function HomePage({ config, route }: { route: Route; content: Pag
               <a href="#tool">{content.h1}</a>
             </h1>
           </div>
+          <p className="pg-hero-note"><strong>Photos only for background removal.</strong> Video background removal and transparent video export are unavailable.</p>
           <div className="ss-hero-tool">
             <CutoutTool
               t={t}
               quote={t.toolQuoteFree}
-              emptyHint="Free photo cuts · Full-video background removal and transparent video export are currently unavailable."
+              emptyHint="Free photo background removal · Transparent PNG"
               samples={samples}
               resultOffer={resultOffer}
               id="tool"
@@ -71,7 +72,7 @@ export default function HomePage({ config, route }: { route: Route; content: Pag
             />
           </div>
           {content.heroText ? <p className="pg-hero-note">{inline(content.heroText)}</p> : null}
-          <p className="pg-hero-note">JPG, PNG or WebP for a photo · MP4, MOV or WebM for a video.</p>
+
           {route.lastModified ? (
             <p className="pg-hero-note">
               Last updated <time dateTime={route.lastModified}>{new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(route.lastModified))}</time>
