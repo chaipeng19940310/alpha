@@ -393,26 +393,30 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [photo, fail, paint, encodePng, t]);
 
+  const [offeredClip, setOfferedClip] = useState<File | null>(null);
+  function viewVideoInfo(file: File) {
+    setTransferError(false);
+    const path = "/video-background-remover/";
+    const expire = () => {
+      clearPendingClip();
+      setTransferError(true);
+    };
+    transferClip(file, path, expire);
+    try { router.push(path + "#selected-video"); } catch { expire(); }
+  }
+
   const accept = useCallback(
     async (file: File, autoStart: boolean) => {
       if (running.current) return;
+      const isVideo = file.type.startsWith("video/") || /[.](mp4|mov|webm|m4v|avi|mkv)$/i.test(file.name);
       if (!videoMode) {
         clearPendingClip();
         setTransferError(false);
-        if (file.type.startsWith("video/") || (!file.type && /[.](mp4|mov|webm)$/i.test(file.name))) {
-          const path = "/video-background-remover/";
-          const expire = () => {
-            clearPendingClip();
-            setTransferError(true);
-          };
-          transferClip(file, path, expire);
-          try { router.push(path + "#selected-video"); } catch { expire(); }
-          return;
-        }
+        setOfferedClip(isVideo ? file : null);
+        if (isVideo) return;
       }
       invalidate();
       const selection = epoch.current;
-      const isVideo = file.type.startsWith("video/") || (!file.type && /[.](mp4|mov|webm)$/i.test(file.name));
       if (videoMode && !isVideo) {
         fail("notVideo");
         return;
@@ -497,8 +501,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
   useEffect(() => {
     const onPaste = (event: ClipboardEvent) => {
       if (videoMode) return;
-      const item = Array.from(event.clipboardData?.items ?? []).find((entry) => entry.type.startsWith("image/"));
-      const file = item?.getAsFile();
+      const file = event.clipboardData?.files[0];
       if (file) {
         if (inputRef.current) inputRef.current.value = "";
         void accept(file, false);
@@ -506,7 +509,7 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
     };
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
-  }, [accept]);
+  }, [accept, videoMode]);
 
   const [transferError, setTransferError] = useState(false);
   useEffect(() => {
@@ -633,6 +636,22 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
       aria-busy={working}
       data-error={error ? error.reason : undefined}
     >
+      {videoMode ? (
+        <p className="ac-quote" id={`${fileId}-limits`}>
+          <strong>File information only.</strong> Video background removal, object removal and transparent video export are unavailable. Signing in won’t unlock them.
+        </p>
+      ) : (
+        <div className="ac-quote" id={`${fileId}-limits`}>
+          {offeredClip ? (
+            <div role="alert" style={{ overflowWrap: "anywhere" }}>
+              We can’t process {offeredClip.name} here. Choose a photo for background removal or{" "}
+              <button type="button" style={{ textDecoration: "underline" }} onClick={() => viewVideoInfo(offeredClip)}>View video file information only</button>.
+            </div>
+          ) : (
+            <>Video processing is unavailable. <a href="/video-background-remover/" style={{ textDecoration: "underline" }}>Check video file information only</a></>
+          )}
+        </div>
+      )}
       <div className="ac-tool-grid">
         <div
           className={`ss-drop ac-drop${isOver ? " is-over" : ""}`}
@@ -654,8 +673,9 @@ export default function CutoutTool({ t, quote, quoteVideo, samples, resultOffer,
             data-tool-input={videoMode ? "video" : "photo"}
             disabled={phase === "working"}
             type="file"
-            accept={videoMode ? "video/mp4,video/quicktime,video/webm" : "image/png,image/jpeg,image/webp,image/*,video/mp4,video/quicktime,video/webm"}
-            aria-label={videoMode ? t.toolVideoInputLabel : t.toolInputLabel}
+            accept={videoMode ? "video/mp4,video/quicktime,video/webm" : "image/png,image/jpeg,image/webp,image/*"}
+            aria-describedby={`${fileId}-limits`}
+            aria-label={videoMode ? (clip ? t.toolVideoChooseAnother : t.toolVideoInputLabel) : t.toolInputLabel}
             onChange={(event) => onPick(event.target.files)}
           />
           <div className="ac-drop-body">
